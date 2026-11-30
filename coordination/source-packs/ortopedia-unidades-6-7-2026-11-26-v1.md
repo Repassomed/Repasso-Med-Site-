@@ -23,3 +23,8 @@ U6 p001-010, 011-020, 021-030, 031-040, 041-050, 051-060, 061-070, 071-080, 081-
 
 ## Preservação
 `ortopedia.html`: +59 linhas (8 blocos marcados), 0 removidas; 457 perguntas (ids q-orto1…458) e banco, flashcards intactos (teste: arquivo sem os marcados == `main`, byte a byte). Marcas de alunos (só SELECT): 4 grifos (otb01×3, otb02×1), nenhum em otb07/otb08. Motor real de grifos (`rm-tools.js`) com 2 000 grifos sintéticos do texto real de otb07, otb08 e banco: 1 999 ancoram igual; 1 perdido (trecho que atravessa a tabela de técnicas e o cabeçalho da seção, artefato sintético); 7 «movidos» (mesmo texto, vizinhança diferente).
+
+## Avisos do Guard — prova (30/11, sobre a `main` `cdbd64f6`)
+- **banco-geral (455 do banco sem correspondente no corpo)** e **contagens (declaradas 16/17/18/21/22/25 × 457)**: a PR adiciona **0 perguntas**; `main` e HEAD têm **457 ids `q-…`, 1814 marcadores `quiz-tag`** idênticos, e as 59 linhas adicionadas no `ortopedia.html` não contêm pergunta nem `toggleAnswer`. Os dois avisos já existem na `main` (a matéria identifica o banco por enunciado, não por id) e **não vêm desta PR**. Nenhuma correção feita para não ampliar escopo.
+- **escopo (tarefa fora de `tasks.json`)** e **registro-tarefas (neurologia-p0-fechamento-2026)**: avisos de cadastro, não do conteúdo.
+- Matriz 8-A.11: **não se aplica** (nenhuma questão recebida nem incorporada; só complementos de resumo).
