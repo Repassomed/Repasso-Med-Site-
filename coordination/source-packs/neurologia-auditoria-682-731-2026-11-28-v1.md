@@ -59,3 +59,10 @@ Observação: a mesma auditoria com base na `main` dá 168/169 por «não toca H
 - **Claude 4** (layout/caneta/flags e Toxicología #733/#735): não tocado.
 - **Claude 1**: depois do merge da #682, abrir PR de Neurología para (a) substituir, no lugar, as duplicatas `q-neu289` e `q-neu234`/`q-neu-2509-05`, (b) ensinar e perguntar o item 17 (NIHSS), (c) reabrir os materiais de prova ainda não examinados.
 - **José**: ordem de merge #682 → #731; abrir AP II logado para fechar a conferência do site publicado.
+
+## Atualização de 30/11 — grifos do bloco 20 e HEAD atual da #682
+- **Histórico (relatório de 28/11, #682 em `72d4e260`):** a PR previa «2 grifos em risco». **Isso era impreciso.** Medido com o motor real (`resolverAncora`, 10 grifos do bloco `neub20`, só leitura): 5 ancoravam, 5 perdidos, 2 movidos.
+- **Atual (#682 em `d192aa2f`, 30/11):** **6 ancoram; 4 perdidos; 1 movido**; nenhum com nível pior. Recuperados por mudança local de texto (sem motor, sem banco): o rótulo «Pseudotumor cerebral» e «punciones repetidas… terapéutico».
+- **Perdas inevitáveis (4)** — frases cientificamente incorretas/reformuladas, não restauradas: «Meningitis, hemorragia subaracnoidea o pseudotumor cerebral», «LCR puede pesar más que el riesgo», «no se puncionan de forma automática», «Ante la duda, la imagen primero». Não autorizadas por José.
+- Sequência #682 → #731: a #731 recebeu o novo HEAD da #682 por merge; porta de Neurología e regressão reexecutadas (ver comentário da #731).
+- A #735 (e a #733) foram substituídas pela sequência #738 → #739 → #740 (Claude 4).
