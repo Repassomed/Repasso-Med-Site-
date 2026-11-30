@@ -39785,6 +39785,16 @@
       "output_tokens": 2000,
       "tier": "STANDARD",
       "timestamp": "2026-11-30T04:46:39.139937+00:00"
+    },
+    {
+      "estimated_cost_usd": 0.235908,
+      "event_key": "Repassomed/Repasso-Med-Site-:PR_NEEDS_AUDIT:pr:740:dd600cfe321dcc07#auditor-retry-1",
+      "input_tokens": 0,
+      "kind": "reservation",
+      "model_id": "claude-sonnet-5",
+      "output_tokens": 0,
+      "tier": "STANDARD",
+      "timestamp": "2026-11-30T04:46:44.689589+00:00"
     }
   ]
 }
