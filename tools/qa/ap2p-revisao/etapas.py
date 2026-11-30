@@ -59,7 +59,34 @@ def s2(t):
     return t.replace(bib, '<li><b>Documentos «laminário» del semestre y fotos de la pasta «Láminas» (nov. 2026).</b> Fichas oficiales (órgano, proceso, descripción y diagnóstico) de las láminas del semestre, y fotos de microscopio identificadas por el nombre del archivo.</li>\n' + bib)
 
 
-ETAPAS = [('s1a', s1a), ('s1b', s1b), ('s2', s2)]
+def _bloques(t, ids):
+    import bloques_nuevos as BN
+    todos = {re.search(r'id="(ap2pb\d\d)"', x).group(1): x for x in BN.todos()}
+    i = t.index('<section class="container" id="ap2pbanco"')
+    return t[:i] + ''.join(todos[k] for k in ids) + t[i:]
+
+
+def s3a(t):
+    """Bloques 19–21 (tiroides, cánceres de tiroides, reproductor femenino), antes del banco general; CSS de la ficha oficial (palabras largas no ensanchan la tabla en el celular)."""
+    t = _bloques(t, ('ap2pb19', 'ap2pb20', 'ap2pb21'))
+    css_anc = '#tab-anatoprat2 .ap2p-tab tr:last-child td{border-bottom:0}'
+    assert t.count(css_anc) == 1
+    return t.replace(css_anc, css_anc + '\n#tab-anatoprat2 .ap2p-ficha td{overflow-wrap:anywhere}\n#tab-anatoprat2 .ap2p-ficha td:first-child{width:7.6rem}\n#tab-anatoprat2 .ap2p-ficha ul{margin:.1rem 0;padding-left:1.1rem}\n#materias-container #tab-anatoprat2 .ap2p-ficha .rmc-scroll table{min-width:0}')
+
+
+def s3a2(t):
+    """Bloques 22–23 (piel, reproductor masculino), antes del banco general."""
+    return _bloques(t, ('ap2pb22', 'ap2pb23'))
+
+
+def s3b(t):
+    """Bloque 24 (pulmón y otras láminas), antes del banco general."""
+    import bloque24 as B24
+    i = t.index('<section class="container" id="ap2pbanco"')
+    return t[:i] + B24.todos() + t[i:]
+
+
+ETAPAS = [('s1a', s1a), ('s1b', s1b), ('s2', s2), ('s3a', s3a), ('s3a2', s3a2), ('s3b', s3b)]
 
 
 def base_html(base='origin/main'):
