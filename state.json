@@ -4022,6 +4022,31 @@
       "summary": "Auditoria independente marcou pr:735 como NEEDS-FIX.",
       "task_id": "pr:735",
       "worker_id": null
+    },
+    {
+      "category": "guard",
+      "commit_sha": "b69756646bae9356d610f01f5a98534e4fea6222",
+      "component": "guard",
+      "error_id": "ERR-F3E51009F0",
+      "error_type": "hard-fail",
+      "fingerprint": "f3e51009f038421180b4",
+      "first_seen": "2026-11-30T04:17:31.964640+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "835cd7fade6340979980081321aad12a",
+      "issue_sync_updated_at": "2026-11-30T04:17:31.964640+00:00",
+      "last_evidence_hash": "9d7a67e98d9405be3144",
+      "last_seen": "2026-11-30T04:17:31.964640+00:00",
+      "occurrence_count": 1,
+      "pr_number": 731,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "46352188134",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Repasso Guard HARD FAIL em pr:731.",
+      "task_id": "Nova Era \u00b7 preparar Neurolog\u00eda (layout + caneta) para a pr\u00e9via privada s\u00f3 na conta de Jos\u00e9. **PR empilhada sobre a #682** (base = `claude/neurologia-infograficos-b20-b27`); **mesclar a #682 primeiro**.",
+      "worker_id": null
     }
   ]
 }
