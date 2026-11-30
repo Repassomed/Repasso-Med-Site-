@@ -24,7 +24,14 @@ const unc = h => h
   .replace(/<p>La cátedra no puso a disposición un banco de exámenes[\s\S]*?<\/p>/, '<p>BANCO</p>')
   .replace(/<span>\d+ preguntas<\/span>/, '<span>N</span>').replace(/<span>\d+ de exámenes · \d+ complementarias<\/span>/, '<span>E</span>')
   .replace(/ +(?:TODAS las preguntas van rotuladas como complementarias\.|195 preguntas van rotuladas como complementarias y 14 como «Basada en preguntas de examen»\n +\(fotos de una prueba, 25\/11\/2026; sin clave oficial: respuestas verificadas contra los slides\)\.)/, '     RÓTULOS');
-const now = unc(strip(raw)), main = unc(mainRaw);
+/* correções de 30/11 (parecer manual do ChatGPT, trocas permitidas em texto já existente na main: nervio troclear com trayecto intracraneal largo, em vez de «el más largo») */
+const CORR30 = [
+  ['de trayecto intracraneal largo y vulnerable al trauma craneal', 'el más largo y vulnerable al trauma craneal'],
+  ['y tiene un <b>trayecto intracraneal largo</b>, por lo que es vulnerable a los traumatismos craneoencefálicos.', 'y es considerado el nervio de <b>trayecto más largo</b>, por eso el más vulnerable a los traumatismos craneoencefálicos.'],
+  ['Tiene un trayecto intracraneal largo, por lo que es vulnerable a los traumatismos craneoencefálicos.', 'Es considerado el nervio de trayecto más largo y el más vulnerable a los traumatismos craneoencefálicos.']
+];
+const rev30 = h => CORR30.reduce((a, [n, o]) => a.split(n).join(o), h);
+const now = unc(rev30(strip(raw))), main = unc(mainRaw);
 const secIds = t => [...t.matchAll(/<section class="container" id="([^"]+)"/g)].map(m => m[1]);
 const sec = (t, id) => { const i = t.indexOf('id="' + id + '"'); if (i < 0) return ''; const a = t.lastIndexOf('<section', i), b = t.indexOf('</section>', a); return t.slice(a, b); };
 function items(t) {

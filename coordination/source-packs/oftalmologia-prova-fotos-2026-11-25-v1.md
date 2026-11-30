@@ -75,3 +75,9 @@ Critério: duplicata só se mesmo conceito **e** mesmo raciocínio avaliativo; p
 | foto 3 · `6b15a971…jpg` · pág. 3 | inclinada, legível; nº do 19 cortado | 9 | 6 | 6 (11, 13, 14, 15, 16, 19) | 0 | 3 (12, 17, 18) | 1 parcial (11) + 1 adaptada (14) | 0 | `q-oft204`…`q-oft209`; 12/17/18 → `q-oft153`/`q-oft154`/`q-oft184` | — |
 
 **Espelho bloco × banco provado por ID (30/11, sobre a `main` `cdbd64f6` mesclada):** 209 `q-oft…` = 209 `bq-oft…`, sem órfãos; na `main`, 195 = 195. O aviso do Guard «209 questões do banco sem correspondente no corpo» é falso positivo da heurística (as contagens por ID coincidem e o teste `oft-exame` 37/37 confere os textos).
+
+## 6 · Correções do parecer manual (ChatGPT, 30/11)
+- **Item 10 (`q-oft203`/`bq-oft203`) — ADAPTADA, agora explícita:** a alternativa d passa a dizer «orificio de entrada … **por penetración directa** del objeto contuso» (continua falsa; a clave **d** não mudou). A explicação distingue **contusão de globo fechado** (pared íntegra) de **ruptura do globo por golpe romo** (de dentro para fora, «inside-out», trauma aberto), que **não** é um orifício de entrada do objeto; nota «Adaptada de la prueba». O complemento do bloco 11 foi ajustado no mesmo sentido. Fontes indicadas pelo parecer (BETT, AAO EyeNet): **não abertas por mim**.
+- **Item 11 (pontos lacrimais):** «tercio medio del párpado» → **porção medial da margem palpebral, junto ao canto medial** (fonte indicada: NBK482213, não aberta).
+- **IV par:** «el más largo/el nervio de trayecto más largo» → **trayecto intracraneal largo** (tabela, texto e alternativa c da pergunta existente, bloco e banco); sem superlativo geral. O teste `oft-exame` aceita só essas trocas em texto já existente.
+- 209 = 209; ids e chaves preservados; nada reaberto.
