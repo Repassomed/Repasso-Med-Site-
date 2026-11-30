@@ -20,7 +20,7 @@
 | **Elegíveis ao projeto da Nova Era** (catálogo − fora do plano) | catálogo sem `imagenologia` | **26** |
 | **Preparadas na `main`** (candidata + tema + porta aberta) | as 25 da tabela | **25** |
 | **Candidata em PR** | `neurologia` (#731, empilhada sobre a #682: tema, `CANDIDATAS`, porta 7/7, `real-neurologia` 118/118) | **1** |
-| **Meta de elegíveis preparadas depois de #682 → #731** | 25 + 1 | **26 de 26** |
+| **Meta de elegíveis preparadas depois de #682 → #731** | 25 + 1 | **`main` hoje: 25 de 26** · **árvore candidata (`main` + #682 + #731): 26 de 26** |
 
 **Exclusões (decisões de José, 26/11, e estado real):**
 - **Imagenología** — está no catálogo, mas **fora do plano**; não é candidata nem será preparada. Por isso o denominador é 26, não 27.
@@ -28,7 +28,7 @@
 - **Primeros Auxilios** e **Interculturalidad** — **fora do projeto**: as PRs #724 e #725 estão abertas e **não** serão mescladas nem ativadas; **essas matérias não existem na `main`**, não estão no catálogo e **não foram criadas** nem preparadas aqui.
 - «Inventário»: a coluna «perguntas» desta tabela conta **itens** (corpo + banco). Ex.: Neurología 594 itens = **297 perguntas** distintas; AP II 504 itens = **252 perguntas**.
 
-**Status das PRs ligadas (30/11):** **#732** (AP II teórica) **mesclada** em 28/11 (`cdbd64f6`): 252 perguntas, 192 de exame. **#735** (Toxicología, integra a #733; Claude 4) **aberta**, `NEEDS-AUDIT`, base `main` `cdbd64f6`: 355 perguntas (corpo = banco), 96 de exame; **não mesclar a #733 isolada**. **#736** (auditoria de Neurología, recontagem por IDs únicos) aberta. **#682** e **#731** abertas; ordem **#682 → #731**.
+**Status das PRs ligadas (30/11):** **#732** (AP II teórica) **mesclada** em 28/11 (`cdbd64f6`): 252 perguntas, 192 de exame. **Toxicología (Claude 4): a #733 e a #735 foram SUBSTITUÍDAS pela sequência de 3 PRs empilhadas #738 → #739 → #740** (base `main`; ordem obrigatória; só José mescla; não mesclar #733/#735). **#736** (auditoria de Neurología, recontagem por IDs únicos) aberta. **#682** e **#731** abertas; ordem **#682 → #731**.
 
 ## Tabela
 

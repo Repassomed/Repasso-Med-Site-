@@ -1,6 +1,6 @@
 # Continuidade do 7.º semestre · 27/11/2026 · Claude 1
 
-Fatos verificados em 27/11 no GitHub: `main` `6860acb9`; PRs abertas relevantes #682, #726, #729, #730, #731, #732 (Claude 1) e **#733 (Claude 4: Toxicología, 19 fotos de prova)**. Registros são evidência histórica, não prova de estado atual: conferir o GitHub antes de agir. **Só José mescla e publica; nada é ativado sem ele; Nova Era só na conta de José, uma matéria por vez.**
+Fatos verificados em 27/11 no GitHub: `main` `6860acb9`; PRs abertas relevantes #682, #726, #729, #730, #731, #732 (Claude 1) e **#733 → substituída por #738→#739→#740 (Claude 4: Toxicología, 19 fotos de prova)**. Registros são evidência histórica, não prova de estado atual: conferir o GitHub antes de agir. **Só José mescla e publica; nada é ativado sem ele; Nova Era só na conta de José, uma matéria por vez.**
 
 ## Quem faz o quê (sem sobreposição)
 | Frente | Dono | Estado |
@@ -31,4 +31,9 @@ Merge #682 → #731 (Neurología); decisão sobre retirada de complementares e s
 
 
 ## Atualização 30/11
-Base `main` `cdbd64f6`. #735 (Toxicología, Claude 4) aberta NEEDS-AUDIT; #736 (Neurología, recontagem) aberta; sequência #682 → #731 inalterada; ativação só de José. Nenhum SQL de escrita, nenhuma ativação.
+Base `main` `cdbd64f6`. **Toxicología (Claude 4): a #733 e a #735 foram SUBSTITUÍDAS pela sequência de 3 PRs empilhadas #738 → #739 → #740** (base `main`; ordem obrigatória; só José mescla; não mesclar #733/#735). #736 (Neurología, recontagem) **mesclada**; #742 (Anestesiología: slides 1–4 e figuras 5–8, registro) aberta; sequência #682 → #731 inalterada; ativação só de José. Nenhum SQL de escrita, nenhuma ativação.
+
+## Atualização 30/11 (noite)
+- **Grifos do bloco 20 (#682), motor real, 10 grifos:** histórico (HEAD `72d4e260`): 5 ancoram, 5 perdidos, 2 movidos — **corrige o «2 grifos em risco» anterior**; atual (HEAD `4a94dcbc`): 6 ancoram, 4 perdidos (inevitáveis: frases cientificamente incorretas), 1 movido. Perdas inevitáveis **não** autorizadas por José.
+- **Nova Era:** **25 de 26 preparadas na `main`**; **26 de 26 na árvore candidata** (`main` + #682 + #731). Na `main` Neurología ainda não é candidata.
+- **Dermatología bloco 06:** conferido contra o recorte do Fitzpatrick (pp. 644–664 do PDF, lido em 22/10); **único grupo de lacunas:** pitiriasis versicolor (Malassezia), «coletar da borda/amostra escassa» e doses/tempos de antifúngicos orais — sem fonte no Drive.
