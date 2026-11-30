@@ -60,7 +60,7 @@ where slug in ('dermatologia','toxicologia','anestesiologia','ortopedia','oftalm
 Os dados dos alunos (grifos, notas, traços) **nunca** são tocados em nenhum passo.
 
 ## 4 · Neurología (observações próprias)
-`ROTEIRO-NEUROLOGIA.md` traz a conferência específica (27 blocos, card «R» da abertura, 13 infografias novas sem nome de docente, texto de punção lumbar corrigido). Pode haver 2 grifos do bloco 20 sem âncora (frases do erro antigo).
+`ROTEIRO-NEUROLOGIA.md` traz a conferência específica (27 blocos, card «R» da abertura, 13 infografias novas sem nome de docente, texto de punção lumbar corrigido). Medido com o motor real em 10 grifos do bloco 20: 6 ancoram, 4 perdem a âncora (frases cientificamente incorretas do texto antigo; perda inevitável, decisão de José) e 1 muda de vizinhança com o mesmo alvo.
 
 ## 5 · O que este roteiro NÃO faz
 Não liga alunos; não muda `medicina-familiar` nem o piloto `semiologia-ii`; não mexe em variáveis do Netlify; não é um lote (o lote `previa-lote.sql` continua separado e **não** é usado aqui).
