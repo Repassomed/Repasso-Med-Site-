@@ -26,7 +26,18 @@
 Observação: a mesma auditoria com base na `main` dá 168/169 por «não toca HTML de outra matéria» — é só porque o diff inclui o `neurologia.html` da #682; contra a base certa (#682 já mesclada) passa.
 
 ## 3 · Auditoria de conteúdo de `neurologia.html` (árvore combinada)
-- **297 perguntas no corpo e 297 no banco** (ids `q-neu…` ↔ `bq-neu…`), texto **idêntico** em todas; ids únicos; **223** rotuladas «Basada en preguntas de examen» (corpo e banco), 110 complementares, 100 V/F de exame, 38 V/F.
+- **Recontagem por IDs únicos (corrige a versão de 28/11).** O corpo tem **297 perguntas** (`q-neu…`, ids únicos) e o banco tem **297 espelhos** (`bq-neu…`), com texto idêntico: são **594 itens, mas 297 perguntas distintas**. A versão anterior misturava denominadores (a contagem de 223 era do corpo; as de 110 e 100/38 somavam corpo **e** banco). Corrigido, **por ID do corpo e com rótulos mutuamente exclusivos** (cada pergunta tem um único rótulo de origem e um único tipo):
+
+| Tipo | «Basada en preguntas de examen» | «Pregunta complementaria» | Sem rótulo de origem | Total |
+|---|---|---|---|---|
+| Múltipla escolha (MCQ) | 145 | 52 | 0 | **197** |
+| «DEFINE» (Citá/Completá) | 28 | 3 | 0 | **31** |
+| Verdadeiro/falso (V/F) | 50 («V/F · basada en examen») | 0 | 19 («Verdadero o falso», sem origem) | **69** |
+| **Total** | **223** | **55** | **19** | **297** |
+
+  - **223 + 55 + 19 = 297.** Nenhuma pergunta tem os dois rótulos de origem (sobreposição = 0). As 19 V/F sem rótulo de origem não são contadas como de exame nem como complementares.
+  - Se somarem corpo + banco: 346 «Basada» + 100 «V/F de exame» = 446 itens de exame (= 2 × 223); 110 complementares (= 2 × 55); 38 V/F sem origem (= 2 × 19); 446 + 110 + 38 = 594. **A versão de 28/11 trazia 223 de exame (corpo) ao lado de 110 e 100/38 (corpo + banco) — por isso a soma dava 333.**
+  - Totais por tipo (corpo): MCQ 197, V/F 69, DEFINE 31 (= 297), iguais aos do pack de 25/11.
 - **Duplicatas exatas (mesmo enunciado e mesmas alternativas) no corpo: 2 pares**, ambos já registrados antes:
   - `q-neu-2509-05` = `q-neu234` (neuralgia do trigémino, idênticas).
   - `q-neu148` = `q-neu289` («facies parkinsoniana»): **`q-neu289` tem a resposta incompleta** («Estas son las principales.») e `q-neu148` traz as quatro características — pela Lei 8-A.1-B a canônica é a `q-neu148`.
