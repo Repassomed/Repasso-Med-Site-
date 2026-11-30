@@ -39010,6 +39010,16 @@
       "output_tokens": 0,
       "tier": "FAST",
       "timestamp": "2026-11-30T03:08:50.169165+00:00"
+    },
+    {
+      "estimated_cost_usd": -0.009448,
+      "event_key": "Repassomed/Repasso-Med-Site-:GUARD_STATE_CHANGE:pr:730:517fb43029045869",
+      "input_tokens": 0,
+      "kind": "correction",
+      "model_id": "claude-haiku-4-5-20251001",
+      "output_tokens": 0,
+      "tier": "FAST",
+      "timestamp": "2026-11-30T03:09:00.544965+00:00"
     }
   ]
 }
