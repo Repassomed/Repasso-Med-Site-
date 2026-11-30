@@ -1,6 +1,6 @@
-# Toxicología · PR 5 — coherencia y seguridad (30/11/2026)
+# Toxicología · PR 4 — coherencia y seguridad (30/11/2026)
 
-Apilada: `main` ← #738 ← #739 ← #740 ← PR 4 (inventario) ← **PR 5 (esta)**. Agente: Claude 4. **Nada activado ni publicado; sin escrituras en Supabase.**
+Apilada: `main` ← #738 ← #739 ← #740 ← **PR 4 (esta, coherencia y seguridad)** ← PR 5 (inventario final). Agente: Claude 4. **Nada activado ni publicado; sin escrituras en Supabase.**
 
 ## 1. Qué cambia (texto; ids y claves se conservan; una opción cambia en `q-b08q03`, ver §2)
 | Pieza | Antes | Ahora | Motivo |
