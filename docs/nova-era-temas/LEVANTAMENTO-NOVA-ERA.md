@@ -20,7 +20,7 @@
 | **Elegíveis ao projeto da Nova Era** (catálogo − fora do plano) | catálogo sem `imagenologia` | **26** |
 | **Preparadas na `main`** (candidata + tema + porta aberta) | as 25 da tabela | **25** |
 | **Candidata em PR** | `neurologia` (#731, empilhada sobre a #682: tema, `CANDIDATAS`, porta 7/7, `real-neurologia` 118/118) | **1** |
-| **Meta de elegíveis preparadas depois de #682 → #731** | 25 + 1 | **26 de 26 só na árvore candidata** (`main` + #682 + #731); **na `main` hoje: 25 de 26** |
+| **Meta de elegíveis preparadas depois de #682 → #731** | 25 + 1 | **`main` hoje: 25 de 26** · **árvore candidata (`main` + #682 + #731): 26 de 26** |
 
 **Exclusões (decisões de José, 26/11, e estado real):**
 - **Imagenología** — está no catálogo, mas **fora do plano**; não é candidata nem será preparada. Por isso o denominador é 26, não 27.

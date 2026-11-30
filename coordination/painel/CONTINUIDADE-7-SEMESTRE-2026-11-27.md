@@ -31,8 +31,9 @@ Merge #682 → #731 (Neurología); decisão sobre retirada de complementares e s
 
 
 ## Atualização 30/11
-Base `main` `cdbd64f6`. **Toxicología (Claude 4): a #733 e a #735 foram SUBSTITUÍDAS pela sequência de 3 PRs empilhadas #738 → #739 → #740** (base `main`; ordem obrigatória; só José mescla; não mesclar #733/#735). #736 (Neurología, recontagem) aberta; sequência #682 → #731 inalterada; ativação só de José. Nenhum SQL de escrita, nenhuma ativação.
+Base `main` `cdbd64f6`. **Toxicología (Claude 4): a #733 e a #735 foram SUBSTITUÍDAS pela sequência de 3 PRs empilhadas #738 → #739 → #740** (base `main`; ordem obrigatória; só José mescla; não mesclar #733/#735). #736 (Neurología, recontagem) **mesclada**; #742 (Anestesiología: slides 1–4 e figuras 5–8, registro) aberta; sequência #682 → #731 inalterada; ativação só de José. Nenhum SQL de escrita, nenhuma ativação.
 
 ## Atualização 30/11 (noite)
-- **Grifos do bloco 20 (#682), motor real, 10 grifos:** histórico (HEAD `72d4e260`): 5 ancoram, 5 perdidos, 2 movidos — **corrige o «2 grifos em risco» anterior**; atual (HEAD `d192aa2f`): 6 ancoram, 4 perdidos (inevitáveis: frases cientificamente incorretas), 1 movido. Perdas inevitáveis **não** autorizadas por José.
-- **Nova Era:** **25 de 26 preparadas na `main`**; **26 de 26 só na árvore candidata** (`main` + #682 + #731). Na `main` Neurología ainda não é candidata.
+- **Grifos do bloco 20 (#682), motor real, 10 grifos:** histórico (HEAD `72d4e260`): 5 ancoram, 5 perdidos, 2 movidos — **corrige o «2 grifos em risco» anterior**; atual (HEAD `4a94dcbc`): 6 ancoram, 4 perdidos (inevitáveis: frases cientificamente incorretas), 1 movido. Perdas inevitáveis **não** autorizadas por José.
+- **Nova Era:** **25 de 26 preparadas na `main`**; **26 de 26 na árvore candidata** (`main` + #682 + #731). Na `main` Neurología ainda não é candidata.
+- **Dermatología bloco 06:** conferido contra o recorte do Fitzpatrick (pp. 644–664 do PDF, lido em 22/10); **único grupo de lacunas:** pitiriasis versicolor (Malassezia), «coletar da borda/amostra escassa» e doses/tempos de antifúngicos orais — sem fonte no Drive.
