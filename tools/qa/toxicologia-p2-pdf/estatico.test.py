@@ -32,11 +32,11 @@ for k in ("q-b08q26", "q-b08q26-bk"):
     check(f"{k}: solo referencia oficial (moderado 5 · grave 10); sin escala 5/10/20 como conducta", "20 ampollas" not in n[k] and "grave 20" not in n[k] and "5 ampollas en el moderado, 10 en el grave" in n[k] and "pendiente de verificación" in n[k])
 check("«20 ampollas» aparece las mismas veces que en la PR 2 y no se presenta la escala 5/10/20 como conducta", new_txt.count("20 ampollas") == old.count("20 ampollas") and "grave 20" not in new_txt and "Escala de la cátedra (Clase 8, slide 44)" not in new_txt)
 check("resumen y tarjetas de la PR 1 intactos (referencia oficial ×4 en resumen y tarjetas)", new_txt.count("Según el Ministerio de Salud de Brasil y la bula profesional del Butantan (2024)") == old.count("Según el Ministerio de Salud de Brasil y la bula profesional del Butantan (2024)") == 4)
-check("q-b08q27: la araña marrón no se describe sin sangrado en la forma visceral; suero según gravedad", "en la forma visceral, hemólisis" in n["q-b08q27"] and "no hay hematomas espontáneos ni sangrado de encías" not in n["q-b08q27"] and "basta para pensar en el suero" not in n["q-b08q27"])
+check("q-b08q27: la araña marrón no se describe sin sangrado en la forma visceral; suero según gravedad", "en la forma visceral grave, hemólisis" in n["q-b08q27"] and "menos típico" in n["q-b08q27"] and "coagulopatía o CID en casos graves" in n["q-b08q27"] and "no hay hematomas espontáneos ni sangrado de encías" not in n["q-b08q27"] and "basta para pensar en el suero" not in n["q-b08q27"])
 corpo = [k for k in n if not k.endswith("-bk")]
 check("cuerpo = banco", all(n[k] == n[k + "-bk"].replace(k + "-bk", k) for k in corpo))
 bas = [k for k in corpo if 'quiz-tag oficial' in n[k][:400]]; com = [k for k in corpo if 'quiz-tag variante' in n[k][:400]]
-check("«Basada» 95 y «complementaria» 260, total 355 (según la PR 2: 92 + 3 rótulos + 1 nueva)", len(corpo) == 355 and len(bas) + len(com) == 355, (len(bas), len(com), len(corpo)))
+check("«Basada» 96 y «complementaria» 259, total 355 (PR 2: 92 + 3 rótulos + q-b08q26; q-b08q27 es complementaria)", len(corpo) == 355 and len(bas) == 96 and len(com) == 259, (len(bas), len(com), len(corpo)))
 check("V/F 35", len([k for k in corpo if "tf-buttons" in n[k]]) == 35)
 b08 = [k for k in corpo if k.startswith("q-b08q")]
 sec = new_txt[new_txt.index('id="toxb08"'):new_txt.index('</section>', new_txt.index('id="toxb08"'))]
