@@ -31,6 +31,31 @@ T(bool(coinciden), 'el archivo actual = base + etapas (reproducible, sin edició
 etapa = coinciden[-1] if coinciden else '?'
 print(f'  · etapa detectada: {etapa} · base {len(orig)} B → actual {len(cur)} B')
 
+# 1b · glosario clicable (s6) y orden de los slides (s7): las comparaciones de preservación se hacen sin las marcas del glosario y, en s7, contra la base con el orden 13→14
+SP = re.compile(r'<span class="rmc-gl">(.*?)<b>\?</b><i><b class="rmc-gl-close">[^<]*</b>(.*?)</i></span>', re.S)
+strip = lambda h: SP.sub(lambda m: m.group(1), h)
+if etapa in ('s6', 's7'):
+    T(not any('<span class="rmc-gl">' in m.group(1) for m in re.finditer(r'<span class="rmc-gl">(.*?)</i></span>', cur, re.S)), 'ningún glosario anidado')
+    T(cur.count('<span class="rmc-gl">') == cur.count('<b class="rmc-gl-close">'), 'cada glosario tiene su botón de cierre')
+    defs = {}
+    for m in SP.finditer(cur):
+        defs.setdefault(re.sub(r'<[^>]+>', '', m.group(1)).lower().strip(), set()).add(m.group(2))
+    T(not [k for k, v in defs.items() if len(v) > 1], 'cada término tiene UNA sola definición en toda la materia', [k for k, v in defs.items() if len(v) > 1][:5])
+    T(not [k for k, v in defs.items() if any(len(re.sub(r'<[^>]+>', '', d)) > 330 for d in v)], 'definiciones cortas (≤ 330 caracteres)')
+    T(len(defs) >= 40, 'al menos 40 términos distintos en el glosario (%d)' % len(defs))
+    T(strip(estados['s6']) == strip(estados['s5']), 'quitando los glosarios, el texto es idéntico al de la etapa anterior (ninguna palabra se perdió ni se movió)')
+    T(all(m.group(0) in cur for m in SP.finditer(orig)), 'los glosarios originales siguen intactos')
+    cur = strip(cur)
+if etapa == 's7':
+    import reordenar as RO
+    orig = RO.aplicar(orig)
+    labs = lambda h: re.findall(r'section-marker-num">— (BLOQUE \d\d) · PARCIAL 2 · (PÁNCREAS I+)', h)
+    T(labs(cur) == [('BLOQUE 15', 'PÁNCREAS I'), ('BLOQUE 16', 'PÁNCREAS II')], 'marcadores visibles: Bloque 15 = Páncreas I, Bloque 16 = Páncreas II', labs(cur))
+    a, b = E.seccion(cur, 'ap2pb16'); T('Adenocarcinoma de páncreas' in cur[a:a + 600] and 'BLOQUE 15' in cur[a:a + 300], 'ap2pb16 (adenocarcinoma, slide 13) se muestra como Bloque 15')
+    a, b = E.seccion(cur, 'ap2pb15'); T('Pancreatitis crónica' in cur[a:a + 600] and 'BLOQUE 16' in cur[a:a + 300], 'ap2pb15 (pancreatitis, slide 14) se muestra como Bloque 16')
+    ht = lambda h: [x for x in re.findall(r'<h4>(Bloque \d\d) ·', h) if x in ('Bloque 15', 'Bloque 16')]
+    T(ht(cur) == ['Bloque 15', 'Bloque 16'] * 2, 'banco y mazo en el orden nuevo (15 antes de 16)', ht(cur))
+    T(cur.count('<!-- ap2p-rev:24-11 -->') == 1, 'marcador de la revisión presente 1×')
 # 2 · preservación
 ids_o = re.findall(r'\bid="([^"]+)"', orig); ids_c = re.findall(r'\bid="([^"]+)"', cur)
 T(set(ids_o) <= set(ids_c), 'todos los ids originales siguen existiendo', sorted(set(ids_o) - set(ids_c))[:5])
