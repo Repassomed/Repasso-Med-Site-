@@ -90,5 +90,25 @@ for bid in ('ap2pb02', 'ap2pb03', 'ap2pb05', 'ap2pb07', 'ap2pb09', 'ap2pb10', 'a
     a, b = E.seccion(cur, bid); s = cur[a:b]
     if 'Más vistas de la lámina' in s and 'Más vistas de la lámina' not in orig[E.seccion(orig, bid)[0]:E.seccion(orig, bid)[1]]:
         T(s.index('Más vistas de la lámina') < s.index('<div class="quiz-section">'), f'{bid}: la sección de fotos va antes del contenedor de preguntas')
+
+# 4 · bloques 19–24 (cuando la etapa los trae): ficha oficial, láminas, sin preguntas inventadas, lo que falta registrado
+presentes = [n for n in range(19, 25) if f'id="ap2pb{n:02d}"' in cur]
+if presentes:
+    print(f'  · bloques nuevos presentes: {presentes}')
+    for n in presentes:
+        bid = f'ap2pb{n:02d}'; a, b = E.seccion(cur, bid); s = cur[a:b]
+        T(f'— BLOQUE {n:02d} · FINAL ·' in s, f'{bid}: marcador de sección')
+        T(s.count('class="ap2p-lam"') >= 2, f'{bid}: tiene láminas ({s.count(chr(34) + "ap2p-lam" + chr(34))})')
+        T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
+        T('Qué falta de los próximos materiales' in s, f'{bid}: registra lo que falta de José')
+        T(all(k in s for k in ('<b>Órgano</b>', '<b>Proceso</b>', '<b>Diagnóstico</b>', '<b>Descripción oficial</b>')), f'{bid}: cada lámina con órgano, proceso, descripción y diagnóstico')
+    T('.ap2p-ficha td{overflow-wrap:anywhere}' in cur, 'CSS de la ficha oficial presente')
+    orden = [m.group(1) for m in re.finditer(r'<section class="container" id="(ap2p[a-z0-9]+)"', cur)]
+    T(orden[-(3 + len(presentes)):] == [f'ap2pb{n:02d}' for n in presentes] + ['ap2pbanco', 'ap2pmazo', 'ap2pcierre'], 'los bloques nuevos van justo antes del banco, mazo y cierre', orden[-8:])
+    if all(n in presentes for n in range(19, 24)):
+        DX = ('Bocio coloide multinodular', 'Tiroiditis de Hashimoto', 'Adenoma folicular de tiroides', 'Carcinoma papilar de tiroides', 'Carcinoma medular de tiroides', 'Endometriosis', 'Cervicitis crónica', 'Carcinoma escamoso de cuello uterino', 'Leiomioma', 'Leiomiosarcoma', 'Teratoma ovárico', 'Cistoadenoma mucinoso de ovario', 'Mastitis granulomatosa', 'Carcinoma ductal de mama in situ', 'Carcinoma ductal de mama invasivo', 'Condiloma acuminado', 'Carcinoma escamoso de piel', 'Melanoma', 'Lipoma', 'Hemangioma cavernoso', 'Liposarcoma', 'Atrofia testicular', 'Hiperplasia prostática benigna', 'Orquitis', 'Teratoma testicular', 'Seminoma', 'Adenocarcinoma de próstata')
+        for dx in DX: T(f'<b>{dx}</b>' in cur, f'diagnóstico del documento presente: {dx}')
+        for frag in ('ficha vacía', 'alta malignidad', 'no describe atipia celular'):
+            T(frag in cur, f'discrepancia de fuente registrada en la página: «{frag}»')
 print(f'\nap2p etapas ({etapa}): {ok}/{ok + bad} OK' + (f' — {bad} FALHAS' if bad else ''))
 sys.exit(1 if bad else 0)
