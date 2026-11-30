@@ -1,6 +1,6 @@
 # Anestesiología · releitura dos slides 1–4 e das figuras dos slides 5–8 (30/11/2026)
 
-**Base:** `main` `dcb2505c`. **Fonte:** Drive › Site repassomed › Biblioteca › 7 semestre › Anestesiologia (Dr. Francisco Paiva) › Slides (`1GC8JcHKnKeTgYoPdNQW9Urz1etAQfZl5`). **Atualização 30/11 (3.ª rodada):** a conclusão «1–4 sem lacuna» estava **errada para o slide 2** e foi corrigida; esta PR agora também **incorpora** (3 complementos marcados em `anestesiologia.html`, blocos 10, 16 e 18) o que as imagens trazem e os blocos não ensinavam. Nada ativado, nenhum SQL, nenhum merge.
+**Base:** `main` `dcb2505c`. **Fonte:** Drive › Site repassomed › Biblioteca › 7 semestre › Anestesiologia (Dr. Francisco Paiva) › Slides (`1GC8JcHKnKeTgYoPdNQW9Urz1etAQfZl5`). **Atualização 30/11 (3.ª rodada):** a conclusão «1–4 sem lacuna» estava **errada para o slide 2** e foi corrigida; esta PR agora também **incorpora** (3 complementos marcados em `anestesiologia.html`, blocos 10, 16 e 18; o do bloco 10 sem plazos, ver §4) o que as imagens trazem e os blocos não ensinavam. Nada ativado, nenhum SQL, nenhum merge.
 
 ## 1 · Slides 1–4 (texto completo lido, comparado com os blocos 01–15 da `main`)
 | Slide | Arquivo (id) | Leitura | Resultado |
@@ -30,8 +30,25 @@ Slide 3 distinto? · tabelas de imagem das lâminas 9–10 e 19–23 do slide 2 
 
 ## 4 · Correção e execução de 30/11
 - **Slide 3 × 4:** checksum **MD5 idêntico** (`0beee1bf5df1f24efd1e90c40d1f41c4`): o arquivo «3. Manejo de la Via Aerea» é **cópia exata** do 4 (não existe slide 3 distinto no Drive).
-- **Slide 2, lâminas em imagem (renderizadas e lidas):** p9 (tabela ASA com mortalidade), p19 (tabela 6, fatores de risco de complicação pulmonar), p21 (antiagregantes/anticoagulantes), p22 (endocrinologia), p23 (psiquiatria). **Lacuna real encontrada:** o bloco 10 declarava que «ninguna cifra se atribuye a la cátedra» porque as tabelas estavam em imagem; as tabelas **são legíveis**. Incorporado ao bloco 10 um complemento com os plazos legíveis (AAS/clopidogrel/ticlopidina 7–10 d; dipiridamol 2 d; acenocumarol/warfarina 5 d com HBPM; HBPM 24 h; AINE 2–3 d; metformina 48 h; insulina; ISRS 3 sem; IMAO 2 sem; tricíclicos; lítio, antipsicóticos, benzodiazepínicos). **Não transcritos** (menor nitidez/sem necessidade): glicocorticoides, hormônios tireoidianos, anticoncepcionais; tabela ASA com mortalidade (p9) e tabela 6 de risco pulmonar (p19) — **continuam pendentes**.
-- **Figuras 5–8:** 8 páginas com imagem renderizadas (s5 p3, 4, 6, 7, 10, 17; s6 p9; s7 p16; o slide 8 não tem imagem). Incorporado: **NVPO via central** (área postrema, núcleo do trato solitário, centro do vômito) e **mecanismo da hipertermia maligna** (RYR1/CACNA1S, cálcio) no bloco 16; **epidural** (L2-L3/L3-L4, Tuohy, cateter 3–5 cm, dose de prova, T6–T10 / T10–L1, bolo/infusão/PCEA) no bloco 18. **Posições cirúrgicas** (s5 p17) e **Mendelson** (s5 p3, texto pequeno): **não incorporados** (detalhe ilegível/denso, sem literatura para conferir).
+- **Slide 2, lâminas em imagem (renderizadas e lidas):** p9 (ASA com mortalidade), p19 (tabela 6, risco pulmonar), p21 (antiagregantes/anticoagulantes), p22 (endocrinologia), p23 (psiquiatria). **Lacuna real:** o bloco 10 dizia «ninguna cifra se atribuye a la cátedra».
+- **Decisão de segurança (coordenação 30/11): os plazos NÃO ficam no HTML.** As recomendações da cátedra são de alto risco e parte delas é contestada pelas guias atuais. O bloco 10 só diz que a cátedra tem essas tabelas, que os plazos **não são reproduzidos** e que hoje se **individualizam**. **Sem literatura-base de anestesiologia (Miller/Barash/Morgan & Mikhail) no projeto** para conferir linha a linha.
+- **Transcrição interna (não publicada; com divergência adjacente, não é conduta):**
+  | Fármaco (slide) | O que a cátedra escreve | Divergência/observação |
+  |---|---|---|
+  | AAS, clopidogrel, ticlopidina | suspender 7–10 d | suspensão uniforme contestada; antiagregantes se individualizam (diretriz AHA/ACC 2024, indicada pela coordenação; **não aberta por mim**) |
+  | Dipiridamol | 2 d | idem |
+  | Acenocumarol/varfarina | 5 d; iniciar HBPM em dose anticoagulante; heparina suspensa 24 h antes | **ponte de rotina não recomendada na maioria** (AHA/ACC 2024, via coordenação) |
+  | HBPM | dose suspensa 24 h antes; reiniciar 24 h depois se baixo risco | depende do risco de sangramento e da dose |
+  | AINE | 2–3 d | — |
+  | Metformina | 48 h antes se risco de hipoperfusão renal/lactato/hipóxia; insulina rápida | — |
+  | Insulina | continuar; insulina SC/IV pela manhã com glicose; manter infusão até 2 h após dose SC | — |
+  | ISRS | 3 sem antes só em cirurgia de risco catastrófico de sangramento | contestado |
+  | IMAO | 2 sem antes; sem plazo: evitar efedrina, meperidina, dextrometorfano | contestado |
+  | Tricíclicos | dose alta continuar; dose baixa suspender 7 d | contestado |
+  | Lítio, benzodiazepínicos | continuar | «manutenção indiscriminada» contestada para lítio |
+  | Antipsicóticos | continuar se alto risco de crise psicótica | — |
+  Glicocorticoides, tireoide e anticoncepcionais (p22): menos nítidos; não transcritos. ASA com mortalidade (p9) e tabela 6 (p19): pendentes.
+- **Figuras 5–8:** 8 páginas com imagem renderizadas (s5 p3, 4, 6, 7, 10, 17; s6 p9; s7 p16; o slide 8 não tem imagem). Incorporado (antes das perguntas dos blocos 16 e 18): **NVPO via central** (área postrema, núcleo do trato solitário, centro do vômito) e **mecanismo da hipertermia maligna** (RYR1/CACNA1S, cálcio; desencadeantes: anestésicos voláteis halogenados e succinilcolina, não todos os inalados) no bloco 16; **epidural** (L2-L3/L3-L4, Tuohy, prova de dose, T6–T10 / T10–L1 «según la figura», bolo/infusão/PCEA; **sem profundidade de cateter nem doses**) no bloco 18. **Posições cirúrgicas** (s5 p17) e **Mendelson** (s5 p3, texto pequeno): **não incorporados** (detalhe ilegível/denso, sem literatura para conferir).
 - **Sem doses não verificadas:** nenhum valor de dose foi adicionado; só plazos legíveis da cátedra, marcados «recomendações da cátedra, não protocolo universal».
 - **Pediatria/propofol/fentanil (pendência do slide 8):** **sem literatura-base de anestesiologia no projeto**; o texto do bloco 20 já só atribui a frase à ficha da cátedra. **Solicitação única de material para José:** o livro-base de anestesiologia (ex.: o manual citado nos slides) ou a posição escrita da cátedra.
 - **Grifos reais:** só `aneb01` (10) — nenhum nos blocos alterados (10, 16, 18).
