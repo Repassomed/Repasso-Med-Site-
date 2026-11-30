@@ -4347,6 +4347,31 @@
       "summary": "Anthropic falhou no evento pr:756.",
       "task_id": "pr:756",
       "worker_id": null
+    },
+    {
+      "category": "anthropic-api",
+      "commit_sha": null,
+      "component": "anthropic-api",
+      "error_id": "ERR-C46C6092FC",
+      "error_type": "transport-error",
+      "fingerprint": "c46c6092fcd4fcb3f104",
+      "first_seen": "2026-11-30T05:03:05.293964+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "e5239774b2de438ea9b80034a8d6f4f6",
+      "issue_sync_updated_at": "2026-11-30T05:03:05.293964+00:00",
+      "last_evidence_hash": "ae46e715b730977402df",
+      "last_seen": "2026-11-30T05:03:05.293964+00:00",
+      "occurrence_count": 1,
+      "pr_number": null,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "46356941281",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Anthropic falhou no evento pr:758.",
+      "task_id": "pr:758",
+      "worker_id": null
     }
   ]
 }
