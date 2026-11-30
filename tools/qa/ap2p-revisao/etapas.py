@@ -86,7 +86,24 @@ def s3b(t):
     return t[:i] + B24.todos() + t[i:]
 
 
-ETAPAS = [('s1a', s1a), ('s1b', s1b), ('s2', s2), ('s3a', s3a), ('s3a2', s3a2), ('s3b', s3b)]
+def s4(t):
+    """«Más vistas · documentos del semestre»: las 80 fotos de los documentos A/B (54 diagnósticos) en 22+ bloques, antes de las preguntas (bloques 01–18) o de «Qué falta» (19–24)."""
+    import docs_vistas as DV
+    for bid in DV.POR_BLOQUE:
+        a, b = seccion(t, bid); sec = t[a:b]; n = int(bid[-2:]); extra = DV.seccion(bid)
+        ancla = f'<div class="quiz-section">\n<h3>❓ Preguntas · Bloque {n:02d}</h3>' if n <= 18 else '<div class="rmc-note"><b>🧭 Qué falta de los próximos materiales:</b>'
+        assert sec.count(ancla) == 1, (bid, sec.count(ancla))
+        t = t[:a] + sec.replace(ancla, extra + '\n' + ancla) + t[b:]
+    return t
+
+
+def s5(t):
+    """Cuadros «⚡ En una mirada» (bloques 01–14, 17, 18) y «🔎 Cómo reconocerla y con qué no confundirla»: condensan lo que el bloque ya trae, sin contenido médico nuevo."""
+    import enmirada as EM
+    return EM.aplicar(t)[0]
+
+
+ETAPAS = [('s1a', s1a), ('s1b', s1b), ('s2', s2), ('s3a', s3a), ('s3a2', s3a2), ('s3b', s3b), ('s4', s4), ('s5', s5)]
 
 
 def base_html(base='origin/main'):

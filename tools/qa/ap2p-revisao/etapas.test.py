@@ -110,5 +110,18 @@ if presentes:
         for dx in DX: T(f'<b>{dx}</b>' in cur, f'diagnóstico del documento presente: {dx}')
         for frag in ('ficha vacía', 'alta malignidad', 'no describe atipia celular'):
             T(frag in cur, f'discrepancia de fuente registrada en la página: «{frag}»')
+
+# 5 · vistas de los documentos A/B y cuadros «En una mirada» (cuando la etapa los trae)
+import json as _j
+if 'Más vistas · documentos del semestre' in cur:
+    mp = _j.load(open(os.path.join(HERE, 'docmap.json'), encoding='utf-8'))
+    T(len(mp) == 54 and sum(len(v['files']) for v in mp.values()) == 80, '54 diagnósticos y 80 fotos de los documentos A/B', (len(mp), sum(len(v['files']) for v in mp.values())))
+    T(all(f'lam-doc-{k}-' in cur or f'id="lam-doc-{k}"' in cur for k in mp), 'cada diagnóstico de los documentos A/B tiene sus vistas en la materia', [k for k in mp if f'id="lam-doc-{k}"' not in cur][:5])
+    T(all(f in cur for v in mp.values() for f in v['files']), 'las 80 fotos A/B están referenciadas', [f for v in mp.values() for f in v['files'] if f not in cur][:3])
+    T(cur.count('Más vistas · documentos del semestre') >= 22, 'sección «Más vistas · documentos del semestre» en 22+ bloques', cur.count('Más vistas · documentos del semestre'))
+if '⚡ En una mirada' in cur:
+    for bid in [f'ap2pb{n:02d}' for n in list(range(1, 15)) + [17, 18]]:
+        a, b = E.seccion(cur, bid); T('⚡ En una mirada' in cur[a:b] and cur[a:b].index('⚡ En una mirada') < cur[a:b].index('Desde cero'), f'{bid}: cuadro «En una mirada» antes de «Desde cero»')
+    T(cur.count('Cómo reconocerla y con qué no confundirla') == 16, 'tabla «Cómo reconocerla» en los 16 bloques antiguos', cur.count('Cómo reconocerla y con qué no confundirla'))
 print(f'\nap2p etapas ({etapa}): {ok}/{ok + bad} OK' + (f' — {bad} FALHAS' if bad else ''))
 sys.exit(1 if bad else 0)
