@@ -20,7 +20,7 @@ Recarregue Neurología (sem cache). **Só a conta administradora** vê o layout 
 2. Abre um bloco, passa para o seguinte, volta ao índice; entra nos modos **Infografías**, **Preguntas** e **Flashcards**.
 3. Nos blocos 20–27 confere as **13 infografias novas** (rodapé sem nome de docente) e o texto de punção lumbar corrigido.
 4. Responde uma pergunta (V/F e múltipla escolha), abre o jogo de flashcards (▶ Jugar).
-5. Confere que os grifos amarelos que já existem continuam no mesmo trecho (a PR só mexeu no bloco 20: 2 grifos sobre frases do erro antigo podem ter ficado sem âncora).
+5. Confere que os grifos amarelos que já existem continuam no mesmo trecho (a #682 só mexeu no bloco 20; medido com o motor real em 10 grifos: **6 ancoram, 4 perdidos** — frases do erro antigo, perda inevitável a decidir por José — e 1 movido com o mesmo alvo).
 6. No iPad com a caneta: escreve em um parágrafo e em uma tabela; o traço fica onde escreveu e volta ao recarregar.
 
 ## 3 · Voltar (imediato, sem deploy)
