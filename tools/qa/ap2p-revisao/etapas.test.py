@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# AP II Práctica · pruebas ESTÁTICAS de cada PR de la cadena (sin red, sin escritura). Válidas en cualquier etapa:
+#   python3 tools/qa/ap2p-revisao/etapas.test.py [--base origin/main]
+# 1) el HTML actual es EXACTAMENTE «base + etapas hasta la última que coincide» (reproducible; sin edición manual fuera del generador);
+# 2) preservación frente a la base: ids, preguntas, tarjetas, imágenes, orden de las secciones, equilibrio de etiquetas;
+# 3) todas las imágenes referenciadas existen en el repositorio; atlas bien formados; fotos fuera del contenedor de preguntas.
+# La prueba completa de la #719 (`ap2p-revisao.test.py`, 541 comprobaciones) llega al final de la cadena y NO se ejecuta aquí porque verifica el estado final.
+import os, re, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import etapas as E
+from PIL import Image
+
+base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'origin/main'
+orig = E.base_html(base)
+cur = open(E.F, encoding='utf-8').read()
+ok = bad = 0
+
+
+def T(c, m, x=None):
+    global ok, bad
+    if c: ok += 1
+    else: bad += 1; print('  ✗ FALHA:', m, ('→ ' + str(x)[:300]) if x is not None else '')
+
+
+# 1 · reproducible: la última etapa cuyo resultado coincide con el archivo
+t = orig; estados = {'base': t}
+for n, f in E.ETAPAS:
+    t = f(t); estados[n] = t
+coinciden = [k for k, v in estados.items() if v == cur]
+T(bool(coinciden), 'el archivo actual = base + etapas (reproducible, sin edición manual fuera del generador)', {k: len(v) for k, v in estados.items()} | {'actual': len(cur)})
+etapa = coinciden[-1] if coinciden else '?'
+print(f'  · etapa detectada: {etapa} · base {len(orig)} B → actual {len(cur)} B')
+
+# 2 · preservación
+ids_o = re.findall(r'\bid="([^"]+)"', orig); ids_c = re.findall(r'\bid="([^"]+)"', cur)
+T(set(ids_o) <= set(ids_c), 'todos los ids originales siguen existiendo', sorted(set(ids_o) - set(ids_c))[:5])
+dup_o = {i for i in set(ids_o) if ids_o.count(i) > 1}; dup_c = {i for i in set(ids_c) if ids_c.count(i) > 1}
+T(dup_c <= dup_o, 'no se introdujeron ids duplicados', sorted(dup_c - dup_o)[:5])
+sec = lambda h: re.findall(r'<section[^>]*\bid="([^"]+)"', h)
+T(sec(orig) == [s for s in sec(cur) if s in set(sec(orig))], 'las secciones originales siguen en el mismo orden')
+cnt = lambda h, p: len(re.findall(p, h))
+T(cnt(orig, r'class="quiz-item"') == cnt(cur, r'class="quiz-item"') == 488, 'preguntas: 488 ocurrencias (244 únicas × bloque + banco), sin cambios', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
+T(cnt(orig, r'class="flashcard"') == cnt(cur, r'class="flashcard"') == 924, 'tarjetas: 924 ocurrencias (308 en los bloques + 616 en el mazo), sin cambios', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
+QI = r'<div class="quiz-item">.*?</div>\s*</div>'; FC = r'<div class="flashcard">.*?</div></div>'
+for n in range(1, 19):
+    bid = f'ap2pb{n:02d}'
+    a0, b0 = E.seccion(orig, bid); a1, b1 = E.seccion(cur, bid)
+    T(re.findall(QI, orig[a0:b0], re.S) == re.findall(QI, cur[a1:b1], re.S), f'{bid}: preguntas byte a byte')
+    T(re.findall(FC, orig[a0:b0], re.S) == re.findall(FC, cur[a1:b1], re.S), f'{bid}: tarjetas byte a byte')
+for sid in ('ap2pbanco', 'ap2pmazo', 'ap2pcierre'):
+    a0, b0 = E.seccion(orig, sid); a1, b1 = E.seccion(cur, sid)
+    if etapa in ('base', 's1a'): T(orig[a0:b0] == cur[a1:b1], f'{sid}: sección idéntica byte a byte')
+T(cnt(cur, r'<img ') >= cnt(orig, r'<img '), 'las imágenes originales siguen (<img> antes %d, ahora %d)' % (cnt(orig, r'<img '), cnt(cur, r'<img ')))
+# imágenes originales: el conjunto de <img src> de la base es subconjunto del actual
+src = lambda h: set(re.findall(r'<img [^>]*?src="([^"]+)"', h))
+T(src(orig) <= src(cur), 'ninguna imagen original fue retirada', sorted(src(orig) - src(cur))[:3])
+# equilibrio de etiquetas: lo agregado no abre sin cerrar (balance neto igual al de la base)
+for tag in ('div', 'section', 'table', 'tr', 'td', 'th', 'thead', 'tbody', 'ul', 'ol', 'li', 'p', 'figure', 'figcaption', 'span', 'h3', 'h4', 'b', 'i', 'button', 'details', 'summary', 'a'):
+    net = lambda h: len(re.findall(r'<%s[\s>/]' % tag, h)) - len(re.findall(r'</%s>' % tag, h))
+    T(net(orig) == net(cur), f'equilibrio de <{tag}> igual al de la base', (net(orig), net(cur)))
+T('PROVA' not in cur, 'no se expone la estrategia editorial («PROVA») al alumno')
+
+# 3 · imágenes y atlas
+d_img = os.path.join(E.ROOT, 'Repasso-Med-Site--main/Atual - Copia/assets/img/anatoprat2/')
+refs = sorted(set(re.findall(r'/assets/img/anatoprat2/([A-Za-z0-9_./-]+\.webp)', cur)))
+faltan = [r for r in refs if not os.path.exists(d_img + r)]
+T(not faltan, f'las {len(refs)} imágenes referenciadas existen en el repositorio', faltan[:3])
+nuevas = sorted(set(refs) - set(re.findall(r'/assets/img/anatoprat2/([A-Za-z0-9_./-]+\.webp)', orig)))
+print(f'  · imágenes referenciadas: {len(refs)} (nuevas respecto de la base: {len(nuevas)})')
+for f in nuevas:
+    if os.path.exists(d_img + f):
+        w, h = Image.open(d_img + f).size; T(w > 100 and h > 100 and os.path.getsize(d_img + f) <= 200 * 1024, f'{f}: tamaño razonable ({w}×{h}, {os.path.getsize(d_img + f)//1024} KB)')
+atl = re.findall(r'<div class="rmatlas">.*?</div></div></div></div>', cur, re.S)
+print(f'  · atlas interactivos: {len(atl)} (base: {cnt(orig, chr(34) + "rmatlas" + chr(34))})')
+for a in atl:
+    bs = re.search(r'class="rmatlas-base" src="([^"]+)"', a).group(1); nm = os.path.basename(bs)
+    pts = re.findall(r'<button class="rmatlas-pt" type="button" style="left:([\d.]+)%;top:([\d.]+)%" data-n="(\d+)" data-x="([\d.]+)" data-y="([\d.]+)" data-name="([^"]+)" data-expl="([^"]+)">(\d+)</button>', a)
+    T(len(pts) >= 3, f'{nm}: ≥3 puntos', len(pts))
+    T([int(p[2]) for p in pts] == list(range(1, len(pts) + 1)) and all(p[2] == p[7] for p in pts), f'{nm}: puntos numerados 1..n')
+    T(all(0 < float(p[0]) < 100 and 0 < float(p[1]) < 100 and p[0] == p[3] and p[1] == p[4] for p in pts), f'{nm}: coordenadas dentro de la imagen y style = data-x/y')
+    T(len({p[5] for p in pts}) == len(pts), f'{nm}: nombres de punto distintos')
+    T(all(len(p[6]) > 40 for p in pts), f'{nm}: cada punto explica el hallazgo')
+    T(all('<' not in p[5] and '<' not in p[6] and '&lt;' not in p[5] + p[6] for p in pts), f'{nm}: nombre y explicación en texto plano (textContent)')
+    T(os.path.exists(d_img + nm), f'{nm}: imagen del atlas existe')
+alts = re.findall(r'<img src="/assets/img/anatoprat2/lam-fotos-[^"]+" alt="([^"]*)"', cur)
+T(all(len(a) > 60 for a in alts), 'todas las fotos nuevas (lam-fotos) con alt descriptivo', [a for a in alts if len(a) <= 60][:2])
+# secciones de fotos fuera del contenedor de preguntas (si no, el modo «preguntas» las mostraría)
+for bid in ('ap2pb02', 'ap2pb03', 'ap2pb05', 'ap2pb07', 'ap2pb09', 'ap2pb10', 'ap2pb11', 'ap2pb13', 'ap2pb15', 'ap2pb16', 'ap2pb17', 'ap2pb18'):
+    a, b = E.seccion(cur, bid); s = cur[a:b]
+    if 'Más vistas de la lámina' in s and 'Más vistas de la lámina' not in orig[E.seccion(orig, bid)[0]:E.seccion(orig, bid)[1]]:
+        T(s.index('Más vistas de la lámina') < s.index('<div class="quiz-section">'), f'{bid}: la sección de fotos va antes del contenedor de preguntas')
+print(f'\nap2p etapas ({etapa}): {ok}/{ok + bad} OK' + (f' — {bad} FALHAS' if bad else ''))
+sys.exit(1 if bad else 0)
