@@ -31,7 +31,35 @@ def s1a(t):
     return t
 
 
-ETAPAS = [('s1a', s1a)]
+def s1b(t):
+    """Apunte de hígado (Resumen final) en el bloque 09; slide 10 (Crohn) en el bloque 11; slide 16 (pielonefritis × GN crónica) en el bloque 18."""
+    import figado_resumen as FG, slides_extra as SE
+    an = '\n<h3>📷 Más vistas de la lámina'
+    for bid, sec in (('ap2pb09', FG.seccion), ('ap2pb11', SE.b11), ('ap2pb18', SE.b18)):
+        a, b = seccion(t, bid); s = t[a:b]
+        assert s.count(an) == 1, bid
+        t = t[:a] + s.replace(an, sec() + an) + t[b:]
+    return t
+
+
+def s2(t):
+    """Bloques 15 y 16 (ids actuales): diapositivas 14 (pancreatitis crónica) y 13 (adenocarcinoma), cierre y bibliografía."""
+    import ampliacion_pancreas as AP
+    for bid, nuevo, old, new in (('ap2pb15', AP.B15, AP.TXT15_OLD, AP.TXT15_NEW), ('ap2pb16', AP.B16, AP.TXT16_OLD, AP.TXT16_NEW)):
+        a, b = seccion(t, bid); s = t[a:b]
+        assert s.count(old) == 1, bid
+        s = s.replace(old, new)
+        anc = '<div class="ap2p-acto a1">'
+        i = s.index(anc); s = s[:i] + nuevo + '\n' + s[i:]
+        t = t[:a] + s + t[b:]
+    assert t.count(AP.CIERRE_OLD) == 1
+    t = t.replace(AP.CIERRE_OLD, AP.CIERRE_NEW)
+    bib = '<li><b>Contenido de la cátedra de Anatomía Patológica II · Final.</b>'
+    assert t.count(bib) == 1
+    return t.replace(bib, '<li><b>Documentos «laminário» del semestre y fotos de la pasta «Láminas» (nov. 2026).</b> Fichas oficiales (órgano, proceso, descripción y diagnóstico) de las láminas del semestre, y fotos de microscopio identificadas por el nombre del archivo.</li>\n' + bib)
+
+
+ETAPAS = [('s1a', s1a), ('s1b', s1b), ('s2', s2)]
 
 
 def base_html(base='origin/main'):
