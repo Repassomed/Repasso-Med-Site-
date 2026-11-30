@@ -49,7 +49,8 @@ for n in range(1, 19):
     T(re.findall(FC, orig[a0:b0], re.S) == re.findall(FC, cur[a1:b1], re.S), f'{bid}: tarjetas byte a byte')
 for sid in ('ap2pbanco', 'ap2pmazo', 'ap2pcierre'):
     a0, b0 = E.seccion(orig, sid); a1, b1 = E.seccion(cur, sid)
-    if etapa in ('base', 's1a'): T(orig[a0:b0] == cur[a1:b1], f'{sid}: sección idéntica byte a byte')
+    # banco y mazo no cambian hasta la etapa s2 inclusive; el cierre cambia en s2 (línea de fuentes de páncreas)
+    if etapa in ('base', 's1a', 's1b') or (etapa == 's2' and sid != 'ap2pcierre'): T(orig[a0:b0] == cur[a1:b1], f'{sid}: sección idéntica byte a byte')
 T(cnt(cur, r'<img ') >= cnt(orig, r'<img '), 'las imágenes originales siguen (<img> antes %d, ahora %d)' % (cnt(orig, r'<img '), cnt(cur, r'<img ')))
 # imágenes originales: el conjunto de <img src> de la base es subconjunto del actual
 src = lambda h: set(re.findall(r'<img [^>]*?src="([^"]+)"', h))
