@@ -1,6 +1,7 @@
 # Levantamento da Nova Era — todas as matérias
 
-**Gerado por** `tools/qa/nova-era/levantamento-nova-era.cjs` em 2026-11-24 sobre a `main` c288d1a5. **Somente leitura do repositório**: nada ativado, nenhum SQL, nenhuma variável do Netlify tocada.
+**Gerado por** `tools/qa/nova-era/levantamento-nova-era.cjs` em 2026-11-26 sobre a `main` 6860acb9. **Somente leitura do repositório**: nada ativado, nenhum SQL, nenhuma variável do Netlify tocada.
+**Atualizado em 2026-11-30 sobre a `main` `cdbd64f6`** (já com a #732): desde `6860acb9` mudaram na `main` só os arquivos de Anatomía Patológica II teórica; as portas das outras 24 candidatas não dependem deles e seguem válidas, e a de `anatomia-patologica-ii` foi **refeita na versão final (7/7 ABERTA; `real-ap2` 106/106)**.
 
 ## Como ler
 - **Preparada (layout + caneta)** = está em CANDIDATAS do `rm-pilot.js`, tem tema (css + js) e a **porta** (`porta-da-materia.sh`, 7 etapas) está **ABERTA** nesta `main`: inventário em dia, marcadores, âncoras (1440 e 390), ida-e-volta de grifos/traços/notas, layout em 4 larguras e uso/caneta nos modos. Isto **não liga nada**: quem liga é a linha de `rm_materia_rollout` (SQL de José, depois do deploy).
@@ -8,9 +9,26 @@
 - Linha ausente, valor estranho ou erro = **desligada para todos**, inclusive administrador. `preview` = só administrador (hoje a conta de José). `all` = alunos que já têm a matéria.
 
 ## Resumo
-- Candidatas: **25** · **preparadas (porta aberta)**: **25** · não preparadas/pendentes: **3** (inclui as 3 matérias fora de CANDIDATAS: neurologia, imagenologia, bioestadistica). Dentro do lote de prévia: **23** matérias.
+- Catálogo ativo (`index.html` `CATALOGO`): **27** matérias. **Candidatas na `main`: 25** · **preparadas (porta aberta): 25** · **Neurología**: candidata só na #731 (depende da #682) · **Imagenología**: fora do plano · **Bioestadística**: arquivo órfão fora do catálogo, fora do plano. Ver «Escopo, exclusões e denominador» abaixo. Dentro do lote de prévia: **23** matérias.
 - Ativas na conta de José (último registro): **medicina-familiar** (preview) e o piloto **semiologia-ii** (por UID). **Todas as demais: inativas** (sem linha).
 - Ativas para alunos: **nenhuma** (último registro).
+
+## Escopo, exclusões e denominador (reconciliação de 30/11)
+| Conjunto | Matérias | Nº |
+|---|---|---|
+| **Catálogo ativo** (`index.html`, `CATALOGO`; confere com `FILES` de `get-materia.js` e com a reconciliação do inventário: 27 ativas) | as 25 candidatas + `neurologia` + `imagenologia` | **27** |
+| **Elegíveis ao projeto da Nova Era** (catálogo − fora do plano) | catálogo sem `imagenologia` | **26** |
+| **Preparadas na `main`** (candidata + tema + porta aberta) | as 25 da tabela | **25** |
+| **Candidata em PR** | `neurologia` (#731, empilhada sobre a #682: tema, `CANDIDATAS`, porta 7/7, `real-neurologia` 118/118) | **1** |
+| **Meta de elegíveis preparadas depois de #682 → #731** | 25 + 1 | **26 de 26** |
+
+**Exclusões (decisões de José, 26/11, e estado real):**
+- **Imagenología** — está no catálogo, mas **fora do plano**; não é candidata nem será preparada. Por isso o denominador é 26, não 27.
+- **Bioestadística** — **não está no catálogo**: é só um arquivo órfão (`bioestadistica.html` em `materias-privadas/`); fora do plano. Não entra em nenhum denominador.
+- **Primeros Auxilios** e **Interculturalidad** — **fora do projeto**: as PRs #724 e #725 estão abertas e **não** serão mescladas nem ativadas; **essas matérias não existem na `main`**, não estão no catálogo e **não foram criadas** nem preparadas aqui.
+- «Inventário»: a coluna «perguntas» desta tabela conta **itens** (corpo + banco). Ex.: Neurología 594 itens = **297 perguntas** distintas; AP II 504 itens = **252 perguntas**.
+
+**Status das PRs ligadas (30/11):** **#732** (AP II teórica) **mesclada** em 28/11 (`cdbd64f6`): 252 perguntas, 192 de exame. **#735** (Toxicología, integra a #733; Claude 4) **aberta**, `NEEDS-AUDIT`, base `main` `cdbd64f6`: 355 perguntas (corpo = banco), 96 de exame; **não mesclar a #733 isolada**. **#736** (auditoria de Neurología, recontagem por IDs únicos) aberta. **#682** e **#731** abertas; ordem **#682 → #731**.
 
 ## Tabela
 
@@ -34,14 +52,14 @@
 | **oftalmologia** | ✅ | ✅ | 19 · 390 · 1011 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | — |
 | **anatomia-i** | ✅ | ✅ | 37 · 918 · 1646 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | — |
 | **anatomia-patologica** | ✅ | ✅ | 15 · 718 · 297 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | — |
-| **farmacologia-ii** | ✅ | ✅ | 17 · 504 · 876 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | integracao-farmaco2, real-farmaco2, temas-farmaco2 |
-| **anatomia-patologica-ii** | ✅ | ✅ | 12 · 448 · 531 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | integracao-ap2, real-ap2, temas-ap2 |
+| **farmacologia-ii** | ✅ | ✅ | 17 · 506 · 876 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | integracao-farmaco2, real-farmaco2, temas-farmaco2 |
+| **anatomia-patologica-ii** | ✅ | ✅ | 12 · 504 · 531 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | integracao-ap2, real-ap2, temas-ap2 |
 | **anatomia-patologica-ii-practica** | ✅ | ✅ | 22 · 488 · 924 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | integracao-ap2p, real-ap2p, temas-ap2p |
 | **dermatologia** | ✅ | ✅ | 15 · 120 · 482 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | real-dermatologia |
 | **guarani** | ✅ | ✅ | 16 · 418 · 596 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | real-guarani |
 | **semiologia** | ✅ | ✅ | 11 · 220 · 192 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | real-semiologia |
 | **medicina-legal** | ✅ | ✅ | 21 · 490 · 1176 | ✅ ABERTA | sem linha (= desligada para todos) | ✅ | real-medicina-legal |
-| **neurologia** | ❌ | ❌ | 30 · 508 · 774 | — não rodada | — | — | — |
+| **neurologia** | ❌ | ❌ | 30 · 594 · 774 | — não rodada | — | — | — |
 | **imagenologia** | ❌ | ❌ | 12 · 87 · 124 | — não rodada | — | — | — |
 | **bioestadistica** | ❌ | ❌ | — · — · — | — não rodada | — | — | — |
 
