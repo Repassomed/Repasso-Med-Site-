@@ -108,7 +108,7 @@ Ambas entran al final del bloque y, con el id `-bk`, al final de la sección cor
 | Divergencias cuerpo × banco | 0 | 0 |
 
 Cuentas declaradas actualizadas: «Veintisiete preguntas» (bloque 05), «Veinticinco preguntas» (bloque 08), subtítulos del banco «(27 preguntas)» y «(25 preguntas)», cabecera del banco «353 preguntas · 318 de múltiple opción · 35 de verdadero o falso». Inventario del layout: 706 ítems `quiz-item` (353 en bloques + 353 espejos), `toxb05` = 27, `toxb08` = 25, `bancotox` = 353, 1416 flashcards. **Corrección (revisión de la #733):** la primera versión declaraba 28 y 26 por un error de cuenta (+2 en vez de +1 por bloque); se corrigió a 27 y 25 en la introducción del bloque, en el subtítulo del banco y en el inventario.
-Letras correctas (cuerpo): a 80 · b 80 · c 79 · d 79 · V/F 35 (antes a 80 · b 79 · c 79 · d 78): la distribución sigue sin patrón previsible.
+Letras correctas (cuerpo): a 80 · b 79 · c 80 · d 79 · V/F 35 (con la clave de `q-b08q14` ya en c por la PR 1): la distribución sigue sin patrón previsible.
 
 ## 5. Las preguntas de las fotos que siguen ilegibles o sin clave confiable (no se inventó respuesta)
 
@@ -149,7 +149,7 @@ Cuando José consiga las fotos nítidas o la clave oficial, cada fila puede reab
 | Texto de mecanismo y figura del bloque 08 | **sin cambios** (ya decían «hemotóxico y coagulante» y «el veneno no anticoagula directamente: agota la cascada activándola») |
 | Barra «Taturana: mecanismo anticoagulante y fibrinolítico» (frecuencia de examen) | sin cambios (reproduce el enunciado de examen) |
 
-**Límites.** Los nombres de toxinas que usa la cátedra («lonofibrasas y lonomiasinas») **no se verificaron** en las fuentes consultadas (que nombran Losac y Lopap); se dejaron como están y quedan para confirmación de la cátedra. Las fuentes se consultaron por resúmenes de búsqueda, no se leyeron los artículos completos. La barra de frecuencia «Taturana: efecto anticoagulante y fibrinolítico» también pasó de «mecanismo» a «efecto» por coherencia.
+**Límites.** Los nombres de toxinas que usa la cátedra («lonofibrasas y lonomiasinas») **no se verificaron**: en el **texto nuevo o modificado de esta PR** (explicaciones de `q-b08q07` y `q-b08q25`, bloque y banco) se **retiraron** y se especifica *Lonomia obliqua*, **Losac** (activador del factor X) y **Lopap** (activador de la protrombina) según la literatura indicada por la coordinación (PubMed 16707933; SciELO J Venom Anim Toxins), y se aclara que es una **coagulopatía de consumo parecida a la CID pero con plaquetas frecuentemente preservadas** (no una CID clásica); no se generaliza a todo el género. Los textos **preexistentes** de la cátedra (resumen del bloque 08, rótulo de la figura y tarjeta «Lonomia: mecanismo») **no se tocaron** y quedan para decisión con la cátedra. Las fuentes se consultaron por resúmenes de búsqueda, no se leyeron los artículos completos. La barra de frecuencia «Taturana: efecto anticoagulante y fibrinolítico» también pasó de «mecanismo» a «efecto» por coherencia.
 
 ## 7. Marcaciones de los alumnos (Supabase, SOLO LECTURA, 27/11)
 
@@ -173,7 +173,7 @@ Base consultada: `main` `6860acb9`, PRs abertas listadas no GitHub (#682, #719, 
 | 4 itens de fotos sem chave/ilegíveis (§5) + 2 retiradas da P2 | documentados com arquivo, página e o que os resolveria | José envia foto nítida/chave oficial; reabrir pela fila do §5 |
 | `Toxicologia P2_260523_043007.pdf` (22,9 MB, id `10TRHFyo7koOo4xlKLzSymE5636MmRkn-`) | **lido hoje só como texto** pelo conector (leitura de texto/OCR; as imagens e as anotações manuscritas **não foram vistas visualmente**). Contém provas teóricas (versões com 5–17 questões), casos de AINEs, casos de aranhas, a lista «Prova tóxico» e as **FILAS 1 e 2 com gabarito impresso** (texto parcialmente corrompido) | auditoria **item a item** contra o banco (8-A.1) em rodada própria; busca por palavras-chave mostra que **todos os temas já têm perguntas** (AINEs `q-b06q01–06`, loxoscelismo `q-b08q05`, catárticos bloco 03, emese bloco 02, piretroides `q-b05q09/19`, etc.), mas isso **não** prova duplicata por raciocínio. Usar o gabarito impresso como evidência auxiliar, conferindo com a página |
 | `Toxicologia P1.pdf` e `PROVAS TOXICOLOGIA - P1.pdf` | já usados nas rodadas anteriores (pack `toxicologia-issue102-v1.md`) | sem ação |
-| Nomes de toxinas da cátedra («lonofibrasas y lonomiasinas») | não verificados nas fontes consultadas (que citam Losac/Lopap) | confirmar com a cátedra |
+| Nomes de toxinas da cátedra («lonofibrasas y lonomiasinas») | retirados do texto novo desta PR (Losac/Lopap, *L. obliqua*); mantidos nos textos preexistentes (resumo, figura, tarjeta) | confirmar com a cátedra |
 | Enunciado de `q-b08q07` | **corrigido** (efecto, no «mecanismo»; clave VERDADERO) | nenhuma; confirmar com a cátedra se desejado |
 | Ativação (Nova Era) | porta 7/7 aberta; **nada ativado** | só José, depois do deploy e do roteiro |
 
