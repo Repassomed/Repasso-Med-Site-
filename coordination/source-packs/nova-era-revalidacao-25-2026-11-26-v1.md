@@ -46,3 +46,8 @@ Total: 175 etapas passadas em 25 matérias (25 × 7 = 175 esperadas).
 - **Pendências das portas:** nenhuma etapa falhou. Limites herdados: o ensaio usa Supabase simulado e caneta por CDP (não Safari/Apple Pencil); o último registro de ativação real é o SELECT de 17/11 (só `medicina-familiar` em `preview`; piloto `semiologia-ii` por UID) e **não foi reverificado**.
 - **PRs de conteúdo ainda abertas que mexem em matérias com porta aberta** (a porta vale para o código atual da `main`; refazer a porta depois do merge de cada uma): Oftalmología (#726), Ortopedia (#729) e Anatomía Patológica II Práctica (#719). **A #710 (Anestesiología) já foi mesclada em 24/11** (`1cafdab3`) e a porta de `anestesiologia` desta rodada já a inclui (7/7).
 - **Neurología:** falta integrar, nesta ordem, a **#682** (branch `claude/neurologia-infograficos-b20-b27`, aberta) e a **#731** (branch `claude/nova-era-neurologia-2026-11`, empilhada sobre a #682; candidata, tema, teste real e roteiro). Na `main` `6860acb9` Neurología **não** é candidata.
+
+## Atualização de 30/11 (base `cdbd64f6`)
+- Desde `6860acb9` só mudaram na `main` os arquivos de AP II teórica (#732). A porta de `anatomia-patologica-ii` foi refeita: **7/7 ABERTA**, `real-ap2` 106/106; as outras 24 portas não dependem desses arquivos e seguem válidas.
+- Denominador: catálogo 27 → elegíveis 26 (sem Imagenología) → 25 preparadas + Neurología (candidata na #731, depois da #682) = 26/26. Bioestadística é arquivo órfão fora do catálogo; Primeros Auxilios e Interculturalidad não existem na `main` (PRs #724/#725 abertas, fora do projeto).
+- Contagem de AP II no levantamento: itens 504 (corpo + banco) = 252 perguntas.

@@ -238,11 +238,14 @@
    "tema": true,
    "porta": {
     "estado": "ABERTA",
-    "passos": 7
+    "passos": 7,
+    "refeita_em": "2026-11-28",
+    "base": "cdbd64f6"
    },
-   "perguntas": 468,
+   "perguntas": 504,
    "cartoes": 531,
-   "no_lote": true
+   "no_lote": true,
+   "perguntas_unicas": 252
   },
   {
    "slug": "anatomia-patologica-ii-practica",
@@ -313,7 +316,8 @@
    },
    "perguntas": 594,
    "cartoes": 774,
-   "no_lote": false
+   "no_lote": false,
+   "perguntas_unicas": 297
   },
   {
    "slug": "imagenologia",
@@ -337,5 +341,24 @@
    "cartoes": "—",
    "no_lote": false
   }
- ]
+ ],
+ "atualizado_em": "2026-11-30",
+ "base_atualizada": "cdbd64f6",
+ "escopo": {
+  "catalogo_ativo": 27,
+  "elegiveis": 26,
+  "preparadas_main": 25,
+  "candidata_em_pr": [
+   "neurologia (#731, sobre #682)"
+  ],
+  "fora_do_plano": [
+   "imagenologia (no catalogo)",
+   "bioestadistica (arquivo orfao, fora do catalogo)"
+  ],
+  "fora_do_projeto_nao_criadas": [
+   "primeros-auxilios (#724)",
+   "interculturalidad (#725)"
+  ],
+  "meta_pos_682_731": "26 de 26 elegiveis"
+ }
 }

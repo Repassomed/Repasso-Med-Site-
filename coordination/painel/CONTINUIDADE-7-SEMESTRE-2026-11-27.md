@@ -8,7 +8,7 @@ Fatos verificados em 27/11 no GitHub: `main` `6860acb9`; PRs abertas relevantes 
 | Layout, caneta, flags de ativação, QA em navegador/iPad | **Claude 4** | não tocar; Claude 1 só entrega portas e roteiros |
 | Toxicología: fotos de prova (19), pendências 5 itens, «anticoagulante × procoagulante» | **Claude 4 (#733)** | em andamento; Claude 1 **não** abre PR de Toxicología até a #733 fechar |
 | Conteúdo/questões de Ortopedia, Oftalmología, Neurología, Anestesiología, Dermatología | **Claude 1** | ver abaixo |
-| AP II teórica (6.º sem.) | Claude 1 | #732 aguarda auditoria |
+| AP II teórica (6.º sem.) | Claude 1 | #732 **mesclada** (28/11, `cdbd64f6`): 252 perguntas, 192 de exame; restam 8 pontes `data-guard-previous-stem-sha1` a remover numa PR futura |
 
 ## Próximos passos de Claude 1 (ordem sugerida, uma PR por matéria)
 1. **Anestesiología** — slides 1–4 ainda não relidos por conteúdo + figuras dos slides 5–8 (a #710 já mesclada cobre 5–8 como texto). Maior conteúdo não conferido do semestre. *Não depende de José.*
@@ -28,3 +28,7 @@ Só Neurología: **#682 → #731**. As outras 5 já têm porta 7/7 aberta na `ma
 
 ## Pendências que dependem de José
 Merge #682 → #731 (Neurología); decisão sobre retirada de complementares e sobre F11 (AP II, #732); slides faltantes de Ortopedia; fotos/decisão de Oftalmología; fonte do bloco 06 de Dermatología; leitura de Robbins cap. 18 para F11.
+
+
+## Atualização 30/11
+Base `main` `cdbd64f6`. #735 (Toxicología, Claude 4) aberta NEEDS-AUDIT; #736 (Neurología, recontagem) aberta; sequência #682 → #731 inalterada; ativação só de José. Nenhum SQL de escrita, nenhuma ativação.
