@@ -1,4 +1,10 @@
-# Continuidade do 7.º semestre · 27/11/2026 · Claude 1
+# Continuidade do 7.º semestre · 27/11/2026 · Claude 1 (atualizado em 1/12; o restante é histórico datado)
+
+> ## ESTADO ATUAL (1/12/2026, `main` `aa7b3ad0`) — leia primeiro; o que vem abaixo é **histórico datado**
+> - **Mescladas na `main`:** #682 (Neurología: 13 infográficos + correção clínica de PL/HSA/EM; **4 âncoras de grifo sem referência autorizadas pelo proprietário, registros preservados**; 6 de 10 ancoram), #726 (Oftalmología), #729 (Ortopedia), #742 (Anestesiología), #788 (Toxicología, integração final), #786 (AP II Práctica) e **#731 (Nova Era de Neurología)**.
+> - **Nova Era:** `CANDIDATAS` em `rm-pilot.js` na `main` = **26 de 26** matérias elegíveis (Neurología incluída; versão `2026112601` alinhada com o `index.html`). **Nada ativado:** prévia só do proprietário, matéria por matéria, sob autorização específica; antes de qualquer autorização, repetir a conferência agregada de acesso (1 administrador, nenhuma linha em `all`).
+> - **Toxicología:** a sequência #738 → #739 → #740 e as PRs #733/#735 estão **superadas/encerradas pela #788**.
+> - **Pendências reais:** duplicatas de Neurología (plano de deduplicação sem reuso de IDs, em preparação); Dermatología (KOH «borda/amostra escassa», segurança de retinoides, bloco 08 sem slide); NIHSS, 4.ª forma da EM e coma no TEC sem fonte verificada; livro-base de anestesiologia ausente.
 
 Fatos verificados em 27/11 no GitHub: `main` `6860acb9`; PRs abertas relevantes #682, #726, #729, #730, #731, #732 (Claude 1) e **#733 → substituída por #738→#739→#740 (Claude 4: Toxicología, 19 fotos de prova)**. Registros são evidência histórica, não prova de estado atual: conferir o GitHub antes de agir. **Só José mescla e publica; nada é ativado sem ele; Nova Era só na conta de José, uma matéria por vez.**
 
