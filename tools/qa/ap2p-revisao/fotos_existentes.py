@@ -2,7 +2,7 @@
 from lib_html import view, atlas, fichas_tabla
 
 INTRO = ('<p>Estas fotos vienen de la pasta <b>«Láminas»</b> del Drive de la cátedra. Cada archivo se identifica <b>solo por su nombre</b>; no trae aumento ni escala, '
-         'y no se puede asegurar que sea el mismo corte que las vistas de arriba. Tocá una vista para ampliarla.</p>\n')
+         'y no se puede asegurar que sea el mismo corte que las vistas de arriba. Por eso son <b>campos sugestivos</b>: el diagnóstico de la ficha de abajo es el de la lámina oficial, <b>no</b> una conclusión sacada del nombre de la foto. Tocá una vista para ampliarla.</p>\n')
 
 # bloque -> dict(titulo, area, doc (organo, proceso, desc, dx, pagina), vistas[(slug, titulo, alt)], atlas (slug, alt_base, puntos) | None, leer, buscar, nc, limite)
 B = {}
@@ -12,9 +12,9 @@ B['ap2pb02'] = dict(
  doc=('Glándula parótida', 'Neoplasia benigna', 'proliferación benigna <b>mixta</b> de patrón <b>bifásico</b>: componente <b>epitelial</b> (células ductales y mioepiteliales) y <b>estroma mixoide</b>', 'Adenoma pleomorfo de parótida', 'documento «laminário - 2», pág. 2'),
  vistas=[('parotida', 'Vista 4 · cápsula, glándula sana y tumor', 'Foto de microscopio en campo circular: arriba a la derecha, glándula salival normal muy violeta con acinos apretados y espacios de grasa; una banda rosada diagonal (cápsula) la separa del tejido tumoral pálido y laxo de abajo a la izquierda, con luces alargadas de conductos.')],
  atlas=('parotida', 'Foto de microscopio de glándula salival con tumor: glándula normal violeta arriba a la derecha, banda fibrosa rosada diagonal y tejido tumoral pálido abajo a la izquierda.', [
-   (65, 25, 'Parótida normal, comprimida', 'Acinos serosos muy basófilos y espacios claros de grasa. Es la referencia sana, pegada a la cápsula: el tumor la empuja, no la invade.'),
+   (65, 25, 'Parótida normal, comprimida', 'Acinos serosos muy basófilos y espacios claros de grasa. Es la referencia sana, pegada a la cápsula: en este campo se ve <b>empujada</b>, sin invasión visible.'),
    (58, 52, 'Cápsula fibrosa', 'Banda rosada que separa la glándula sana del tumor. La ficha dice «cápsula fibrosa de espesor variable»: en algunos sectores es fina.'),
-   (29, 48, 'Estroma mixoide', 'Fondo pálido y laxo donde las células parecen «flotar»: es el componente mixoide del tumor.'),
+   (29, 48, 'Estroma mixoide', 'Fondo pálido y laxo donde las células parecen «flotar»: <b>compatible</b> con el componente mixoide del tumor.'),
    (45, 68, 'Luces ductales', 'Conductos del componente epitelial, vistos como luces alargadas y redondeadas dentro del estroma pálido.')]),
  leer='<p><b>Primero la banda rosada diagonal</b>: es la cápsula. A un lado, tejido muy violeta y apretado (<b>glándula sana</b>); al otro, tejido pálido y laxo (<b>tumor</b>). Dentro del tumor buscá el <b>fondo mixoide</b> y las <b>luces de los conductos</b>.</p>',
  buscar='una <b>frontera</b> entre glándula violeta y tejido pálido, con una <b>cápsula</b> en el medio y <b>luces ductales</b> dentro del tumor.',
@@ -28,7 +28,7 @@ B['ap2pb03'] = dict(
          ('esofago-adenoca-1', 'Vista · segunda foto (sin puntos)', 'Foto de microscopio en campo circular de baja definición: tejido inflamado y glandular con epitelio escamoso en el borde inferior y espacios claros; no permite señalar estructuras con seguridad.')],
  atlas=('esofago-adenoca-2', 'Foto de microscopio de esófago: pared muscular arriba, epitelio escamoso grueso, luz y glándulas irregulares debajo.', [
    (46, 29, 'Epitelio escamoso esofágico', 'Epitelio plano estratificado grueso y rosado, a un lado de la luz. Es el revestimiento normal del esófago.'),
-   (62, 68, 'Glándulas irregulares', 'Proliferación glandular de contornos angulosos al otro lado de la luz: son las «glándulas irregulares» de la descripción oficial.'),
+   (62, 68, 'Glándulas irregulares', 'Proliferación glandular de contornos angulosos al otro lado de la luz: <b>compatibles</b> con las «glándulas irregulares» de la descripción oficial.'),
    (47, 13, 'Capas musculares', 'Haces rosados de músculo en la pared, arriba. La ficha dice que el tumor invade submucosa y muscular propia; <b>en este campo no se demuestra</b> esa invasión.')]),
  leer='<p><b>La luz blanca divide el campo</b>: arriba, el epitelio escamoso (esófago «normal»); abajo, glándulas irregulares. En la <b>segunda foto</b> la definición es baja: se deja como vista, <b>sin puntos</b>, para no señalar lo que no se ve con seguridad.</p>',
  buscar='<b>glándulas</b> donde el esófago normal tendría <b>epitelio plano</b>, con contornos <b>irregulares</b> y células más oscuras.',
@@ -53,12 +53,12 @@ B['ap2pb07'] = dict(
  doc=('Estómago', 'Neoplasia maligna', 'proliferación neoplásica maligna de <b>patrón glandular</b> que <b>infiltra la capa muscular</b>, con atipias', 'Adenocarcinoma gástrico de tipo intestinal', 'documento «laminário - 2», pág. 4'),
  vistas=[('gastrico-intestinal', 'Vista · glándulas entre haces de músculo', 'Foto de microscopio en campo circular: tejido violeta celular con luces glandulares irregulares y claras, atravesado por haces rosados alargados de músculo liso.')],
  atlas=('gastrico-intestinal', 'Foto de microscopio de pared gástrica con glándulas tumorales irregulares y haces rosados de músculo.', [
-   (39, 17, 'Luces glandulares irregulares', 'Espacios claros de contorno angulosos, rodeados por células: son glándulas formadas por el tumor (patrón glandular).'),
-   (74, 51, 'Haz de músculo liso', 'Banda rosada alargada de la capa muscular. El tumor se ve <b>rodeándola</b>: así se reconoce que la infiltra.'),
+   (39, 17, 'Luces glandulares irregulares', 'Espacios claros de contorno anguloso, rodeados por células: son <b>compatibles</b> con glándulas tumorales (patrón glandular).'),
+   (74, 51, 'Haz de músculo liso', 'Banda rosada alargada, compatible con músculo liso. El tejido glandular parece <b>rodearla</b>: es <b>sugestivo</b> de infiltración, pero a este aumento <b>no se puede demostrar con seguridad</b>. La infiltración de la capa muscular la afirma la ficha, no esta foto.'),
    (45, 45, 'Estroma celular denso', 'Zona violeta, muy celular, entre las glándulas. A este aumento no se pueden juzgar las atipias nucleares.')]),
- leer='<p>Buscá los <b>haces rosados de músculo</b> y fijate en lo que hay <b>entre ellos</b>: glándulas irregulares y células. Si el tumor está entre los haces, <b>infiltra la capa muscular</b>.</p>',
+ leer='<p>Buscá los <b>haces rosados de músculo</b> y fijate en lo que hay <b>entre ellos</b>: glándulas irregulares y células. En una lámina, tumor entre los haces significa que <b>infiltra la capa muscular</b>; en <b>esta</b> foto el aspecto es <b>sugestivo</b>, pero el aumento no permite demostrarlo con seguridad.</p>',
  buscar='<b>glándulas irregulares</b> mezcladas con <b>haces de músculo</b>: el patrón glandular que infiltra la muscular.',
- nc='<b>Qué muestra y qué no:</b> se reconocen glándulas irregulares y músculo; <b>no</b> se resuelven atipias nucleares ni mitosis.',
+ nc='<b>Qué muestra y qué no:</b> se reconocen glándulas irregulares y músculo; <b>no</b> se demuestra con seguridad la infiltración muscular (la afirma la ficha) y <b>no</b> se resuelven atipias nucleares ni mitosis.',
  frase='Tipo intestinal = <b>glándulas</b> que infiltran la muscular; el tipo difuso (Bloque 06) en cambio da <b>células en anillo de sello</b> sin glándulas.')
 
 B['ap2pb09'] = dict(
@@ -104,7 +104,7 @@ B['ap2pb13'] = dict(
  vistas=[('colon', 'Vista · mucosa normal y zona tumoral', 'Foto de microscopio en campo circular: una pared de colon con mucosa de criptas alineadas y regulares arriba y a la derecha, y una zona violeta más oscura con glándulas irregulares abajo a la izquierda.')],
  atlas=('colon', 'Foto de microscopio de pared de colon con mucosa normal de criptas alineadas y una zona tumoral violeta de glándulas irregulares abajo.', [
    (76, 33, 'Mucosa colónica normal', 'Criptas alineadas, regulares y paralelas, en cortes longitudinales y transversales. Es la referencia sana.'),
-   (51, 83, 'Zona tumoral', 'Glándulas de contorno irregular y fondo más oscuro y celular: es el tejido neoplásico.'),
+   (51, 83, 'Zona tumoral', 'Glándulas de contorno irregular y fondo más oscuro y celular: <b>compatible</b> con tejido neoplásico.'),
    (36, 79, 'Luz glandular tumoral', 'Espacio claro de forma irregular dentro del tumor: una glándula neoplásica.'),
    (36, 10, 'Pared del colon', 'Bandas rosadas de las capas externas de la pared (muscular y serosa), arriba.')]),
  leer='<p>Compará las dos mitades: <b>criptas ordenadas</b> (sana) contra <b>glándulas irregulares y oscuras</b> (tumor). La frontera entre ambas es lo que el campo enseña.</p>',
@@ -147,12 +147,12 @@ B['ap2pb18'] = dict(
  doc=('Riñón', 'Inflamación crónica', '<b>glomérulos esclerosados</b>, <b>tiroidización</b>, atrofia de los túbulos, <b>esclerosis vascular</b>, infiltrado linfocitario, fibrosis y angiogénesis', 'Pielonefritis crónica', 'documento «laminário_261110», pág. 4'),
  vistas=[('pielonefritis', 'Vista · túbulos con material rosado e infiltrado', 'Foto de microscopio en campo circular muy violeta: túbulos redondeados con cilindros rosados en su luz (arriba), áreas azul oscuro de infiltrado linfoide, y a la derecha un vaso de pared gruesa con la luz blanca alargada.')],
  atlas=('pielonefritis', 'Foto de microscopio de riñón con túbulos dilatados llenos de material rosado, infiltrado linfoide denso y un vaso de pared gruesa a la derecha.', [
-   (45, 29, 'Túbulos con material rosado', 'Túbulos dilatados con cilindros rosados en la luz: es la <b>tiroidización</b> (se parecen a folículos tiroideos con coloide).'),
-   (61, 54, 'Infiltrado linfoide denso', 'Zona azul oscuro de linfocitos entre los túbulos: la inflamación crónica de la ficha.'),
+   (45, 29, 'Túbulos con material rosado', 'Túbulos dilatados con cilindros rosados en la luz: <b>compatible</b> con la <b>tiroidización</b> (se parecen a folículos tiroideos con coloide).'),
+   (61, 54, 'Infiltrado linfoide denso', 'Zona azul oscuro de linfocitos entre los túbulos: <b>compatible</b> con la inflamación crónica de la ficha.'),
    (82, 63, 'Vaso de pared gruesa', 'Arteria de pared engrosada, compatible con la <b>esclerosis vascular</b> descrita en la ficha.')]),
  leer='<p>Primero los <b>túbulos con material rosado</b> (la tiroidización), después el <b>azul oscuro</b> del infiltrado y por último el <b>vaso de pared gruesa</b>. Tres hallazgos de la ficha en un solo campo.</p>',
  buscar='<b>túbulos que parecen tiroides</b>, <b>linfocitos</b> entre ellos y <b>vasos de pared gruesa</b>.',
- nc='<b>Qué muestra y qué no:</b> se ven la tiroidización, el infiltrado y un vaso engrosado; en este campo <b>no</b> se identifican con seguridad los glomérulos esclerosados. Para el contraste con la glomerulonefritis crónica, el cuadro del Bloque 18 sigue valiendo.',
+ nc='<b>Qué muestra y qué no:</b> se ven imágenes <b>compatibles</b> con tiroidización, infiltrado y un vaso engrosado; en este campo <b>no</b> se identifican con seguridad los glomérulos esclerosados. Para el contraste con la glomerulonefritis crónica, el cuadro del Bloque 18 sigue valiendo.',
  frase='Pielonefritis crónica = <b>tiroidización + infiltrado linfocitario + vasos gruesos</b> sobre un riñón con fibrosis.')
 
 import final_pdf as FP
@@ -179,7 +179,7 @@ def seccion(bid):
         s, ab, pts = d['atlas']; out.append(atlas(s, ab, pts))
     out.append(f'  <div class="ap2p-read"><b>👁️ Cómo leer estas vistas</b>\n{d["leer"]}\n  </div>\n')
     out.append('  <div class="ap2p-body">\n')
-    out.append(fichas_tabla([('Área', d['area']), ('Órgano', org), ('Proceso', proc), ('Descripción oficial', desc[0].upper() + desc[1:] + '.'), ('Diagnóstico', f'<b>{dx}</b>')] + ([('Descripción en el laminario Final', '<ul>' + ''.join(f'<li>{x}</li>' for x in d['final'][1]) + '</ul>')] if d.get('final') else []) + [('Fuente', pag + ('; ' + d['final'][0] if d.get('final') else ''))]))
+    out.append(fichas_tabla([('Área', d['area']), ('Órgano', org), ('Proceso', proc), ('Descripción oficial', desc[0].upper() + desc[1:] + '.'), ('Diagnóstico', f'<b>{dx}</b> <i>(de la ficha oficial; la foto se asocia a esta lámina solo por el nombre del archivo)</i>')] + ([('Descripción en el laminario Final', '<ul>' + ''.join(f'<li>{x}</li>' for x in d['final'][1]) + '</ul>')] if d.get('final') else []) + [('Fuente', pag + ('; ' + d['final'][0] if d.get('final') else ''))]))
     out.append(f'    <div class="ap2p-look"><b>👁️ Qué buscar:</b> {d["buscar"]}</div>\n')
     out.append(f'    <div class="ap2p-nc"><b>🔎</b> {d["nc"]}</div>\n')
     out.append(f'    <div class="ap2p-look"><b>⭐ Lo más característico:</b> {d["frase"]}</div>\n')

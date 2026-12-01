@@ -306,3 +306,29 @@ Verificado por teste (`ap2p-revisao.test.py`, 545 asserções): o HTML não cont
 ### 22.8 Imagens — lista de não autorizadas e verificação
 - **Lista de imagens NÃO autorizadas: as 142** (nenhuma permissão/autoria comprovada) — `docs/nova-era-temas/PROVENIENCIA-IMAGENS-AP2P.sha256` (sha256 + caminho) e `python3 tools/qa/ap2p-revisao/excluir-imagens.py --lista` (com grupo de procedência). `--impacto` mostra que 139 são referenciadas pelo HTML e 3 pelo JS (vinhetas): **excluir só os arquivos deixa referências quebradas**; exclusão limpa exige regenerar o HTML sem as etapas de `etapas.py` que as usam. `--aplicar` exige `--si-estoy-seguro` e **não foi executado**. Testado: `excluir-imagens.test.py` 8/8.
 - **A inspeção de identificadores de pacientes foi feita só em MINIATURAS (256 px)**; **NÃO foi feita em resolução original** nem em metadados (EXIF). As miniaturas não bastam para afirmar ausência de identificadores.
+
+### 22.9 Inspeção das 142 imagens em resolução original + metadados (01/12/2026, parecer da coordenação #786) — resultado agregado
+- **Integridade:** 142/142 conferem com `PROVENIENCIA-IMAGENS-AP2P.sha256` (`sha256sum -c`).
+- **Metadados (todas as 142 + 4 folhas de contato):** 0 com EXIF, 0 com GPS, 0 com XMP, 0 com ICC, 0 com comentário. Formatos: 142 WEBP (+4 JPEG de contato). Tamanhos de 382×382 a 1440×964 px.
+- **Texto visível (OCR Tesseract em todas as 142, na resolução original ampliada 2×):** nenhuma palavra, nome, número de registro, data ou rótulo legível; as 84 saídas não vazias são ruído de textura (sílabas aleatórias).
+- **Inspeção visual:** as 142 vistas uma a uma — 88 (lado ≤ 550 px) em tamanho original nas folhas 3×3, e as 54 maiores em folhas 2×2 próximas da resolução nativa; os 5 arquivos com bordas brancas (restos do recorte circular) conferidos em tamanho original. **Resultado:** só campos de microscopia H&E; **nenhum rosto, nome, número de paciente/lâmina, interface de celular ou texto**. 7 imagens têm marcações manuais (círculos/linhas a caneta) sobre o tecido, sem texto.
+- **Limite:** não é laudo de patologia; a inspeção não prova autoria nem licença.
+- **Proveniência × autorização por grupo (nenhuma autorização documentada no repositório):**
+
+| Grupo | Qtd. | Origem | Autorização registrada |
+|---|---|---|---|
+| `lam-doc-*` | 80 | fotos das fichas dos documentos «laminário» A e B do semestre (Drive da matéria) | **não** |
+| `lam-final-*` | 38 | PDF «Anatopato II pratica - Final» (laminário da cátedra), incl. 2 do slide 14 | **não** |
+| `lam-fotos-*` | 16 | fotos de celular da pasta «Láminas» (autor desconhecido; identificação só pelo nome do arquivo) | **não** |
+| `lam-p2-*` | 3 | PDF «Anatopato II pratica - P2», pág. 4 | **não** |
+| `lam-s02-*` | 2 | recortes do slide 02 da cátedra | **não** |
+| `vig/vb-19/20/22` | 3 | recortes de `lam-fotos-*` (herdam a situação da origem) | **não** |
+
+Conclusão: **sem identificadores de pacientes detectados; autorização de uso pendente para os 6 grupos (142)**. Decisão única pedida a José no corpo da PR.
+
+### 22.10 Campos sugestivos × confirmados (01/12/2026, parecer da coordenação #786)
+- Cada um dos 21 atlas ganhou uma marca de evidência gerada por `lib_html.evidencia()`: **11 «campo sugestivo»** (`lam-fotos-*`: identificação só pelo nome do arquivo; o nome não prova o diagnóstico), **8 «lámina confirmada por la ficha»** (`lam-final-*`), **2 «rotulado por el slide»** (`lam-s02-*`).
+- **Atlas 06 (gástrico tipo intestinal):** «El tumor se ve rodeándola: así se reconoce que la infiltra» → «El tejido glandular parece rodearla: es **sugestivo** de infiltración, pero a este aumento **no se puede demostrar con seguridad**. La infiltración de la capa muscular la afirma la ficha, no esta foto.» Mesma qualificação em «Cómo leer» e «Qué muestra y qué no».
+- 12 pontos de atlas de fotos identificadas só pelo nome passaram de afirmação («es…») a «**compatible con…**» (atlas 01, 04, 06, 10, 13, 15, 21).
+- Seções de fotos «Láminas»: o diagnóstico da tabela vem com «(de la ficha oficial; la foto se asocia a esta lámina solo por el nombre del archivo)» e a introdução declara «campos sugestivos».
+- HTML regenerado por `etapas.py --ate s7 --escrever` (reprodutível); `ATLAS-AP2P.md` sincronizado com o HTML.

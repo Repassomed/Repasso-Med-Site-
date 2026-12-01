@@ -63,7 +63,7 @@ L19 = [
       fuente='documento «laminário_261110», pág. 4',
       foto=('hashimoto', 'Vista · folículos linfoides', 'Foto de microscopio en campo circular claro: infiltrado denso de linfocitos azul violáceo con varios nódulos redondos de centro pálido, una banda rosada fibrosa en el borde superior y un espacio blanco debajo.'),
       atlas=('hashimoto', 'Foto de microscopio de tiroides con varios folículos linfoides de centro claro dentro de un infiltrado denso de linfocitos.', [
-        (31, 37, 'Folículo linfoide con centro claro', 'Nódulo redondo de linfocitos con el centro más pálido: es el <b>centro germinativo</b> de la descripción oficial.'),
+        (31, 37, 'Folículo linfoide con centro claro', 'Nódulo redondo de linfocitos con el centro más pálido: <b>compatible</b> con el <b>centro germinativo</b> de la descripción oficial.'),
         (53, 65, 'Otro folículo linfoide', 'Segundo nódulo con centro claro, en la parte baja: los folículos son <b>varios</b>, no uno solo.'),
         (28, 17, 'Banda fibrosa del borde', 'Banda rosada en el borde superior. A este aumento <b>no</b> se resuelven los folículos tiroideos atróficos ni las células de Hürthle.')])),
  dict(slug='adenoma-folicular', area='Glándulas endocrinas · tiroides', organo='Glándula tiroides', proceso='Neoplasia benigna', dx='Adenoma folicular de tiroides',
@@ -139,10 +139,10 @@ L22 = [
       nota='la foto se llama «Codiloma acuminado» (error de ortografía del archivo); la identificación es la del nombre. La <b>coilocitosis</b> no se resuelve a este aumento.',
       foto=('condiloma', 'Vista · papilas con queratina', 'Foto de microscopio en campo circular claro: proyecciones digitiformes de epitelio escamoso grueso y violeta, con material claro ondulado en las puntas y un eje central rosado con capilares dilatados.'),
       atlas=('condiloma', 'Foto de microscopio de piel con proyecciones papilares de epitelio escamoso grueso y un eje conectivo central.', [
-        (40, 36, 'Proyección papilar', 'Dedo de epitelio escamoso grueso con un eje de conectivo: es la <b>papilomatosis</b>.'),
-        (63, 16, 'Queratina en la punta', 'Material claro y ondulado en el extremo de las papilas: <b>hiperqueratosis</b>.'),
+        (40, 36, 'Proyección papilar', 'Dedo de epitelio escamoso grueso con un eje de conectivo: <b>compatible</b> con la <b>papilomatosis</b>.'),
+        (63, 16, 'Queratina en la punta', 'Material claro y ondulado en el extremo de las papilas: <b>compatible</b> con <b>hiperqueratosis</b>.'),
         (63, 71, 'Eje conectivo con vasos', 'Centro rosado con capilares dilatados que sostiene las papilas.'),
-        (81, 57, 'Epitelio engrosado', 'Banda violeta gruesa de epitelio escamoso: <b>acantosis</b>.')])),
+        (81, 57, 'Epitelio engrosado', 'Banda violeta gruesa de epitelio escamoso: <b>compatible</b> con <b>acantosis</b>.')])),
  dict(slug='ca-escamoso-piel', area='Piel · tegumentario', organo='Piel', proceso='Neoplasia maligna', dx='Carcinoma escamoso de piel',
       desc=['<b>Queratinocitos atípicos</b> en <b>nidos</b>', '<b>Perlas de queratina</b> abundantes'], clave='<b>nidos de queratinocitos atípicos con muchas perlas de queratina</b>.', buscar='nidos con capas concéntricas de queratina (perlas) dentro de la dermis.', fuente='documento «laminário - 2», pág. 3', cruz=True),
  dict(slug='melanoma', area='Piel · tegumentario', organo='Piel', proceso='Documento: «acumulación» (diagnóstico: melanoma)', dx='Melanoma',
