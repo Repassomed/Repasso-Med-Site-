@@ -15,7 +15,7 @@ Fatos verificados em 27/11 no GitHub: `main` `6860acb9`; PRs abertas relevantes 
 2. **Oftalmología (#726 aberta)** — páginas da prova além da 3.ª; item 6 (artéria central da retina) e corte 1300 g × 1500 g (ROP) precisam de decisão/fonte. *Depende de fotos/decisão de José.*
 3. **Neurología** — **depois** de #682 → #731 mescladas: duplicatas na `main` (`q-neu234`/`q-neu-2509-05`, `q-neu148`/`q-neu289`) pela Lei 8-A.1-B; NIHSS, 4.ª forma da EM, coma no TEC (precisam de livro-base). *Depende da ordem de merge.*
 4. **Ortopedia (#729 aberta)** — conferir com José os slides impressos que faltam no PDF da U6 (39–41, 55–57, 87, 109–111, 118, 124–125) e «EMG en 6 s.». *Depende de José enviar os slides.*
-5. **Dermatología** — bloco 06 sem fonte legível. *Bloqueada por fonte.*
+5. **Dermatología** — bloco 06 e versicolor conferidos; resta só a lacuna descrita abaixo (não bloqueia).
 
 ## O que impede o teste privado (inalterado)
 Só Neurología: **#682 → #731**. As outras 5 já têm porta 7/7 aberta na `main` (levantamento #730). Antes do primeiro SQL: deploy da `main` publicado + conferência de acesso (roteiro `docs/nova-era-temas/ATIVACAO-SO-JOSE-7-SEMESTRE.md`, não executado).
@@ -36,4 +36,5 @@ Base `main` `cdbd64f6`. **Toxicología (Claude 4): a #733 e a #735 foram SUBSTIT
 ## Atualização 30/11 (noite)
 - **Grifos do bloco 20 (#682), motor real, 10 grifos:** histórico (HEAD `72d4e260`): 5 ancoram, 5 perdidos, 2 movidos — **corrige o «2 grifos em risco» anterior**; atual (HEAD `4a94dcbc`): 6 ancoram, 4 perdidos (inevitáveis: frases cientificamente incorretas), 1 movido. Perdas inevitáveis **não** autorizadas por José.
 - **Nova Era:** **25 de 26 preparadas na `main`**; **26 de 26 na árvore candidata** (`main` + #682 + #731). Na `main` Neurología ainda não é candidata.
-- **Dermatología bloco 06:** conferido contra o recorte do Fitzpatrick (pp. 644–664 do PDF, lido em 22/10); **único grupo de lacunas:** pitiriasis versicolor (Malassezia), «coletar da borda/amostra escassa» e doses/tempos de antifúngicos orais — sem fonte no Drive.
+- **Dermatología bloco 06 (corrigido em 1/12):** conferido contra o recorte do Fitzpatrick (pp. 644–664) **e** a pitiriasis versicolor contra o slide `7. Candidiasis`; **a lacuna não é a versicolor**: restam o KOH «borda/amostra escassa», tempos/doses de antifúngicos orais, bloco 08 e retinoides/anágeno (sem fonte legível).
+- **1/12:** #682 mesclada (grifos: 6 ancoram, 4 sem âncora autorizados pelo proprietário, registros preservados); #731 reapontada para a `main`; #726, #729 e #742 mescladas.
