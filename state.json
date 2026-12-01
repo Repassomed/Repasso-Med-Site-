@@ -4697,6 +4697,31 @@
       "summary": "Auditoria independente marcou pr:766 como NEEDS-FIX.",
       "task_id": "pr:766",
       "worker_id": null
+    },
+    {
+      "category": "anthropic-api",
+      "commit_sha": null,
+      "component": "anthropic-api",
+      "error_id": "ERR-4027433952",
+      "error_type": "transport-error",
+      "fingerprint": "4027433952df1d3acfd9",
+      "first_seen": "2026-12-01T02:42:28.347431+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "1ccec29e23154443ba8f9f2cb2e0f696",
+      "issue_sync_updated_at": "2026-12-01T02:42:28.347431+00:00",
+      "last_evidence_hash": "72dcf1f1c0bfca803743",
+      "last_seen": "2026-12-01T02:42:28.347431+00:00",
+      "occurrence_count": 1,
+      "pr_number": null,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "46563026211",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Anthropic falhou no evento pr:731.",
+      "task_id": "pr:731",
+      "worker_id": null
     }
   ]
 }
