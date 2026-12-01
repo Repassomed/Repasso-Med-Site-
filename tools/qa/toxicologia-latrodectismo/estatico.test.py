@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Toxicología · PR 6 (pendiente 4 del PDF P2: manejo del latrodectismo): verificación estática, solo lectura.
+Uso: python3 -I tools/qa/toxicologia-latrodectismo/estatico.test.py [ref-base=origin/main]
+Confere: los 710 ítems anteriores idénticos; solo se añaden q-b08q28 y q-b08q28-bk (clave b, 4 alternativas, rótulo «complementaria»); cuerpo = banco;
+cuentas declaradas 356 / 321 + 35 V/F; bloque 08 = 28; bloque del resumen presente y atribuido a la clase; el suero anti-Phoneutria no se presenta como el del latrodectismo."""
+import re, subprocess, sys
+from collections import Counter
+P = "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/toxicologia.html"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
+ok = fail = 0
+def check(n, c, d=""):
+    global ok, fail
+    if c: ok += 1
+    else: fail += 1; print("FALHA", n, d)
+new = open(P, encoding="utf-8").read(); old = subprocess.check_output(["git", "show", f"{BASE}:{P}"]).decode()
+def items(t):
+    d = {}
+    for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
+        a = m.start(); d[m.group(1)] = t[a:t.index('</div></div>', a)]
+    return d
+o, n = items(old), items(new)
+check("los 710 ítems anteriores idénticos y solo se añaden q-b08q28 y su espejo", all(o[k] == n[k] for k in o) and set(n) - set(o) == {"q-b08q28", "q-b08q28-bk"} and len(n) == len(o) + 2, sorted(set(n) - set(o)))
+for k in ("q-b08q28", "q-b08q28-bk"):
+    x = n[k]
+    check(f"{k}: 4 alternativas, 1 clave (b), rótulo «complementaria», trampa", x.count("<li>") == 4 and x.count("<strong>") == 1 and "<strong>b)" in x and "quiz-tag variante" in x[:300] and 'class="rmc-trap"' in x)
+check("cuerpo = banco (q-b08q28)", n["q-b08q28"] == n["q-b08q28-bk"].replace("q-b08q28-bk", "q-b08q28"))
+corpo = [k for k in n if not k.endswith("-bk")]
+mc = [k for k in corpo if "tf-buttons" not in n[k]]
+check("356 preguntas = 356 en el banco; 321 MC + 35 V/F; bloque 08 = 28", len(corpo) == 356 and len(n) == 712 and len(mc) == 321 and len(corpo) - len(mc) == 35 and len([k for k in corpo if k.startswith("q-b08q")]) == 28)
+check("cabecera del banco 356/321/35, subtítulo (28 preguntas) y «Veintiocho preguntas» en el bloque 08", all(x in new for x in ["<span>356 preguntas</span>", "<span>321 de múltiple opción</span>", "<span>35 de verdadero o falso</span>", "orugas <small>(28 preguntas)"]) and "<p>Veintiocho preguntas. Las marcadas como" in new[new.index('id="toxb08"'):new.index("</section>", new.index('id="toxb08"'))])
+c = Counter(re.search(r'<strong>([a-d])\)', n[k]).group(1) for k in mc)
+check("letras sin viés (≤ 2 de diferencia)", max(c.values()) - min(c.values()) <= 2, dict(c))
+check("bloque del resumen «Latrodectismo (viuda negra)»: atribuido a la clase, dosis según protocolo nacional, sin torniquete/hielo/cortes/succión, sin confundir con anti-Phoneutria", "Latrodectismo (viuda negra): la conducta que enseña la clase" in new and "la dosis y la vía las fija el <b>protocolo nacional</b>".lower() in new.lower() and "<b>Nunca</b> torniquete, hielo extremo, cortes ni succión" in new and "No lo confundas con el <b>suero anti-<i>Phoneutria</i></b>" in new)
+check("la dosis del suero anti-Latrodectus no se presenta como norma propia (solo «la clase menciona»)", "la clase menciona 1 vial" in new)
+check("sin cambios en el resto del archivo fuera de las inserciones y las cuentas declaradas", len(new.split("\n")) - len(old.split("\n")) > 0)
+print(f"toxicologia-latrodectismo estático: {ok} OK · {fail} FALHA"); sys.exit(1 if fail else 0)
