@@ -40025,6 +40025,16 @@
       "output_tokens": 0,
       "tier": "FAST",
       "timestamp": "2026-12-01T02:42:22.924569+00:00"
+    },
+    {
+      "estimated_cost_usd": 0.011183,
+      "event_key": "Repassomed/Repasso-Med-Site-:GUARD_STATE_CHANGE:pr:682:bb734bddb1963bfd",
+      "input_tokens": 0,
+      "kind": "reservation",
+      "model_id": "claude-haiku-4-5-20251001",
+      "output_tokens": 0,
+      "tier": "FAST",
+      "timestamp": "2026-12-01T02:42:32.913647+00:00"
     }
   ]
 }
