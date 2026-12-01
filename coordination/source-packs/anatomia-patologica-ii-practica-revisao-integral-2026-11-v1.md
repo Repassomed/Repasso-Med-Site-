@@ -292,3 +292,17 @@ Folhas de contato, coordenadas e procedência: `docs/nova-era-temas/atlas-ap2p/`
 
 ### 22.6 Prova de equivalência com a #719
 Ver o corpo da PR p10: a árvore final difere da #719 apenas pelos arquivos acrescentados da cadeia e pelas correções científicas documentadas acima (11 linhas do HTML e 3 módulos geradores, mais os testes ajustados).
+
+
+### 22.7 Correções adicionais da integração (01/12/2026) — texto do site alterado
+| Item | Antes | Agora |
+|---|---|---|
+| Metástase hepática (apunte) | «varias masas… sin masa dominante» | «puede verse como varias masas… o, a veces, como una masa solitaria o dominante (no hay un patrón fijo)»; necrose central/«umbilicado» como «pueden» |
+| Metástases do câncer de pâncreas (slide 13) | «precoces em retroperitônio; pulmão e osso — no confirmado» | **detalhe retirado**: «los sitios de metástasis… no se pudieron confirmar y no se enseñan aquí». **Transcrição preservada aqui como NÃO VERIFICADO:** «retroperitoneales, pulmones y huesos» |
+| GN crônica (slide 16 não localizado) | caso com creatinina 5,8 mg/dL, BUN 68, TFGe 11 mL/min, proteinúria não nefrótica, 52 anos | **valores não reproduzidos**; «hombre adulto… cuadro de enfermedad renal crónica»; sem «terminal». **Transcrição preservada aqui como NÃO VERIFICADA:** creatinina 5,8 mg/dL, BUN 68, TFGe 11 mL/min, proteinúria 1,8 g/24 h, 52 anos |
+| BRCA2 (slide 13) | «sin cifra en el slide» junto a TP53 | «gen de reparación del ADN cuya mutación hereditaria predispone… (sin porcentaje)»; TP53 segue **pendente sem percentual** |
+Verificado por teste (`ap2p-revisao.test.py`, 545 asserções): o HTML não contém «creatinina 5,8», «BUN 68», «TFGe 11», «sin masa dominante», «pulmones y huesos», «estructuras retroperitoneales».
+
+### 22.8 Imagens — lista de não autorizadas e verificação
+- **Lista de imagens NÃO autorizadas: as 142** (nenhuma permissão/autoria comprovada) — `docs/nova-era-temas/PROVENIENCIA-IMAGENS-AP2P.sha256` (sha256 + caminho) e `python3 tools/qa/ap2p-revisao/excluir-imagens.py --lista` (com grupo de procedência). `--impacto` mostra que 139 são referenciadas pelo HTML e 3 pelo JS (vinhetas): **excluir só os arquivos deixa referências quebradas**; exclusão limpa exige regenerar o HTML sem as etapas de `etapas.py` que as usam. `--aplicar` exige `--si-estoy-seguro` e **não foi executado**. Testado: `excluir-imagens.test.py` 8/8.
+- **A inspeção de identificadores de pacientes foi feita só em MINIATURAS (256 px)**; **NÃO foi feita em resolução original** nem em metadados (EXIF). As miniaturas não bastam para afirmar ausência de identificadores.

@@ -184,6 +184,9 @@ T(s2.count('lam-s02-adenoma-pleomorfo-') >= 4 and 'solo</b> las estructuras que 
 # 11 · slides 10 y 13 leídos en el original
 a, b = C.seccion(cur, 'ap2pb11'); T('Lo que agrega el slide 10' in strip(cur[a:b]) and 'metaplasia seudopilórica' in strip(cur[a:b]), 'bloque 11: aportes del slide 10 (metaplasias, Crohn metastásico, extraintestinales)')
 a, b = C.seccion(cur, 'ap2pb16'); T('queda pendiente' in cur[a:b] and 'suprimido en ≈50–70 %' not in cur[a:b] and 'TP53: suprimido en 50–70 %' not in cur[a:b], 'bloque 16: el «50–70 %» del slide 13 NO se asigna a TP53 ni a BRCA2 (OCR ambiguo): queda marcado como pendiente de verificación en la página original (corrección científica p06)')
+T(all(x not in cur for x in ('creatinina 5,8', 'BUN 68', 'TFGe 11', 'sin masa dominante', 'pulmones y huesos', 'estructuras retroperitoneales')), 'correcciones científicas de la integración: sin valores de laboratorio del slide 16 no localizado, sin «sin masa dominante» ni metástasis pancreáticas específicas sin fuente')
+T('gen de <b>reparación del ADN</b>' in cur and 'sin porcentaje' in cur, 'BRCA2 descrito como gen de reparación del ADN, sin porcentaje')
+T('solitaria o dominante' in cur, 'metástasis hepática: sin patrón fijo (puede ser solitaria o dominante)')
 T(all(x not in cur for x in ('mujeres de 30–50 años', 'hombres mayores de 60 años', 'hasta ~50 %', '~40 % y ~60 %', '50–60 % perihiliares', 'enfermedad renal terminal</b>', 'se opera si da síntomas')), 'correcciones científicas p06: sin las cifras del apunte de fígado sin fuente, sin conducta absoluta y sin rótulo «terminal» a partir de valores aislados')
 a, b = C.seccion(cur, 'ap2pb18'); T('Lo que agrega el slide 16' in strip(cur[a:b]) and 'grano de cuero' in strip(cur[a:b]), 'bloque 18: aporte del slide 16 (pielonefritis × glomerulonefritis crónica)')
 a, b = C.seccion(cur, 'ap2pb11'); T('ASCA (+)' in strip(cur[a:b]), 'bloque 11: serología ASCA/ANCA del slide 10')

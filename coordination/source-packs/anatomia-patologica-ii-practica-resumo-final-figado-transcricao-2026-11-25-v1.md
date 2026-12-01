@@ -31,3 +31,5 @@ p26: foto «aspecto glandular» (hepatocitos / desmoplasia). Inducen una desmopl
 
 ## ADENDO p10 (30/11/2026) · status das cifras desta transcrição
 Todas as cifras e condutas desta transcrição do apunte manuscrito (idades de HNF/CHC, AFP, β-catenina/p53 40 %/60 %, Klatskin 50–60/20–30/10 %, tamanho de adenoma, laboratório da metástase hepática, conduta no hemangioma) estão **NÃO VERIFICADAS**: o PDF original não é legível pelo conector do Drive (texto vazio ou só rótulos de figura) e Robbins não foi acessado. **Nenhuma delas é usada no site** (retiradas na p06); ficam aqui só como registro de fonte.
+
+Registro adicional (01/12): valores do slide 16 (GN crônica) e sítios de metástase do slide 13, retirados do site, constam no pack da revisão integral §22.7 como NÃO VERIFICADOS.

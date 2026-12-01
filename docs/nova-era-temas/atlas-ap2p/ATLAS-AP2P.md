@@ -1,6 +1,6 @@
 # AP II Práctica · 21 atlas interactivos · hoja de contacto, coordenadas y procedencia
 
-Revisión independiente: las hojas `atlas-ap2p-contacto-N.png` muestran cada imagen con los puntos numerados sobre ella (círculos amarillos = coordenadas de abajo). **La identificación del diagnóstico de cada imagen es la del archivo o ficha de origen; no se infiere diagnóstico por la imagen.** Quien revisa debe confirmar que cada punto cae sobre la estructura que su nombre afirma. Mi lectura visual (no de patólogo): ver el cuerpo de la PR.
+Revisión independiente: las hojas `atlas-ap2p-contacto-N.jpg` muestran cada imagen con los puntos numerados sobre ella (círculos amarillos = coordenadas de abajo). **La identificación del diagnóstico de cada imagen es la del archivo o ficha de origen; no se infiere diagnóstico por la imagen.** **El nombre del archivo NO es prueba de diagnóstico** (identificación = origen/ficha). Quien revisa debe confirmar que cada punto cae sobre la estructura que su nombre afirma. Mi lectura visual (no de patólogo): ver el cuerpo de la PR.
 
 Total: 21 atlas, 67 puntos.
 
