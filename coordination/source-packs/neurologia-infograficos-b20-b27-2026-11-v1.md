@@ -380,3 +380,7 @@ A imagem corrigida foi editada **na própria arte** (cobertura do fundo e novo t
 - **b21-01 (NIHSS), b22-01 (ILAE 2017), b26-01 (sem limiar de 15 dias):** já estavam como o parecer pede (legenda qualifica as faixas do slide; ILAE 2017 explícita; sem limiar).
 - **Branch:** merge da `main` `00d0f971` sem force-push; conflito só em `inventario.json` (uma linha por matéria): Oftalmología da `main`, Neurología da PR (a linha da `main` era igual à base).
 - **Grifos (10, motor real):** recontados após estas edições.
+
+**Última rodada (parecer ChatGPT de 1/12):**
+- **«Aclara» sem absoluto (resumo, ensino, V/F, flashcard bloco + mazo):** «Traumático: puede aclarar; hemorrágico: suele no aclarar; el aclaramiento no descarta una HSA; la xantocromía depende del tiempo y del método». 4 trechos de texto já existente na `main` (substituições registradas em `b20-correcoes.json`; mesmas chaves e ids; o gabarito do V/F segue FALSO). O bloco 15 já trazia o matiz da literatura («no excluye una HSA») e fica como está; a regra «traumática aclara · HSA no aclara» continua rotulada como **regra da cátedra** nas perguntas.
+- **Arte b25-02 (edição simples):** o rótulo da 4.ª forma passou a «Progresiva con recaídas (histórica, 1996)»; resto da arte intacto. As outras 12 artes não foram refeitas.
