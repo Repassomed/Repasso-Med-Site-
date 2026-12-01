@@ -4672,6 +4672,31 @@
       "summary": "Auditoria independente marcou pr:767 como NEEDS-FIX.",
       "task_id": "pr:767",
       "worker_id": null
+    },
+    {
+      "category": "content",
+      "commit_sha": null,
+      "component": "coordinator-audit",
+      "error_id": "ERR-5DBD7C33D0",
+      "error_type": "semantic-needs-fix",
+      "fingerprint": "5dbd7c33d0b1556e2ca1",
+      "first_seen": "2026-12-01T02:41:04.958912+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "f5de2f4534224e22914f050c81cf4d2e",
+      "issue_sync_updated_at": "2026-12-01T02:41:04.958912+00:00",
+      "last_evidence_hash": "8b86bac3c903db43ce3c",
+      "last_seen": "2026-12-01T02:41:04.958912+00:00",
+      "occurrence_count": 1,
+      "pr_number": 766,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "46562810008",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "summary": "Auditoria independente marcou pr:766 como NEEDS-FIX.",
+      "task_id": "pr:766",
+      "worker_id": null
     }
   ]
 }
