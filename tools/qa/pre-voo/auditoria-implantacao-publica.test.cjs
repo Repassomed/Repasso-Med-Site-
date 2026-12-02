@@ -16,6 +16,8 @@ const fs = require('fs'), path = require('path'), cp = require('child_process');
 const arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : (process.argv[i + 1] || ''); };
 const par = s => Object.fromEntries((s || '').split(',').filter(Boolean).map(x => { const k = x.indexOf('='); return [x.slice(0, k), x.slice(k + 1)]; }));
 const SLUG = arg('--slug') || 'medicina-familiar', SO = process.argv.includes('--so-servidor');
+/* 02/12: «outra matéria» escolhida dinamicamente, nunca a própria matéria sob teste (antes era fixa em dermatologia: com --slug dermatologia o teste se comparava consigo mesmo) */
+const OUTRA = ['dermatologia', 'medicina-familiar', 'semiologia-ii'].find(s => s !== SLUG);
 /* Sem --publico/--pen-publico, os cenários públicos NÃO são pulados: rodam com as únicas variáveis que a main conhece (lista de matérias + lista de contas). Como a main não tem modo «todos os alunos da matéria», o ESPERADO é FALHAR. */
 const PUB_INFORMADO = !!arg('--publico'), PENPUB_INFORMADO = !!arg('--pen-publico');
 const PUB = { __ROLL: 'layout_stage=all' }, PENPUB = { __ROLL: 'pen_stage=all' };      // marcadores: a liberação pública é a LINHA da tabela (ver ENV_PUB/ENV_PEN abaixo), não variáveis
@@ -60,7 +62,7 @@ async function servidor() {
   sec('S0 · padrão de produção (nenhuma variável): ninguém recebe nada, em nenhuma matéria');
   for (const [q, t] of [['José', 'tok-jose'], ['aluno', 'tok-aluno'], ['anônimo', null]]) {
     const o = await srv({}, t, SLUG); ok(ig(f(o), NEG), `${q} em ${SLUG}: tudo negado`, f(o)); }
-  const neg0 = (await srv({}, 'tok-aluno', SLUG)).raw.body; const negX = (await srv({}, 'tok-aluno', 'dermatologia')).raw.body;
+  const neg0 = (await srv({}, 'tok-aluno', SLUG)).raw.body; const negX = (await srv({}, 'tok-aluno', OUTRA)).raw.body;
   ok(neg0 === negX, 'corpo da negação idêntico em matérias diferentes (não revela nada)', { neg0, negX });
 
   sec('S1 · TESTE PRIVADO de José: só a conta dele, só ' + SLUG);
@@ -86,7 +88,7 @@ async function servidor() {
   sec('S3 · CANETA privada na matéria (controle)');
   { const j = await srv(PRIVPEN, 'tok-jose', SLUG), a = await srv(PRIVPEN, 'tok-aluno', SLUG);
     ok(j.j.pen === true && j.j.layout === true, 'privado: José recebe layout + caneta em ' + SLUG, f(j)); ok(a.j.pen === false, 'privado: aluno não recebe caneta', f(a));
-    ok(ig(f(await srv(PRIVPEN, 'tok-jose', 'dermatologia')), f(await srv({ RM_PILOT_LAYOUT_UIDS: JOSE, RM_PILOT_PEN_UIDS: JOSE }, 'tok-jose', 'dermatologia'))), 'caneta de ' + SLUG + ' não vaza para dermatologia'); }
+    ok(ig(f(await srv(PRIVPEN, 'tok-jose', OUTRA)), f(await srv({ RM_PILOT_LAYOUT_UIDS: JOSE, RM_PILOT_PEN_UIDS: JOSE }, 'tok-jose', OUTRA))), 'caneta de ' + SLUG + ' não vaza para dermatologia'); }
   sec('S3b · [PÚBLICO] CANETA aos alunos da matéria (linha da matéria com pen_stage = all)');
   if (Object.keys(PENPUB).length) {
     const a = await srv(ENV_PEN, 'tok-aluno', SLUG); ok(a.j.layout === true && a.j.pen === true, 'alunos recebem layout + caneta em ' + SLUG, f(a));
@@ -110,7 +112,7 @@ async function servidor() {
 
 /* ---------- S6 · Semiología II como antes + «desligar» devolve SÓ a matéria ---------- */
 async function semiologiaEDesligar() {
-  const TODAS = ['semiologia-ii', 'dermatologia', 'anatomia-i', SLUG], TOKS = ['tok-jose', 'tok-aluno', 'tok-aluno2', null];
+  const TODAS = [...new Set(['semiologia-ii', OUTRA, 'anatomia-i', SLUG])], TOKS = ['tok-jose', 'tok-aluno', 'tok-aluno2', null];
   const BASE = { RM_PILOT_LAYOUT_UIDS: JOSE, RM_PILOT_PEN_UIDS: JOSE };                 // produção de hoje: piloto de José, nenhuma matéria listada
   const LIGADO = Object.assign({}, BASE, ENV_PEN);                                    // tudo ligado: teste privado + liberação aos alunos + caneta
   sec('S6 · Semiología II continua como antes em TODAS as fases; desligar ' + SLUG + ' devolve só ela');
@@ -133,7 +135,7 @@ async function semiologiaEDesligar() {
 /* ---------- C · conteúdo: conta SEM acesso nunca obtém o HTML, mesmo com a liberação pública de layout ligada ---------- */
 async function conteudo() {
   const GM = path.join(ROOT, 'netlify/functions/get-materia.js'), CH = [];
-  const CONTAS = { 'tok-sem': { uid: 'dddddddd-0000-4000-8000-0000000000d4', subs: [] }, 'tok-outra': { uid: ALUNO, subs: ['dermatologia'] }, 'tok-mf': { uid: ALUNO2, subs: [SLUG] }, 'tok-expirou': { uid: 'eeeeeeee-0000-4000-8000-0000000000e5', subs: [] } };
+  const CONTAS = { 'tok-sem': { uid: 'dddddddd-0000-4000-8000-0000000000d4', subs: [] }, 'tok-outra': { uid: ALUNO, subs: [OUTRA] }, 'tok-mf': { uid: ALUNO2, subs: [SLUG] }, 'tok-expirou': { uid: 'eeeeeeee-0000-4000-8000-0000000000e5', subs: [] } };
   const chamar = async (env, token, slug, falha) => {
     for (const k of VARS) delete process.env[k];
     const { __ROLL: _r, ...envVars } = env || {};
@@ -156,7 +158,7 @@ async function conteudo() {
   for (const [nome, env] of AMBIENTES) {
     const sem = await chamar(env, 'tok-sem', SLUG), outra = await chamar(env, 'tok-outra', SLUG), nada = await chamar(env, null, SLUG), mf = await chamar(env, 'tok-mf', SLUG);
     ok(sem.statusCode === 403 && sem.headers['X-RM-Reason'] === 'sin-acceso' && !vaza(sem), `[${nome}] conta SEM a matéria: 403 sin-acceso, corpo sem conteúdo`, { s: sem.statusCode, r: sem.headers['X-RM-Reason'], len: (sem.body || '').length });
-    ok(outra.statusCode === 403 && !vaza(outra), `[${nome}] conta que comprou OUTRA matéria (dermatologia): negada em ${SLUG}`, { s: outra.statusCode });
+    ok(outra.statusCode === 403 && !vaza(outra), `[${nome}] conta que comprou OUTRA matéria (${OUTRA}): negada em ${SLUG}`, { s: outra.statusCode });
     ok(nada.statusCode === 401 && !vaza(nada), `[${nome}] sem token: 401, sem conteúdo`, { s: nada.statusCode });
     ok(mf.statusCode === 200 && /text\/html/.test(mf.headers['Content-Type']) && +mf.headers['X-RM-Bytes'] > 20000, `[${nome}] conta com a matéria: 200 e HTML (${mf.headers && mf.headers['X-RM-Bytes']} bytes)`, { s: mf.statusCode, r: mf.headers && mf.headers['X-RM-Reason'] });
     const tent = await chamar(env, 'tok-sem', "../../etc/passwd"); ok(tent.statusCode === 404 && !vaza(tent), `[${nome}] slug inventado: 404 sem conteúdo`, { s: tent.statusCode });
