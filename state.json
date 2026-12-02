@@ -4922,6 +4922,31 @@
       "summary": "Anthropic falhou no evento pr:797.",
       "task_id": "pr:797",
       "worker_id": null
+    },
+    {
+      "category": "guard",
+      "commit_sha": "89ac656115e3874481950b1d59aaf899d816a696",
+      "component": "guard",
+      "error_id": "ERR-86A1182A51",
+      "error_type": "hard-fail",
+      "fingerprint": "86a1182a514606824b2e",
+      "first_seen": "2026-12-02T03:40:56.988614+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "db19b1280bb44e2587c6dd31023fa7eb",
+      "issue_sync_updated_at": "2026-12-02T03:40:56.988614+00:00",
+      "last_evidence_hash": "c58428143819d560850e",
+      "last_seen": "2026-12-02T03:40:56.988614+00:00",
+      "occurrence_count": 1,
+      "pr_number": 775,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "46804208166",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Repasso Guard HARD FAIL em pr:775.",
+      "task_id": "pr:775",
+      "worker_id": null
     }
   ]
 }
