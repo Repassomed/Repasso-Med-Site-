@@ -1,0 +1,52 @@
+/* Pré-voo Toxicología (fixture): sequência Semiología II / Medicina Familiar / Dermatología / Toxicología com preview → off → volta, caneta OFF, tema e títulos, conta aluno.
+   Servidor simulado por slug/conta; Chromium 1440 e 390; 0 rede externa, 0 escrita. Só evidências da fixture: não repete a porta 7/7 nem o real-toxicologia. */
+const { serve } = require('./serve.cjs');
+const R = []; const ok = (c, m) => { R.push(!!c); console.log((c ? '  ✓ ' : '  ✗ FALHA: ') + m); return !!c; };
+const ADMIN = 'aaaaaaaa-0000-4000-8000-00000000adm1', ALUNO = 'bbbbbbbb-0000-4000-8000-0000000alun0';
+const M = { 'semiologia-ii': ['semio2', 'Semiología II'], 'medicina-familiar': ['medfam', 'Medicina Familiar'], dermatologia: ['derma', 'Dermatología'], toxicologia: ['toxico', 'Toxicología'], 'medicina-legal': ['medlegal', 'Medicina Legal'] };
+const CAT = Object.entries(M).map(([slug, [tab, title]]) => ({ slug, tab, title, sub: '' }));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const foto = (page) => page.evaluate(() => {
+  const vis = (el) => { if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 && r.bottom > 0; };
+  const act = document.querySelector('#materias-container > .tab-content.active'); const band = document.getElementById('rm-l2-band'); const est = window.RMLayout ? window.RMLayout._estado() : null;
+  return { ativa: act && act.id, estadoTab: est && est.tab, rmL2: document.documentElement.classList.contains('rm-l2'), ui: [...document.querySelectorAll('[data-rm-ui]')].filter(vis).length,
+    faixas: document.querySelectorAll('#rm-l2-band').length, banda: band && vis(band) ? band.innerText.replace(/\s+/g, ' ') : '', skin: act && act.getAttribute('data-rm-skin'),
+    penV2: !!(window.RMToolsV2 && window.RMToolsV2.estado && document.querySelector('[data-rm-ui] .rm-tools-v2, .rm-tools-v2, #rm-tools-v2')), v2flag: window.RM_STUDY_V2_ACTIVE === true };
+});
+(async () => {
+  const { chromium } = require(process.env.RM_PLAYWRIGHT || 'playwright');
+  const srv = await serve(); const base = 'http://127.0.0.1:' + srv.address().port; const br = await chromium.launch();
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    console.log(`\n=== ${w}×${h} ===`);
+    const page = await br.newPage({ viewport: { width: w, height: h } }); const errs = []; page.on('pageerror', e => errs.push(String(e)));
+    page.__uid = 'admin'; const preview = new Set(['semiologia-ii', 'medicina-familiar', 'dermatologia', 'toxicologia']);   // medicina-legal fica off
+    await page.route('**/get-pilot-flags*', async r => { const s = new URL(r.request().url()).searchParams.get('slug'); const l = page.__uid === 'admin' && preview.has(s);
+      await new Promise(f => setTimeout(f, s === 'toxicologia' ? 500 : 60)); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ slug: s, layout: l, visual: l, pen: false }) }); });
+    await page.addInitScript((cat) => { let c; Object.defineProperty(window, 'RM_CATALOGO', { configurable: true, get: () => c, set: () => { c = cat; } });
+      let v; Object.defineProperty(window, 'RM_SB', { configurable: true, get: () => v, set: (x) => { if (x && x.auth) x.auth.onAuthStateChange = function (cb) { (window.__cbs = window.__cbs || []).push(cb); return { data: { subscription: { unsubscribe() {} } } }; }; v = x; } });
+      const iv = setInterval(() => { if (window.RMPilot) { window.RMPilot._trocarRecarregar(() => { window.__recargas = (window.__recargas || 0) + 1; }); clearInterval(iv); } }, 5); }, CAT);
+    await page.goto(`${base}/p.html?slug=semiologia-ii&tab=semio2&uid=${ADMIN}&wait=2500`); await page.waitForFunction('window.__ready===true', { timeout: 120000 }); await page.waitForTimeout(1500);
+    const abrir = async (slug, espera = 3000) => { await page.evaluate(([s, t]) => openMateria(s, t), [slug, M[slug][0]]); await page.waitForTimeout(espera); return foto(page); };
+    const ligada = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === 'tab-' + M[slug][0] && s.rmL2 && s.faixas === 1 && norm(s.banda).includes(norm(M[slug][1]).split(' ')[0]);
+    let s = await foto(page); ok(ligada(s, 'semiologia-ii'), `1 Semiología II (preview): shell e título próprios («${s.banda.slice(0, 40)}»)`);
+    const seq = ['medicina-familiar', 'dermatologia', 'toxicologia'];
+    for (const slug of seq) { s = await abrir(slug); ok(ligada(s, slug), `2 → ${slug} (preview): shell, tema (skin=${s.skin}) e título corretos, 1 só faixa`); ok(!s.v2flag && !s.penV2, `2 ${slug}: caneta V2 OFF (etapa A)`); }
+    s = await abrir('medicina-legal', 2200); ok(s.ativa === 'tab-medlegal' && s.estadoTab === null && !s.rmL2 && s.ui === 0 && s.faixas === 0, `3 Toxicología → Medicina Legal (off): nada de shell, tema nem UI (ui=${s.ui})`);
+    s = await abrir('toxicologia'); ok(ligada(s, 'toxicologia'), `4 volta a Toxicología: shell e título dela (faixas=${s.faixas})`);
+    /* matéria preview → off no servidor (estágio muda) e a conta recarrega a matéria */
+    preview.delete('toxicologia'); await page.evaluate(() => { try { const e = window.RMPilot._estado().porSlug; delete e['toxicologia']; } catch (x) {} });
+    s = await abrir('semiologia-ii'); ok(ligada(s, 'semiologia-ii'), '5 Toxicología → Semiología II: shell da Semiología II');
+    s = await abrir('toxicologia'); ok(s.ativa === 'tab-toxico' && s.estadoTab === null && !s.rmL2 && s.ui === 0 && s.faixas === 0, `5 Toxicología agora OFF: nenhum resto da Semiología II (ui=${s.ui}, faixas=${s.faixas})`);
+    preview.add('toxicologia'); await page.evaluate(() => { try { delete window.RMPilot._estado().porSlug['toxicologia']; } catch (x) {} });
+    /* troca rápida com as abas JÁ carregadas (switchTab): o openMateria do harness é fetch assíncrono e o que termina por último ativa a aba (a Toxicología é um arquivo grande), o que dava corrida do HARNESS e não do produto */
+    await page.evaluate(() => { window.switchTab('derma'); setTimeout(() => window.switchTab('toxico'), 120); setTimeout(() => window.switchTab('medfam'), 300); }); await page.waitForTimeout(4200); s = await foto(page);
+    ok(ligada(s, 'medicina-familiar'), `6 troca rápida Derma→Tox→MF: termina em MF com 1 faixa e título certo («${s.banda.slice(0, 30)}») ${JSON.stringify({ ativa: s.ativa, est: s.estadoTab, faixas: s.faixas, ui: s.ui })}`);
+    page.__uid = null; await page.evaluate(() => { window.RM_SB.auth.getSession = async () => ({ data: { session: null } }); (window.__cbs || []).slice().forEach(cb => { try { cb('SIGNED_OUT', null); } catch (e) {} }); }); await page.waitForTimeout(800); s = await foto(page);
+    ok(s.estadoTab === null && !s.rmL2 && s.ui === 0, '7 logout: nada do admin');
+    page.__uid = 'aluno'; await page.evaluate((u) => { window.RM_SB.auth.getSession = async () => ({ data: { session: { access_token: 'tok-aluno', user: { id: u } } } }); (window.__cbs || []).slice().forEach(cb => { try { cb('SIGNED_IN', { user: { id: u } }); } catch (e) {} }); }, ALUNO); await page.waitForTimeout(800);
+    ok((await page.evaluate(() => window.__recargas || 0)) >= 1, '8 entrada da conta aluno: a página recarrega');
+    for (const slug of ['toxicologia', 'dermatologia', 'medicina-familiar', 'semiologia-ii']) { s = await abrir(slug, 2400); ok(s.estadoTab === null && !s.rmL2 && s.ui === 0 && s.faixas === 0 && !s.v2flag, `9 aluno em ${slug}: sem layout, tema, UI nem caneta`); }
+    ok(errs.length === 0, `0 erros JS (${errs.join(' | ').slice(0, 160)})`); await page.close();
+  }
+  await br.close(); srv.close(); const n = R.filter(Boolean).length; console.log(`\nsequencia-toxicologia: ${n}/${R.length}`); process.exit(n === R.length ? 0 : 1);
+})();
