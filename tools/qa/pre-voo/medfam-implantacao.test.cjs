@@ -109,7 +109,10 @@ async function cena(br, base, m, cfg, rotulo, esperaLayout, extra) {
     sec(t + 'G · vizinhas com a variável de Medicina Familiar ligada');
     for (const v of ['imagenologia', 'neurologia']) {
       const o = await cena(br, base, M(v), { env: Object.assign({}, LAY, { RM_LAYOUT_SLUGS: MF, RM_PEN_SLUGS: MF, RM_PILOT_PEN_UIDS: UID }), candidatas: null }, t + v, false);
-      ok(o.pedidos.length === 0, v + ': nenhuma requisição ao servidor (fora das CANDIDATAS)', o.pedidos); }
+      /* 02/12: vizinha que JÁ é candidata (ex.: neurologia, dermatologia) só PERGUNTA, e só por ela mesma, e o servidor nega (layout NÃO montado, asserido em cena()); vizinha fora das candidatas nem pergunta. Calculado do rm-pilot.js real. */
+      const candReal = ((fs.readFileSync(path.join(__dirname, '../../../Repasso-Med-Site--main/Atual - Copia/assets/rm-pilot.js'), 'utf8').match(/var CANDIDATAS = \[([^\]]*)\]/) || [])[1] || '').split(',').map(x => x.replace(/['"\s]/g, '')).filter(Boolean);
+      if (candReal.includes(v)) ok(o.pedidos.every(x => x === v) && o.pedidos.length >= 1, v + ' (candidata, desligada): só pergunta por ela mesma e o servidor nega', o.pedidos);
+      else ok(o.pedidos.length === 0, v + ': nenhuma requisição ao servidor (fora das CANDIDATAS)', o.pedidos); }
   }
   await br.close(); srv.close();
   console.log(`\nmedfam-implantacao: ${n - ko}/${n} verificações OK${ko ? ' — ' + ko + ' FALHAS' : ''}`);

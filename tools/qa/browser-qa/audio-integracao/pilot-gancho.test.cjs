@@ -80,7 +80,10 @@ const ordem = (ev) => ev.map(x => x.split('@')[0]);
     ok(!/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(src) && !/@|is_admin|BETA_UIDS|RM_PILOT_/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), 'o código executável não tem UID, e-mail, is_admin nem nome de lista');
     const codigo = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
     ok((codigo.match(/RMAudioBoot\.start\(\)/g) || []).length === 1 && (codigo.match(/RMAudioBoot\.stop\(\)/g) || []).length === 1, 'exatamente 1 start() e 1 stop() no código (fora de comentários)');
-    ok((src.match(/'semiologia-ii'/g) || []).length === 1, 'um único slug (o do piloto)');
+    /* 02/12: 'semiologia-ii' também consta da lista CANDIDATAS (1.ª fechadura de todas as matérias); fora dessa lista continua sendo o ÚNICO slug (o do piloto, em SLUG) */
+    const foraCand = src.replace(/var CANDIDATAS = \[[^\]]*\];/, 'var CANDIDATAS = [];');
+    ok((foraCand.match(/'semiologia-ii'/g) || []).length === 1 && /var SLUG = 'semiologia-ii'/.test(foraCand), 'um único slug fora da lista de candidatas (o do piloto)');
+    ok(/var CANDIDATAS = \[[^\]]*'semiologia-ii'[^\]]*\]/.test(src), 'o piloto também está na lista de candidatas (1.ª fechadura)');
 
     /* ---------- 1 · gate ---------- */
     sec('1 · layout:false, sem sessão e outra matéria: ZERO pedidos de áudio');
