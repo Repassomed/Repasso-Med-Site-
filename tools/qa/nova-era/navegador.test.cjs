@@ -183,11 +183,21 @@ const fecha = c => c.ctx.close().catch(() => {});
       await fecha(c); }
 
     sec(t + '7 · OUTRA matéria com Medicina Familiar em all');
+    /* 02/12 (parecer 7350735985): Dermatología é CANDIDATA (26/26). 7a = candidata desligada: o site PERGUNTA (1 requisição, só dela) e a resposta é «não» (nada de layout/caneta);
+       7b = controle FORA das candidatas (calculado do rm-pilot.js real): o site nem pergunta. Nenhuma verificação foi relaxada: as de «como hoje» valem nos dois casos. */
     { const c = { persona: 'ALUNO', w: W, cena: mkCena(T('all', 'all')) }; await preparar(br, base, M('dermatologia'), c);
       const m = await ligar(c);
-      ok(c.pedidos.length === 0, 'dermatologia: o site nem pergunta ao servidor', c.pedidos);
+      ok(c.pedidos.length >= 1 && c.pedidos.every(x => x === 'dermatologia'), 'dermatologia (candidata, desligada): o site pergunta ao servidor SÓ por ela e recebe «não»', c.pedidos);
       ok(!m.layout && !m.v2 && m.legada && !m.corpoV2 && mesmosDados(c.ref, m) && m.pintados === c.ref.pintados, 'dermatologia: como hoje (layout antigo, ferramentas antigas, dados idênticos)', m);
       await fecha(c); }
+    { const candRM = (((require('fs').readFileSync(require('path').resolve(__dirname, '../../../Repasso-Med-Site--main/Atual - Copia/assets/rm-pilot.js'), 'utf8').match(/var CANDIDATAS = \[([^\]]*)\]/) || [])[1]) || '').split(',').map(x => x.replace(/['"\s]/g, '')).filter(Boolean);
+      const ctrl = rec.ativas.map(x => x.slug).find(sl => !candRM.includes(sl) && sl !== MF);
+      if (!ctrl) console.log('    · sem matéria fora das candidatas (todas as ativas já são candidatas): controle 7b não se aplica');
+      else { const c = { persona: 'ALUNO', w: W, cena: mkCena(T('all', 'all')) }; await preparar(br, base, M(ctrl), c);
+        const m = await ligar(c);
+        ok(c.pedidos.length === 0, ctrl + ' (fora das candidatas): o site nem pergunta ao servidor', c.pedidos);
+        ok(!m.layout && !m.v2 && m.legada && !m.corpoV2 && mesmosDados(c.ref, m) && m.pintados === c.ref.pintados, ctrl + ': como hoje (layout antigo, ferramentas antigas, dados idênticos)', m);
+        await fecha(c); } }
 
     sec(t + '8 · aluno com a caneta SÓ em Medicina Familiar troca de matéria e volta');
     { const c = { persona: 'ALUNO', w: W, cena: mkCena(T('off', 'all')) }; await preparar(br, base, M(MF), c);
