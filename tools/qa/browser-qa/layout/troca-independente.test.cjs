@@ -28,7 +28,7 @@ const foto = (page) => page.evaluate(() => {
     let s = await foto(page); ok(s.estadoTab === 'tab-semio2' && s.rmL2, `S1 Semiología II (piloto): shell dela (${s.estadoTab})`);
     await page.evaluate(() => openMateria('dermatologia', 'derma')); await page.waitForTimeout(2800); s = await foto(page);
     ok(s.ativa === 'tab-derma' && s.estadoTab === 'tab-derma' && s.nShell === 1, `S2 Semiología II → Dermatología (ambas ligadas): shell é o de Dermatología e só há 1 faixa (estado=${s.estadoTab}, faixas=${s.nShell}, banda=«${s.banda}»)`);
-    ok(!s.banda || /Dermatolog/i.test(s.banda), `S2 a faixa visível não é a da Semiología II («${s.banda}»)`);
+    ok(!!s.banda && /Dermatolog/i.test(s.banda) && !/Semiolog/i.test(s.banda), `S2 a faixa está VISÍVEL e traz o título de Dermatología, não o da Semiología II («${s.banda}»)`);
     await page.evaluate(() => openMateria('medicina-legal', 'medlegal')); await page.waitForTimeout(2000); s = await foto(page);
     ok(s.ativa === 'tab-medlegal' && s.estadoTab === null && !s.rmL2 && s.ui === 0, `S3 → Medicina Legal (off): nada de shell (estado=${s.estadoTab}, rm-l2=${s.rmL2}, ui=${s.ui})`);
     await page.evaluate(() => openMateria('semiologia-ii', 'semio2')); await page.waitForTimeout(2500); s = await foto(page);

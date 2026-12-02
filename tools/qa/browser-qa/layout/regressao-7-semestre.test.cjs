@@ -5,13 +5,17 @@ const { serve } = require('./serve.cjs');
 const R = []; const ok = (c, m) => { R.push(!!c); console.log((c ? '  ✓ ' : '  ✗ FALHA: ') + m); return !!c; };
 const ADMIN = 'aaaaaaaa-0000-4000-8000-00000000adm1', ALUNO = 'bbbbbbbb-0000-4000-8000-0000000alun0';
 const M = { neurologia: ['neuro', 'Neurología'], toxicologia: ['toxico', 'Toxicología'], anestesiologia: ['ane', 'Anestesiología'], dermatologia: ['derma', 'Dermatología'], oftalmologia: ['oftalmo', 'Oftalmología'], ortopedia: ['orto', 'Ortopedia'] };
-const SL = Object.keys(M); const CAT = SL.map(slug => ({ slug, tab: M[slug][0], title: M[slug][1], sub: '' }));
+const SL = Object.keys(M);
+const fs = require('fs'), path = require('path'); const ASSETS = path.resolve(__dirname, '../../../../Repasso-Med-Site--main/Atual - Copia/assets/');
+{ const css = fs.readFileSync(path.join(ASSETS, 'rm-materia-sistema.css'), 'utf8'), js = fs.readFileSync(path.join(ASSETS, 'rm-materia-sistema.js'), 'utf8');
+  ok(/ROOT\.setAttribute\('data-rm-tema', S\.slug\)/.test(js) && /classList\.add\('rm-sis-s'\)/.test(js) && /ROOT\.removeAttribute\('data-rm-tema'\)/.test(js) && /classList\.remove\('rm-sis-s'\)/.test(js), 'CONTRATO (produto): attach grava data-rm-tema=<slug> e rm-sis-s; detach remove os dois');
+  for (const slug of Object.keys(M)) ok(css.includes('[data-rm-tema="' + slug + '"]'), `CONTRATO (produto): rm-materia-sistema.css tem o bloco do tema de ${slug}`); } const CAT = SL.map(slug => ({ slug, tab: M[slug][0], title: M[slug][1], sub: '' }));
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const foto = (page) => page.evaluate(() => {
   const vis = (el) => { if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 && r.bottom > 0; };
   const act = document.querySelector('#materias-container > .tab-content.active'); const band = document.getElementById('rm-l2-band'); const est = window.RMLayout ? window.RMLayout._estado() : null;
   return { ativa: act && act.id, estadoTab: est && est.tab, rmL2: document.documentElement.classList.contains('rm-l2'), ui: [...document.querySelectorAll('[data-rm-ui]')].filter(vis).length,
-    faixas: document.querySelectorAll('#rm-l2-band').length, banda: band && vis(band) ? band.innerText.replace(/\s+/g, ' ') : '', skin: act && act.getAttribute('data-rm-skin'), v2: window.RM_STUDY_V2_ACTIVE === true };
+    faixas: document.querySelectorAll('#rm-l2-band').length, banda: band && vis(band) ? band.innerText.replace(/\s+/g, ' ') : '', tema: document.documentElement.getAttribute('data-rm-tema'), rmSis: document.documentElement.classList.contains('rm-sis'), temaTab: act && act.getAttribute('data-rm-tema'), sisS: !!act && act.classList.contains('rm-sis-s'), v2: window.RM_STUDY_V2_ACTIVE === true };
 });
 (async () => {
   const { chromium } = require(process.env.RM_PLAYWRIGHT || 'playwright');
@@ -29,13 +33,24 @@ const foto = (page) => page.evaluate(() => {
     for (const slug of SL.filter(x => x !== 'dermatologia')) { await page.evaluate(([s, t]) => openMateria(s, t), [slug, M[slug][0]]); await page.waitForTimeout(2600); }
     const ir = async (slug, espera = 2600) => { await page.evaluate((t) => window.switchTab(t), M[slug][0]); await page.waitForTimeout(espera); return foto(page); };
     const limpa = (slug) => page.evaluate((s) => { try { delete window.RMPilot._estado().porSlug[s]; } catch (e) {} }, slug);
-    const lig = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === s.ativa && s.rmL2 && s.faixas === 1 && norm(s.banda).includes(norm(M[slug][1]).split(' ')[0]);
-    const nada = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === null && !s.rmL2 && s.ui === 0 && s.faixas === 0;
+    /* CONTRATO DO TEMA (rm-materia-sistema.js, attach/detach): ligado ⇒ <html class="rm-sis" data-rm-tema=<slug>> + aba com data-rm-tema=<slug> e classe rm-sis-s; OFF/aluno ⇒ nada disso (detach remove). Conferido nos arquivos do produto no início do teste. */
+    const temaOk = (s, slug) => s.tema === slug && s.rmSis && s.temaTab === slug && s.sisS;
+    const semTema = (s) => s.tema === null && !s.rmSis && s.temaTab === null && !s.sisS;
+    const lig = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === s.ativa && s.rmL2 && s.faixas === 1 && norm(s.banda).includes(norm(M[slug][1]).split(' ')[0]) && temaOk(s, slug);
+    const nada = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === null && !s.rmL2 && s.ui === 0 && s.faixas === 0 && semTema(s);
     /* A */
-    for (const slug of SL.concat([SL[0]])) { const s = await ir(slug); ok(lig(s, slug), `A ${slug}: shell, título e 1 faixa (skin=${s.skin})`); ok(!s.v2, `A ${slug}: caneta V2 OFF`); }
+    for (const slug of SL.concat([SL[0]])) { const s = await ir(slug); ok(lig(s, slug), `A ${slug}: shell, título, 1 faixa e TEMA próprio (data-rm-tema=${s.tema}, rm-sis=${s.rmSis}, aba=${s.temaTab}/${s.sisS})`); ok(!s.v2, `A ${slug}: caneta V2 OFF`); }
+    /* NEGATIVO: o tema errado ou remanescente TEM de reprovar a asserção (mutação no DOM vivo, restaurada em seguida) */
+    { const slug = SL[0]; let s = await ir(slug); ok(lig(s, slug), `NEG-0 ${slug}: estado base válido`);
+      await page.evaluate(() => document.documentElement.setAttribute('data-rm-tema', 'tema-errado')); s = await foto(page); ok(!lig(s, slug), 'NEG-1 tema ERRADO no <html> faz a asserção de matéria ligada FALHAR (corretamente rejeitada)');
+      await page.evaluate((sl) => document.documentElement.setAttribute('data-rm-tema', sl), slug);
+      await page.evaluate((t) => document.getElementById('tab-' + t).setAttribute('data-rm-tema', 'tema-errado'), M[slug][0]); s = await foto(page); ok(!lig(s, slug), 'NEG-2 tema ERRADO na aba faz a asserção FALHAR');
+      await page.evaluate(([t, sl]) => document.getElementById('tab-' + t).setAttribute('data-rm-tema', sl), [M[slug][0], slug]);
+      await page.evaluate(() => document.documentElement.classList.remove('rm-sis')); s = await foto(page); ok(!lig(s, slug), 'NEG-3 sem a classe rm-sis no <html> faz a asserção FALHAR');
+      await page.evaluate(() => document.documentElement.classList.add('rm-sis')); s = await foto(page); ok(lig(s, slug), 'NEG-4 restaurado o DOM, a asserção volta a PASSAR (a mutação não vazou)'); }
     /* B */
     for (const x of SL) { const outra = SL[(SL.indexOf(x) + 1) % SL.length];
-      await ir(outra); on.delete(x); await limpa(x); let s = await ir(x); ok(nada(s, x), `B ${x} em OFF (vindo de ${outra} ligada): nenhum resto de shell/tema/UI (ui=${s.ui}, faixas=${s.faixas})`);
+      await ir(outra); on.delete(x); await limpa(x); let s = await ir(x); if (x === SL[0]) { await page.evaluate(() => document.documentElement.setAttribute('data-rm-tema', 'remanescente')); const t = await foto(page); ok(!nada(t, x), 'NEG-5 tema REMANESCENTE com a matéria em OFF faz a asserção «nada» FALHAR'); await page.evaluate(() => document.documentElement.removeAttribute('data-rm-tema')); } ok(nada(s, x), `B ${x} em OFF (vindo de ${outra} ligada): nenhum resto de shell/tema/UI (ui=${s.ui}, faixas=${s.faixas})`);
       s = await ir(outra); ok(lig(s, outra), `B volta a ${outra}: shell certo, 1 faixa`);
       on.add(x); await limpa(x); s = await ir(x); ok(lig(s, x), `B ${x} de novo em PRÉVIA: shell e título voltam`); }
     /* C: sequência rápida com semente fixa */
@@ -45,7 +60,7 @@ const foto = (page) => page.evaluate(() => {
     { const s = await foto(page), ult = pass[pass.length - 1]; ok(lig(s, ult), `C 14 trocas a 90 ms (…${pass.slice(-3).join('→')}): termina na última com shell certo e 1 faixa (ativa=${s.ativa}, estado=${s.estadoTab}, faixas=${s.faixas})`); }
     /* D */
     page.__uid = null; await page.evaluate(() => { window.RM_SB.auth.getSession = async () => ({ data: { session: null } }); (window.__cbs || []).slice().forEach(cb => { try { cb('SIGNED_OUT', null); } catch (e) {} }); }); await page.waitForTimeout(900);
-    { const s = await foto(page); ok(s.estadoTab === null && !s.rmL2 && s.ui === 0, 'D logout: nada do administrador'); }
+    { const s = await foto(page); ok(s.estadoTab === null && !s.rmL2 && s.ui === 0 && semTema(s), 'D logout: nada do administrador (nem tema)'); }
     page.__uid = 'aluno'; await page.evaluate((u) => { window.RM_SB.auth.getSession = async () => ({ data: { session: { access_token: 'tok-aluno', user: { id: u } } } }); (window.__cbs || []).slice().forEach(cb => { try { cb('SIGNED_IN', { user: { id: u } }); } catch (e) {} }); }, ALUNO); await page.waitForTimeout(900);
     ok((await page.evaluate(() => window.__recargas || 0)) >= 1, 'D entra aluno: a página recarrega');
     for (const slug of SL) { const s = await ir(slug, 2200); ok(nada(s, slug) && !s.v2, `D aluno em ${slug}: sem layout, tema, UI nem caneta`); }
