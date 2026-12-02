@@ -103,7 +103,28 @@ def s5(t):
     return EM.aplicar(t)[0]
 
 
-ETAPAS = [('s1a', s1a), ('s1b', s1b), ('s2', s2), ('s3a', s3a), ('s3a2', s3a2), ('s3b', s3b), ('s4', s4), ('s5', s5)]
+MARCA = '<!-- ap2p-rev:24-11 -->'
+
+
+def s6(t):
+    """Glosario clicable (bloques 01–24): el mapa de términos se construye UNA vez a partir del estado anterior y se aplica sección por sección."""
+    import glosario as GL
+    mapa = GL.construir_mapa(t)
+    for m in list(re.finditer(r'<section class="container" id="(ap2pb\d\d)"', t))[::-1]:
+        a, b = seccion(t, m.group(1))
+        s_, _ = GL.aplicar(t[a:b], mapa, {})
+        t = t[:a] + s_ + t[b:]
+    return t
+
+
+def s7(t):
+    """Orden de los slides 13→14 (ids intactos; rótulos visibles 15↔16; banco y mazo en el mismo orden) y marcador de la revisión."""
+    import reordenar as RO
+    t = RO.aplicar(t)
+    return t.replace('<section id="ap2pportada" hidden aria-hidden="true"></section>', '<section id="ap2pportada" hidden aria-hidden="true"></section>\n' + MARCA, 1)
+
+
+ETAPAS = [('s1a', s1a), ('s1b', s1b), ('s2', s2), ('s3a', s3a), ('s3a2', s3a2), ('s3b', s3b), ('s4', s4), ('s5', s5), ('s6', s6), ('s7', s7)]
 
 
 def base_html(base='origin/main'):
