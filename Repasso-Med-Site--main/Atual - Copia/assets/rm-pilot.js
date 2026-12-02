@@ -35,11 +35,11 @@
      (get-pilot-flags) só concede se o slug estiver nas listas RM_LAYOUT_SLUGS/RM_VISUAL_SLUGS/RM_PEN_SLUGS E o UID nas listas RM_PILOT_*_UIDS.
      Hoje o piloto e Medicina Familiar (esta só PERGUNTA: com as variáveis de matéria vazias o servidor nega e nada muda para ninguém) ⇒ nenhuma requisição, nenhum módulo extra e nenhuma mudança em qualquer outra matéria. */
   var CANDIDATAS = ['semiologia-ii', 'medicina-familiar', 'fisiopatologia', 'farmacologia', 'biologia', 'embriologia', 'anatomia-patologica-practica', 'histologia-i', 'histologia-i-practica', 'histologia-ii', 'histologia-ii-practica', 'fisiopatologia-ii', 'toxicologia', 'anestesiologia', 'ortopedia', 'oftalmologia', 'anatomia-i', 'anatomia-patologica', 'farmacologia-ii', 'anatomia-patologica-ii', 'anatomia-patologica-ii-practica', 'dermatologia', 'guarani', 'semiologia', 'medicina-legal', 'neurologia'];   // 1.ª fechadura da PRIMEIRA IMPLANTAÇÃO CONTROLADA (Medicina Familiar): só PERGUNTA ao servidor; quem libera é o servidor (2.ª fechadura, variáveis do Netlify, hoje vazias)
-  var VER  = '2026112601';                            // cache-buster dos módulos (assets/* cacheia 7 dias: mudou um módulo ⇒ sobe a versão aqui e a tag do rm-pilot.js no index.html)
+  var VER  = '2026120201';                            // cache-buster dos módulos (assets/* cacheia 7 dias: mudou um módulo ⇒ sobe a versão aqui e a tag do rm-pilot.js no index.html)
   var BASE = 'assets/';
   var COOLDOWN_MS = 30000;                            // depois de uma falha, não insistir
 
-  var st = { flags: null, porSlug: {}, asking: {}, lastFail: 0, loading: null, loaded: false, sisLoading: null, slugAtual: null, uidBase: null, epoca: 0 };
+  var st = { flags: null, porSlug: {}, asking: {}, lastFail: 0, loading: null, loaded: false, sisLoading: null, slugAtual: null, uidBase: null, epoca: 0, tabLigada: null };
 
   function tabAtiva() {
     return document.querySelector('#materias-container > .tab-content.active[id^="tab-"]');
@@ -194,6 +194,7 @@
     try { if (window.RMSistema) window.RMSistema.detach(); } catch (e) {}
     try { if (window.RMAudioBoot) window.RMAudioBoot.stop(); } catch (e) {}      // primeiro o áudio (pausa, guarda a posição, destrói), depois o shell
     try { if (st.loaded && window.RMLayout) window.RMLayout.detach(); } catch (e) {}
+    st.tabLigada = null;
   }
 
   /* Áudio: só DEPOIS de o Layout V2 ter anexado nesta aba. O módulo é carregado uma vez; `start()` é idempotente e fail-closed
@@ -216,12 +217,14 @@
     if (!tab || CANDIDATAS.indexOf(slug) === -1) { st.slugAtual = null; desativar(); return; }   // matéria sem a fechadura 1: nada a fazer, nenhuma requisição
     st.slugAtual = slug;
     var n = ++emVoo;
+    if (st.tabLigada && st.tabLigada !== tab) desativar();   // trocou de matéria: o shell/tema/áudio da anterior sai JÁ (não fica visível nem clicável enquanto o servidor responde pela nova)
     pedir(slug).then(function (f) {
-      if (n !== emVoo || tabAtiva() !== tab || !f.layout) return;
+      if (n !== emVoo || tabAtiva() !== tab) return;
+      if (!f.layout) { desativar(); return; }   // matéria candidata NEGADA (off, sem acesso, falha): o shell/tema de outra matéria não pode ficar por cima dela
       return carregar().then(function (ok) {
         if (!ok || n !== emVoo || tabAtiva() !== tab) return;
-        try { window.RMLayout.attach(tab, slug); }
-        catch (e) { try { window.RMLayout.detach(); } catch (e2) {} return; }   // qualquer erro: volta ao normal (e SEM áudio)
+        try { window.RMLayout.attach(tab, slug); st.tabLigada = tab; }
+        catch (e) { try { window.RMLayout.detach(); } catch (e2) {} st.tabLigada = null; return; }   // qualquer erro: volta ao normal (e SEM áudio)
         if (f.visual) ligarSistema(n, tab, slug);
         if (slug === SLUG) ligarAudio(n, tab);                                   // áudio: só o piloto (A6 ainda não libera outras matérias)
       });
