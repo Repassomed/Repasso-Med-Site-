@@ -64,3 +64,12 @@ Os dados dos alunos (grifos, notas, traços) **nunca** são tocados em nenhum pa
 
 ## 5 · O que este roteiro NÃO faz
 Não liga alunos; não muda `medicina-familiar` nem o piloto `semiologia-ii`; não mexe em variáveis do Netlify; não é um lote (o lote `previa-lote.sql` continua separado e **não** é usado aqui).
+
+## 6 · Alternativa em lote para as seis (2/12/2026)
+Quem preferir ligar as seis de uma vez, em vez de uma a uma pela seção 2, tem agora
+`previa-7semestre.sql` (layout e visual `off → preview`, **caneta sempre off**) e
+`previa-7semestre-volta.sql`, cujo **bloco 4 faz o rollback de UMA matéria** sem derrubar as outras cinco —
+é a reversão recomendada quando só uma matéria apresenta defeito, mais conservadora que o `update` da seção 3,
+porque nunca toca em `all`, nunca desliga a caneta e preserva a nota já escrita.
+A seção 0 (deploy publicado e conferência de acesso L1/L2/L3) continua obrigatória nos dois caminhos.
+Contexto, testes e limites: `PREVIA-7-SEMESTRE-LOTE-E-ROLLBACK.md`.
