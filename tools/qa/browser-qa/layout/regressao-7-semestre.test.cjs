@@ -15,7 +15,7 @@ const foto = (page) => page.evaluate(() => {
   const vis = (el) => { if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 && r.bottom > 0; };
   const act = document.querySelector('#materias-container > .tab-content.active'); const band = document.getElementById('rm-l2-band'); const est = window.RMLayout ? window.RMLayout._estado() : null;
   return { ativa: act && act.id, estadoTab: est && est.tab, rmL2: document.documentElement.classList.contains('rm-l2'), ui: [...document.querySelectorAll('[data-rm-ui]')].filter(vis).length,
-    faixas: document.querySelectorAll('#rm-l2-band').length, banda: band && vis(band) ? band.innerText.replace(/\s+/g, ' ') : '', tema: document.documentElement.getAttribute('data-rm-tema'), rmSis: document.documentElement.classList.contains('rm-sis'), temaTab: act && act.getAttribute('data-rm-tema'), sisS: !!act && act.classList.contains('rm-sis-s'), v2: window.RM_STUDY_V2_ACTIVE === true };
+    faixas: document.querySelectorAll('#rm-l2-band').length, banda: band && vis(band) ? band.innerText.replace(/\s+/g, ' ') : '', secs: act ? act.querySelectorAll('section').length : 0, secHidden: act ? [...act.querySelectorAll('section')].filter(x => x.hasAttribute('hidden')).length : 0, secVis: act ? [...act.querySelectorAll('section')].filter(vis).length : 0, texto: act ? act.innerText.length : 0, tema: document.documentElement.getAttribute('data-rm-tema'), rmSis: document.documentElement.classList.contains('rm-sis'), temaTab: act && act.getAttribute('data-rm-tema'), sisS: !!act && act.classList.contains('rm-sis-s'), v2: window.RM_STUDY_V2_ACTIVE === true };
 });
 (async () => {
   const { chromium } = require(process.env.RM_PLAYWRIGHT || 'playwright');
@@ -35,22 +35,27 @@ const foto = (page) => page.evaluate(() => {
     const limpa = (slug) => page.evaluate((s) => { try { delete window.RMPilot._estado().porSlug[s]; } catch (e) {} }, slug);
     /* CONTRATO DO TEMA (rm-materia-sistema.js, attach/detach): ligado ⇒ <html class="rm-sis" data-rm-tema=<slug>> + aba com data-rm-tema=<slug> e classe rm-sis-s; OFF/aluno ⇒ nada disso (detach remove). Conferido nos arquivos do produto no início do teste. */
     const temaOk = (s, slug) => s.tema === slug && s.rmSis && s.temaTab === slug && s.sisS;
+    /* conteúdo LEGADO ativo e visível (contrato do fixture): todas as <section> não ocultas por natureza estão visíveis, há texto real e não há faixa do layout novo (no código antigo f0aab5d5: secVis=0, texto≈220, faixa presente = relato de campo) */
+    const legadoVisivel = (s) => s.secs > 0 && s.secVis >= 1 && s.secVis === s.secs - s.secHidden && s.texto >= 2000 && s.faixas === 0;
+    const igualEstado = (a, b) => ['ativa', 'estadoTab', 'rmL2', 'ui', 'faixas', 'banda', 'tema', 'rmSis', 'temaTab', 'sisS', 'secVis', 'texto'].every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
     const semTema = (s) => s.tema === null && !s.rmSis && s.temaTab === null && !s.sisS;
     const lig = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === s.ativa && s.rmL2 && s.faixas === 1 && norm(s.banda).includes(norm(M[slug][1]).split(' ')[0]) && temaOk(s, slug);
-    const nada = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === null && !s.rmL2 && s.ui === 0 && s.faixas === 0 && semTema(s);
+    const nada = (s, slug) => s.ativa === 'tab-' + M[slug][0] && s.estadoTab === null && !s.rmL2 && s.ui === 0 && s.faixas === 0 && semTema(s) && legadoVisivel(s);
     /* A */
     for (const slug of SL.concat([SL[0]])) { const s = await ir(slug); ok(lig(s, slug), `A ${slug}: shell, título, 1 faixa e TEMA próprio (data-rm-tema=${s.tema}, rm-sis=${s.rmSis}, aba=${s.temaTab}/${s.sisS})`); ok(!s.v2, `A ${slug}: caneta V2 OFF`); }
     /* NEGATIVO: o tema errado ou remanescente TEM de reprovar a asserção (mutação no DOM vivo, restaurada em seguida) */
-    { const slug = SL[0]; let s = await ir(slug); ok(lig(s, slug), `NEG-0 ${slug}: estado base válido`);
-      await page.evaluate(() => document.documentElement.setAttribute('data-rm-tema', 'tema-errado')); s = await foto(page); ok(!lig(s, slug), 'NEG-1 tema ERRADO no <html> faz a asserção de matéria ligada FALHAR (corretamente rejeitada)');
-      await page.evaluate((sl) => document.documentElement.setAttribute('data-rm-tema', sl), slug);
-      await page.evaluate((t) => document.getElementById('tab-' + t).setAttribute('data-rm-tema', 'tema-errado'), M[slug][0]); s = await foto(page); ok(!lig(s, slug), 'NEG-2 tema ERRADO na aba faz a asserção FALHAR');
-      await page.evaluate(([t, sl]) => document.getElementById('tab-' + t).setAttribute('data-rm-tema', sl), [M[slug][0], slug]);
-      await page.evaluate(() => document.documentElement.classList.remove('rm-sis')); s = await foto(page); ok(!lig(s, slug), 'NEG-3 sem a classe rm-sis no <html> faz a asserção FALHAR');
-      await page.evaluate(() => document.documentElement.classList.add('rm-sis')); s = await foto(page); ok(lig(s, slug), 'NEG-4 restaurado o DOM, a asserção volta a PASSAR (a mutação não vazou)'); }
+    { const slug = SL[0]; const tb = M[slug][0]; let s = await ir(slug), s2; ok(lig(s, slug), `NEG-0 ${slug}: estado base válido`);
+      const o = await page.evaluate((t) => ({ h: document.documentElement.getAttribute('data-rm-tema'), c: document.documentElement.classList.contains('rm-sis'), t: document.getElementById('tab-' + t).getAttribute('data-rm-tema') }), tb);   /* ORIGINAIS capturados antes de mutar */
+      const rest = () => page.evaluate(([t, o]) => { const h = document.documentElement, e = document.getElementById('tab-' + t); o.h === null ? h.removeAttribute('data-rm-tema') : h.setAttribute('data-rm-tema', o.h); o.c ? h.classList.add('rm-sis') : h.classList.remove('rm-sis'); o.t === null ? e.removeAttribute('data-rm-tema') : e.setAttribute('data-rm-tema', o.t); }, [tb, o]);
+      await page.evaluate(() => document.documentElement.setAttribute('data-rm-tema', 'tema-errado')); s2 = await foto(page); ok(!lig(s2, slug), 'NEG-1 tema ERRADO no <html> faz a asserção de matéria ligada FALHAR (corretamente rejeitada)');
+      await rest(); await page.evaluate((t) => document.getElementById('tab-' + t).setAttribute('data-rm-tema', 'tema-errado'), tb); s2 = await foto(page); ok(!lig(s2, slug), 'NEG-2 tema ERRADO na aba faz a asserção FALHAR');
+      await rest(); await page.evaluate(() => document.documentElement.classList.remove('rm-sis')); s2 = await foto(page); ok(!lig(s2, slug), 'NEG-3 sem a classe rm-sis no <html> faz a asserção FALHAR');
+      await rest(); s2 = await foto(page); ok(igualEstado(s2, s) && lig(s2, slug), 'NEG-4 restaurado EXATAMENTE os valores originais (atributos e classe), o estado equivale ao original e a asserção volta a PASSAR'); }
     /* B */
     for (const x of SL) { const outra = SL[(SL.indexOf(x) + 1) % SL.length];
-      await ir(outra); on.delete(x); await limpa(x); let s = await ir(x); if (x === SL[0]) { await page.evaluate(() => document.documentElement.setAttribute('data-rm-tema', 'remanescente')); const t = await foto(page); ok(!nada(t, x), 'NEG-5 tema REMANESCENTE com a matéria em OFF faz a asserção «nada» FALHAR'); await page.evaluate(() => document.documentElement.removeAttribute('data-rm-tema')); } ok(nada(s, x), `B ${x} em OFF (vindo de ${outra} ligada): nenhum resto de shell/tema/UI (ui=${s.ui}, faixas=${s.faixas})`);
+      await ir(outra); on.delete(x); await limpa(x); let s = await ir(x); if (x === SL[0]) { const orig = await page.evaluate(() => document.documentElement.getAttribute('data-rm-tema')); ok(nada(s, x), `B ${x} em OFF (ORIGINAL, sem mutação, antes do controle negativo): nada de shell/tema/UI e conteúdo legado visível`);
+        await page.evaluate(() => document.documentElement.setAttribute('data-rm-tema', 'remanescente')); const t = await foto(page); ok(!nada(t, x), 'NEG-5 tema REMANESCENTE com a matéria em OFF faz a asserção «nada» FALHAR');
+        await page.evaluate((o) => { const h = document.documentElement; o === null ? h.removeAttribute('data-rm-tema') : h.setAttribute('data-rm-tema', o); }, orig); const r = await foto(page); ok(igualEstado(r, s), `NEG-6 restaurado EXATAMENTE o atributo original (${JSON.stringify(orig)}): o estado equivale ao original medido antes da mutação`); } ok(nada(s, x), `B ${x} em OFF (vindo de ${outra} ligada): nenhum resto de shell/tema/UI (ui=${s.ui}, faixas=${s.faixas})`);
       s = await ir(outra); ok(lig(s, outra), `B volta a ${outra}: shell certo, 1 faixa`);
       on.add(x); await limpa(x); s = await ir(x); ok(lig(s, x), `B ${x} de novo em PRÉVIA: shell e título voltam`); }
     /* C: sequência rápida com semente fixa */
