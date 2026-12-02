@@ -1,10 +1,10 @@
 'use strict';
-/* Neurología · lote das 20 fotos de prova (29/11, enviadas em 01/12): desfaz EXATAMENTE a inserção das 21 perguntas novas
-   (q-neu298…318 e bq-) e a reclassificação de q-neu199/q-neu217, devolvendo o arquivo ao estado da `main` aa7b3ad0.
+/* Neurología · lote das 20 fotos de prova (29/11, enviadas em 01/12): desfaz EXATAMENTE a inserção das 20 perguntas novas
+   (q-neu298…318 e bq-) e a reclassificação de q-neu217, devolvendo o arquivo ao estado da `main` aa7b3ad0.
    Serve para provar «só adições + 2 reclassificações» (byte a byte) e para manter os testes antigos, que comparam com a base anterior. */
-const NOVAS = []; for (let i = 298; i <= 318; i++) NOVAS.push(i);
-const POR_BLOCO = { '02': [1, 0], '03': [1, 0], '04': [2, 0], '05': [2, 0], '07': [1, 0], '09': [2, 0], '12': [1, 0], '15': [2, 0], '16': [1, 0], '17': [1, 0], '18': [1, 0], '23': [1, 1], '25': [1, 1], '26': [1, 0], '27': [3, 0] }; /* [novas, reclassificadas] */
-const TOT = 21, MCQ = 14, VF = 3;
+const NOVAS = []; for (let i = 298; i <= 318; i++) if (i !== 315) NOVAS.push(i); /* q-neu315 saiu: duplicata semântica de q-neu098 (parecer 02/12); o id nunca foi publicado */
+const POR_BLOCO = { '02': [1, 0], '03': [1, 0], '04': [2, 0], '05': [2, 0], '07': [1, 0], '09': [2, 0], '12': [1, 0], '15': [2, 0], '16': [1, 0], '17': [1, 0], '18': [1, 0], '23': [1, 0], '25': [1, 1], '26': [1, 0], '27': [2, 0] }; /* [novas, reclassificadas] */
+const TOT = 20, MCQ = 13, VF = 3;
 module.exports = function reverter(h) {
   let t = h;
   for (const i of NOVAS) for (const p of ['q', 'bq']) t = t.replace(new RegExp('\\n<div class="quiz-item" id="' + p + '-neu' + i + '">[\\s\\S]*?</div></div>'), '');
@@ -15,7 +15,7 @@ module.exports = function reverter(h) {
   }
   t = t.replace('<span>' + (297 + TOT) + ' preguntas</span>', '<span>297 preguntas</span>').replace('<h3>Las ' + (297 + TOT) + ' preguntas', '<h3>Las 297 preguntas')
     .replace('<div><b>' + (297 + TOT) + '</b><span>Preguntas', '<div><b>297</b><span>Preguntas').replace('<div><b>' + (197 + MCQ) + '</b><span>MCQ', '<div><b>197</b><span>MCQ').replace('<div><b>' + (69 + VF) + '</b><span>Verdadero', '<div><b>69</b><span>Verdadero');
-  for (const id of ['q-neu199', 'q-neu217', 'bq-neu199', 'bq-neu217']) {
+  for (const id of ['q-neu217', 'bq-neu217']) {
     t = t.replace(new RegExp('(<div class="quiz-item" id="' + id + '">\\s*<p class="quiz-question">)<span class="quiz-tag oficial">Basada en preguntas de examen</span>([\\s\\S]*?)<p><i>Reclasificada a «Basada en preguntas de examen»[^]*?</i></p>(</div></div>)'),
       (m, a, b, c) => a + '<span class="quiz-tag variante">Pregunta complementaria</span>' + b + c);
   }

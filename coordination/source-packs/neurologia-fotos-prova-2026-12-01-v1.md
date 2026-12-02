@@ -71,14 +71,14 @@ Classes: **NOVA** (entra com ID novo) · **RECL** (reclassificação de origem d
 | B18 | caso: Déjerine (bulbo medial) | COB | `q-neu302` |
 | B19 | caso: «signo de la cortina» (ptose contralateral ao elevar o palpebral) | **PEND** | **conflito**: a marca diz «signo de la cortina (miastenia)»; o resumo do site chama o fenômeno de **seesaw (balancín)** e reserva «cortina de Vernet» para IX–X–XI. Nome sem chave confiável |
 | B20 | caso: estenose lombar / claudicação neurógena | **NOVA** | `q-neu312` · bloco 15 |
-| C1 | fisiopatologia do Parkinson (SN pars compacta) (B) | **RECL** | `q-neu199` (complementar → «Basada en…»), mesma pergunta; também `q-neu070` |
-| C2 | bradicinesia, sinal indispensável (B) | COB | `q-neu198`, `q-neu201` (complementares; sem reclassificar: o enunciado difere) |
+| C1 | fisiopatologia do Parkinson (SN pars compacta) (B) | COB | `q-neu070` (já «Basada en…», mais completa: explica caudado, Luys e cerebelo). **Parecer 02/12:** `q-neu199` NÃO é reclassificada, para não criar duas perguntas de exame visivelmente iguais; volta à `main` (complementar) |
+| C2 | bradicinesia, sinal indispensável (B) | COB | `q-neu201` (critério diagnóstico: bradicinesia + tremor ou rigidez) e `q-neu198` (mais incapacitante). Conferido em 02/12: não é a mesma pergunta que nenhuma das duas (uma pergunta o sinal obrigatório, a outra o mais incapacitante), então **não há reclassificação**; o conhecimento está coberto |
 | C3 | fascículo arqueado (B) | **NOVA** | `q-neu307` · bloco 02 |
 | C4 | perfil clínico da demência de Lewy (B) | COB | `q-neu206` |
 | C5 | LCR no Guillain-Barré (B) | **NOVA** | `q-neu313` · bloco 25 |
 | C6 | PEV: P100 > 100 ms (B) | **RECL** | `q-neu217` (complementar → «Basada en…»), mesma pergunta |
 | C7 | cefaleia em racimos: O₂ 100 % 12–15 L/min (A) | **NOVA** | `q-neu314` · bloco 26 |
-| C8 | TEC grave: Glasgow ≤ 8 (C) | **NOVA** | `q-neu315` · bloco 27 |
+| C8 | TEC grave: Glasgow ≤ 8 (C) | COB | `q-neu098` (já ensina as faixas 15/14–13/12–9/≤ 8 e o ≤ 8 = grave; é mais completa) + `q-neu260`. **Parecer 02/12:** `q-neu315` era duplicata semântica e saiu desta PR (id nunca publicado) |
 | C9 | hematoma epidural na TC (B) | **NOVA** | `q-neu316` · bloco 27 |
 | C10 | corticoides contraindicados no TEC grave (B) | **NOVA (adaptada)** | `q-neu317` · bloco 27; a foto cita «CRASH-2», mas o estudo de corticoides é o **CRASH** (CRASH-2 foi o do ácido tranexâmico): corrigido e explicitado na nota |
 | C11 | tétrada do Parkinson: 3 manifestações | **NOVA** | `q-neu318` · bloco 23 |
@@ -94,9 +94,9 @@ Classes: **NOVA** (entra com ID novo) · **RECL** (reclassificação de origem d
 | D12 | V/F: N1 = sono profundo (F, N3) | COB | `q-neu087` |
 | E1 | caso: HIC frontal direita hipertensiva na TC | COB | `q-neu181`, `q-neu269`, `q-neu251` |
 
-**Totais da matriz (62 ocorrências):** NOVA **21** · RECL **2** · COB **33** · PEND **6** (A10, B16, B19, C-img1, C-img2, D6). Por prova: A 20 = 2 N + 17 C + 1 P; B 20 = 12 N + 6 C + 2 P; C 13 = 7 N + 2 R + 2 C + 2 P; D 8 = 7 C + 1 P; E 1 = 1 C.
+**Totais da matriz (62 ocorrências):** NOVA **20** · RECL **1** · COB **35** · PEND **6** (A10, B16, B19, C-img1, C-img2, D6). Por prova: A 20 = 2 N + 17 C + 1 P; B 20 = 12 N + 6 C + 2 P; C 13 = 6 N + 1 R + 4 C + 2 P; D 8 = 7 C + 1 P; E 1 = 1 C.
 
-## 3 · O que entrou (21 perguntas novas, bloco + banco espelhado; 2 reclassificações)
+## 3 · O que entrou (20 perguntas novas, bloco + banco espelhado; 1 reclassificação)
 | Bloco | IDs novos | Tipo |
 |---|---|---|
 | 02 | `q-neu307` | MCQ |
@@ -113,14 +113,26 @@ Classes: **NOVA** (entra com ID novo) · **RECL** (reclassificação de origem d
 | 23 | `q-neu318` | DEFINE |
 | 25 | `q-neu313` | MCQ |
 | 26 | `q-neu314` | MCQ |
-| 27 | `q-neu315`, `q-neu316`, `q-neu317` | MCQ ×3 |
-Reclassificadas (mesma pergunta, rótulo → «Basada en preguntas de examen», com nota): `q-neu199` (bloco 23) e `q-neu217` (bloco 25).
-**Antes → depois (perguntas únicas por ID; bloco = banco):** 297 → **318**; exame 223 → **246** (+21 +2); complementares 55 → **53**; V/F sem origem 19 → 19; MCQ 197 → **211**; V/F 69 → **72**. Itens (bloco + banco): 594 → **636**. Flashcards: 774 → 774 (sem mudança).
+| 27 | `q-neu316`, `q-neu317` | MCQ ×2 |
+Reclassificadas (mesma pergunta, rótulo → «Basada en preguntas de examen», com nota): `q-neu217` (bloco 25). (`q-neu199` ficou como na `main`: ver C1.)
+**Antes → depois (perguntas únicas por ID; bloco = banco):** 297 → **317**; exame 223 → **244** (+20 +1); complementares 55 → **54**; V/F sem origem 19 → 19; MCQ 197 → **210**; V/F 69 → **72**. Itens (bloco + banco): 594 → **634**. Flashcards: 774 → 774 (sem mudança).
 **Lei 8-A.2:** cada pergunta nova só entra em bloco cujo resumo já **ensina** o assunto (provado por termo no teste `neu-fotos-1201`); nenhum complemento de resumo foi necessário.
 **Rótulo/gabarito:** «Basada en preguntas de examen» (nunca «Pregunta oficial»); cada pergunta traz nota «sin clave oficial»; as letras não seguem padrão (sem 3 iguais seguidas; a certa nunca é desproporcionalmente longa; em `q-neu304` as alternativas foram **reordenadas** para evitar a sequência b-b-b, e em 6 MCQ os distratores foram **alongados** sem mudar o sentido). Nenhuma chave de pergunta antiga foi alterada.
 
 ## 4 · Duplicatas conhecidas (matriz Lei 8) — estado
-`q-neu148` = `q-neu289` (neub03) e `q-neu-2509-05` (neub05) = `q-neu234` (neub09): **canônicas `q-neu148` e `q-neu-2509-05`** (mais completas). **Não alterei nenhum desses 4 IDs nesta PR.** Contagem **medida** de perguntas distintas (enunciado + conjunto de alternativas, em bloco; sem contar o espelho do banco): `main` aa7b3ad0 = **295 distintas em 297 IDs** (os 2 pares acima são os únicos repetidos); esta PR = **316 distintas em 318 IDs** (+21 novas, todas distintas; os mesmos 2 pares continuam). A cifra de 296 do tema não se confirmou: o valor medido na `main` é 295, e `real-neurologia` (118/118) lê 318 no cabeçalho e 317 na capa por deduplicar 1 front de flashcard, não por pergunta. a solução de exibição segura (sem reusar ID, sem remover, sem mexer no Guard/global) fica **em estudo, em fixture, fora desta PR**.
+`q-neu148` = `q-neu289` (neub03) e `q-neu-2509-05` (neub05) = `q-neu234` (neub09): **canônicas `q-neu148` e `q-neu-2509-05`** (mais completas). **Não alterei nenhum desses 4 IDs nesta PR.** Contagem **medida** de perguntas distintas (enunciado + conjunto de alternativas, em bloco; sem contar o espelho do banco): `main` aa7b3ad0 = **295 distintas em 297 IDs** (os 2 pares acima são os únicos repetidos); esta PR = **315 distintas em 317 IDs** (+20 novas, todas distintas; os mesmos 2 pares continuam). A cifra de 296 do tema não se confirmou: o valor medido na `main` é 295, e `real-neurologia` (118/118) lê 317 no cabeçalho e 316 na capa por deduplicar 1 front de flashcard, não por pergunta. a solução de exibição segura (sem reusar ID, sem remover, sem mexer no Guard/global) fica **em estudo, em fixture, fora desta PR**.
 
 ## 5 · Limites
 Fotos sem gabarito oficial (marcas de autor desconhecido); itens B7 e A10 com enunciado desfocado/ambíguo; 2 itens de imagem de TC não reproduzidos; 3 itens com conflito chave × cátedra (B16, B19) ou fonte ausente (D6). Livro-base de Neurología não consultado. Nada ativado; nenhum SQL.
+
+## 7 · Ajustes do parecer da coordenação (02/12), só nos pontos apontados
+- **Lei 8, `q-neu315` × `q-neu098`:** mesma habilidade (ubicar o número na faixa do Glasgow; `q-neu098` já ensina ≤ 8 = grave) → duplicata semântica; a canônica é `q-neu098`. `q-neu315` saiu da PR (id nunca publicado, não será reusado).
+- **`q-neu199` × `q-neu070`:** `q-neu070` já é «Basada en…» e mais completa; a reclassificação de `q-neu199` foi desfeita (bloco e banco voltam byte a byte à `main`).
+- **C2 × `q-neu201`/`q-neu198`:** equivalência de conhecimento conferida; enunciado diferente → sem reclassificação.
+- **Os 35 COB:** conferidos pela versão mais completa; nenhuma fonte nova obrigou a substituir uma pergunta existente.
+- **`q-neu303`:** o enunciado e a explicação passam a dizer «según la terminología de la cátedra»; a explicação reconhece que a fantosmia pode ser contínua. https://pmc.ncbi.nlm.nih.gov/articles/PMC10711772/
+- **`q-neu308`:** a tríade continua; a prova de apnea já não aparece como «PaCO₂ ≥ 60 isolado»: AAN 2023 = sem esforço respiratório, pH < 7,30, PaCO₂ ≥ 60 e ≥ 20 mmHg sobre a basal, regras próprias para retenção crônica, protocolo local prevalece. https://pmc.ncbi.nlm.nih.gov/articles/PMC10791061/
+- **`q-neu313`:** «<» codificado como `&lt;` nas duas cópias; explicação: umbrais segundo cátedra/laboratório e leve pleocitose não exclui GBS.
+- **`q-neu314`:** duração 15 min atribuída ao slide; EAN 2023 ≥ 12 L/min por 15 min; conduta local pode variar; chave preservada. https://pubmed.ncbi.nlm.nih.gov/37515405/
+- **`q-neu316`:** origem «geralmente arterial» (venoso/seno possível, menos frequente). **`q-neu306`:** nervo peroneo profundo (fibular profundo), ramo do peroneo comum.
+- A contagem «295/315 distintas» é por texto + alternativas; **não é deduplicação semântica integral**.
