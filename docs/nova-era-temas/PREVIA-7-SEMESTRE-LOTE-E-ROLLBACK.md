@@ -63,7 +63,7 @@ sem escrita, sem API paga.
 | `tools/qa/browser-qa/layout/troca-materia-negada.test.cjs` (baseline da #805 na `main`) | **152/152** |
 | `tools/qa/nova-era/previa-7semestre.test.cjs` | **30/30** |
 | `tools/qa/nova-era/previa-7semestre-acesso.test.cjs` | **24/24** |
-| `tools/qa/nova-era/lote-7semestre.test.cjs` (seis matérias, 1440×900 e 390×844) | ver «Resultado do smoke» abaixo |
+| `tools/qa/nova-era/lote-7semestre.test.cjs` (seis matérias, 1440×900 e 390×844) | **330/330** |
 
 ### O que o smoke integrado cobre
 
@@ -83,7 +83,12 @@ Só o Supabase e o transporte HTTP da função são simulados.
 
 ### Resultado do smoke
 
-(preenchido ao fim da execução desta sessão)
+`lote-7semestre`: **330/330 verificações OK**, em 1440×900 e 390×844, **0 erro de JavaScript**,
+nenhuma chamada diferente de `GET` na cadeia do servidor. Execução completa (sem `--rapido`).
+
+Nenhuma das seis deixou shell, faixa, tema ou navegação em outra matéria em nenhum passo de troca;
+Imagenología não chegou a perguntar ao servidor; `preview` negou as seis para a conta de aluno,
+inclusive com acesso à matéria.
 
 ## 6 · Limites desta entrega (o que NÃO foi verificado)
 
