@@ -153,7 +153,10 @@ Siglas: TD = Turma D; CH = chacha. Ref. = bloco.posição na `main`.
 
 Nota de chave: a Turma D é a prova em branco; as respostas de TD11, TD14, TD16 e TD18 **não vêm de gabarito do documento** e sim da cátedra (slides citados). Se José preferir só itens com chave expressa, N1 (TD11 sem chave; mas CH-s/r 6 dá «eritroplasia»), N4 (H9C dá «hipocloridria»), N6 (H12 negrito) ficam sustentadas por chave; N5 e N7 dependem só do slide.
 
-## 5. Não feito / limites
+## 5. Manutenção do Guard
+- Retirados os 8 `data-guard-previous-stem-sha1` herdados da #732 (4 substituídas × bloco e banco). Eram a ponte de renome daquela PR; com a base já atual, o Guard os rejeitava (`rename-enunciado-invalido`). Só o atributo sai; o texto das 8 cópias não muda.
+
+## 6. Não feito / limites
 - Robbins não aberto; só slides da cátedra e resumo do site.
 - Itens CH p.1 9–20 ficam como pendência (sem enunciado).
 - Nenhum SQL, nenhuma ativação, nada em Netlify. Marcações/grifos: nenhuma pergunta existente nem texto de resumo foi alterado (diff = só as 7 perguntas × 2 cópias + 4 cifras declaradas); 504 cópias antigas idênticas byte a byte (teste).

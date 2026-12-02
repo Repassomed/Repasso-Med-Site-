@@ -12,7 +12,9 @@ const arg = (k, d) => (process.argv.indexOf(k) > 0 ? process.argv[process.argv.i
 const REPO = path.resolve(__dirname, '../../..'), REL = 'Repasso-Med-Site--main/Atual - Copia/';
 const F = REL + 'netlify/functions/materias-privadas/anatomia-patologica-ii.html';
 const raw = fs.readFileSync(path.join(REPO, F), 'utf8');
-const mainRaw = cp.execFileSync('git', ['show', arg('--main', 'origin/main') + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
+const BRIDGE = / data-guard-previous-stem-sha1="[0-9a-f]{40}"/g; /* los 8 puentes de renombre de la #732 (4 sustituidas × bloque y banco) ya cumplieron su función: esta PR los retira (pendiente 4 de la #732) */
+const mainRaw0 = cp.execFileSync('git', ['show', arg('--main', 'origin/main') + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
+const mainRaw = mainRaw0.replace(BRIDGE, '');
 let n = 0, ko = 0; const ok = (c, m, d) => { n++; if (c) console.log('  ✓ ' + m); else { ko++; console.log('  ✗ FALLA: ' + m + (d !== undefined ? ' → ' + JSON.stringify(d).slice(0, 500) : '')); } };
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 const norm = s => txt(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -36,7 +38,8 @@ const strip = h => h.replace(MARK, '');
 const unc = h => h.replace(/<span>\d+ preguntas<\/span><span>\d+ basadas en preguntas de examen<\/span><span>\d+ variantes<\/span>/, '<span>STATS</span>').replace(/<small>\(\d+ preguntas\)<\/small>/g, '<small>(N)</small>');
 console.log('\n▸ 1 · nada se perdió');
 {
-  ok(unc(strip(raw)) === unc(mainRaw), 'quitados los tramos marcados y normalizadas las cifras declaradas, el archivo es idéntico a la main (byte a byte)');
+  ok(unc(strip(raw)) === unc(mainRaw), 'quitados los tramos marcados, los 8 puentes de renombre de la #732 y normalizadas las cifras declaradas, el archivo es idéntico a la main (byte a byte)');
+  ok((mainRaw0.match(BRIDGE) || []).length === 8 && !BRIDGE.test(raw), 'se retiran los 8 data-guard-previous-stem-sha1 de la #732 (el atributo no es contenido ni id: solo el puente del Guard); ninguno queda en el HTML');
   ok(secIds(raw).join() === secIds(mainRaw).join(), 'ids de sección iguales y en el mismo orden');
   const qs = h => [...h.matchAll(ITEM)].map(m => m[0]); const cur = new Set(qs(raw)); const lost = qs(mainRaw).filter(x => !cur.has(x)); ok(qs(mainRaw).length === 504 && !lost.length, 'las 504 copias de las 252 preguntas existentes (bloque + banco) siguen idénticas, byte a byte', lost.length);
   const fr = t => [...t.matchAll(/<div class="flashcard">[\s\S]*?<\/div><\/div>/g)].map(m => m[0]); ok(fr(raw).length === fr(mainRaw).length && fr(mainRaw).every(x => fr(raw).includes(x)), `flashcards intactas (${fr(raw).length})`);
