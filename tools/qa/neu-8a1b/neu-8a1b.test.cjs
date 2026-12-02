@@ -19,7 +19,7 @@ const KEEP = ['233', '234'], NEWID = ['249', '250', '251', '252', '253', '254', 
 const REWORDED = new Set(["-2509-01", "-2509-05", "002", "005", "007", "011", "014", "015", "016", "025", "026", "032", "043", "044", "046", "048", "051", "057", "058", "060", "061", "064", "066", "067", "068", "071", "073", "075", "078", "081", "082", "086", "087", "090", "091", "093", "099", "101", "102", "109", "111", "114", "115", "120", "121", "123", "124", "130", "132", "135", "138", "144", "145", "146", "173", "175", "179", "180", "182", "183", "184", "187", "188", "190", "191", "192", "193", "197", "199", "203", "205", "207", "210", "212", "213", "214", "217", "219", "224", "225", "232", "234", "238", "242", "243", "244", "247", "248", "249", "250"]); /* alternativas reescritas na revisão de viés: mesmo conceito e mesma resposta */
 const STEM_CHANGED = new Set(['135', '090', '181', '224', '249']); /* enunciado reformulado (8-A.1-B) */
 const nq = Object.keys(B).filter(k => k.startsWith('q-')).length;
-T(nq === 297 && Object.keys(B).length === 594, '297 perguntas e 297 espelhos (290 da #687 + 7 da prova de 18/11): ' + nq);
+T(nq === 318 && Object.keys(B).length === 636, '318 perguntas e 318 espelhos (290 da #687 + 7 da prova de 18/11 + 21 das fotos de 29/11, lote de 01/12): ' + nq);
 /* ids */
 for (const k of Object.keys(A)) T(k in B, 'id preservado ' + k);
 for (const n of NEWID) for (const p of ['q', 'bq']) T(p + '-neu' + n in B, 'nova ' + p + '-neu' + n);
