@@ -1,5 +1,5 @@
 'use strict';
-/* Oftalmología · 2 PDF de parcial (P1 e P2+REC, 02/12/2026) → 15 perguntas novas (q-oft210…224 + bq-) e 1 reclassificação (q-oft026).
+/* Oftalmología · 2 PDF de parcial (P1 e P2+REC, 02/12/2026) → 16 perguntas novas (q-oft210…225 + bq-) e 1 reclassificação (q-oft026).
    Uso: node oft-pdfs.test.cjs [--main aa7b3ad0] */
 const fs = require('fs'), cp = require('child_process'), path = require('path');
 const REPO = path.resolve(__dirname, '../../..');
@@ -10,12 +10,12 @@ const now = fs.readFileSync(path.join(REPO, F), 'utf8');
 const main = cp.execSync(`git show ${base}:"${F}"`, { cwd: REPO, maxBuffer: 1 << 29 }).toString('utf8');
 let ok = 0, bad = 0; const t = (n, c) => { c ? ok++ : (bad++, console.log('  ✗', n)); };
 const rev = require('./reverter.cjs');
-t('o arquivo, sem as 15 perguntas novas (bloco + banco), sem a reclassificação e com as contagens antigas, é IDÊNTICO à main (só adições)', rev(now) === main);
+t('o arquivo, sem as 16 perguntas novas (bloco + banco), sem a reclassificação e com as contagens antigas, é IDÊNTICO à main (só adições)', rev(now) === main);
 
 const items = h => { const o = {}; for (const m of h.matchAll(/<div class="quiz-item" id="((?:b)?q-oft[^"]+)">([\s\S]*?)<\/div><\/div>/g)) o[m[1]] = m[0]; return o; };
 const A = items(now), M = items(main);
-const NOVAS = []; for (let i = 210; i <= 224; i++) NOVAS.push('q-oft' + i);
-t('209 → 224 perguntas únicas e 448 itens (bloco + banco)', Object.keys(M).length === 418 && Object.keys(A).length === 448);
+const NOVAS = []; for (let i = 210; i <= 225; i++) NOVAS.push('q-oft' + i);
+t('209 → 225 perguntas únicas e 450 itens (bloco + banco)', Object.keys(M).length === 418 && Object.keys(A).length === 450);
 t('as 209 antigas: mesmos IDs; texto igual exceto q-oft026 (bloco e banco)', Object.keys(M).every(k => A[k] && (A[k] === M[k] || /q-oft026$/.test(k))));
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const stemOf = h => txt((h.match(/<p class="quiz-question">([\s\S]*?)<\/p>/) || [, ''])[1]).replace(/^(Basada en preguntas de examen|Verdadero o falso · basada en examen|Pregunta complementaria|Verdadero o falso)\s*(MCQ|DEFINE|CASO|CITA \d)?\s*/, '');
@@ -50,16 +50,16 @@ t('sem 3 letras corretas iguais seguidas e nenhuma letra acima de 40 %', runs ==
 const secs = [...now.matchAll(/<section class="container" id="([^"]+)"/g)].map(m => [m.index, m[1]]);
 const clean = s => txt(s).replace(/\s+([,.;:?)])/g, '$1').replace(/\(\s+/g, '(');
 const teach = b => { const i = secs.findIndex(s => s[1] === b); const seg = now.slice(secs[i][0], secs[i + 1][0]).replace(/<div class="quiz-item"[\s\S]*?<\/div><\/div>/g, '').replace(/<div class="flashcard[\s\S]*?<\/div><\/div>/g, ''); return clean(seg); };
-const COB = { 210: ['ofb01', /tercera y la cuarta semana/], 211: ['ofb01', /ectodermo de superficie, el cristalino/], 212: ['ofb01', /poder convergente de 20 D/], 213: ['ofb01', /segunda porción de la úvea/], 214: ['ofb01', /Lagoftalmos/], 215: ['ofb03', /medios opacos[\s\S]*hifema[\s\S]*cataratas/], 216: ['ofb03', /cortes histológicos/], 217: ['ofb04', /no usar corticoides/], 218: ['ofb06', /conjunto de enfermedades que tienen en común una neuropatía óptica/], 219: ['ofb11', /grado II de 1\/3 a 1\/2/], 220: ['ofb13', /ducciones son los movimientos de un solo ojo/], 221: ['ofb13', /el III \(oculomotor\) todo lo demás/], 222: ['ofb13', /motor, acomodativo o mixto/], 223: ['ofb13', /misma dirección, hablamos de versiones/], 224: ['ofb14', /siempre causas eferentes/] };
+const COB = { 210: ['ofb01', /tercera y la cuarta semana/], 211: ['ofb01', /ectodermo de superficie, el cristalino/], 212: ['ofb01', /poder convergente de 20 D/], 213: ['ofb01', /segunda porción de la úvea/], 214: ['ofb01', /Lagoftalmos/], 215: ['ofb03', /medios opacos[\s\S]*hifema[\s\S]*cataratas/], 216: ['ofb03', /cortes histológicos/], 217: ['ofb04', /no usar corticoides/], 218: ['ofb06', /conjunto de enfermedades que tienen en común una neuropatía óptica/], 219: ['ofb11', /grado II de 1\/3 a 1\/2/], 220: ['ofb13', /ducciones son los movimientos de un solo ojo/], 221: ['ofb13', /el III \(oculomotor\) todo lo demás/], 222: ['ofb13', /motor, acomodativo o mixto/], 223: ['ofb13', /misma dirección, hablamos de versiones/], 224: ['ofb14', /siempre causas eferentes/], 225: ['ofb10', /incapacidad de uno o ambos ojos de percibir detalles/] };
 for (const [n, [b, re]] of Object.entries(COB)) { const id = 'q-oft' + n; const i = secs.findIndex(s => s[1] === b); t(id + ' está no bloco ' + b, A[id] && now.indexOf(A[id]) > secs[i][0] && now.indexOf(A[id]) < secs[i + 1][0]); t(id + ': o bloco ' + b + ' ensina o assunto (' + re + ')', re.test(teach(b))); }
 
 /* contagens declaradas × reais */
 const cnt = (re, s = now) => (s.match(re) || []).length;
-t('banco declara 224 preguntas (título e tarjeta) e 30 de exámenes · 194 complementarias', cnt(/<h3>Las 224 preguntas de la materia/) === 1 && cnt(/<span>224 preguntas<\/span>/) === 1 && cnt(/<span>30 de exámenes · 194 complementarias<\/span>/) === 1 && cnt(/<span>337 flashcards<\/span>/) === 1);
+t('banco declara 225 preguntas (título e tarjeta) e 31 de exámenes · 194 complementarias', cnt(/<h3>Las 225 preguntas de la materia/) === 1 && cnt(/<span>225 preguntas<\/span>/) === 1 && cnt(/<span>31 de exámenes · 194 complementarias<\/span>/) === 1 && cnt(/<span>337 flashcards<\/span>/) === 1);
 const qs = Object.entries(A).filter(([k]) => !k.startsWith('b'));
-const ex = qs.filter(([, v]) => /quiz-tag oficial/.test(v)).length; t('exame 30 (14 + 15 novas + 1 reclassificada) e 194 complementares', ex === 30 && qs.length - ex === 194 && qs.length === 224);
-t('rótulos no corpo: 60 de exame (30×2) e 388 complementares (194×2)', cnt(/<span class="quiz-tag oficial[^"]*">/g) === 60 && cnt(/<span class="quiz-tag variante[^"]*">/g) === 388);
-t('textos do banco e comentário de cabeçalho atualizados', /<b>224 preguntas<\/b>, <b>194 están escritas/.test(now) && /<b>30 están basadas/.test(now) && /194 preguntas van rotuladas como complementarias y 30 como/.test(now));
+const ex = qs.filter(([, v]) => /quiz-tag oficial/.test(v)).length; t('exame 31 (14 + 16 novas + 1 reclassificada) e 194 complementares', ex === 31 && qs.length - ex === 194 && qs.length === 225);
+t('rótulos no corpo: 62 de exame (31×2) e 388 complementares (194×2)', cnt(/<span class="quiz-tag oficial[^"]*">/g) === 62 && cnt(/<span class="quiz-tag variante[^"]*">/g) === 388);
+t('textos do banco e comentário de cabeçalho atualizados', /<b>225 preguntas<\/b>, <b>194 están escritas/.test(now) && /<b>31 están basadas/.test(now) && /194 preguntas van rotuladas como complementarias y 31 como/.test(now));
 for (const m of now.matchAll(/Preguntas del bloque (\d\d)<\/h3>\s*<p>(\d+) preguntas([^<]*)/g)) {
   const i = secs.findIndex(s => s[1] === 'ofb' + m[1]); const seg = now.slice(secs[i][0], secs[i + 1][0]); const its = seg.match(/<div class="quiz-item" id="q-[^"]+">\s*<p class="quiz-question">.{0,160}/g) || [];
   t('cabeçalho do bloco ' + m[1] + ' (' + m[2] + ') = real ' + its.length, +m[2] === its.length);

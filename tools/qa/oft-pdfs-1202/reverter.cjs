@@ -1,9 +1,9 @@
 'use strict';
-/* Oftalmología · lote de los 2 PDF de parcial (P1 y P2+REC, 02/12/2026): desfaz EXATAMENTE a inserção das 15 perguntas novas
-   (q-oft210…224 e bq-) e a reclassificação de q-oft026 (Brückner), devolvendo o arquivo ao estado da `main` aa7b3ad0.
+/* Oftalmología · lote de los 2 PDF de parcial (P1 y P2+REC, 02/12/2026): desfaz EXATAMENTE a inserção das 16 perguntas novas
+   (q-oft210…225 e bq-) e a reclassificação de q-oft026 (Brückner), devolvendo o arquivo ao estado da `main` aa7b3ad0.
    Serve para provar «só adições + 1 reclassificação» (byte a byte) e para manter o teste antigo (oft-exame-1125), que compara com a base anterior. */
-const NOVAS = []; for (let i = 210; i <= 224; i++) NOVAS.push(i);
-const TOT = 15, EXA_ANT = 14, COMP_ANT = 195, TOT_ANT = 209;
+const NOVAS = []; for (let i = 210; i <= 225; i++) NOVAS.push(i);
+const TOT = 16, EXA_ANT = 14, COMP_ANT = 195, TOT_ANT = 209;
 /* texto original (main) do parágrafo de cabeçalho de cada bloco que mudou */
 const HDR = {
   '01': '20 preguntas sobre la Unidad I: 19 escritas a partir del contenido de la cátedra (complementarias) y 1 basada en preguntas de examen.',
@@ -13,9 +13,10 @@ const HDR = {
   '06': '15 preguntas complementarias sobre la Unidad IV, escritas a partir del contenido de la cátedra.',
   '11': '11 preguntas: 8 escritas a partir del contenido de la cátedra (complementarias) y 3 basadas en preguntas de examen.',
   '13': '11 preguntas: 8 escritas a partir del contenido de la cátedra (complementarias) y 3 basadas en preguntas de examen.',
+  '10': '9 preguntas: 8 escritas a partir del contenido de la cátedra (complementarias) y 1 basada en preguntas de examen.',
   '14': '9 preguntas: 8 escritas a partir del contenido de la cátedra (complementarias) y 1 basada en preguntas de examen.'
 };
-const BANK = { '01': [5, 20], '03': [2, 15], '04': [1, 15], '06': [1, 15], '11': [1, 11], '13': [4, 11], '14': [1, 9] }; /* [novas, total original] */
+const BANK = { '01': [5, 20], '10': [1, 9], '03': [2, 15], '04': [1, 15], '06': [1, 15], '11': [1, 11], '13': [4, 11], '14': [1, 9] }; /* [novas, total original] */
 module.exports = function reverter(h) {
   let t = h;
   for (const i of NOVAS) for (const p of ['q', 'bq']) t = t.replace(new RegExp('\\n<div class="quiz-item" id="' + p + '-oft' + i + '">[\\s\\S]*?</div></div>'), '');

@@ -68,43 +68,55 @@ Legenda: **NOVA** (id novo) · **RECL** (reclassificação de origem, mesma perg
 | 25 | efeitos adversos de glicocorticoides | COB | `q-oft184` |
 | 26 | inibidores da anidrase carbônica, incorreta | COB | `q-oft209` |
 | 27 | hipermetropia (imagem atrás da retina) | COB | `q-oft140` |
-| 28 | ambliopia (definição) | COB | `q-oft196` (alternativa d explicada) + `q-oft147` |
+| 28 | ambliopia (definição) | **NOVA** | `q-oft225` · bloco 10. **Parecer 02/12:** antes eu a dava como coberta por `q-oft196`/`q-oft147`, mas esses só citam ambliopía em alternativa/tipos; nenhuma pergunta pede a definição, então entra |
 | 29 | pupila de Argyll Robertson | COB | `q-oft175` |
 | 30 | versões (V) | NOVA | `q-oft223` · bloco 13 |
-**P2+REC: NOVA 6 · COB 23 · PEND 1 = 30.**
+**P2+REC: NOVA 7 · COB 22 · PEND 1 = 30.**
 
-**Soma:** NOVA 15 + RECL 1 + COB 30 + PEND 4 = **50** ocorrências (20 + 30), sem dupla contagem.
+**Soma:** NOVA 16 + RECL 1 + COB 29 + PEND 4 = **50** ocorrências (20 + 30), sem dupla contagem.
 Os itens COB foram comparados por conhecimento e raciocínio, não por texto; nenhum id foi alterado, trocado ou removido.
 
-## 3 · O que entrou (15 ids novos; bloco = banco)
+## 3 · O que entrou (16 ids novos; bloco = banco)
 | Bloco | ids | Tipo |
 |---|---|---|
 | 01 Anatomía/embriología | `q-oft210`…`214` | 5 MCQ |
 | 03 Pruebas especiales | `q-oft215` (MCQ), `q-oft216` (V/F) | 1 + 1 |
 | 04 Ojo rojo | `q-oft217` | V/F |
 | 06 Glaucoma | `q-oft218` | MCQ |
+| 10 Refracción/ambliopía | `q-oft225` | MCQ |
 | 11 Trauma | `q-oft219` | MCQ |
 | 13 Oftalmopediatría | `q-oft220` (V/F), `221`, `222` (MCQ), `223` (V/F) | 2 MCQ + 2 V/F |
 | 14 Neuro-oftalmología | `q-oft224` | V/F |
-Total 10 MCQ + 5 V/F. Todas com rótulo «Basada en preguntas de examen» (V/F: «Verdadero o falso · basada en examen»), sem «Pregunta oficial». Cada uma está no fim do bloco que ensina o assunto (8-A.2) e no banco, idêntica ao bloco. Resumo não precisou ser alterado: todos os pontos já eram ensinados (conferido no teste, termo a termo). Gabarito MCQ sem padrão: `bcadbacbdc`.
+Total 11 MCQ + 5 V/F. Todas com rótulo «Basada en preguntas de examen» (V/F: «Verdadero o falso · basada en examen»), sem «Pregunta oficial». Cada uma está no fim do bloco que ensina o assunto (8-A.2) e no banco, idêntica ao bloco. Resumo não precisou ser alterado: todos os pontos já eram ensinados (conferido no teste, termo a termo). Gabarito MCQ sem padrão: `bcadbacdbdc`.
 
 ## 4 · Contagens antes → depois
 | | Antes (main `aa7b3ad0`) | Depois |
 |---|---|---|
-| Perguntas únicas (bloco) | 209 | **224** (+15) |
-| Itens (bloco + banco) | 418 | **448** |
-| «Basada en preguntas de examen» | 14 | **30** (14 + 15 novas + 1 reclassificada) |
+| Perguntas únicas (bloco) | 209 | **225** (+16) |
+| Itens (bloco + banco) | 418 | **450** |
+| «Basada en preguntas de examen» | 14 | **31** (14 + 16 novas + 1 reclassificada) |
 | Complementares | 195 | **194** |
 | Flashcards | 337 | 337 (inalterado) |
-Por bloco (total · exame): 01 20→25 · 1→6; 02 16→16 · 1→2 (reclassificação); 03 15→17 · 0→2; 04 15→16 · 0→1; 06 15→16 · 0→1; 11 11→12 · 3→4; 13 11→15 · 3→7; 14 9→10 · 1→2; demais blocos sem mudança. Contagens declaradas (cabeçalho de cada bloco, subtítulo de cada tramo do banco, título/tarjeta do banco, texto explicativo e comentário de topo) = reais, conferidas no teste.
-Perguntas únicas × espelho: 224 únicas + 224 espelho no banco = 448.
+Por bloco (total · exame): 01 20→25 · 1→6; 02 16→16 · 1→2 (reclassificação); 03 15→17 · 0→2; 10 9→10 · 1→2; 04 15→16 · 0→1; 06 15→16 · 0→1; 11 11→12 · 3→4; 13 11→15 · 3→7; 14 9→10 · 1→2; demais blocos sem mudança. Contagens declaradas (cabeçalho de cada bloco, subtítulo de cada tramo do banco, título/tarjeta do banco, texto explicativo e comentário de topo) = reais, conferidas no teste.
+Perguntas únicas × espelho: 225 únicas + 225 espelho no banco = 450.
 
 ## 5 · Testes
-- `tools/qa/oft-pdfs-1202/oft-pdfs.test.cjs` (190 verificações): `reverter(now) === main` byte a byte (só adições + 1 reclassificação), ids/espelhos, rótulos, enunciados sem repetição, chaves, V/F ↔ `checkTF`, alternativas sem ênfase, sem 3 letras iguais seguidas, resposta correta não desproporcionalmente longa, cobertura 8-A.2 por bloco, contagens declaradas = reais.
-- `inventario.json` regenerado só na linha de Oftalmología (19 seções · 448 q · 1011 fc); `inventario-fresco.py` OK.
+- `tools/qa/oft-pdfs-1202/oft-pdfs.test.cjs` (200 verificações): `reverter(now) === main` byte a byte (só adições + 1 reclassificação), ids/espelhos, rótulos, enunciados sem repetição, chaves, V/F ↔ `checkTF`, alternativas sem ênfase, sem 3 letras iguais seguidas, resposta correta não desproporcionalmente longa, cobertura 8-A.2 por bloco, contagens declaradas = reais.
+- `inventario.json` regenerado só na linha de Oftalmología (19 seções · 450 q · 1011 fc); `inventario-fresco.py` OK.
 - `oft-exame-1125` (teste antigo): já tinha 4 falhas na `main` (compara com a base anterior ao #726); não foi alterado.
 
 ## 6 · Limites e pendências
 - 4 itens pendentes (P1: 2, 16, 18; P2: 12) por falta de chave determinável no resumo/slides; não foram reconstruídos nem inventados. Se a cátedra confirmar a chave ou o slide correspondente, entram numa próxima rodada com id novo.
 - Chaves **não oficiais** (verificadas contra o resumo); isso está declarado no banco.
 - Sem teste manual de aluno; não houve ativação.
+
+## 7 · Ajustes do parecer da coordenação (02/12), só nos pontos apontados
+- `q-oft224`: continua FALSO; agora explica que a anisocoria não é de causa aferente (o defeito aferente muda a resposta à luz, não o tamanho), que há causas eferentes, mecânicas, farmacológicas e fisiológicas, e que o 20 % é da **população**, não dos casos; diferencia do RAPD. Divergência explícita: o resumo da cátedra diz «causas eferentes». https://eyewiki.aao.org/Anisocoria
+- `q-oft215`: restringido à ecografia **convencional** da lista da cátedra; nota de que a UBM pode indicar-se para avaliar o ângulo em glaucoma. https://www.aao.org/education/current-insight/angleclosure-glaucoma-19
+- `q-oft216`: OCT = cortes tomográficos in vivo; «histológicos» é a palavra da cátedra, não histologia literal. https://eyewiki.aao.org/Optical_Coherence_Tomography
+- `q-oft211`: epitélio corneal (ectoderma superficial) × estroma/endotélio (crista neural); íris: epitélio neuroectodérmico, estroma da crista neural; opções reescritas para não afirmar «íris = neuroectodermo».
+- `q-oft217`: especificada a ceratite herpética epitelial; corticoide sob avaliação oftalmológica, não proibição absoluta.
+- `q-oft219`: faixas explícitas (I < 1/3; II 1/3–1/2; III > 1/2 sem ser total; IV total). `q-oft222`: rotulada como classificação da cátedra.
+- **30 COB revistos pela versão mais completa:** 29 seguem como cobertos por perguntas existentes que realmente testam o ponto (exame-based `q-oft196…209`, etc.). **P2 #28 (ambliopía)** não estava coberto de fato (só aparecia em alternativa/tipos): passa a **NOVA `q-oft225`**.
+- 4 pendências (P1: 2, 16, 18; P2: 12) intactas, sem evidência nova. Chaves antigas mantidas.
+- `oft-exame-1125` (4 falhas pré-existentes, desde o #726): provado contra a base por `reverter(now) === main` (byte a byte, 200 verificações) em vez de relaxar asserts.

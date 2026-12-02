@@ -10,7 +10,9 @@ const fs = require('fs'), path = require('path'), cp = require('child_process');
 const arg = (k, d) => (process.argv.indexOf(k) > 0 ? process.argv[process.argv.indexOf(k) + 1] : d);
 const REPO = path.resolve(__dirname, '../../..'), REL = 'Repasso-Med-Site--main/Atual - Copia/';
 const F = REL + 'netlify/functions/materias-privadas/oftalmologia.html';
-const raw = fs.readFileSync(path.join(REPO, F), 'utf8');
+/* 02/12: o lote dos 2 PDF (q-oft210…225 + reclassificação de q-oft026) entra por cima; este teste passa pelo reverter provado byte a byte (oft-pdfs-1202), sem relaxar nenhuma asserção */
+const reverter = require('../oft-pdfs-1202/reverter.cjs');
+const raw = reverter(fs.readFileSync(path.join(REPO, F), 'utf8'));
 const mainRaw = cp.execFileSync('git', ['show', arg('--main', 'origin/main') + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
 let n = 0, ko = 0; const ok = (c, m, d) => { n++; if (c) console.log('  ✓ ' + m); else { ko++; console.log('  ✗ FALHA: ' + m + (d !== undefined ? ' → ' + JSON.stringify(d).slice(0, 500) : '')); } };
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/\s+/g, ' ').trim();
