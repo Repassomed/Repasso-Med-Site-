@@ -35,7 +35,7 @@
      (get-pilot-flags) só concede se o slug estiver nas listas RM_LAYOUT_SLUGS/RM_VISUAL_SLUGS/RM_PEN_SLUGS E o UID nas listas RM_PILOT_*_UIDS.
      Hoje o piloto e Medicina Familiar (esta só PERGUNTA: com as variáveis de matéria vazias o servidor nega e nada muda para ninguém) ⇒ nenhuma requisição, nenhum módulo extra e nenhuma mudança em qualquer outra matéria. */
   var CANDIDATAS = ['semiologia-ii', 'medicina-familiar', 'fisiopatologia', 'farmacologia', 'biologia', 'embriologia', 'anatomia-patologica-practica', 'histologia-i', 'histologia-i-practica', 'histologia-ii', 'histologia-ii-practica', 'fisiopatologia-ii', 'toxicologia', 'anestesiologia', 'ortopedia', 'oftalmologia', 'anatomia-i', 'anatomia-patologica', 'farmacologia-ii', 'anatomia-patologica-ii', 'anatomia-patologica-ii-practica', 'dermatologia', 'guarani', 'semiologia', 'medicina-legal', 'neurologia'];   // 1.ª fechadura da PRIMEIRA IMPLANTAÇÃO CONTROLADA (Medicina Familiar): só PERGUNTA ao servidor; quem libera é o servidor (2.ª fechadura, variáveis do Netlify, hoje vazias)
-  var VER  = '2026112601';                            // cache-buster dos módulos (assets/* cacheia 7 dias: mudou um módulo ⇒ sobe a versão aqui e a tag do rm-pilot.js no index.html)
+  var VER  = '2026120201';                            // cache-buster dos módulos (assets/* cacheia 7 dias: mudou um módulo ⇒ sobe a versão aqui e a tag do rm-pilot.js no index.html)
   var BASE = 'assets/';
   var COOLDOWN_MS = 30000;                            // depois de uma falha, não insistir
 
@@ -217,7 +217,8 @@
     st.slugAtual = slug;
     var n = ++emVoo;
     pedir(slug).then(function (f) {
-      if (n !== emVoo || tabAtiva() !== tab || !f.layout) return;
+      if (n !== emVoo || tabAtiva() !== tab) return;
+      if (!f.layout) { desativar(); return; }   // matéria candidata NEGADA (off, sem acesso, falha): o shell/tema de outra matéria não pode ficar por cima dela
       return carregar().then(function (ok) {
         if (!ok || n !== emVoo || tabAtiva() !== tab) return;
         try { window.RMLayout.attach(tab, slug); }
