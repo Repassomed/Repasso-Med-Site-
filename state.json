@@ -4997,6 +4997,31 @@
       "summary": "Anthropic falhou no evento pr:803.",
       "task_id": "pr:803",
       "worker_id": null
+    },
+    {
+      "category": "guard",
+      "commit_sha": "330c577e6a29ce8344572faf8dbeaf5c349af2c9",
+      "component": "guard",
+      "error_id": "ERR-BEBA21148C",
+      "error_type": "hard-fail",
+      "fingerprint": "beba21148cd04d643375",
+      "first_seen": "2026-12-02T18:23:39.623430+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "1dc9f2ca516a49bda6a66193ef94a7d7",
+      "issue_sync_updated_at": "2026-12-02T18:23:39.623430+00:00",
+      "last_evidence_hash": "b44547ba79de034048c6",
+      "last_seen": "2026-12-02T18:23:39.623430+00:00",
+      "occurrence_count": 1,
+      "pr_number": 805,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "46936303299",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Repasso Guard HARD FAIL em pr:805.",
+      "task_id": "pareceres da coordena\u00e7\u00e3o na #794 (7350737032) e nesta PR (7352483876). Defeito de troca de mat\u00e9ria **confirmado em produ\u00e7\u00e3o** pelo propriet\u00e1rio: \u00aba troca mant\u00e9m o layout de Semiolog\u00eda II e n\u00e3o mostra a mat\u00e9ria nova\u00bb.",
+      "worker_id": null
     }
   ]
 }
