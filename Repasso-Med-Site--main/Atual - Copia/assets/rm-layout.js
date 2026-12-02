@@ -490,6 +490,7 @@
     var nz = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
     bl.forEach(function (b) {
       Array.prototype.forEach.call(b.sec.querySelectorAll(sel), function (x) {
+        if (x.hasAttribute && x.hasAttribute('data-rm-alias')) return;   /* alias histórico de uma pergunta canônica: não conta */
         var h = x.querySelector(cab), k = nz((h || x).textContent);
         if (h) { var am = h.querySelector('[aria-label], img[src]'); if (am) k += '|' + nz(am.getAttribute('aria-label') || am.getAttribute('src')); }   /* frente só com imagem (láminas): o texto da frente é igual em todas; o aria-label ou o src da imagem as distingue */
         if (alts) {

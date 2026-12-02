@@ -445,9 +445,9 @@ var RepassoMed = (function(){
     if (!banks.length) return;
 
     var first = banks[0];
-    var total = scope.querySelectorAll('.quiz-item').length;
-    var oficial = scope.querySelectorAll('.quiz-tag.oficial, .quiz-tag.prova-real').length;
-    var variante = scope.querySelectorAll('.quiz-tag.variante').length;
+    var total = scope.querySelectorAll('.quiz-item:not([data-rm-alias])').length;
+    var oficial = scope.querySelectorAll('.quiz-tag.oficial, .quiz-tag.prova-real').length - scope.querySelectorAll('[data-rm-alias] .quiz-tag.oficial, [data-rm-alias] .quiz-tag.prova-real').length;
+    var variante = scope.querySelectorAll('.quiz-tag.variante').length - scope.querySelectorAll('[data-rm-alias] .quiz-tag.variante').length;
 
     var banner = document.createElement('div');
     banner.className = 'rm-revisao-banner';

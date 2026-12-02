@@ -936,7 +936,7 @@
            navegação escondia o vizinho no Anterior/Próximo (cadeia quebrada). Usa o 1.º cabeçalho visual da seção, depois o marcador. */
         id: id, el: sec, c: c, titulo: limpo(h2 && h2.textContent) || limpo((q1(sec, ':scope > [class$="-h2"], :scope > h3, :scope > .analysis-card > h3') || {}).textContent) || marcador, h2: h2, mk: mk,
         marcador: marcador, unidad: u ? u[1].toUpperCase() : '', grupo: (u ? u[1].toUpperCase() : '') || c.un || '',   // `grupo` = onde a seção AGRUPA (unidade do marcador, ou a que o descritor manda via `un` para seção sem marcador); o rótulo continua só com a unidade do marcador
-        n: { q: qa(sec, '.quiz-item').length, fc: qa(sec, '.flashcard').length, fig: figuras(sec).length,
+        n: { q: qa(sec, '.quiz-item:not([data-rm-alias])').length, fc: qa(sec, '.flashcard').length, fig: figuras(sec).length,
              tb: qa(sec, 'table').length, au: qa(sec, 'audio').length }
       });
     });
@@ -1037,7 +1037,7 @@
      data-rm-n e o CSS a mostra no lugar do selo. O texto do conteúdo não é tocado. */
   function preguntas() {
     qa(S.tab, '.s2-quiz-card').forEach(function (d) {
-      var n = qa(d, '.quiz-item').length;
+      var n = qa(d, '.quiz-item:not([data-rm-alias])').length;
       if (n) sa(d, 'data-rm-n', plural(n, 'pregunta', 'preguntas'));
     });
   }

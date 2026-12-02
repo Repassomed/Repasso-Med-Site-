@@ -8,7 +8,7 @@ const REL = 'Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-pri
 const cur = fs.readFileSync(path.join(REPO, REL), 'utf8');
 const base = cp.execSync('git show 1ea1021f:"' + REL + '"', { cwd: REPO, maxBuffer: 1 << 28 }).toString();
 let ok = 0, bad = 0; const T = (c, m) => { if (c) { ok++; } else { bad++; console.log('  ✗ FALHA:', m); } };
-const items = h => { const o = {}; const re = /<div class="quiz-item" id="((?:q|bq)-neu[\d-]+)">/g; let m; while ((m = re.exec(h))) { const j = h.indexOf('</div></div>\n', m.index); o[m[1]] = h.slice(m.index, j + 13); } return o; };
+const items = h => { const o = {}; const re = /<div class="quiz-item" id="((?:q|bq)-neu[\d-]+)"(?: hidden data-rm-alias="[^"]*")?>/g; let m; while ((m = re.exec(h))) { const j = h.indexOf('</div></div>\n', m.index); o[m[1]] = h.slice(m.index, j + 13); } return o; };
 const txt = x => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 const stemOf = h => txt((h.match(/<p class="quiz-question">([\s\S]*?)<\/p>/) || [])[1] || '').replace(/^(Basada en preguntas de examen|Pregunta complementaria|Verdadero o falso · basada en examen|Verdadero o falso)\s*(MCQ|DEFINE)?\s*/, '');
 const optsOf = h => [...((h.match(/<ul class="options">([\s\S]*?)<\/ul>/) || [])[1] || '').matchAll(/<li>([a-d])\) ([\s\S]*?)<\/li>/g)].map(m => m[2]);
@@ -76,7 +76,7 @@ T(cur.includes('<div><b>' + mcqN + '</b><span>MCQ</span></div>'), 'MCQ declarado
 for (let b = 1; b <= 27; b++) {
   const n2 = String(b).padStart(2, '0'); const a = cur.indexOf('<section class="container" id="neub' + n2 + '"'); const e = cur.indexOf('<section', a + 10); const sec = cur.slice(a, e);
   const q = sec.indexOf('<div class="quiz-section">'), fc = sec.indexOf('<h3>🎴 Flashcards'); const part = sec.slice(q, fc);
-  const real = (part.match(/<div class="quiz-item" id="q-neu[\d-]+">/g) || []).length;
+  const real = (part.match(/<div class="quiz-item" id="q-neu[\d-]+"(?: hidden data-rm-alias="[^"]*")?>/g) || []).length;
   const m = sec.match(/Preguntas del bloque \d\d<\/h3>\s*<p>(\d+) preguntas/); if (m) T(+m[1] === real, 'cabeçalho do bloco ' + n2 + ' (' + m[1] + ' × ' + real + ')');
   const bm = cur.match(new RegExp('Bloque ' + n2 + ' · [^<]*<small>(\\d+) preguntas</small>')); if (bm) { const ba = cur.indexOf('id="banconeu"'); const st = cur.indexOf(bm[0], ba); const nx = cur.indexOf('<div class="rmc-bank-sub">Bloque', st + 10); const g = cur.slice(st, nx < 0 ? undefined : nx); T(+bm[1] === (g.match(/id="bq-neu[\d-]+"/g) || []).length, 'subtítulo do banco ' + n2); }
 }

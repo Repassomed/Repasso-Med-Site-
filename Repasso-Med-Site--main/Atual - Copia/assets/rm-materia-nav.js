@@ -114,7 +114,7 @@
       icon: 'q', un: 'pregunta', pl: 'preguntas', corto: 'Preguntas',
       desc: 'Basadas en examen y complementarias, con resolución.',
       nodes: function (sec) { var c = qa(sec, 'details.s2-quiz-card, details.a1-qbox'); return c.length ? c : qa(sec, '.quiz-section'); },   // Anatomía I guarda as perguntas na caixa recolhível details.a1-qbox
-      n: function (sec) { return qa(sec, '.quiz-item').length; }
+      n: function (sec) { return qa(sec, '.quiz-item:not([data-rm-alias])').length; }
     },
     flashcards: {
       icon: 'cards', un: 'tarjeta', pl: 'tarjetas', corto: 'Flashcards',
@@ -362,7 +362,7 @@
 
   /* Preguntas: agrupar «Basadas en preguntas de examen» × «Complementarias» sem mover nada — só esconde/mostra os itens. */
   function gruposDe(sec) {
-    var itens = qa(sec, '.quiz-item'), g = { exam: 0, comp: 0, otra: 0 };
+    var itens = qa(sec, '.quiz-item:not([data-rm-alias])'), g = { exam: 0, comp: 0, otra: 0 };
     itens.forEach(function (i) { g[grupoPregunta(i)]++; });
     g.total = itens.length;
     g.ok = g.exam > 0 && g.comp > 0 && g.otra === 0;                // só quando a proveniência REAL cobre todos os itens e há os dois grupos
@@ -372,12 +372,12 @@
     if (!N.isolado) return;
     N.filtro = f;
     var sec = N.isolado.sec;
-    qa(sec, '.quiz-item').forEach(function (i) {
+    qa(sec, '.quiz-item:not([data-rm-alias])').forEach(function (i) {
       var g = grupoPregunta(i), esconder = (f === 'exam' && g !== 'exam') || (f === 'comp' && g !== 'comp');
       if (esconder) i.setAttribute('data-rm-off', ''); else i.removeAttribute('data-rm-off');
     });
     qa(sec, '.quiz-section').forEach(function (qs) {                // grupo sem nenhum item visível: esconde também o subtítulo do grupo
-      var vis = qa(qs, '.quiz-item').some(function (i) { return !i.hasAttribute('data-rm-off'); });
+      var vis = qa(qs, '.quiz-item:not([data-rm-alias])').some(function (i) { return !i.hasAttribute('data-rm-off'); });
       if (vis) qs.removeAttribute('data-rm-off'); else if (f !== 'todas') qs.setAttribute('data-rm-off', ''); else qs.removeAttribute('data-rm-off');
     });
     if (N.filtroBar) qa(N.filtroBar, 'button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === f)); });
