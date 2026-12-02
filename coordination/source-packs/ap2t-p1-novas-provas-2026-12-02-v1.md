@@ -27,14 +27,14 @@ Siglas: TD = Turma D; CH = chacha. Ref. = bloco.posição na `main`.
 |---|---|---|---|
 | 1 | 2 sintomas típicos de ERGE (aberta; sem gabarito) | COBERTA | 02.29 (pirosis, regurgitación) |
 | 2 | 2 achados microscópicos gastrite autoimune (aberta) | COBERTA | 03.24 |
-| 3 | fatores de risco do carcinoma epidermoide bucofaríngeo (aberta) | COBERTA (duas vias, cada uma já pedida) | 01.3 (álcool/tabaco) + 01.37 (HPV-16) |
+| 3 | fatores de risco do carcinoma epidermoide bucofaríngeo (aberta, 2 itens) | **NOVA** (reavaliada: 01.3 só pede álcool/tabaco e 01.37 só HPV; nenhuma exige as duas vias juntas) | **N8** (b01, após 01.3) |
 | 4 | consequência histológica mais grave da ERGE = Barrett (completar) | COBERTA | 02.30, 02.4, 02.11 |
 | 5 | risco de malignidade inverso ao tamanho; mais frequente em… (sublingual) | COBERTA | 01.10, 01.34 |
 | 6 | localização das úlceras de estresse em queimados/trauma (o enunciado reproduz a definição de Curling do slide: duodeno proximal) | COBERTA | 03.17 |
 | 7 | leucoplasia, macro (placa branca que não se desprende) | COBERTA | 01.1 |
 | 8 | leucoplasia, micro (hiperqueratose/acantose) | COBERTA | 01.20 |
 | 9 | caso: alcoólatra, hematêmese, abdome em batráquio → cirrose/varizes | COBERTA | 02.27 |
-| 10 | caso: úlcera antral solitária 2 cm → sorologia H. pylori | COBERTA | 03.18 |
+| 10 | caso: úlcera antral solitária 2 cm → «sorologia positiva para H. pylori» (opção C; sem chave) | **PENDENTE justificada**: sorologia não distingue infecção ATIVA de contato prévio, e os slides não a citam; 03.18 (teste respiratório com urease, = F9) mede infecção ativa. A fonte nova não traz versão melhor que 03.18; chave não alterada (mudar chave exigiria Lei 6) | — (03.18 mantida) |
 
 ### TD p.2
 | 11 | caso: lesão eritematosa aveludada 1,5×0,7 cm com erosões → eritroplasia/displasia escamosa | **NOVA** | **N1** (b01, após 01.2) |
@@ -54,7 +54,7 @@ Siglas: TD = Turma D; CH = chacha. Ref. = bloco.posição na `main`.
 | 1 | 2 lesões precursoras do adenocarcinoma gástrico: displasia, adenoma gástrico | COBERTA | 04.25 |
 | 2 | 2 microrganismos da sialoadenite bacteriana: S. aureus, S. viridans | COBERTA | 01.18 |
 | 3 | micro da gastrite autoimune: atrofia difusa, infiltrado linfocitário | COBERTA | 03.24 |
-| 4 | macro do herpes: vesículas, úlceras | COBERTA | 01.17 |
+| 4 | macro do herpes: vesículas, úlceras (2 itens) | **NOVA** (reavaliada: 01.17 pede só a lesão primária «vesícula»; não exige os 2 achados) | **N9** (b01, após 01.17) |
 | 5 | micro do herpes: balonização, inclusões eosinofílicas | COBERTA | 01.6, 01.22 |
 | 6 | lesão precancerosa → displasia → carcinoma bucofaríngeo: eritroplasia | **NOVA** (alimenta N1; mesma resposta, caminho caso→entidade) | N1 |
 | 7 | úlcera péptica: duodeno proximal | COBERTA | 03.23 |
@@ -110,7 +110,7 @@ Siglas: TD = Turma D; CH = chacha. Ref. = bloco.posição na `main`.
 | H16 | lábio azulado flutuante: **D** ruptura de ducto salivar menor | COBERTA | 01.12 |
 | H17 | queimaduras 70%, melena: **B** duodeno proximal | COBERTA | 03.17 |
 | H18 | Chagas, megaesôfago: **A** ↓ células ganglionares do plexo mioentérico | COBERTA | 02.1, 02.2 |
-| E1 | complicações histopatológicas da gastrite crônica: metaplasia intestinal, displasia | COBERTA | 04.8, 04.25, 03.22 |
+| E1 | complicações histopatológicas da gastrite crônica: metaplasia intestinal, displasia (2 itens) | **NOVA** (reavaliada: 04.8/03.22 pedem a sequência inteira e 04.25 «displasia e adenomas»; nenhuma pede estes 2 como complicações) | **N10** (b03, após 03.25) |
 | E2 | células inflamatórias na esofagite: eosinófilos, neutrófilos intraepiteliais | COBERTA | 02.5 |
 | E3 | Warthin, 2 achados: dupla camada epitelial, estroma linfoide | COBERTA | 01.25, 01.9 |
 | E4 | CMV esofágico: biópsia da base da úlcera | COBERTA | 02.26 |
@@ -135,21 +135,27 @@ Siglas: TD = Turma D; CH = chacha. Ref. = bloco.posição na `main`.
 | E20 | erosões gástricas: **B** ↓ síntese de prostaglandinas | COBERTA | 03.21 |
 
 ### Totais da matriz (99 ocorrências, sem dupla contagem)
-- COBERTA (inclui E10 com divergência, TD16 e TD18): **79**; NOVA: **7** ocorrências (TD11, TD14, CH-s/r 6, F7, H9C, H12, E7) → **5 perguntas** (N1 ← TD11 + CH-s/r 6; N4 ← TD14 + H9C; N6 ← H12; N2 ← F7; N3 ← E7).
+- COBERTA (inclui E10 com divergência, TD16 e TD18): **75**; NOVA: **10** ocorrências (TD3, TD11, TD14, CH-s/r 4, CH-s/r 6, F7, H9C, H12, E7, E1) → **8 perguntas** (N1 ← TD11 + CH-s/r 6; N8 ← TD3; N9 ← CH-s/r 4; N2 ← F7; N3 ← E7; N6 ← H12; N4 ← TD14 + H9C; N10 ← E1).
+- Reavaliação de completude (pedido da coordenação): conferi as demais perguntas abertas/«completa» que cobram 2 itens; ficam COBERTAS por uma pergunta que exige os dois juntos: TD1 (02.29), TD2/CH-s/r 3 (03.24), TD8/H1 (01.20), CH-s/r 1 (04.25), CH-s/r 2 (01.18), CH-s/r 5 (01.6 e 01.22 pedem balonização e inclusões na mesma resposta), F1 (03.25), F2/E2 (02.5), F3/E3 (01.25), H2 (02.20), H3 (02.24), H4 (03.20), F8 (01.26).
 - ILEGÍVEL/INSUFICIENTE: **12** (CH p.1 itens 9–20, só palavras-chave). DIVERGÊNCIA não incorporada: **1** (E14). Substituídas: 0. Reclassificadas: 0. Retiradas: 0.
-- 79 + 7 + 12 + 1 = 99.
+- 75 + 10 + 12 + 1 (E14) + 1 (TD10 pendente) = 99.
 
-## 4. As 5 perguntas novas (bloco + banco; rótulo «Basada en preguntas de examen»; sem alterar resumo)
+## 4. As 8 perguntas novas (bloco + banco; rótulo «Basada en preguntas de examen»; resumo não alterado)
 
-| Id | Bloco · lugar | Fonte | Resposta (letra) | Onde o resumo/slide ensina |
-|---|---|---|---|---|
-| N1 | 01 · após «¿Por qué la eritroplasia…» | TD11, CH-s/r 6 | d · eritroplasia; displasia grave/CIS ~90% | resumo b01 («roja, aterciopelada… displasia severa»); Clase 1 (slide correspondente)|
-| N2 | 01 · após «característica histológica… adenoma pleomorfo» | F7 | a · adenoma pleomorfo; estroma mixoide/condroide | resumo b01 (encapsulado, áreas azuladas condroides); Clase 1 (slide correspondente)|
-| N3 | 02 · após «hallazgo microscópico… Barrett» | E7 | c · línguas de mucosa vermelha aveludada desde a JGE | resumo b02; Clase 2 (slide correspondente)|
-| N6 | 03 · após o caso de úlcera gástrica benigna (03.4) | H12 | b · toda úlcera gástrica se biopsia | resumo b03; Clase 3 (slide correspondente)|
-| N4 | 03 · após o caso de gastrite autoimune com anemia | TD14, H9C | b · hipocloridria/acloridria; gastrina ↑ por falta de ácido (antro preservado) | resumo b03; Clase 3 (slide correspondente)|
+Os quiz-items do arquivo não têm atributo id (arquitetura existente: «semId»). Referência estável = sha1 curto do enunciado (sem espaços, minúsculas; o mesmo cálculo do Guard) + espelho bloco = banco. Os rótulos N1…N10 são só desta PR, não são IDs HTML.
 
-Nota de chave: a Turma D é a prova em branco. TD11 e TD14 entram, mas cada uma tem também uma ocorrência com chave expressa (CH-s/r 6 «Eritroplasia»; H9C «hipoclorhidria/aclorhidria»); N6 tem chave em negrito (H12); N2 e N3 vêm de quadros com resposta escrita (F7, E7). As duas ocorrências da Turma D sem nenhuma outra chave (TD16, TD18) foram tratadas como cobertas e não geraram pergunta.
+| Ref. (sha1) | Rót. | Bloco · lugar | Fonte | Resposta | Onde o resumo/slide ensina |
+|---|---|---|---|---|---|
+| 86b77494 | N1 | 01 · após «¿Por qué la eritroplasia…» (01.2) | TD11, CH-s/r 6 | d · eritroplasia; displasia grave/CIS «en la mayoría» (o ≈90% do slide aparece só na explicação, qualificado: inclui carcinoma mínimamente invasivo; orientadora, não constante) | resumo b01; Clase 1 (eritroplasia) |
+| e934c22c | N8 | 01 · após 01.3 | TD3 | aberta: álcool + tabaco; VPH de alto risco | resumo b01 (duas vias patogênicas); Clase 1 |
+| 635a9ec8 | N9 | 01 · após 01.17 | CH-s/r 4 | aberta: vesículas e úlceras | resumo b01; Clase 1 |
+| c53fa1f1 | N2 | 01 · após 01.26 | F7 | a · adenoma pleomorfo; estroma mixoide/condroide | resumo b01; Clase 1 (morfologia) |
+| ce485bea | N3 | 02 · após 02.30 | E7 | c · línguas de mucosa vermelha aveludada desde a JGE | resumo b02; Clase 2 |
+| 892d3a21 | N6 | 03 · após 03.4 | H12 | b · «según la cátedra, toda úlcera gástrica debe biopsiarse». **Atribuída à regra docente**; a explicação diz que, na prática, o momento e a indicação se individualizam (p. ex. sangramento ou risco do procedimento). As 2 referências indicadas pela coordenação (fg.bmj.com…flgastro-2025-103316 e cghjournal.org…S1542-3565(24)00005-3) **não foram abertas** (hosts fora da rede da sessão: ENOTFOUND) | resumo b03; Clase 3 |
+| ed4e90f7 | N4 | 03 · após 03.7 | TD14, H9C | b · hipoclorhidria; gastrina ↑ por falta de ácido (antro preservado) | resumo b03; Clase 3 |
+| df50001f | N10 | 03 · após 03.25 | E1 | aberta: atrofia/metaplasia intestinal e displasia | resumo b03; Clase 3 |
+
+Nota de chave: a Turma D é a prova em branco. TD11, TD14 e TD3 entram junto de ocorrências com chave expressa ou de resposta que a cátedra define sem ambiguidade; N6 tem chave em negrito (H12); N2, N3, N9 e N10 vêm de respostas escritas nas provas. TD16 e TD18 (sem outra chave) foram tratadas como cobertas (teste 8-A.1 com 03.4 e 03.3). TD10 (sorologia) ficou pendente.
 
 ## 5. Manutenção do Guard
 - Retirados os 8 `data-guard-previous-stem-sha1` herdados da #732 (4 substituídas × bloco e banco). Eram a ponte de renome daquela PR; com a base já atual, o Guard os rejeitava (`rename-enunciado-invalido`). Só o atributo sai; o texto das 8 cópias não muda.
@@ -157,4 +163,4 @@ Nota de chave: a Turma D é a prova em branco. TD11 e TD14 entram, mas cada uma 
 ## 6. Não feito / limites
 - Robbins não aberto; só slides da cátedra e resumo do site.
 - Itens CH p.1 9–20 ficam como pendência (sem enunciado).
-- Nenhum SQL, nenhuma ativação, nada em Netlify. Marcações/grifos: nenhuma pergunta existente nem texto de resumo foi alterado (diff = só as 5 perguntas × 2 cópias + 4 cifras declaradas + o atributo das 8 pontes, item 5); 504 cópias antigas idênticas byte a byte (teste).
+- Nenhum SQL, nenhuma ativação, nada em Netlify. Marcações/grifos: nenhuma pergunta existente nem texto de resumo foi alterado (diff = só as 8 perguntas × 2 cópias + 4 cifras declaradas + o atributo das 8 pontes, item 5); 504 cópias antigas idênticas byte a byte (teste).
