@@ -5022,6 +5022,31 @@
       "summary": "Repasso Guard HARD FAIL em pr:805.",
       "task_id": "pareceres da coordena\u00e7\u00e3o na #794 (7350737032) e nesta PR (7352483876). Defeito de troca de mat\u00e9ria **confirmado em produ\u00e7\u00e3o** pelo propriet\u00e1rio: \u00aba troca mant\u00e9m o layout de Semiolog\u00eda II e n\u00e3o mostra a mat\u00e9ria nova\u00bb.",
       "worker_id": null
+    },
+    {
+      "category": "anthropic-api",
+      "commit_sha": null,
+      "component": "anthropic-api",
+      "error_id": "ERR-F9D43773A1",
+      "error_type": "transport-error",
+      "fingerprint": "f9d43773a186f2919c71",
+      "first_seen": "2026-12-02T18:23:48.182110+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "c10f3cc3587142ac94e082ff59a15eae",
+      "issue_sync_updated_at": "2026-12-02T18:23:48.182110+00:00",
+      "last_evidence_hash": "a47d01c6c3ee246a1b05",
+      "last_seen": "2026-12-02T18:23:48.182110+00:00",
+      "occurrence_count": 1,
+      "pr_number": null,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "46939348143",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Anthropic falhou no evento pr:805.",
+      "task_id": "pr:805",
+      "worker_id": null
     }
   ]
 }
