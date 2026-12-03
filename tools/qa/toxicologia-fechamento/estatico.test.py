@@ -33,13 +33,13 @@ new = open(H, encoding="utf-8").read()
 D = items(new)
 corpo = [k for k in D if not k.endswith("-bk")]
 # Cierre definitivo (rama tox-fechamento-definitivo): sólo estas 4 preguntas (+ espejos) tienen texto de EXPLICACIÓN ajustado
-# (potasio «según el valor medido»; compresas «agua fresca o fría» según la cátedra). Se exige que alternativas y clave sigan idénticas.
-EDITADOS = {"q-b08q03", "q-b08q21", "q-b10q04", "q-b10q11"}
+# (potasio sin reposición automática). Se exige clave idéntica; alternativas idénticas salvo la b (distractor) de q-b10q02.
+EDITADOS = {"q-b10q02", "q-b10q04", "q-b10q11"}
 EDITADOS |= {k + "-bk" for k in EDITADOS}
 def _opts(t): return re.findall(r"<li[^>]*>.*?</li>", t, re.S)
 def _key(t):
     m = re.search(r"<strong>([a-d])\)", t); return m.group(1) if m else None
-check("árbol vivo: todo ítem del estado #812 sigue presente; sólo las 4 explicaciones declaradas cambian (alternativas y clave idénticas)", all(k in D for k in DP) and {k for k, v in DP.items() if D[k] != v} == EDITADOS and all(_opts(D[k]) == _opts(DP[k]) and _key(D[k]) == _key(DP[k]) for k in EDITADOS))
+check("árbol vivo: todo ítem del estado #812 sigue presente; sólo q-b10q02/q-b10q04/q-b10q11 (+ espejos) cambian; claves idénticas, alternativas idénticas salvo la b de q-b10q02", all(k in D for k in DP) and {k for k, v in DP.items() if D[k] != v} == EDITADOS and all(_key(D[k]) == _key(DP[k]) and ((_opts(D[k])[:1] + _opts(D[k])[2:] == _opts(DP[k])[:1] + _opts(DP[k])[2:]) if k.startswith('q-b10q02') else _opts(D[k]) == _opts(DP[k])) for k in EDITADOS))
 check("espejo = cuerpo en todas las preguntas (árbol vivo)", all(D[k] == D[k + "-bk"].replace(k + "-bk", k) for k in corpo))
 def clave(k):
     m = re.search(r"<strong>([a-d])\)", D[k]); return m.group(1) if m else None

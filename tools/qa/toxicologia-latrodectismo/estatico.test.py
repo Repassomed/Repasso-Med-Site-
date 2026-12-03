@@ -48,9 +48,9 @@ def _it(t):
         a = m.start(); d[m.group(1)] = t[a:t.index('</div></div>', a)]
     return d
 LV, PV = _it(live), _it(subprocess.check_output(["git", "show", "614ea267dc5a8cfe0efcf6bee0aacc99c9708da0:" + P]).decode())
-_ED = {"q-b08q03", "q-b08q21", "q-b10q04", "q-b10q11"}; _ED |= {k + "-bk" for k in _ED}  # cierre definitivo: sólo la EXPLICACIÓN de estas 4 (potasio / compresas según la cátedra)
+_ED = {"q-b10q02", "q-b10q04", "q-b10q11"}; _ED |= {k + "-bk" for k in _ED}  # cierre definitivo: explicaciones (q-b10q04/q-b10q11) y la alternativa b (distractor) de q-b10q02
 _op = lambda x: re.findall(r"<li[^>]*>.*?</li>", x, re.S); _ky = lambda x: (re.search(r"<strong>([a-d])\)", x) or [None, None])[1]
-check("VIVO: los 712 ítems del blob fijado siguen presentes e idénticos, salvo la explicación declarada de 4 preguntas (+ espejos) con alternativas y clave intactas", all(k in LV for k in PV) and {k for k, v in PV.items() if LV[k] != v} == _ED and all(_op(LV[k]) == _op(PV[k]) and _ky(LV[k]) == _ky(PV[k]) for k in _ED))
+check("VIVO: los 712 ítems del blob fijado siguen presentes e idénticos, salvo q-b10q02/q-b10q04/q-b10q11 (+ espejos); claves idénticas y alternativas idénticas salvo la b de q-b10q02", all(k in LV for k in PV) and {k for k, v in PV.items() if LV[k] != v} == _ED and all(_ky(LV[k]) == _ky(PV[k]) for k in _ED) and all((_op(LV[k])[:1] + _op(LV[k])[2:] == _op(PV[k])[:1] + _op(PV[k])[2:]) if k.startswith("q-b10q02") else _op(LV[k]) == _op(PV[k]) for k in _ED))
 check("VIVO: sólo se añaden q-b04q25 y q-b04q25-bk", set(LV) - set(PV) == {"q-b04q25", "q-b04q25-bk"} and not (set(PV) - set(LV)))
 _c = [k for k in LV if not k.endswith("-bk")]; _m = [k for k in _c if "tf-buttons" not in LV[k]]
 check("VIVO: 357 preguntas · 714 ítems · 322 MC + 35 V/F", len(_c) == 357 and len(LV) == 714 and len(_m) == 322 and len(_c) - len(_m) == 35, (len(_c), len(LV), len(_m)))
