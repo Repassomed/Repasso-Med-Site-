@@ -9,7 +9,10 @@ def check(n, c, d=""):
     global ok, fail
     if c: ok += 1
     else: fail += 1; print("FALHA", n, d)
-new = open(P, encoding="utf-8").read(); old = subprocess.check_output(["git", "show", f"{BASE}:{P}"]).decode()
+# ORÁCULO DE ETAPA (cierre definitivo de Toxicología): este test describe el estado de SU etapa; el árbol vivo evolucionó por etapas
+# posteriores autorizadas. Se fijan los dos blobs de la etapa (base y cabeza) y el árbol vivo se evalúa aparte, en el bloque «REGRESIÓN VIVA».
+PIN_BASE = "d9515adc7d3de648d731e519aa8871df370de17f"; PIN_HEAD = "a4457e2793caf28576a0a69562f345708e438076"
+new = subprocess.check_output(["git", "show", f"{PIN_HEAD}:{P}"]).decode(); old = subprocess.check_output(["git", "show", f"{PIN_BASE}:{P}"]).decode()
 def items(t):
     d = {}
     for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
@@ -34,4 +37,19 @@ check("caranguejeira: «escasa relevancia en salud pública», sin antiveneno es
 check("Cuadro 5 del PCDT en el resumen: leve sin suero · moderado 3 frascos-ampolla · grave 6; sin extrapolar a Paraguay", "leve sin suero · moderado 3 frascos-ampolla · grave 6" in new and "no se extrapola a Paraguay" in new)
 check("caranguejeira: sin «duele poco o nada» ni «no a su mordedura»; riesgo ocular y mordedura declarados", "duele poco o nada" not in new and "no a su mordedura" not in new and "lesionar también los <b>ojos</b>" in new)
 check("contagens: 355 preguntas, 1416 flashcards", len([k for k in n if not k.endswith("-bk")]) == 355 and new.count('class="flashcard"') == old.count('class="flashcard"'))
+# ---- REGRESIÓN VIVA: el árbol actual conserva todo lo de la etapa fijada; lo que cambió está declarado y sin tocar clave/alternativas salvo lo registrado ----
+_live = open(P, encoding="utf-8").read()
+def _it(t):
+    D = {}
+    for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
+        a = m.start(); D[m.group(1)] = t[a:t.index('</div></div>', a)]
+    return D
+_L, _S = _it(_live), _it(subprocess.check_output(["git", "show", f"{PIN_HEAD}:{P}"]).decode())
+_op = lambda x: re.findall(r"<li[^>]*>.*?</li>", x, re.S); _ky = lambda x: (re.search(r"<strong>([a-d])\)", x) or [None, None])[1]
+_cambia = sorted(k for k in _S if _L.get(k) != _S[k])
+_claves = sorted(k for k in _cambia if _op(_L[k]) != _op(_S[k]) or _ky(_L[k]) != _ky(_S[k]))
+check("REGRESIÓN VIVA: ningún ítem de la etapa fijada desapareció del árbol vivo", all(k in _L for k in _S), [k for k in _S if k not in _L])
+check("REGRESIÓN VIVA: los ítems que difieren de la etapa son los declarados (evolución autorizada posterior; ver pack §11/§12)", _cambia == ['q-b08q03', 'q-b08q03-bk', 'q-b08q13', 'q-b08q13-bk', 'q-b08q21', 'q-b08q21-bk', 'q-b10q04', 'q-b10q04-bk', 'q-b10q11', 'q-b10q11-bk'], _cambia)
+check("REGRESIÓN VIVA: alternativas/clave sólo difieren en q-b08q03 (etapa #766: opción b ahora = torniquete) y q-b08q13 (reformulada en #792)", _claves == ['q-b08q13', 'q-b08q13-bk'], _claves)
+check("REGRESIÓN VIVA: espejo = cuerpo en el árbol vivo y 358 preguntas · 716 ítems", all(_L[k] == _L[k + "-bk"].replace(k + "-bk", k) for k in _L if not k.endswith("-bk")) and len([k for k in _L if not k.endswith("-bk")]) == 358 and len(_L) == 716)
 print(f"toxicologia-coerencia estático: {ok} OK · {fail} FALHA"); sys.exit(1 if fail else 0)
