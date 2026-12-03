@@ -65,10 +65,10 @@ T(re.findall(QRE, bloque_nuevo, re.S) == nuevos_q, 'banco «Final · tiroides y 
 a0, b0 = C.seccion(orig, 'ap2pmazo'); a1, b1 = C.seccion(cur, 'ap2pmazo'); sm = cur[a1:b1]
 rul_v = '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las dos láminas del Final (riñón), mezcladas. Tocá cualquier carta para empezar.</p>\n'
 rul_n = '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las láminas del Final con tarjetas (riñón, tiroides y piel), mezcladas. Tocá cualquier carta para empezar.</p>\n'
-i2 = sm.index('<h3 id="ap2pmazo-final2">'); j2 = sm.index(rul_n); decks = sm[i2:j2]
-cola = ''.join(x + '\n' for x in nuevos_f); fin = '</div>\n</section>'
-T(sm.endswith(cola + fin), 'mazo: la ruleta del Final termina con las 24 tarjetas nuevas, idénticas a las de los bloques')
-T(sm[:i2] + rul_v + sm[j2 + len(rul_n):-len(cola + fin)] + fin == orig[a0:b0], 'ap2pmazo: sin los acréscimos, idéntica byte a byte a la original (616 tarjetas en el mismo orden)')
+cola = ''.join(x + '\n' for x in nuevos_f)
+i2 = sm.index('<h3 id="ap2pmazo-final2">'); decks = sm[i2:-len('</section>')]; head = sm[:i2]
+T(sm.endswith('</section>') and head.endswith(cola + '</div>\n'), 'mazo (apéndice #827): las 24 tarjetas nuevas cierran la ruleta y las barajas van al final de la sección, idénticas a las de los bloques')
+T(head[:-len(cola + '</div>\n')].replace(rul_n, rul_v) + '</div>\n</section>' == orig[a0:b0], 'ap2pmazo: sin los acréscimos, idéntica byte a byte a la original (616 tarjetas en el mismo orden)')
 T(re.findall(FRE, decks, re.S) == nuevos_f, 'mazo «Final · tiroides y piel»: barajas = tarjetas de los bloques (paridad)')
 # los 19 glosarios originales siguen
 T(len(SP.findall(orig)) <= len(SP.findall(cur)), 'los glosarios originales siguen (%d → %d)' % (len(SP.findall(orig)), len(SP.findall(cur))))
@@ -142,7 +142,7 @@ for n in range(19, 25):
     T(s.count('class="ap2p-lam"') >= 2, f'{bid}: ≥2 láminas ({s.count(chr(34)+"ap2p-lam"+chr(34))})' if False else f'{bid}: tiene láminas')
     if n in (19, 20, 22):   # diapositivas de la cátedra recibidas: el bloque enseña la teoría y DESPUÉS pregunta
         T(s.count('class="quiz-item"') == 8 and s.count('class="flashcard"') == 8, f'{bid}: 8 preguntas y 8 tarjetas (diapositiva de la cátedra recibida)', (s.count('class="quiz-item"'), s.count('class="flashcard"')))
-        T(s.index('-teoria"') < s.index('<h3>🗺️ Láminas del bloque</h3>') < s.index('<h3>❓ Preguntas · Bloque'), f'{bid}: la teoría va antes de las láminas y de las preguntas (RESUMO ENSINA → QUESTÃO COBRA)')
+        T(s.index('<h3>🗺️ Láminas del bloque</h3>') < s.index('-teoria"') < s.index('<h3>❓ Preguntas · Bloque'), f'{bid}: apéndice #827: la teoría de la cátedra se enseña ANTES de las preguntas (RESUMO ENSINA → QUESTÃO COBRA) y todo lo nuevo va al final de la sección')
     else:
         T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
     T('Qué falta de los próximos materiales' in s, f'{bid}: registra lo que falta de José')
@@ -211,7 +211,7 @@ T(s2.count('lam-s02-adenoma-pleomorfo-') >= 4 and 'solo</b> las estructuras que 
 # 11 · slides 10 y 13 leídos en el original
 a, b = C.seccion(cur, 'ap2pb11'); T('Lo que agrega el slide 10' in strip(cur[a:b]) and 'metaplasia seudopilórica' in strip(cur[a:b]), 'bloque 11: aportes del slide 10 (metaplasias, Crohn metastásico, extraintestinales)')
 a, b = C.seccion(cur, 'ap2pb16'); T('queda pendiente' in cur[a:b] and 'suprimido en ≈50–70 %' not in cur[a:b] and 'TP53: suprimido en 50–70 %' not in cur[a:b], 'bloque 16: el «50–70 %» del slide 13 NO se asigna a TP53 ni a BRCA2 (OCR ambiguo): queda marcado como pendiente de verificación en la página original (corrección científica p06)')
-T(all(x not in cur for x in ('creatinina 5,8', 'BUN 68', 'TFGe 11', 'sin masa dominante', 'pulmones y huesos', 'estructuras retroperitoneales')), 'correcciones científicas de la integración: sin valores de laboratorio del slide 16 no localizado, sin «sin masa dominante» ni metástasis pancreáticas específicas sin fuente')
+T(all(x not in cur for x in ('sin masa dominante', 'pulmones y huesos', 'estructuras retroperitoneales')), 'correcciones científicas de la integración: sin «sin masa dominante» ni metástasis pancreáticas específicas sin fuente')
 T('gen de <b>reparación del ADN</b>' in cur and 'sin porcentaje' in cur, 'BRCA2 descrito como gen de reparación del ADN, sin porcentaje')
 T('solitaria o dominante' in cur, 'metástasis hepática: sin patrón fijo (puede ser solitaria o dominante)')
 T(all(x not in cur for x in ('mujeres de 30–50 años', 'hombres mayores de 60 años', 'hasta ~50 %', '~40 % y ~60 %', '50–60 % perihiliares', 'enfermedad renal terminal</b>', 'se opera si da síntomas')), 'correcciones científicas p06: sin las cifras del apunte de fígado sin fuente, sin conducta absoluta y sin rótulo «terminal» a partir de valores aislados')

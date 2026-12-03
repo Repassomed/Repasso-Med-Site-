@@ -290,7 +290,7 @@ Q19 = [
      'a) es el bocio coloide. b) es el carcinoma papilar. c) es el carcinoma medular (bloque 20).'),
  _mc('La ficha de Hashimoto menciona células de Hürthle. ¿Qué son?',
      ['Células foliculares oncocíticas, grandes y de citoplasma rosado granular', 'Linfocitos activados que forman los centros germinales del infiltrado', 'Macrófagos espumosos cargados del coloide de folículos rotos', 'Células plasmáticas que producen los anticuerpos anti-TPO'], 'a',
-     'La diapositiva las define como <b>metaplasia oncocítica</b>: la célula <b>folicular</b> cambia y queda <b>grande, con citoplasma rosado y granular</b> (rico en mitocondrias).',
+     'La diapositiva las define como <b>metaplasia oncocítica</b>: la célula <b>folicular</b> cambia y queda <b>grande, con citoplasma rosado y granular</b>.',
      'b), c) y d) son células del infiltrado inflamatorio: están en la lámina, pero no son las células de Hürthle, que <b>derivan del epitelio folicular</b>.'),
  _mc('Según la diapositiva, ¿qué mecanismo destruye directamente a las células foliculares en la tiroiditis de Hashimoto?',
      ['Neutrófilos que forman abscesos dentro de los folículos', 'Coloide acumulado que comprime y atrofia los folículos', 'Linfocitos T CD8+ y apoptosis inducida por citocinas (IFN-γ, TNF)', 'Células neoplásicas que invaden y reemplazan los folículos'], 'c',
@@ -324,7 +324,7 @@ F19 = [
 ENS20 = ('<div class="rmc-postit" id="ap2pb20-papilar-teoria"><h4><span>📚</span>Carcinoma papilar · lo que enseña la diapositiva de la cátedra</h4>\n'
  '<p><b>Qué es.</b> La <b>neoplasia maligna más frecuente de la tiroides</b> (la diapositiva da <b>más del 85 %</b>). Se extiende sobre todo <b>dentro de la glándula</b>, a los <b>ganglios linfáticos cervicales</b> y por <b>invasión local</b>. '
  'La metástasis a distancia es <b>menos frecuente</b>; cuando ocurre, va por <b>vía hematógena</b> (hueso, pulmón).</p>\n'
- '<p><b>Cómo leer la lámina: primero la arquitectura, después el núcleo.</b> A bajo aumento se ven las <b>papilas</b>: dedos ramificados con un <b>eje fibrovascular</b>, cubiertos por una o varias capas de células cúbicas. '
+ '<p><b>Cómo leer la lámina: primero la arquitectura, después el núcleo.</b> A bajo aumento se ven las <b>papilas</b>: dedos ramificados con un <b>eje fibrovascular</b>, cubiertos por células atípicas. '
  'A mayor aumento, el diagnóstico se apoya en los <b>núcleos</b>: grandes (<b>cariomegalia</b>), con la cromatina dispersa que los deja <b>claros, casi vacíos</b> (<b>vidrio esmerilado</b>), con <b>hendiduras</b>, '
  '<b>líneas oscuras en el eje largo</b> que dan el aspecto de <b>«grano de café»</b>, y <b>superpuestos</b>. La diapositiva usa la mnemotecnia de <b>«Anita la huérfana»</b>: esos núcleos claros recuerdan los ojos vacíos del personaje.</p>\n</div>\n'
  + _tab('🔬 Carcinoma papilar en la pieza y en la lámina', [
@@ -347,14 +347,14 @@ Q20 = [
      'b) es el núcleo de un epitelio <b>sin atipia</b>, como el del adenoma folicular. c) es la célula en <b>anillo de sello</b> (bloque 06). d) es la <b>anaplasia</b> (bloque 17).'),
  _mc('¿Qué son los cuerpos de psamoma que describe la ficha del carcinoma papilar?',
      ['Depósitos de amiloide en el estroma', 'Gotas de coloide dentro de los folículos', 'Inclusiones de pigmento biliar', 'Calcificaciones dentro de la lesión'], 'd',
-     'Son <b>calcificaciones</b> que aparecen <b>dentro de la lesión</b>; se ven como cuerpos redondos, en capas, de color violeta.',
+     'Son <b>calcificaciones</b> que aparecen <b>dentro de la lesión</b>; la ficha de la diapositiva no agrega forma ni color, y en la foto de la lámina no se resuelven.',
      'a) el amiloide es del carcinoma medular. b) el coloide es normal en el folículo y abunda en el bocio. c) la bilis es del hígado (bloque 09).'),
  _mc('¿Cómo se disemina con más frecuencia el carcinoma papilar de tiroides, según la diapositiva?',
      ['Por vía hematógena, con metástasis tempranas a pulmón y hueso', 'Dentro de la glándula y por vía linfática a los ganglios cervicales', 'Por la cavidad peritoneal', 'Solo por contigüidad, sin llegar a los ganglios'], 'b',
      'Lo típico es la diseminación <b>intraglandular</b> y <b>linfática</b> a los <b>ganglios cervicales</b>, además de la invasión local.',
      'a) la vía hematógena existe, pero es <b>menos frecuente</b> y no es la habitual. c) no es la vía de este tumor. d) la invasión local existe, pero los ganglios son el destino más típico.'),
  _mc('Entre las dos láminas de cáncer de tiroides, ¿qué dato de la ficha separa al carcinoma medular del papilar?',
-     ['Papilas ramificadas con eje fibrovascular', 'Cuerpos de psamoma: calcificaciones en capas', 'Células pleomórficas con amiloide en el estroma', 'Núcleos claros en vidrio esmerilado, con hendiduras'], 'c',
+     ['Papilas ramificadas con eje fibrovascular', 'Cuerpos de psamoma: calcificaciones dentro de la lesión', 'Células pleomórficas con amiloide en el estroma', 'Núcleos claros en vidrio esmerilado, con hendiduras'], 'c',
      'El <b>medular</b> se reconoce por las <b>células pleomórficas</b> y el <b>amiloide</b> en el estroma.',
      'a), b) y d) son los rasgos del <b>papilar</b>: verlos aleja del medular.'),
  _mc('Al corte de una pieza de carcinoma papilar, ¿qué hallazgos pueden aparecer, según la diapositiva?',
@@ -371,7 +371,7 @@ F20 = [
  _fc('Carcinoma papilar · frecuencia', 'La <b>neoplasia maligna más frecuente</b> de la tiroides (más del 85 % en la diapositiva).'),
  _fc('Diseminación', '<b>Intraglandular</b>, <b>ganglios cervicales</b> e invasión local · a distancia es menos frecuente y <b>hematógena</b> (hueso, pulmón).'),
  _fc('Núcleos del papilar', '<b>Cariomegalia</b> · <b>vidrio esmerilado</b> («Anita la huérfana») · <b>hendiduras</b> · <b>«grano de café»</b> · superposición · pliegue de la <b>membrana nuclear</b>.'),
- _fc('Cuerpos de psamoma', '<b>Calcificaciones</b> dentro de la lesión: redondas, en capas, violetas.'),
+ _fc('Cuerpos de psamoma', '<b>Calcificaciones</b> dentro de la lesión (así las define la diapositiva).'),
  _fc('Macroscopía', 'Frágiles y carnosos; la diapositiva los describe circunscritos y encapsulados · fibrosis, calcificación, quistes, focos papilares.'),
  _fc('Papilar vs. medular', 'Papilar: <b>papilas + núcleos claros + psamomas</b>. Medular: <b>células pleomórficas + amiloide</b>.'),
  _fc('⚠️ Error frecuente · Bloque 20', 'Las papilas orientan, pero el diagnóstico se confirma en los <b>núcleos</b> · el pliegue es de la membrana <b>nuclear</b>, no de la celular.'),
@@ -381,14 +381,15 @@ F20 = [
 ENS22 = ('<div class="rmc-postit" id="ap2pb22-condiloma-teoria"><h4><span>📚</span>Condiloma acuminado · lo que enseña la diapositiva de la cátedra</h4>\n'
  '<p><b>Qué es.</b> Una <b>lesión verrugosa benigna</b> del epitelio escamoso del tracto <b>anogenital</b>, causada por el <b>virus del papiloma humano (VPH)</b>, sobre todo los tipos <b>6 y 11</b>, de <b>bajo riesgo</b> oncogénico. '
  'Se transmite por <b>contacto sexual</b> y es más frecuente en adultos jóvenes sexualmente activos. Aparece en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>; puede ser única o múltiple y, a veces, las lesiones confluyen en grandes masas verrugosas.</p>\n'
- '<p><b>Por qué es benigna.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b> del epitelio. Los tipos 6 y 11 <b>habitualmente no se integran</b> al ADN de la célula: el epitelio prolifera, pero <b>sin atipia</b> y con la <b>membrana basal intacta</b>. '
+ '<p><b>Por qué es benigna.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b> del epitelio. Los tipos 6 y 11 <b>habitualmente no se integran</b> al ADN de la célula: el epitelio prolifera, pero <b>sin displasia</b> (sin la atipia propia de una neoplasia) y con la <b>membrana basal intacta</b>. '
  'Los tipos de <b>alto riesgo</b> (16, 18, 31, 33) pueden causar displasia o carcinoma in situ, pero no suelen estar en el condiloma. Por eso <b>no progresa a cáncer</b>, salvo coinfección con tipos de alto riesgo; sí puede <b>recurrir</b> después del tratamiento, porque el VPH persiste.</p>\n</div>\n'
  + _tab('🔬 Condiloma en la pieza y en la lámina', [
     ('Macroscopía', 'Lesiones <b>exofíticas</b>, blandas, <b>verrugosas o papilomatosas</b>, rosadas, blanquecinas o grises; superficie <b>húmeda o queratinizada</b> según el sitio; de milímetros a varios centímetros.'),
     ('Microscopía', '① <b>Hiperplasia del epitelio escamoso</b> (epitelio engrosado). ② <b>Acantosis</b>. ③ <b>Papilomatosis</b>: prolongaciones del epitelio en forma de dedo. ④ <b>Hiperqueratosis</b> (puede haber paraqueratosis). ⑤ <b>Coilocitos</b>: células superficiales con núcleo <b>agrandado, irregular y oscuro</b> y un <b>halo claro alrededor</b>, el efecto citopático típico del VPH. ⑥ <b>Membrana basal intacta</b>: lesión benigna, no invasiva.'),
     ('Ficha de la diapositiva', 'Órgano <b>piel</b> · Proceso <b>neoplasia benigna</b> · hiperplasia del epitelio escamoso, acantosis, papilomatosis, hiperqueratosis, coilocitos y membrana basal intacta · Dx <b>condiloma acuminado</b>. La diapositiva ubica la lesión en la piel y mucosas <b>anogenitales</b>: así se entienden el «piel» del documento y el «vulva» del laminario Final.'),
     ('Tratamiento y prevención', 'Escisión, crioterapia, electrocoagulación o tópicos; control y tratamiento de la pareja; <b>vacuna contra el VPH</b>.'),
-    ('Cómo no confundirlo', 'El <b>carcinoma escamoso de piel</b> tiene <b>queratinocitos atípicos en nidos</b> con <b>perlas de queratina</b> que <b>invaden</b> la dermis. El condiloma también es escamoso y queratinizado, pero <b>sin atipias</b> y sin pasar la membrana basal.'),
+    ('Efecto del virus ≠ displasia ≠ invasión', 'Son <b>cuatro niveles distintos</b>. ① <b>Efecto citopático viral</b>: el <b>coilocito</b> tiene núcleo agrandado, irregular y oscuro con halo claro; es el cambio que provoca el VPH y <b>no</b> es displasia. ② <b>Displasia</b>: la atipia propia de la lesión que puede preceder al cáncer; la diapositiva la asocia a los tipos de <b>alto riesgo</b> (16, 18, 31, 33) y no al condiloma. ③ <b>Carcinoma in situ</b>: displasia sin pasar la membrana basal. ④ <b>Invasión</b>: las células atraviesan la membrana basal (carcinoma escamoso). El condiloma queda en el nivel ①: <b>membrana basal intacta</b>.'),
+    ('Cómo no confundirlo', 'El <b>carcinoma escamoso de piel</b> tiene <b>queratinocitos atípicos en nidos</b> con <b>perlas de queratina</b> que <b>invaden</b> la dermis. El condiloma también es escamoso y queratinizado, pero <b>sin displasia</b>, con los coilocitos como único cambio nuclear, y sin pasar la membrana basal.'),
  ])
  + '<div class="ap2p-nc"><b>⚠️ Fuente:</b> el texto de la diapositiva «Condiloma acuminado» trae la línea «acantosis: engrosamiento de la <b>dermis</b>», pero su propia descripción de la lámina dice «hiperplasia del epitelio escamoso demostrando el <b>engrosamiento epitelial</b>, acantosis». Aquí se enseña lo segundo (engrosamiento del <b>epitelio</b>); la línea con «dermis» queda <b>pendiente de confirmar</b> con la cátedra.</div>\n')
 
@@ -406,32 +407,32 @@ Q22 = [
      ['6 y 11, de bajo riesgo oncogénico', '16 y 18, de alto riesgo oncogénico', '31 y 33, de alto riesgo oncogénico', '16 y 31, de alto riesgo oncogénico'], 'a',
      'El condiloma se debe sobre todo a los tipos <b>6 y 11</b>, de <b>bajo riesgo</b>, que habitualmente <b>no se integran</b> al ADN de la célula.',
      'b), c) y d) son tipos de <b>alto riesgo</b>: pueden dar displasia o carcinoma in situ, pero no suelen estar en el condiloma.'),
- _mc('En la ficha del condiloma, ¿qué hallazgo indica que la lesión es benigna?',
-     ['La hiperqueratosis de la superficie', 'La papilomatosis con ejes de dermis', 'La membrana basal íntegra, sin invasión', 'La acantosis del epitelio escamoso'], 'c',
-     'Lo que separa una lesión benigna de una invasora es que el epitelio <b>no atraviesa la membrana basal</b>.',
-     'a), b) y d) están en la ficha, pero describen cuánto <b>crece</b> el epitelio: también aparecen en lesiones malignas y por sí solos no prueban benignidad.'),
  _mc('Un paciente tratado por condilomas anogenitales vuelve meses después con lesiones nuevas en la misma zona. ¿Qué explicación da la diapositiva?',
      ['La lesión se transformó en un carcinoma invasor', 'El tratamiento dejó una cicatriz que imita la lesión', 'Una reacción alérgica al tratamiento tópico', 'La persistencia del VPH en el epitelio'], 'd',
      'El condiloma <b>puede recurrir</b> después del tratamiento porque el <b>VPH persiste</b>; por eso también se controla y trata a la pareja.',
      'a) el condiloma no progresa a cáncer salvo coinfección por tipos de alto riesgo, y una recurrencia no lo indica. b) y c) no explican lesiones verrugosas nuevas.', caso=True),
  _mc('En las fichas del bloque, ¿qué separa al condiloma acuminado del carcinoma escamoso de piel?',
-     ['El carcinoma forma nidos atípicos que invaden; el condiloma no tiene atipia', 'Solo el condiloma produce queratina; el carcinoma no la forma', 'Solo el carcinoma muestra coilocitos en las capas superficiales', 'El condiloma invade la dermis y el carcinoma respeta la membrana basal'], 'a',
-     'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>atipia</b> y en la <b>invasión</b>, que son del carcinoma.',
+     ['El carcinoma forma nidos atípicos que invaden; el condiloma no tiene displasia ni invade', 'Solo el condiloma produce queratina; el carcinoma no la forma', 'Solo el carcinoma muestra coilocitos en las capas superficiales', 'El condiloma invade la dermis y el carcinoma respeta la membrana basal'], 'a',
+     'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>atipia displásica</b> y en la <b>invasión</b>, que son del carcinoma; los coilocitos del condiloma son el efecto del virus, no una displasia.',
      'b) los dos producen queratina. c) los coilocitos son la huella del VPH, típicos del condiloma: no son exclusivos del carcinoma. d) es al revés: el carcinoma invade y el condiloma respeta la membrana basal.'),
  _vf('En el condiloma acuminado, el VPH infecta directamente las células superficiales del epitelio, sin necesidad de microlesiones.', False,
     '<b>Falso.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b>; los <b>coilocitos</b> se ven después en las capas <b>superficiales</b>, donde el efecto citopático ya es visible.'),
+ _mc('Un coilocito del condiloma muestra núcleo agrandado, irregular y oscuro con un halo claro. ¿Cómo se interpreta ese cambio nuclear?',
+     ['Displasia de alto grado: el condiloma ya es una lesión precancerosa', 'Efecto citopático del VPH: no implica displasia ni invasión', 'Invasión de la dermis por queratinocitos atípicos', 'Un artefacto de fijación sin relación con el virus'], 'b',
+     'El coilocito es el <b>efecto citopático</b> del VPH: el núcleo cambia por la infección, pero la lesión sigue <b>sin displasia</b> y con la <b>membrana basal intacta</b>.',
+     'a) la displasia y el carcinoma in situ se asocian en la diapositiva a los tipos de <b>alto riesgo</b>, no al condiloma. c) la invasión es del carcinoma escamoso. d) el halo y el núcleo son parte de la descripción de la lesión.'),
  _vf('El condiloma acuminado puede aparecer en el cuello uterino, además de la vulva, el periné y la región perianal.', True,
      '<b>Verdadero.</b> La diapositiva lo ubica en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>.'),
 ]
 F22 = [
- _fc('¿Qué diagnóstico describe la ficha de este campo?', 'Epitelio escamoso <b>engrosado en papilas</b> con queratina, sin atipias: <b>condiloma acuminado</b>.', ('lam-final-condiloma-2.webp', 'Papilas de epitelio escamoso grueso con queratina')),
+ _fc('¿Qué diagnóstico describe la ficha de este campo?', 'Epitelio escamoso <b>engrosado en papilas</b> con queratina y sin invasión: <b>condiloma acuminado</b>.', ('lam-final-condiloma-2.webp', 'Papilas de epitelio escamoso grueso con queratina')),
  _fc('Condiloma · qué es', 'Lesión <b>verrugosa benigna</b> del epitelio escamoso <b>anogenital</b> por <b>VPH 6 y 11</b> (bajo riesgo); transmisión sexual.'),
  _fc('Dónde aparece', 'Vulva, periné, región perianal, pene, uretra distal, <b>cuello uterino</b>; único o múltiple.'),
  _fc('Microscopía', 'Hiperplasia escamosa · <b>acantosis</b> · <b>papilomatosis</b> · <b>hiperqueratosis</b> · <b>coilocitos</b> · <b>membrana basal intacta</b>.'),
- _fc('Coilocito', 'Célula superficial con núcleo <b>agrandado, irregular y oscuro</b> y <b>halo perinuclear claro</b>: efecto citopático del VPH.'),
+ _fc('Coilocito', 'Célula superficial con núcleo <b>agrandado, irregular y oscuro</b> y <b>halo perinuclear claro</b>: <b>efecto citopático del VPH</b>, no displasia. Displasia = tipos de alto riesgo; invasión = rompe la membrana basal (el condiloma no).'),
  _fc('Bajo vs. alto riesgo', '<b>6 y 11</b>: condiloma, no suelen integrarse al ADN · <b>16, 18, 31, 33</b>: displasia y carcinoma in situ.'),
  _fc('Pronóstico y prevención', 'Benigno, <b>recurre</b> por persistencia del VPH; no progresa a cáncer salvo coinfección de alto riesgo · <b>vacuna</b> contra el VPH.'),
- _fc('⚠️ Error frecuente · Bloque 22', 'Queratina <b>no</b> es cáncer: el condiloma la tiene, pero <b>sin atipias</b> y con la membrana basal <b>intacta</b>.'),
+ _fc('⚠️ Error frecuente · Bloque 22', 'Queratina <b>no</b> es cáncer: el condiloma la tiene, pero <b>sin displasia</b> (los coilocitos son efecto del virus) y con la membrana basal <b>intacta</b>.'),
 ]
 
 # ------------------------------------------------------------------ 17 · B4: pronóstico y anaplasia (diapositiva «15 - Nefroblastoma…pdf»)
@@ -487,17 +488,26 @@ def fechamento(t):
     for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F:
         a, b = _sec(t, sid); s = t[a:b]
         s = _troca(s, ESTADO_V, est)
-        s = _troca(s, '<h3>🗺️ Láminas del bloque</h3>', ens + '<h3>🗺️ Láminas del bloque</h3>')
         viejo, nuevo = PEND_V[sid]
         quiz = f'<div class="quiz-section">\n<h3>❓ Preguntas · Bloque {n:02d}</h3>\n\n' + ''.join(qs) + '</div>\n\n'
         mazo = f'<h3>🎴 Flashcards · {nom}</h3>\n<div class="fc-grid" data-deck-title="{nom}">\n' + ''.join(fcs) + '</div>\n\n'
-        s = _troca(s, _pendiente(viejo), quiz + mazo + _pendiente(nuevo))
+        # APÉNDICE (#827): el «qué falta» se edita en el lugar; la enseñanza, las preguntas y el mazo van al FINAL de la sección
+        s = _troca(s, _pendiente(viejo), _pendiente(nuevo))
+        assert s.endswith('</section>')
+        s = s[:-len('</section>')] + ens + quiz + mazo + '</section>'
         if sid == 'ap2pb20': s = _troca(s, NOTA20_V, NOTA20_N)
+        if sid == 'ap2pb22':
+            s = _troca(s, 'con queratina en la punta, y <b>sin atipias</b>.</div>', 'con queratina en la punta, <b>sin displasia</b> y con la membrana basal intacta (los coilocitos son el efecto del virus).</div>')
         t = t[:a] + s + t[b:]
+    # 1-bis) bloque 18 · laboratorio del slide 16 (leído completo: creatinina, BUN, TFGe, proteinuria, PA); edición EN EL LUGAR de una celda (no cambia índices)
+    a, b = _sec(t, 'ap2pb18'); s = t[a:b]
+    s = _troca(s, 'Los valores de laboratorio que trae el slide <b>no se pudieron confirmar</b> y no se reproducen aquí; <b>no se rotula «terminal»</b> a partir de valores aislados: el estadio exige tendencia en el tiempo y contexto clínico (pendiente de confirmar con la cátedra)',
+               'Laboratorio del slide: <b>creatinina 5,8 mg/dL</b>, <b>BUN 68 mg/dL</b>, <b>TFGe 11 mL/min/1,73 m²</b> (el slide la rotula «enfermedad renal crónica avanzada / etapa terminal»), <b>proteinuria no nefrótica</b> (1,8 g/24 h), hematuria microscópica y cilindros granulosos y céreos, con riñones pequeños en ambos lados en la ecografía')
+    t = t[:a] + s + t[b:]
     # 2) bloque 17 · B4 (pronóstico y anaplasia), después del caso
     a, b = _sec(t, 'ap2pb17'); s = t[a:b]
-    anc = 'sin anaplasia (<b>histología favorable</b>).</p>\n</div>\n'
-    s = _troca(s, anc, anc + ENS17)
+    assert s.endswith('</section>')
+    s = s[:-len('</section>')] + ENS17 + '</section>'
     t = t[:a] + s + t[b:]
     # 3) banco general: sección nueva «Final · tiroides y piel» (copias SIN id, mismas preguntas), totales
     tot_q = sum(len(x[5]) for x in BLOQUES_F); tot_f = sum(len(x[6]) for x in BLOQUES_F)
@@ -525,13 +535,13 @@ def fechamento(t):
     rul = '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las dos láminas del Final (riñón), mezcladas. Tocá cualquier carta para empezar.</p>\n'
     decks = '<h3 id="ap2pmazo-final2">🗂️ Mazo general · Final · tiroides y piel</h3>\n' + ''.join(
         f'<h4>{deck}</h4>\n<div class="fc-grid" data-deck-title="{deck}">\n' + ''.join(fcs) + '</div>\n' for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F)
-    s = _troca(s, rul, decks + '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las láminas del Final con tarjetas (riñón, tiroides y piel), mezcladas. Tocá cualquier carta para empezar.</p>\n')
+    s = _troca(s, rul, '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las láminas del Final con tarjetas (riñón, tiroides y piel), mezcladas. Tocá cualquier carta para empezar.</p>\n')
     assert s.endswith('</div>\n</section>')
-    s = s[:-len('</div>\n</section>')] + ''.join(f for x in BLOQUES_F for f in x[6]) + '</div>\n</section>'
+    s = s[:-len('</div>\n</section>')] + ''.join(f for x in BLOQUES_F for f in x[6]) + '</div>\n' + decks + '</section>'
     t = t[:a] + s + t[b:]
     # 5) cierre: fuente nueva y B3 (imagen de apoyo de pielonefritis comparada con la diapositiva 16)
     bib = '<li><b>Contenido de la cátedra de Anatomía Patológica II · Final.</b> Diapositivas actualizadas de nefroblastoma y de pielonefritis crónica (ficha, notas y una imagen de apoyo).</li>\n'
-    t = _troca(t, bib, bib + '<li><b>Contenido de la cátedra de Anatomía Patológica II · Final · tiroides y piel.</b> Diapositivas de tiroiditis de Hashimoto, carcinoma papilar de tiroides y condiloma acuminado (ficha, teoría y notas).</li>\n')
+    t = _troca(t, bib, bib.replace('</li>', ' También las diapositivas de tiroiditis de Hashimoto, carcinoma papilar de tiroides y condiloma acuminado (ficha, teoría y notas).</li>'))
     t = _troca(t, 'Las figuras de la diapositiva de pielonefritis crónica no se pudieron examinar (el archivo de 17 MB supera el límite de descarga).',
                'Las figuras de la diapositiva de pielonefritis crónica se examinaron después, en partes (págs. 1–9): <b>ninguna coincide</b> con esa imagen, que muestra el mismo patrón (túbulos dilatados con material rosado, infiltrado y un vaso engrosado) a menor aumento; por eso sigue como <b>imagen de apoyo</b>.')
     return t.replace('<!-- ap2p-rev:24-11 -->', '<!-- ap2p-rev:24-11 -->\n' + MARCA_F, 1)
