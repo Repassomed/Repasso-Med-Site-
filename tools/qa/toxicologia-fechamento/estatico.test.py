@@ -3,7 +3,10 @@
 Uso: python3 -I tools/qa/toxicologia-fechamento/estatico.test.py [ref-base=origin/main]
 Confere: (1) el HTML de la materia es IDÉNTICO al de la base (esta etapa no toca contenido); (2) 356 preguntas / 712 ítems / 321 MC + 35 V/F;
 (3) cada id citado en el pack §10 existe con la clave esperada (leída del HTML); (4) el pack ya no vincula F04 Q11 a q-b05q17 ni W3 Q18 a q-b04q22;
-(5) q-b08q14 conserva la clave c (cambio b→c autorizado) y el espejo coincide con el cuerpo en todas las preguntas."""
+(5) q-b08q14 conserva la clave c (cambio b→c autorizado) y el espejo coincide con el cuerpo en todas las preguntas;
+(6) el §10 del pack: ids de Drive exactos, secciones 10.0–10.7, F04 con la grafía correcta, y el §10.5 sin referencias clínicas externas.
+LÍMITES (deliberados): este test NO verifica la fuente original (fotos/slides), NO valida equivalencia semántica entre preguntas y NO valida corrección clínica;
+sólo comprueba consistencia mecánica entre el HTML, el pack y los ids citados. Esos juicios están en el pack §10 y dependen de la lectura humana de las fuentes."""
 import re, subprocess, sys, html
 H = "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/toxicologia.html"
 PK = "coordination/source-packs/toxicologia-fotos-provas-2026-11-v1.md"
@@ -41,7 +44,14 @@ fila67 = [l for l in pre.splitlines() if "W3 Q18" in l and l.startswith("|")]
 check("F04 Q11 vinculado a q-b07q03 y no a q-b05q17 como cobertura vigente", fila64 and "`q-b07q03`" in fila64[0] and "| `q-b05q17` |" not in fila64[0])
 check("W3 Q18 vinculado a q-b04q14/q-b04q19 con cobertura PARCIAL; q-b04q22 sólo como vínculo retirado", fila67 and "`q-b04q14`" in fila67[0] and "`q-b04q19`" in fila67[0] and "PARCIAL" in fila67[0] and "no cubre este caso" in fila67[0])
 sec = pk[pk.index("## 10."):]
-for t in ("10.1", "10.2", "10.3", "10.4", "10.5", "10.6"):
+for t in ("10.0", "10.1", "10.2", "10.3", "10.4", "10.5", "10.6", "10.7"):
     check(f"§{t} presente", f"### {t}" in sec)
 check("pack: no se declara cobertura integral de W3 Q18", "No se declara cobertura integral" in sec)
+for nombre, did in (("F03", "1-vEJ5l1KmA40ycXxDXNjrn4_BVmAte1T"), ("F04", "178pEjljHrLKSOWyHes718PnUpgK8-VGr"), ("F07", "1a_QqvJJ7J5uPcT3avly1BsRLpxNjnL27"), ("F08", "1NIGmN-aPrEuTBvdg-9dFlovD0c5S3tJa"), ("W1", "1S1C_W1UwMhXnPhbh46TM7n-IWRUBpk17"), ("W3", "1aqjkXZYKdMKUszp2jy0Hoz6P2XhPaakJ"), ("Clase 8", "1oXBbTNR7rfoUYTyUCFF6XUokafhm_V-e")):
+    check(f"§10.0 cita el id de Drive exacto de {nombre}", did in sec)
+check("grafía errónea del id de F04 sólo aparece como corrección explícita", sec.count("178pEljH") == 1 and "error de transcripción" in sec)
+s105 = sec[sec.index("### 10.5"): sec.index("### 10.6")]
+check("§10.5 sin atribución clínica externa (PCDT, gov.br, Butantan, bula, Ministerio)", not any(x in s105 for x in ("PCDT", "gov.br", "Butantan", "bula", "Ministerio")) and "pendiente" in s105.lower() and "fuente permitida" in s105)
+check("§10.2 y §10.4: cobertura parcial por composición, sin llamarla duplicata", all("parcial por composición" in sec[sec.index(h): sec.index(h) + 220].lower() for h in ("### 10.2", "### 10.4")))
+check("§10.7 declara que el test no valida fuente ni equivalencia", "No verifica la fuente original" in sec)
 print(f"{ok}/{ok+fail} verificaciones"); sys.exit(1 if fail else 0)
