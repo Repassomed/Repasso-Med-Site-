@@ -37,7 +37,7 @@ const TAGS_FONTE = ['section', 'p', 'li', 'h2', 'h3', 'h4', 'h5', 'table', 'figu
 
 /* ------------------------------------------------------------------ código que roda DENTRO do Chromium (self-contained) */
 function analisarNoNavegador(arg) {
-  const html = arg.html, SUB = arg.SUB, TAGS = arg.TAGS;
+  const html = arg.html, SUB = arg.SUB, TAGS = arg.TAGS, MAXN = arg.lim.nos, MAXD = arg.lim.prof;
   const PRES = { class: 1, style: 1, hidden: 1 };
   function h53(str) {
     let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -48,28 +48,40 @@ function analisarNoNavegador(arg) {
   }
   const norm = (t) => t.replace(/\s+/g, ' ').trim();
   const doc = new DOMParser().parseFromString(html, 'text/html');
+  let nos = 0, estourou = null;
   function attrs(el, pres) {
     const a = [];
     for (const at of el.attributes) if (!!PRES[at.name] === pres) a.push([at.name, at.value]);
     a.sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
     return a;
   }
-  function sig(el, pres) {
-    const parts = [];
-    (function rec(n) { parts.push(n.localName + JSON.stringify(attrs(n, pres))); for (const c of n.children) rec(c); })(el);
-    return parts.join('|');
+  // serialização da ÁRVORE (aninhamento e limites de nós preservados): estrutural = atributos exatos (sem class/style/hidden) + nós de texto; pres = só class/style/hidden na mesma forma
+  function ser(n, pres, d) {
+    if (d > MAXD) { estourou = 'profundidade > ' + MAXD; return ''; }
+    if (++nos > MAXN) { estourou = 'nós > ' + MAXN; return ''; }
+    let s = '<' + n.localName + JSON.stringify(attrs(n, pres)) + '>';
+    const filhos = n.localName === 'template' && n.content ? n.content.childNodes : n.childNodes;
+    for (const c of filhos) {
+      if (c.nodeType === 1) s += ser(c, pres, d + 1);
+      else if (c.nodeType === 3 && !pres) { const t = c.nodeValue.replace(/\s+/g, ' '); if (t.trim()) s += '#"' + t + '"'; }
+    }
+    return s + '</>';
+  }
+  function cadeia(el) {
+    const p = [];
+    for (let a = el.parentElement; a; a = a.parentElement) p.push(a.localName + JSON.stringify(attrs(a, true)));
+    return p.join('>');
   }
   const cache = new Map();
   function info(el) {
     let r = cache.get(el);
     if (!r) {
       const tx = norm(el.textContent || '');
-      r = { tag: el.localName, id: h53(el.localName + '\u0000' + sig(el, false) + '\u0000' + tx), pres: h53(sig(el, true)), txt: tx.slice(0, 70), th: h53(tx), eid: el.getAttribute('id'), hid: el.hasAttribute('hidden') };
+      r = { tag: el.localName, id: h53(el.localName + '\u0000' + ser(el, false, 0)), pres: h53(ser(el, true, 0) + '\u0000' + cadeia(el)), txt: tx.slice(0, 70), th: h53(tx), eid: el.getAttribute('id'), hid: el.hasAttribute('hidden') };
       cache.set(el, r);
     }
     return r;
   }
-  // ids repetidos entre QUALQUER elementos (o motor faz tab.querySelector('#id'))
   const cont = {};
   for (const e of doc.querySelectorAll('[id]')) cont[e.id] = (cont[e.id] || 0) + 1;
   const secs = [...doc.querySelectorAll('section[id]')];
@@ -87,14 +99,14 @@ function analisarNoNavegador(arg) {
       if (pe.closest(SUB)) continue;
       if (pe.closest('script,style,svg,math,template,noscript,textarea,title')) continue;
       if (pe.closest('section[id]') !== s) continue;
-      na.push(t.slice(0, 120));
+      na.push(t);                                   // texto COMPLETO (sem truncar antes de comparar)
     }
-    secoes[id] = { id, lista, naoAnotavel: na, rev: s.hasAttribute('data-rm-content-rev') ? s.getAttribute('data-rm-content-rev') : null, pai: pai ? pai.id : null, ordem: ordem.length };
+    secoes[id] = { id, lista, naoAnotavel: na, rev: s.hasAttribute('data-rm-content-rev') ? s.getAttribute('data-rm-content-rev') : null, pai: pai ? pai.id : null, ordem: ordem.length,
+      presSec: h53(JSON.stringify(attrs(s, true)) + '\u0000' + cadeia(s)) };
     ordem.push(id);
   }
   const dupIds = Object.keys(cont).filter((k) => cont[k] > 1 && Object.prototype.hasOwnProperty.call(secoes, k));
   const idsComEspaco = ordem.filter((k) => /\s/.test(k));
-  // fonte × DOM (heurística de texto; o DOM é a verdade, isto só aponta onde o parser descartou/criou elementos)
   const src = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|textarea|title|xmp|noscript)\b[\s\S]*?<\/\1\s*>/gi, '');
   function domCount(root, t) {
     let c = root.querySelectorAll(t).length;
@@ -109,17 +121,52 @@ function analisarNoNavegador(arg) {
   const noscriptComBloco = [...doc.querySelectorAll('noscript')].filter((n) => n.querySelector(SUB + ',section')).length;
   let templateComSub = 0;
   (function rec(root) { for (const tp of root.querySelectorAll('template')) { if (tp.content.querySelector(SUB + ',section')) templateComSub++; rec(tp.content); } })(doc);
+  // CSS global / contexto de apresentação do documento (desconhecido quando externo)
+  const estilos = [...doc.querySelectorAll('style')].map((x) => x.textContent).join('\u0001');
+  const links = [...doc.querySelectorAll('link[rel~="stylesheet" i]')].map((x) => x.outerHTML);
+  const cssGlobal = h53(estilos + '\u0002' + links.join('\u0001') + '\u0002' + JSON.stringify(attrs(doc.documentElement, true)) + JSON.stringify(doc.body ? attrs(doc.body, true) : []));
   const sigDoc = [...doc.querySelectorAll(SUB)].map((e) => info(e).id).sort().join(',');
-  return { secoes, ordem, dupIds, dupSecId, idsComEspaco, diverg, noscriptComBloco, templateComSub, subTotal: doc.querySelectorAll(SUB).length, paridade: h53(sigDoc) };
+  return { secoes, ordem, dupIds, dupSecId, idsComEspaco, diverg, noscriptComBloco, templateComSub, subTotal: doc.querySelectorAll(SUB).length, paridade: h53(sigDoc),
+    cssGlobal, cssExterno: links.length + (/@import/i.test(estilos) ? 1 : 0), limite: estourou, nos };
+}
+
+/* Valida, por DOM (não por regex), que um HTML é FIXTURE CONTROLADA: marcador + só tags/atributos de uma lista fechada + CSS sem url()/@import/escapes. */
+function validaFixtureNoNavegador(arg) {
+  const html = arg.html;
+  if (!html.includes('<!--RM-FIXTURE-CONTROLADA-->')) return { ok: false, motivo: 'sem o marcador <!--RM-FIXTURE-CONTROLADA-->: blobs de PRs nunca são renderizados' };
+  const TAGS = new Set(['html', 'head', 'body', 'style', 'section', 'div', 'span', 'p', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'h5', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'figure', 'figcaption', 'blockquote', 'strong', 'em', 'b', 'i', 'br']);
+  const ATTR = new Set(['id', 'class', 'style', 'hidden', 'data-rm-content-rev']);
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const ruim = (css) => /url\s*\(|@import|expression\s*\(|image-set|\\|src\s*\(|<|javascript:/i.test(css);
+  for (const e of doc.querySelectorAll('*')) {
+    if (!TAGS.has(e.localName)) return { ok: false, motivo: 'tag fora da lista fechada: <' + e.localName + '>' };
+    for (const at of e.attributes) {
+      if (!ATTR.has(at.name)) return { ok: false, motivo: 'atributo fora da lista fechada: ' + at.name };
+      if (at.name === 'style' && ruim(at.value)) return { ok: false, motivo: 'style com recurso/escape' };
+    }
+    if (e.localName === 'style' && ruim(e.textContent)) return { ok: false, motivo: '<style> com url()/@import/escape' };
+  }
+  return { ok: true };
 }
 
 function relocarNoNavegador(arg) {
   const html = arg.html, SUB = arg.SUB, novos = arg.novos; // novos: { secId: [ {i, tag} ] }
   const PRES = { class: 1, style: 1, hidden: 1 };
-  const norm = (t) => t.replace(/\s+/g, ' ').trim();
   const doc = new DOMParser().parseFromString(html, 'text/html');
-  function sig(el) { const p = []; (function rec(n) { const a = []; for (const at of n.attributes) if (!PRES[at.name]) a.push([at.name, at.value]); a.sort(); p.push(n.localName + JSON.stringify(a)); for (const c of n.children) rec(c); })(el); return p.join('|') + '\u0000' + norm(el.textContent || ''); }
-  const antes = [...doc.querySelectorAll(SUB)].map(sig).sort().join('\u0001');
+  const CTRL = 'input,button,select,textarea,details,summary,label,option,form';
+  function ser(n) { let s = '<' + n.localName + JSON.stringify([...n.attributes].map((a) => [a.name, a.value]).sort()) + '>'; for (const c of n.childNodes) { if (c.nodeType === 1) s += ser(c); else if (c.nodeType === 3) { const t = c.nodeValue.replace(/\s+/g, ' '); if (t.trim()) s += '#"' + t + '"'; } } return s + '</>'; }
+  const criados = new Set();
+  function paridade() {
+    const sub = [...doc.querySelectorAll(SUB)].map(ser).sort().join('\u0001');
+    const ids = [...doc.querySelectorAll('[id]')].map((e) => e.id).filter((x) => !criados.has(x)).sort().join('\u0001');
+    const data = []; for (const e of doc.querySelectorAll('*')) for (const a of e.attributes) if (a.name.startsWith('data-') || a.name === 'name' || a.name === 'value' || a.name === 'checked' || a.name === 'for' || a.name.startsWith('aria-')) data.push(e.localName + ':' + a.name + '=' + a.value);
+    const ctrl = [...doc.querySelectorAll(CTRL)].map((e) => e.localName + '#' + (e.id || '') + '[' + (e.getAttribute('name') || '') + ']').sort().join('\u0001');
+    let refs = 0;
+    for (const l of doc.querySelectorAll('label[for]')) if (!doc.getElementById(l.getAttribute('for'))) refs++;
+    for (const e of doc.querySelectorAll('[aria-controls],[aria-labelledby],[aria-describedby]')) for (const k of ['aria-controls', 'aria-labelledby', 'aria-describedby']) { const v = e.getAttribute(k); if (v) for (const id of v.split(/\s+/)) if (id && !doc.getElementById(id)) refs++; }
+    return { sub, ids, data: data.sort().join('\u0001'), ctrl, refs };
+  }
+  const antes = paridade();
   const rel = [];
   for (const sid of Object.keys(novos)) {
     const s = [...doc.querySelectorAll('section[id]')].find((x) => x.id === sid);
@@ -128,24 +175,30 @@ function relocarNoNavegador(arg) {
     const alvo = new Set(); let incoerente = 0;
     for (const n of novos[sid]) { const e = lista[n.i]; if (!e || e.localName !== n.tag) incoerente++; else alvo.add(e); }
     if (incoerente) { rel.push({ sec: sid, erro: 'lista do head não bate com a alinhada (' + incoerente + ')' }); continue; }
-    const topo = [...alvo].filter((e) => ![...alvo].some((o) => o !== e && o.contains(e)));
-    const mover = [], naoReloc = [];
-    for (const e of topo) {
-      const antigoDentro = [...e.querySelectorAll(SUB)].some((d) => !alvo.has(d));
-      (antigoDentro ? naoReloc : mover).push(e);
+    const todosNovos = (x) => [...x.querySelectorAll(SUB)].every((d) => alvo.has(d));
+    const unidades = [], naoReloc = [];
+    for (const e of alvo) {
+      let u = e;
+      while (u.parentElement && u.parentElement !== s && u.parentElement.localName !== 'body' && todosNovos(u.parentElement)) u = u.parentElement;
+      if (unidades.some((x) => x.contains(u))) continue;
+      const txt = (u.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (!todosNovos(u)) { naoReloc.push({ tag: u.localName, texto: txt, motivo: 'contém elemento antigo' }); continue; }
+      if (u.parentElement !== s && ['p', 'li', 'td', 'th', 'tr', 'tbody', 'thead'].includes(u.localName)) { naoReloc.push({ tag: u.localName, texto: txt, motivo: 'p/li isolado dentro de contêiner (' + (u.parentElement ? u.parentElement.localName : '?') + '): desmontaria a unidade didática' }); continue; }
+      if (u.matches(SUB) && u.parentElement === s) {
+        const adj = (dir) => { for (let x = u[dir]; x; x = x[dir]) { if (x.matches(SUB) || x.querySelector(SUB)) return false; if ((x.textContent || '').trim()) return true; } return false; };
+        if (adj('nextElementSibling') || adj('previousElementSibling')) { naoReloc.push({ tag: u.localName, texto: txt, motivo: 'bloco com texto não anotável adjacente (a unidade didática continua fora do seletor): mover só o bloco a desmontaria' }); continue; }
+      }
+      unidades.push(u);
     }
+    const unidadesFinais = unidades.filter((u) => !unidades.some((o) => o !== u && o.contains(u)));
     let nid = sid + '-apendice', k = 2; while (doc.getElementById(nid)) nid = sid + '-apendice-' + k++;
     let nova = null;
-    if (mover.length) {
-      nova = doc.createElement('section'); nova.setAttribute('id', nid);
-      for (const e of mover) nova.appendChild(e);
-      s.after(nova);
-    }
-    rel.push({ sec: sid, apendice: nova ? nid : null, movidos: mover.length, anotaveisNoApendice: nova ? nova.querySelectorAll(SUB).length : 0,
-      nao_relocaveis: naoReloc.map((e) => e.localName + ':' + norm(e.textContent || '').slice(0, 40)), tags: mover.map((e) => e.localName) });
+    if (unidadesFinais.length) { nova = doc.createElement('section'); nova.setAttribute('id', nid); criados.add(nid); for (const u of unidadesFinais) nova.appendChild(u); s.after(nova); }
+    rel.push({ sec: sid, apendice: nova ? nid : null, unidades: unidadesFinais.length, tagsUnidades: unidadesFinais.map((u) => u.localName), anotaveisNoApendice: nova ? nova.querySelectorAll(SUB).length : 0, nao_relocaveis: naoReloc });
   }
-  const depois = [...doc.querySelectorAll(SUB)].map(sig).sort().join('\u0001');
-  return { rel, paridade: antes === depois, total: doc.querySelectorAll(SUB).length, html: '<!DOCTYPE html>' + doc.documentElement.outerHTML };
+  const depois = paridade();
+  const par = { subs: antes.sub === depois.sub, ids: antes.ids === depois.ids, data_name_value_for_aria: antes.data === depois.data, controles: antes.ctrl === depois.ctrl, referencias_quebradas: antes.refs === depois.refs };
+  return { rel, paridade: Object.values(par).every(Boolean), paridade_detalhe: par, total: doc.querySelectorAll(SUB).length, html: '<!DOCTYPE html>' + doc.documentElement.outerHTML };
 }
 
 function medirNoNavegador(arg) {
@@ -169,21 +222,33 @@ class Nav {
     try { browser = await pw.chromium.launch({ headless: true }); }
     catch (e) { throw new Error('Chromium indisponível: ' + String(e.message).split('\n')[0]); }
     const ctx = await browser.newContext({ javaScriptEnabled: true, serviceWorkers: 'block', acceptDownloads: false, offline: true, permissions: [], viewport: { width: 900, height: 800 } });
-    const n = new Nav(); n.browser = browser; n.ctx = ctx; n.requisicoes = [];
+    const n = new Nav(); n.browser = browser; n.ctx = ctx; n.requisicoes = []; n.requisicoesMedicao = []; n.limites = { nos: 1500000, prof: 400 };
     await ctx.route('**/*', (r) => { n.requisicoes.push(r.request().url().slice(0, 120)); return r.abort(); });
     n.page = await ctx.newPage();
     await n.page.goto('about:blank');
     n.versao = browser.version();
     return n;
   }
-  async analisar(html) { return this.page.evaluate(analisarNoNavegador, { html, SUB: SUB_SEL, TAGS: TAGS_FONTE }); }
+  async analisar(html) { return this.page.evaluate(analisarNoNavegador, { html, SUB: SUB_SEL, TAGS: TAGS_FONTE, lim: this.limites }); }
   async relocar(html, novos) { return this.page.evaluate(relocarNoNavegador, { html, SUB: SUB_SEL, novos }); }
-  async medir(html) {
-    const proibido = /<script\b|\son[a-z]+\s*=|<link\b|<iframe\b|<object\b|<embed\b|@import|url\s*\(|<img\b[^>]*\ssrc\s*=\s*["']?(https?:)?\/\//i;
-    if (proibido.test(html)) return { estado: 'NAO_MEDIDO', motivo: 'HTML com script/handler/recurso externo: DOM inerte não representa o layout real; altura desconhecida' };
-    const p = await this.ctx.newPage();
-    try { await p.setContent(html, { waitUntil: 'load' }); return { estado: 'MEDIDO_EM_FIXTURE', altura: await p.evaluate(medirNoNavegador, { SUB: SUB_SEL }) }; }
-    finally { await p.close(); }
+  /* Medição: SÓ fixtures controladas (marcador + lista fechada de tags/atributos validada por DOM), em contexto SEPARADO com JavaScript DESABILITADO,
+     offline, serviceWorkers bloqueados, toda requisição abortada e contada: qualquer tentativa de requisição invalida a medição (BLOQUEADO). */
+  async medirFixture(html) {
+    let v; try { v = await this.page.evaluate(validaFixtureNoNavegador, { html }); } catch (e) { return { estado: 'NAO_MEDIDO', motivo: 'falha ao validar fixture: ' + e.message.split('\n')[0] }; }
+    if (!v.ok) return { estado: 'NAO_MEDIDO', motivo: 'não é fixture controlada — ' + v.motivo + '. DOM inerte ≠ layout real; altura/visibilidade desconhecidas (desconhecido ≠ compatível)' };
+    const ctx = await this.browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block', acceptDownloads: false, offline: true, permissions: [], viewport: { width: 900, height: 800 } });
+    const tentativas = [];
+    try {
+      await ctx.route('**/*', (r) => { tentativas.push(r.request().url().slice(0, 120)); return r.abort(); });
+      const p = await ctx.newPage();
+      p.on('popup', (x) => tentativas.push('popup')); p.on('download', () => tentativas.push('download'));
+      await p.setContent(html, { waitUntil: 'load' });
+      const altura = await p.evaluate(medirNoNavegador, { SUB: SUB_SEL });
+      const estiloVazou = await p.evaluate(() => document.title === '' && !window.__rm);
+      this.requisicoesMedicao.push(...tentativas);
+      if (tentativas.length) return { estado: 'BLOQUEADO_REQUISICAO_TENTADA', motivo: 'a renderização tentou ' + tentativas.length + ' requisição(ões)/navegação(ões): medição invalidada e aprovação impedida', tentativas };
+      return { estado: 'MEDIDO_EM_FIXTURE', altura, js_desabilitado: true, requisicoes: 0, estiloVazou };
+    } finally { await ctx.close(); }
   }
   async fechar() { try { await this.browser.close(); } catch (e) { /* já fechado */ } }
 }
@@ -253,7 +318,8 @@ function comparaSecao(sid, o, n) {
   if (o.pai !== n.pai) r.avisos.push('seção reaninhada (pai ' + o.pai + ' → ' + n.pai + '): muda a lista das seções ancestrais');
   const pend = [];
   if (r.texto_fora_seletor.length) pend.push('texto_fora_do_seletor');
-  if (r.apresentacao_alterada.length) pend.push('apresentacao_alterada_nao_medida');
+  r.apresentacao_secao = o.presSec !== n.presSec;
+  if (r.apresentacao_alterada.length || r.apresentacao_secao) pend.push('apresentacao_alterada_nao_medida');
   r.pendencias = pend;
   r.status = (!ok || r.rev_mudanca || o.pai !== n.pai) ? 'INCOMPATIVEL' : pend.length ? 'NAO_APROVADO' : 'COMPATIVEL';
   return r;
@@ -272,6 +338,7 @@ function compara(A, B) {
     if (dA || dB) rel.divergencia_fonte_dom[t] = { base: A.diverg[t], head: B.diverg[t] };
     if (dB !== dA) rel.indeterminado.push('<' + t + '>: o parser HTML5 ' + (dB > dA ? 'IGNOROU ' + (dB - dA) + ' elemento(s) do head (fonte>DOM)' : 'CRIOU ' + (dA - dB) + ' elemento(s) a mais no head (DOM>fonte)') + ' em relação à base — inspeção necessária (heurística de texto)');
   }
+  for (const [lado, X] of [['base', A], ['head', B]]) if (X.limite) rel.indeterminado.push(lado + ': limite de análise excedido (' + X.limite + '): identidade de árvore não calculada — indeterminado');
   if (rel.erros.length || rel.indeterminado.length) { rel.veredito = rel.indeterminado.length ? 'INDETERMINADO' : 'SEM_EVIDENCIA'; rel.codigo = 2; return rel; }
   for (const sid of A.ordem) {
     if (!(sid in B.secoes)) { rel.secoes_removidas.push(sid); continue; }
@@ -279,19 +346,23 @@ function compara(A, B) {
     catch (e) { rel.indeterminado.push(sid + ': ' + e.message); }
   }
   rel.secoes_adicionadas = B.ordem.filter((s) => !(s in A.secoes));
+  rel.novas_secoes_texto_fora_seletor = {};
+  for (const sid of rel.secoes_adicionadas) if (B.secoes[sid].naoAnotavel.length) rel.novas_secoes_texto_fora_seletor[sid] = B.secoes[sid].naoAnotavel.length;
+  rel.css_global_alterado = A.cssGlobal !== B.cssGlobal; rel.css_externo = { base: A.cssExterno, head: B.cssExterno };
   if (rel.indeterminado.length) { rel.veredito = 'INDETERMINADO'; rel.codigo = 2; return rel; }
   const st = rel.secoes.map((s) => s.status);
   if (st.includes('INCOMPATIVEL') || rel.secoes_removidas.length || rel.ids_duplicados_base.length || rel.ids_duplicados_head.length) { rel.veredito = 'INCOMPATIVEL'; rel.codigo = 1; }
-  else if (st.includes('NAO_APROVADO')) { rel.veredito = 'NAO_APROVADO_PARA_INTEGRACAO'; rel.codigo = 3; }
+  else if (st.includes('NAO_APROVADO') || Object.keys(rel.novas_secoes_texto_fora_seletor).length || rel.css_global_alterado) { rel.veredito = 'NAO_APROVADO_PARA_INTEGRACAO'; rel.codigo = 3; }
   else { rel.veredito = 'COMPATIVEL'; rel.codigo = 0; }
   return rel;
 }
 
 function estados(rel, medida) {
-  const pres = rel.secoes.some((s) => s.apresentacao_alterada.length);
+  const pres = rel.secoes.some((s) => s.apresentacao_alterada.length || s.apresentacao_secao) || rel.css_global_alterado;
   return {
     estrutural: rel.veredito,
-    apresentacao: medida ? medida.estado : pres ? 'ALTERADA_NAO_MEDIDA' : 'NAO_MEDIDA',
+    apresentacao: medida ? medida.estado : pres ? 'ALTERADA_NAO_MEDIDA' : 'SEM_MUDANCA_DE_MARCACAO_NAO_MEDIDA (desconhecido ≠ compatível)',
+    css_externo_nao_analisado: !!(rel.css_externo && (rel.css_externo.base || rel.css_externo.head)),
     grifos_notas_tracos: 'NAO_AVALIADO (sem dados de alunos; grifos=texto/bloco, notas=anchor_id, traços=índice)',
     aprovacao_producao: 'NAO_DECLARADA',
   };
@@ -300,21 +371,24 @@ function estados(rel, medida) {
 /* ------------------------------------------------------------------ proposta de apêndice (em memória) */
 async function proposta(nav, baseHtml, headHtml, A, B, relBase) {
   const novos = {};
-  for (const s of relBase.secoes) {
-    const edit = new Set([...s.editados.map((e) => e.indice), ...s.substituidos.map((e) => e.indice)]); // edição no lugar ≠ elemento novo: fica onde está (bloqueio humano)
-    const ins = s.inseridos.filter((i) => !edit.has(i));
+  for (const sx of relBase.secoes) {
+    const edit = new Set([...sx.editados.map((e) => e.indice), ...sx.substituidos.map((e) => e.indice)]); // edição no lugar ≠ elemento novo: fica onde está (bloqueio humano)
+    const ins = sx.inseridos.filter((i) => !edit.has(i));
     if (!ins.length) continue;
-    novos[s.id] = ins.map((i) => ({ i, tag: B.secoes[s.id].lista[i].tag }));
+    novos[sx.id] = ins.map((i) => ({ i, tag: B.secoes[sx.id].lista[i].tag }));
   }
-  const out = { secoes: [], paridade: null, status_pos: null, bloqueios_restantes: [] };
+  const out = { tipo: 'DEMONSTRACAO_DE_INDICES', integracao_executavel: false, aviso: 'Demonstra o efeito sobre ÍNDICES quando unidades didáticas completas vão para um apêndice; não é proposta de integração executável (não prova paridade clínica, de gabaritos nem de comportamento). Elementos p/li isolados em contêiner NÃO são movidos.',
+    secoes: [], paridade: null, status_pos: null, bloqueios_restantes: [], somente_diagnostico_de_indices: false };
   if (!Object.keys(novos).length) { out.nota = 'sem elementos novos a relocar'; return out; }
   const R = await nav.relocar(headHtml, novos);
-  out.paridade = R.paridade; out.secoes = R.rel;
+  out.paridade = R.paridade; out.paridade_detalhe = R.paridade_detalhe; out.secoes = R.rel;
+  out.somente_diagnostico_de_indices = R.rel.some((x) => x.erro || (x.nao_relocaveis && x.nao_relocaveis.length));
   const A2 = await nav.analisar(R.html), rel2 = compara(A, A2);
   out.status_pos = rel2.veredito; out.codigo_pos = rel2.codigo;
-  for (const s of rel2.secoes) if (s.status !== 'COMPATIVEL') out.bloqueios_restantes.push({ secao: s.id, status: s.status, movidos: s.movidos.length, ambiguos: s.ambiguos.length, editados: s.editados.map((e) => e.indice + ' (' + e.causa + ')'), substituidos: s.substituidos.length, removidos: s.removidos.length, texto_fora_seletor: s.texto_fora_seletor.length, avisos: s.avisos });
+  for (const sx of rel2.secoes) if (sx.status !== 'COMPATIVEL') out.bloqueios_restantes.push({ secao: sx.id, status: sx.status, movidos: sx.movidos.length, ambiguos: sx.ambiguos.length, editados: sx.editados.map((e) => e.indice + ' (' + e.causa + ')'), substituidos: sx.substituidos.length, removidos: sx.removidos.length, texto_fora_seletor: sx.texto_fora_seletor.length, avisos: sx.avisos });
   if (rel2.indeterminado.length) out.bloqueios_restantes.push({ indeterminado: rel2.indeterminado });
   out.secoes_adicionadas_pos = rel2.secoes_adicionadas;
+  Object.defineProperty(out, '_html', { value: R.html, enumerable: false });
   return out;
 }
 
@@ -370,16 +444,19 @@ async function avaliaPar(nav, base, head, opc) {
   rel = compara(A, B);
   const extra = {};
   if (opc.medir) {
-    const mb = await nav.medir(vb), mh = await nav.medir(vh);
+    const mb = await nav.medirFixture(vb), mh = await nav.medirFixture(vh);
     if (mb.estado === 'MEDIDO_EM_FIXTURE' && mh.estado === 'MEDIDO_EM_FIXTURE') {
       const quedas = [];
-      for (const s of rel.secoes) {
-        const hb = mb.altura[s.id] || [], hh = mh.altura[s.id] || [];
-        for (const i of s.preservados) if (hb[i] && hh[i] && ((hb[i].h >= SUB_MIN_H && hb[i].visivel) !== (hh[i].h >= SUB_MIN_H && hh[i].visivel))) quedas.push({ secao: s.id, indice: i, altura_base: hb[i].h, altura_head: hh[i].h, visivel_base: hb[i].visivel, visivel_head: hh[i].visivel });
+      for (const sx of rel.secoes) {
+        const hb = mb.altura[sx.id] || [], hh = mh.altura[sx.id] || [];
+        for (const i of sx.preservados) if (hb[i] && hh[i] && ((hb[i].h >= SUB_MIN_H && hb[i].visivel) !== (hh[i].h >= SUB_MIN_H && hh[i].visivel))) quedas.push({ secao: sx.id, indice: i, altura_base: hb[i].h, altura_head: hh[i].h, visivel_base: hb[i].visivel, visivel_head: hh[i].visivel });
       }
-      extra.medida = { estado: 'MEDIDO_EM_FIXTURE', mudanca_de_ancora_por_altura_ou_visibilidade: quedas };
+      extra.medida = { estado: 'MEDIDO_EM_FIXTURE', js_desabilitado: true, requisicoes: 0, mudanca_de_ancora_por_altura_ou_visibilidade: quedas };
       if (quedas.length && rel.codigo === 0) { rel.veredito = 'NAO_APROVADO_PARA_INTEGRACAO'; rel.codigo = 3; }
-    } else extra.medida = { estado: 'NAO_MEDIDO', motivo: (mb.motivo || mh.motivo), nota: 'DOM inerte ≠ layout real; SUB_MIN_H=36 só é conhecido com renderização real' };
+    } else if ([mb.estado, mh.estado].includes('BLOQUEADO_REQUISICAO_TENTADA')) {
+      extra.medida = { estado: 'BLOQUEADO_REQUISICAO_TENTADA', base: mb, head: mh };
+      if (rel.codigo === 0 || rel.codigo === 3) { rel.veredito = 'INDETERMINADO'; rel.codigo = 2; rel.indeterminado.push('medição tentou requisição/navegação: aprovação impedida'); }
+    } else extra.medida = { estado: 'NAO_MEDIDO', motivo: (mb.motivo || mh.motivo), nota: 'só fixtures controladas são renderizadas (JS desabilitado, sem rede); blobs de PRs nunca; SUB_MIN_H=36 só é conhecido com renderização real' };
   }
   extra.estados = estados(rel, extra.medida);
   if (opc.proposta) extra.proposta = await proposta(nav, vb, vh, A, B, rel);
@@ -406,17 +483,23 @@ function texto(nome, rel, extra, completo) {
     if (s.editados.length) L.push('      EDITADOS NO LUGAR (' + s.editados.length + '): ' + s.editados.slice(0, lim).map((e) => e.indice + ' ' + e.tag + ' [' + e.causa + '] «' + e.antes.slice(0, 40) + '» → «' + e.depois.slice(0, 40) + '»').join('; '));
     if (s.substituidos.length) L.push('      SUBSTITUÍDOS (' + s.substituidos.length + '): ' + s.substituidos.slice(0, lim).map((e) => JSON.stringify(e)).join('; '));
     if (s.removidos.length) L.push('      REMOVIDOS (' + s.removidos.length + '): ' + faixas(s.removidos));
-    if (s.apresentacao_alterada.length) L.push('      apresentação (class/style/hidden) alterada em ' + s.apresentacao_alterada.length + ' elemento(s) preservado(s) — altura/visibilidade NÃO medidas');
+    if (s.apresentacao_alterada.length || s.apresentacao_secao) L.push('      apresentação (class/style/hidden do elemento, da seção ou de ancestrais) alterada' + (s.apresentacao_alterada.length ? ' em ' + s.apresentacao_alterada.length + ' elemento(s) preservado(s)' : '') + (s.apresentacao_secao ? ' [contexto da própria seção]' : '') + ' — altura/visibilidade NÃO medidas');
     if (s.texto_fora_seletor.length) L.push('      texto novo FORA DO SELETOR (' + s.texto_fora_seletor.length + '): ' + s.texto_fora_seletor.slice(0, 3).join(' | '));
     for (const a of s.avisos) L.push('      aviso: ' + a);
   }
+  if (rel.css_global_alterado) L.push('  CSS global/contexto do documento ALTERADO (style/link/html/body): apresentação desconhecida → não aprovado');
+  if (rel.novas_secoes_texto_fora_seletor && Object.keys(rel.novas_secoes_texto_fora_seletor).length) L.push('  seções NOVAS com texto fora do seletor: ' + JSON.stringify(rel.novas_secoes_texto_fora_seletor));
   if (Object.keys(rel.divergencia_fonte_dom).length) L.push('  fonte×DOM (info; [fonte, DOM]): ' + JSON.stringify(rel.divergencia_fonte_dom));
   if (extra && extra.estados) L.push('  ESTADOS SEPARADOS: ' + JSON.stringify(extra.estados));
   if (extra && extra.medida) L.push('  medição: ' + JSON.stringify(extra.medida));
   if (extra && extra.proposta) {
     const p = extra.proposta;
-    L.push('  PROPOSTA (em memória; nada gravado) — apêndice no DOM real: paridade de elementos=' + p.paridade + ' · pós-relocação=' + p.status_pos + ' (exit ' + p.codigo_pos + ')');
-    for (const x of p.secoes) L.push('      ' + x.sec + ': ' + (x.erro ? 'ERRO ' + x.erro : 'movidos=' + x.movidos + ' → <section id="' + x.apendice + '"> (anotáveis no apêndice=' + x.anotaveisNoApendice + ')' + (x.nao_relocaveis.length ? ' · NÃO relocáveis (contêm elemento antigo): ' + x.nao_relocaveis.join(' | ') : '')));
+    L.push('  ' + p.tipo + ' (em memória; nada gravado; integracao_executavel=false) — paridade=' + p.paridade + ' ' + JSON.stringify(p.paridade_detalhe || {}) + ' · pós-relocação=' + p.status_pos + ' (exit ' + p.codigo_pos + ')' + (p.somente_diagnostico_de_indices ? ' · SOMENTE DIAGNÓSTICO DE ÍNDICES (há elementos não relocáveis como unidade completa)' : ''));
+    for (const x of p.secoes) {
+      L.push('      ' + x.sec + ': ' + (x.erro ? 'ERRO ' + x.erro : 'unidades completas movidas=' + x.unidades + (x.apendice ? ' [' + x.tagsUnidades.join(',') + '] → <section id="' + x.apendice + '"> (anotáveis no apêndice=' + x.anotaveisNoApendice + ')' : ' (nenhum apêndice criado)')));
+      for (const n of (x.nao_relocaveis || []).slice(0, completo ? 1e9 : 4)) L.push('          NÃO relocável <' + n.tag + '> «' + n.texto + '»: ' + n.motivo);
+      if ((x.nao_relocaveis || []).length > 4 && !completo) L.push('          … +' + (x.nao_relocaveis.length - 4) + ' não relocáveis (use --completo)');
+    }
     for (const b of p.bloqueios_restantes) L.push('      bloqueio restante: ' + JSON.stringify(b));
   }
   return L;
