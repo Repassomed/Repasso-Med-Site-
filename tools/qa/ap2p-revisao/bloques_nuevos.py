@@ -362,7 +362,7 @@ Q20 = [
      'La diapositiva describe tumores <b>frágiles y carnosos</b> que pueden mostrar <b>fibrosis, calcificación y cambios quísticos</b>, y a veces <b>focos papilares</b> visibles al corte.',
      'b) es la hiperplasia nodular focal del hígado (bloque 09). c) es la tiroiditis de Hashimoto. d) es el hemangioma cavernoso.'),
  _vf('La diapositiva aclara que el «plegamiento» del carcinoma papilar es de la membrana nuclear, que se pliega sobre sí misma.', True,
-     '<b>Verdadero.</b> El documento del semestre escribía «membrana celular»; la diapositiva dice <b>membrana nuclear</b>, y es la que da las hendiduras y las seudoinclusiones.'),
+     '<b>Verdadero.</b> El documento del semestre escribía «membrana celular»; la diapositiva dice <b>membrana nuclear</b>, y es la que se pliega sobre sí misma (ficha de la diapositiva: «plegamiento de la membrana nuclear sobre sí misma» → hendiduras y «grano de café»).'),
  _vf('El carcinoma papilar es un tumor maligno poco frecuente de la tiroides.', False,
      '<b>Falso.</b> Es la <b>neoplasia maligna más frecuente</b> de la tiroides (más del 85 % en la diapositiva).'),
 ]
@@ -390,7 +390,7 @@ ENS22 = ('<div class="rmc-postit" id="ap2pb22-condiloma-teoria"><h4><span>📚</
     ('Tratamiento y prevención', 'Escisión, crioterapia, electrocoagulación o tópicos; control y tratamiento de la pareja; <b>vacuna contra el VPH</b>.'),
     ('Cómo no confundirlo', 'El <b>carcinoma escamoso de piel</b> tiene <b>queratinocitos atípicos en nidos</b> con <b>perlas de queratina</b> que <b>invaden</b> la dermis. El condiloma también es escamoso y queratinizado, pero <b>sin atipias</b> y sin pasar la membrana basal.'),
  ])
- + '<div class="ap2p-nc"><b>⚠️ Fuente:</b> la diapositiva escribe «acantosis: engrosamiento de la <b>dermis</b>». La acantosis es el engrosamiento del <b>estrato espinoso del epitelio</b> (la epidermis), como define el glosario de esta materia; se enseña así.</div>\n')
+ + '<div class="ap2p-nc"><b>⚠️ Fuente:</b> el texto de la diapositiva «Condiloma acuminado» trae la línea «acantosis: engrosamiento de la <b>dermis</b>», pero su propia descripción de la lámina dice «hiperplasia del epitelio escamoso demostrando el <b>engrosamiento epitelial</b>, acantosis». Aquí se enseña lo segundo (engrosamiento del <b>epitelio</b>); la línea con «dermis» queda <b>pendiente de confirmar</b> con la cátedra.</div>\n')
 
 Q22 = [
  _mc('Este campo de piel muestra un epitelio escamoso grueso que forma proyecciones en dedo, con queratina en la superficie y sin nidos en la dermis. ¿Qué diagnóstico describe la ficha?',
@@ -407,7 +407,7 @@ Q22 = [
      'El condiloma se debe sobre todo a los tipos <b>6 y 11</b>, de <b>bajo riesgo</b>, que habitualmente <b>no se integran</b> al ADN de la célula.',
      'b), c) y d) son tipos de <b>alto riesgo</b>: pueden dar displasia o carcinoma in situ, pero no suelen estar en el condiloma.'),
  _mc('En la ficha del condiloma, ¿qué hallazgo indica que la lesión es benigna?',
-     ['La hiperqueratosis de la superficie', 'La papilomatosis con ejes de dermis', 'La membrana basal íntegra, sin invasión', 'La acantosis del estrato espinoso'], 'c',
+     ['La hiperqueratosis de la superficie', 'La papilomatosis con ejes de dermis', 'La membrana basal íntegra, sin invasión', 'La acantosis del epitelio escamoso'], 'c',
      'Lo que separa una lesión benigna de una invasora es que el epitelio <b>no atraviesa la membrana basal</b>.',
      'a), b) y d) están en la ficha, pero describen cuánto <b>crece</b> el epitelio: también aparecen en lesiones malignas y por sí solos no prueban benignidad.'),
  _mc('Un paciente tratado por condilomas anogenitales vuelve meses después con lesiones nuevas en la misma zona. ¿Qué explicación da la diapositiva?',
@@ -418,8 +418,8 @@ Q22 = [
      ['El carcinoma forma nidos atípicos que invaden; el condiloma no tiene atipia', 'Solo el condiloma produce queratina; el carcinoma no la forma', 'Solo el carcinoma muestra coilocitos en las capas superficiales', 'El condiloma invade la dermis y el carcinoma respeta la membrana basal'], 'a',
      'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>atipia</b> y en la <b>invasión</b>, que son del carcinoma.',
      'b) los dos producen queratina. c) los coilocitos son la huella del VPH, típicos del condiloma: no son exclusivos del carcinoma. d) es al revés: el carcinoma invade y el condiloma respeta la membrana basal.'),
- _vf('Los VPH 6 y 11 suelen integrarse al ADN de la célula, y por eso el condiloma progresa con frecuencia a cáncer.', False,
-     '<b>Falso.</b> Los tipos 6 y 11 <b>habitualmente no se integran</b> y el condiloma <b>no progresa a cáncer</b>, salvo coinfección con tipos de alto riesgo.'),
+ _vf('En el condiloma acuminado, el VPH infecta directamente las células superficiales del epitelio, sin necesidad de microlesiones.', False,
+    '<b>Falso.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b>; los <b>coilocitos</b> se ven después en las capas <b>superficiales</b>, donde el efecto citopático ya es visible.'),
  _vf('El condiloma acuminado puede aparecer en el cuello uterino, además de la vulva, el periné y la región perianal.', True,
      '<b>Verdadero.</b> La diapositiva lo ubica en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>.'),
 ]
@@ -436,10 +436,10 @@ F22 = [
 
 # ------------------------------------------------------------------ 17 · B4: pronóstico y anaplasia (diapositiva «15 - Nefroblastoma…pdf»)
 ENS17 = ('<div class="rmc-postit" id="ap2pb17-pronostico"><h4><span>🎯</span>Pronóstico: histología favorable o desfavorable</h4>\n'
- '<p>En el nefroblastoma, lo que más pesa en el pronóstico desde la anatomía patológica es la <b>anaplasia</b>: <b>núcleos gigantes, muy atípicos e hipercromáticos</b>, con <b>mitosis atípicas tripolares o multipolares</b>. '
- 'Sin anaplasia, la histología es <b>favorable</b>, como en el caso de arriba. Con anaplasia, la histología es <b>desfavorable</b>; cuando la anaplasia es <b>difusa</b>, es el <b>factor pronóstico adverso más importante</b>. '
+ '<p>En el nefroblastoma, lo que más pesa en el pronóstico desde la anatomía patológica es la <b>anaplasia</b>: <b>núcleos gigantes con atipia extrema</b> y <b>mitosis tripolares o multipolares</b>. '
+ 'Con anaplasia, la histología es <b>desfavorable</b>; en el caso de arriba no hay anaplasia («histología favorable»). En la pregunta de la diapositiva, el <b>factor pronóstico adverso más importante</b> es la anaplasia <b>difusa</b>. '
  'Estos tumores suelen tener mutaciones de <b>TP53</b> y responden peor a la quimioterapia.</p>\n'
- '<p>No confundas la anaplasia con los otros hallazgos del tumor: el <b>músculo estriado</b> en el estroma o el predominio de un componente (blastema, túbulos) <b>no</b> cambian el pronóstico por sí solos. Y recordá el gen principal: <b>WT1</b>, en el cromosoma <b>11p13</b>.</p>\n</div>\n')
+ '<p>No confundas la anaplasia con otros hallazgos del tumor: en esa misma pregunta de la diapositiva, la diferenciación del estroma hacia músculo esquelético y el predominio de túbulos maduros sobre el blastema son las <b>opciones incorrectas</b>; la diapositiva no dice más sobre su valor pronóstico. Y recordá el gen principal: <b>WT1</b>, en el cromosoma <b>11p13</b>.</p>\n</div>\n')
 
 BANCO_FIN2 = None   # se arma en fechamento()
 

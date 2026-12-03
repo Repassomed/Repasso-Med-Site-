@@ -71,7 +71,7 @@ T(not any('id=' in x for x in todas), 'preguntas sin id propio (como las existen
 # pendientes y fuente
 for sid in ('ap2pb19', 'ap2pb20', 'ap2pb22'):
     a, b = C.seccion(cur, sid); T('Todavía no hay diapositivas teóricas' not in cur[a:b], f'{sid}: ya no dice que faltan las diapositivas')
-a, b = C.seccion(cur, 'ap2pb22'); T('dermis' in cur[a:b] and 'estrato espinoso' in cur[a:b], 'bloque 22: el error de la diapositiva (acantosis = «dermis») queda señalado y corregido')
+a, b = C.seccion(cur, 'ap2pb22'); T('dermis' in cur[a:b] and 'engrosamiento epitelial' in cur[a:b], 'bloque 22: el error de la diapositiva (acantosis = «dermis») queda señalado y corregido')
 # B1 · fígado
 a, b = C.seccion(cur, 'ap2pb09'); s9 = cur[a:b]; mapa = s9[s9.index('Nódulos y tumores del hígado'):s9.index('Más vistas de la lámina')]
 T('bibliografía' not in txt(mapa) and 'no se contrastó con un libro de texto' in txt(mapa), 'B1: el mapa del hígado no atribuye contenido a «la bibliografía» y declara que no se usó libro de texto')
