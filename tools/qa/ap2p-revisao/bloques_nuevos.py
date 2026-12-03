@@ -381,17 +381,18 @@ F20 = [
 ENS22 = ('<div class="rmc-postit" id="ap2pb22-condiloma-teoria"><h4><span>📚</span>Condiloma acuminado · lo que enseña la diapositiva de la cátedra</h4>\n'
  '<p><b>Qué es.</b> Una <b>lesión verrugosa benigna</b> del epitelio escamoso del tracto <b>anogenital</b>, causada por el <b>virus del papiloma humano (VPH)</b>, sobre todo los tipos <b>6 y 11</b>, de <b>bajo riesgo</b> oncogénico. '
  'Se transmite por <b>contacto sexual</b> y es más frecuente en adultos jóvenes sexualmente activos. Aparece en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>; puede ser única o múltiple y, a veces, las lesiones confluyen en grandes masas verrugosas.</p>\n'
- '<p><b>Por qué es benigna.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b> del epitelio. Los tipos 6 y 11 <b>habitualmente no se integran</b> al ADN de la célula: el epitelio prolifera, pero <b>sin displasia</b> (sin la atipia propia de una neoplasia) y con la <b>membrana basal intacta</b>. '
+ '<p><b>Por qué es benigna.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b> del epitelio. Los tipos 6 y 11 (la diapositiva los llama de <b>bajo potencial oncogénico</b>) <b>habitualmente no se integran</b> al ADN de la célula. La lesión crece, pero la <b>membrana basal queda intacta</b>: es <b>no invasiva</b>. '
  'Los tipos de <b>alto riesgo</b> (16, 18, 31, 33) pueden causar displasia o carcinoma in situ, pero no suelen estar en el condiloma. Por eso <b>no progresa a cáncer</b>, salvo coinfección con tipos de alto riesgo; sí puede <b>recurrir</b> después del tratamiento, porque el VPH persiste.</p>\n</div>\n'
  + _tab('🔬 Condiloma en la pieza y en la lámina', [
     ('Macroscopía', 'Lesiones <b>exofíticas</b>, blandas, <b>verrugosas o papilomatosas</b>, rosadas, blanquecinas o grises; superficie <b>húmeda o queratinizada</b> según el sitio; de milímetros a varios centímetros.'),
     ('Microscopía', '① <b>Hiperplasia del epitelio escamoso</b> (epitelio engrosado). ② <b>Acantosis</b>. ③ <b>Papilomatosis</b>: prolongaciones del epitelio en forma de dedo. ④ <b>Hiperqueratosis</b> (puede haber paraqueratosis). ⑤ <b>Coilocitos</b>: células superficiales con núcleo <b>agrandado, irregular y oscuro</b> y un <b>halo claro alrededor</b>, el efecto citopático típico del VPH. ⑥ <b>Membrana basal intacta</b>: lesión benigna, no invasiva.'),
     ('Ficha de la diapositiva', 'Órgano <b>piel</b> · Proceso <b>neoplasia benigna</b> · hiperplasia del epitelio escamoso, acantosis, papilomatosis, hiperqueratosis, coilocitos y membrana basal intacta · Dx <b>condiloma acuminado</b>. La diapositiva ubica la lesión en la piel y mucosas <b>anogenitales</b>: así se entienden el «piel» del documento y el «vulva» del laminario Final.'),
     ('Tratamiento y prevención', 'Escisión, crioterapia, electrocoagulación o tópicos; control y tratamiento de la pareja; <b>vacuna contra el VPH</b>.'),
-    ('Efecto del virus ≠ displasia ≠ invasión', 'Son <b>cuatro niveles distintos</b>. ① <b>Efecto citopático viral</b>: el <b>coilocito</b> tiene núcleo agrandado, irregular y oscuro con halo claro; es el cambio que provoca el VPH y <b>no</b> es displasia. ② <b>Displasia</b>: la atipia propia de la lesión que puede preceder al cáncer; la diapositiva la asocia a los tipos de <b>alto riesgo</b> (16, 18, 31, 33) y no al condiloma. ③ <b>Carcinoma in situ</b>: displasia sin pasar la membrana basal. ④ <b>Invasión</b>: las células atraviesan la membrana basal (carcinoma escamoso). El condiloma queda en el nivel ①: <b>membrana basal intacta</b>.'),
-    ('Cómo no confundirlo', 'El <b>carcinoma escamoso de piel</b> tiene <b>queratinocitos atípicos en nidos</b> con <b>perlas de queratina</b> que <b>invaden</b> la dermis. El condiloma también es escamoso y queratinizado, pero <b>sin displasia</b>, con los coilocitos como único cambio nuclear, y sin pasar la membrana basal.'),
+    ('Coilocito, displasia e invasión', 'Tres ideas que no se deben mezclar. ① <b>Coilocito</b>: la diapositiva lo define como el <b>cambio citopático típico del VPH</b> (célula superficial con núcleo agrandado e irregular y halo perinuclear claro); lo presenta como parte de una lesión benigna, no como displasia. ② <b>Displasia y carcinoma in situ</b>: la diapositiva los asocia a los tipos de <b>alto riesgo</b> (16, 18, 31, 33), que <b>no suelen estar</b> en el condiloma. ③ <b>Invasión</b>: es lo que separa lo benigno de lo maligno; en el condiloma la <b>membrana basal está intacta</b>.'),
+    ('Cómo no confundirlo', 'El <b>carcinoma escamoso de piel</b> tiene <b>queratinocitos atípicos en nidos</b> con <b>perlas de queratina</b> que <b>invaden</b> la dermis. El condiloma también es escamoso y queratinizado, pero conserva la <b>membrana basal intacta</b> (no invade).'),
  ])
- + '<div class="ap2p-nc"><b>⚠️ Fuente:</b> el texto de la diapositiva «Condiloma acuminado» trae la línea «acantosis: engrosamiento de la <b>dermis</b>», pero su propia descripción de la lámina dice «hiperplasia del epitelio escamoso demostrando el <b>engrosamiento epitelial</b>, acantosis». Aquí se enseña lo segundo (engrosamiento del <b>epitelio</b>); la línea con «dermis» queda <b>pendiente de confirmar</b> con la cátedra.</div>\n')
+ + '<div class="ap2p-nc"><b>⚠️ Fuente:</b> el texto de la diapositiva «Condiloma acuminado» trae la línea «acantosis: engrosamiento de la <b>dermis</b>», pero su propia descripción de la lámina dice «hiperplasia del epitelio escamoso demostrando el <b>engrosamiento epitelial</b>, acantosis». Aquí se enseña lo segundo (engrosamiento del <b>epitelio</b>); la línea con «dermis» queda <b>pendiente de confirmar</b> con la cátedra.</div>\n'
+ + '<div class="ap2p-nc"><b>⚠️ Terminología pendiente:</b> la diapositiva <b>no</b> habla de «lesión intraepitelial de bajo o alto grado» ni gradúa la displasia, y el documento del semestre describe la lámina con coilocitosis y «sin atipias» (aquí se enseña lo que dice la diapositiva: el coilocito es el cambio típico del VPH). La clasificación por grados <b>no se pudo contrastar</b> con un libro de texto: Robbins y Harsh Mohan del Drive son escaneos sin texto legible. Queda <b>pendiente de confirmar con la cátedra</b>; por eso no se pregunta.</div>\n')
 
 Q22 = [
  _mc('Este campo de piel muestra un epitelio escamoso grueso que forma proyecciones en dedo, con queratina en la superficie y sin nidos en la dermis. ¿Qué diagnóstico describe la ficha?',
@@ -412,27 +413,31 @@ Q22 = [
      'El condiloma <b>puede recurrir</b> después del tratamiento porque el <b>VPH persiste</b>; por eso también se controla y trata a la pareja.',
      'a) el condiloma no progresa a cáncer salvo coinfección por tipos de alto riesgo, y una recurrencia no lo indica. b) y c) no explican lesiones verrugosas nuevas.', caso=True),
  _mc('En las fichas del bloque, ¿qué separa al condiloma acuminado del carcinoma escamoso de piel?',
-     ['El carcinoma forma nidos atípicos que invaden; el condiloma no tiene displasia ni invade', 'Solo el condiloma produce queratina; el carcinoma no la forma', 'Solo el carcinoma muestra coilocitos en las capas superficiales', 'El condiloma invade la dermis y el carcinoma respeta la membrana basal'], 'a',
-     'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>atipia displásica</b> y en la <b>invasión</b>, que son del carcinoma; los coilocitos del condiloma son el efecto del virus, no una displasia.',
+     ['El carcinoma invade la dermis; el condiloma respeta la membrana basal', 'Solo el condiloma produce queratina; el carcinoma no la forma', 'Solo el carcinoma muestra coilocitos en las capas superficiales', 'El condiloma invade la dermis y el carcinoma respeta la membrana basal'], 'a',
+     'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>invasión</b>: el carcinoma forma nidos atípicos que atraviesan la membrana basal; el condiloma la conserva <b>intacta</b>.',
      'b) los dos producen queratina. c) los coilocitos son la huella del VPH, típicos del condiloma: no son exclusivos del carcinoma. d) es al revés: el carcinoma invade y el condiloma respeta la membrana basal.'),
  _vf('En el condiloma acuminado, el VPH infecta directamente las células superficiales del epitelio, sin necesidad de microlesiones.', False,
     '<b>Falso.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b>; los <b>coilocitos</b> se ven después en las capas <b>superficiales</b>, donde el efecto citopático ya es visible.'),
- _mc('Un coilocito del condiloma muestra núcleo agrandado, irregular y oscuro con un halo claro. ¿Cómo se interpreta ese cambio nuclear?',
-     ['Displasia de alto grado: el condiloma ya es una lesión precancerosa', 'Efecto citopático del VPH: no implica displasia ni invasión', 'Invasión de la dermis por queratinocitos atípicos', 'Un artefacto de fijación sin relación con el virus'], 'b',
-     'El coilocito es el <b>efecto citopático</b> del VPH: el núcleo cambia por la infección, pero la lesión sigue <b>sin displasia</b> y con la <b>membrana basal intacta</b>.',
-     'a) la displasia y el carcinoma in situ se asocian en la diapositiva a los tipos de <b>alto riesgo</b>, no al condiloma. c) la invasión es del carcinoma escamoso. d) el halo y el núcleo son parte de la descripción de la lesión.'),
+ _mc('En la microscopía del condiloma aparecen células superficiales con núcleo agrandado e irregular y un halo claro alrededor. ¿Cómo las describe la diapositiva?',
+     ['Invasión de la dermis por queratinocitos atípicos', 'Coilocitos: cambio citopático típico del VPH', 'Perlas de queratina de un carcinoma escamoso', 'Células basales normales con núcleo redondo'], 'b',
+     'La diapositiva las llama <b>coilocitos</b> y las define como el <b>cambio citopático típico del VPH</b>; en el condiloma se acompañan de <b>membrana basal intacta</b>.',
+     'a) la invasión se juzga por el paso de la membrana basal, que en el condiloma está intacta. c) las perlas de queratina en nidos que invaden son del carcinoma escamoso. d) las células basales son las que infecta el VPH, pero no muestran halo.'),
  _vf('El condiloma acuminado puede aparecer en el cuello uterino, además de la vulva, el periné y la región perianal.', True,
      '<b>Verdadero.</b> La diapositiva lo ubica en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>.'),
+ _mc('Además de tratar la lesión (escisión, crioterapia, electrocoagulación o tópicos), ¿qué otras medidas menciona la diapositiva para el condiloma acuminado?',
+     ['Antibióticos orales prolongados y reposo', 'Radioterapia local y quimioterapia sistémica', 'Control y tratamiento de la pareja y vacuna contra el VPH', 'Vacuna contra el virus de la hepatitis B y control de la pareja'], 'c',
+     'La diapositiva incluye el <b>control y tratamiento de la pareja</b> y la <b>vacuna contra el VPH</b>, porque el virus persiste y se transmite por contacto sexual.',
+     'a) es una infección viral: los antibióticos no la tratan. b) son tratamientos de cáncer; el condiloma es benigno. d) la vacuna que se menciona es la del VPH, no la de la hepatitis B.'),
 ]
 F22 = [
- _fc('¿Qué diagnóstico describe la ficha de este campo?', 'Epitelio escamoso <b>engrosado en papilas</b> con queratina y sin invasión: <b>condiloma acuminado</b>.', ('lam-final-condiloma-2.webp', 'Papilas de epitelio escamoso grueso con queratina')),
+ _fc('¿Qué diagnóstico describe la ficha de este campo?', 'Epitelio escamoso <b>engrosado en papilas</b> con queratina y membrana basal intacta: <b>condiloma acuminado</b>.', ('lam-final-condiloma-2.webp', 'Papilas de epitelio escamoso grueso con queratina')),
  _fc('Condiloma · qué es', 'Lesión <b>verrugosa benigna</b> del epitelio escamoso <b>anogenital</b> por <b>VPH 6 y 11</b> (bajo riesgo); transmisión sexual.'),
  _fc('Dónde aparece', 'Vulva, periné, región perianal, pene, uretra distal, <b>cuello uterino</b>; único o múltiple.'),
  _fc('Microscopía', 'Hiperplasia escamosa · <b>acantosis</b> · <b>papilomatosis</b> · <b>hiperqueratosis</b> · <b>coilocitos</b> · <b>membrana basal intacta</b>.'),
- _fc('Coilocito', 'Célula superficial con núcleo <b>agrandado, irregular y oscuro</b> y <b>halo perinuclear claro</b>: <b>efecto citopático del VPH</b>, no displasia. Displasia = tipos de alto riesgo; invasión = rompe la membrana basal (el condiloma no).'),
+ _fc('Coilocito', 'Célula escamosa superficial con núcleo <b>agrandado e irregular</b> y <b>halo perinuclear claro</b>: <b>cambio citopático típico del VPH</b>. Displasia o carcinoma in situ: tipos de alto riesgo, que no suelen estar en el condiloma.'),
  _fc('Bajo vs. alto riesgo', '<b>6 y 11</b>: condiloma, no suelen integrarse al ADN · <b>16, 18, 31, 33</b>: displasia y carcinoma in situ.'),
  _fc('Pronóstico y prevención', 'Benigno, <b>recurre</b> por persistencia del VPH; no progresa a cáncer salvo coinfección de alto riesgo · <b>vacuna</b> contra el VPH.'),
- _fc('⚠️ Error frecuente · Bloque 22', 'Queratina <b>no</b> es cáncer: el condiloma la tiene, pero <b>sin displasia</b> (los coilocitos son efecto del virus) y con la membrana basal <b>intacta</b>.'),
+ _fc('⚠️ Error frecuente · Bloque 22', 'Queratina <b>no</b> es cáncer: el condiloma la tiene, pero con la membrana basal <b>intacta</b> (lo benigno no invade); los coilocitos son el cambio típico del VPH.'),
 ]
 
 # ------------------------------------------------------------------ 17 · B4: pronóstico y anaplasia (diapositiva «15 - Nefroblastoma…pdf»)
@@ -442,6 +447,88 @@ ENS17 = ('<div class="rmc-postit" id="ap2pb17-pronostico"><h4><span>🎯</span>P
  'Estos tumores suelen tener mutaciones de <b>TP53</b> y responden peor a la quimioterapia.</p>\n'
  '<p>No confundas la anaplasia con otros hallazgos del tumor: en esa misma pregunta de la diapositiva, la diferenciación del estroma hacia músculo esquelético y el predominio de túbulos maduros sobre el blastema son las <b>opciones incorrectas</b>; la diapositiva no dice más sobre su valor pronóstico. Y recordá el gen principal: <b>WT1</b>, en el cromosoma <b>11p13</b>.</p>\n</div>\n')
 
+
+# ------------------------------------------------------------------ REFUERZO · boca (Clase 1) e hígado (Clase 7) — 03/12/2026
+ENS_R01 = ('<div class="rmc-postit" id="ap2pb01-leuco-eritro-teoria"><h4><span>📚</span>Leucoplasia y eritroplasia · lo que enseña la diapositiva de la cátedra</h4>\n'
+ '<p>Son las dos <b>lesiones precancerosas</b> de la cavidad oral (Clase 1 · «Patologías de la cavidad oral»). Se ven sobre todo en <b>hombres adultos</b> (40–70 años) y el <b>tabaquismo</b> es el factor de riesgo más frecuente. '
+ 'La pregunta que las separa es una sola: <b>¿qué tan probable es que haya displasia?</b></p>\n</div>\n'
+ + _tab('⚪🔴 Leucoplasia vs. eritroplasia', [
+    ('Leucoplasia', 'Placa o zona parcheada <b>blanquecina</b> que <b>no se desprende por raspado</b> y no se puede clasificar como ninguna otra enfermedad. Solo entre el <b>5 y el 25 %</b> son <b>displásicas</b> y tienen riesgo de progresar a carcinoma epidermoide; aun así se consideran <b>malignas hasta demostrar lo contrario</b>. En la biopsia va desde hiperqueratosis con acantosis ordenada hasta displasia grave con focos de carcinoma in situ.'),
+    ('Eritroplasia', 'Lesión <b>roja, aterciopelada</b>, a veces erosionada, plana o algo deprimida respecto de la mucosa vecina. Tiene un riesgo <b>mayor</b> de transformación maligna: alrededor del <b>90 %</b> muestra <b>displasia grave, carcinoma in situ o carcinoma mínimamente invasivo</b>.'),
+    ('Cómo se comparan', 'En la <b>blanca</b>, la mayoría no tiene displasia, pero no se sabe cuál sí sin biopsia; en la <b>roja</b>, casi todas tienen displasia grave o algo peor. Por eso la lesión roja es una bandera roja: obliga a biopsiar.'),
+    ('Con el carcinoma', 'El carcinoma epidermoide puede aparecer <b>superpuesto</b> a una leucoplasia o a una eritroplasia y nace de lesiones <b>displásicas</b> precursoras.'),
+ ]))
+Q_R01 = [
+ _mc('Una placa blanca de la mucosa oral no se desprende al raspado y no corresponde a ninguna otra enfermedad definida. ¿Qué proporción es displásica y puede progresar a carcinoma epidermoide, según la diapositiva?',
+     ['Casi todas (alrededor del 90 %)', 'Menos del 1 %: es una lesión reactiva sin riesgo', 'Entre el 5 y el 25 %', 'Todas, por definición, son carcinoma in situ'], 'c',
+     'En la leucoplasia, solo entre el <b>5 y el 25 %</b> son <b>displásicas</b>; como no se sabe cuál lo es sin biopsia, se consideran <b>malignas hasta demostrar lo contrario</b>.',
+     'a) ese 90 % es el de la <b>eritroplasia</b>. b) no es una lesión sin riesgo: una parte es displásica. d) la leucoplasia es un término clínico; la biopsia puede mostrar desde hiperqueratosis simple hasta displasia grave.'),
+ _mc('Un fumador de 58 años tiene en el suelo de la boca una lesión roja, aterciopelada y algo deprimida respecto de la mucosa vecina. ¿Qué es más probable que muestre la biopsia?',
+     ['Hiperqueratosis simple con epitelio ordenado', 'Displasia grave, carcinoma in situ o carcinoma mínimamente invasivo', 'Una pseudomembrana de Candida que se desprende con facilidad', 'Vesículas con inclusiones virales intranucleares'], 'b',
+     'Es una <b>eritroplasia</b>: alrededor del <b>90 %</b> revela <b>displasia grave, carcinoma in situ o carcinoma mínimamente invasivo</b>. Es la lesión precancerosa oral de <b>mayor riesgo</b>.',
+     'a) es lo que se espera en una leucoplasia sin displasia, no en una lesión roja. c) el muguet es una placa cremosa que se desprende y deja una base eritematosa. d) las inclusiones virales intranucleares son del herpes simple.', caso=True),
+]
+F_R01 = [
+ _fc('Leucoplasia', 'Placa <b>blanca</b> que <b>no se raspa</b> y no es otra enfermedad. <b>5–25 %</b> son displásicas; se consideran malignas hasta demostrar lo contrario.'),
+ _fc('Eritroplasia', 'Lesión <b>roja aterciopelada</b>, algo deprimida. <b>~90 %</b>: displasia grave, carcinoma in situ o carcinoma mínimamente invasivo. Riesgo <b>mayor</b> que la leucoplasia.'),
+]
+
+ENS_R09 = ('<div class="rmc-postit" id="ap2pb09-clase7-teoria"><h4><span>📚</span>Nódulos y tumores del hígado · lo que confirma la diapositiva de la cátedra</h4>\n'
+ '<p>La Clase 7 de la cátedra («Nódulos y tumores hepáticos») confirma y precisa lo que el mapa de arriba tomó del apunte. <b>Cuando el apunte y la diapositiva difieren, vale la diapositiva.</b> Ordená todo con tres grupos: <b>hiperplasias nodulares</b> (focal y regenerativa: sin riesgo de cáncer), <b>neoplasias benignas</b> (hemangioma y adenoma) y <b>neoplasias malignas</b> (carcinoma hepatocelular, colangiocarcinoma y metástasis).</p>\n</div>\n'
+ + _tab('🫀 Datos de la diapositiva · hígado', [
+    ('Adenoma hepático', 'Nace de los <b>hepatocitos</b>. Se asocia a <b>anticonceptivos orales</b> (sobre todo los ricos en estrógenos y de uso prolongado) y a <b>esteroides anabolizantes</b>. La mayoría mide <b>más de 10 cm</b> y es solitaria. Puede <b>romperse</b> y producir <b>hemorragia intraabdominal</b>.'),
+    ('Tres subtipos', '<b>HNF1α inactivado</b>: mujeres, anticonceptivos orales. <b>β-catenina activada</b>: <b>alto riesgo</b> de malignidad; mujeres y hombres (anticonceptivos y anabolizantes). <b>Inflamatorio</b>: mujeres y hombres, asociado a esteatosis no alcohólica; <b>bajo riesgo</b>. La diapositiva no precisa el riesgo del subtipo HNF1α.'),
+    ('Hiperplasia nodular focal', 'Adultos jóvenes o de mediana edad, hígado normal. <b>Cicatriz estrellada central</b> con arterias anómalas. <b>No hay riesgo de transformación maligna</b>; actividad mitótica muy rara.'),
+    ('Hiperplasia nodular regenerativa', 'El hígado entero se transforma en nódulos, parecido a la cirrosis micronodular pero <b>sin fibrosis</b>. Puede llevar a <b>hipertensión portal</b>; se asocia a VIH y a enfermedades reumatológicas (LES).'),
+    ('Carcinoma hepatocelular', 'Predomina en <b>hombres mayores de 60 años</b> y suele asociarse a cirrosis, pero la diapositiva aclara que <b>la cirrosis no es una lesión premaligna</b>: las precursoras son el <b>adenoma</b> con β-catenina activada, la <b>displasia celular</b> y los <b>nódulos displásicos</b> (los de alto grado son probablemente los precursores más importantes en la hepatitis vírica y la hepatopatía alcohólica). Mutaciones más frecuentes: <b>β-catenina activada (40 %)</b> e <b>inactivación de p53 (60 %)</b>; en las lesiones premalignas no se encuentran. La <b>alfafetoproteína</b> se eleva <b>hasta en el 50 %</b> de los avanzados.'),
+    ('Colangiocarcinoma', 'Segundo tumor primario más frecuente del hígado. <b>Perihiliar (Klatskin)</b>: <b>50–60 %</b>. <b>Distal</b>, en el colédoco: <b>20–30 %</b>. <b>Intrahepático</b>: <b>10 %</b>. Lesión precursora: <b>BilIN 1–3</b> (la 3 es la de mayor riesgo). Adenocarcinoma con <b>desmoplasia</b> y con invasión linfovascular y perineural.'),
+    ('Metástasis', 'Mucho más frecuentes que los tumores primarios (colon, mama, pulmón, páncreas), <b>múltiples</b>; las grandes tienen <b>necrosis central</b> y aspecto <b>umbilicado</b>. La obstrucción biliar parcial eleva la <b>fosfatasa alcalina</b>, pero <b>no suele haber hiperbilirrubinemia</b> y las transaminasas no suelen estar muy elevadas.'),
+ ]))
+Q_R09 = [
+ _mc('Un hombre de 35 años que usa esteroides anabolizantes tiene una masa hepática solitaria de 12 cm, bien delimitada, sin tríadas portales ni venas centrales. Sufre un dolor abdominal brusco por rotura de la masa. ¿Qué diagnóstico y qué complicación encajan?',
+     ['Hiperplasia nodular focal; cicatriz central sangrante', 'Hemangioma cavernoso; confusión con una metástasis', 'Colangiocarcinoma; obstrucción biliar completa', 'Adenoma hepático; hemorragia intraabdominal'], 'd',
+     'Un tumor de <b>hepatocitos</b> sin tríadas, grande (la mayoría supera los 10 cm), ligado a <b>anabolizantes</b>, es un <b>adenoma hepático</b>; su rotura produce <b>hemorragia intraabdominal</b>.',
+     'a) la hiperplasia nodular focal tiene una cicatriz estrellada central, no un tumor sin tríadas ligado a anabolizantes. b) el hemangioma es de vasos y su problema clínico es que se confunde con metástasis. c) el colangiocarcinoma nace del conducto biliar.', caso=True),
+ _mc('¿Qué subtipo de adenoma hepático tiene alto riesgo de transformación maligna?',
+     ['Con β-catenina activada', 'Con HNF1α inactivado', 'Inflamatorio, asociado a esteatosis no alcohólica', 'Ninguno: todos son benignos sin riesgo'], 'a',
+     'El subtipo con <b>activación de β-catenina</b> es el de <b>alto riesgo</b> de malignidad; puede aparecer en hombres y mujeres, con anticonceptivos o con anabolizantes.',
+     'b) la diapositiva no le asigna el alto riesgo. c) el inflamatorio tiene <b>bajo riesgo</b>. d) los adenomas tienen un riesgo relativo según el subtipo.'),
+ _mc('Un adulto joven tiene una masa hepática única, bien delimitada y mal encapsulada, en un hígado por lo demás normal. Al corte muestra una cicatriz estrellada central de la que salen tabiques fibrosos. ¿Cuál es el diagnóstico y su riesgo de cáncer?',
+     ['Adenoma hepático; riesgo según el subtipo', 'Hemangioma cavernoso; sin riesgo, pero se confunde con metástasis', 'Hiperplasia nodular focal; sin riesgo de transformación maligna', 'Carcinoma hepatocelular fibrolamelar; riesgo alto'], 'c',
+     'La <b>cicatriz estrellada central</b> con arterias anómalas define la <b>hiperplasia nodular focal</b>: <b>no hay riesgo de transformación maligna</b>.',
+     'a) el adenoma no tiene cicatriz central ni tríadas. b) el hemangioma es rojo-azulado y esponjoso. d) el carcinoma no se describe así y el cuadro es de una lesión benigna.', caso=True),
+ _mc('En un paciente con VIH, el hígado muestra nódulos en todo el órgano, con hepatocitos tumefactos rodeados de hepatocitos atróficos y sin fibrosis. Tiene signos de hipertensión portal. ¿Qué diagnóstico encaja?',
+     ['Cirrosis micronodular', 'Hiperplasia nodular regenerativa', 'Hiperplasia nodular focal', 'Adenoma hepático inflamatorio'], 'b',
+     'La <b>hiperplasia nodular regenerativa</b> transforma todo el hígado en nódulos, parecido a la cirrosis micronodular pero <b>sin fibrosis</b>; puede causar <b>hipertensión portal</b> y se asocia a VIH y a LES.',
+     'a) la cirrosis tiene bandas de fibrosis alrededor de los nódulos. c) la hiperplasia nodular focal es una masa localizada. d) el adenoma es una masa y no transforma el hígado entero.', caso=True),
+ _mc('¿Cuál es la localización más frecuente del colangiocarcinoma, según la diapositiva?',
+     ['Intrahepática, dentro del parénquima', 'Distal, en el colédoco', 'En la vesícula biliar', 'Perihiliar, tumor de Klatskin'], 'd',
+     'Entre el <b>50 y el 60 %</b> son <b>perihiliares</b> (tumor de <b>Klatskin</b>), en la unión de los conductos hepáticos derecho e izquierdo.',
+     'a) los intrahepáticos son cerca del 10 %. b) los distales, del colédoco, son el 20–30 %. c) la vesícula no es una de las localizaciones que da la diapositiva.'),
+ _vf('La alfafetoproteína está elevada en todos los carcinomas hepatocelulares.', False,
+     '<b>Falso.</b> La alfafetoproteína es un biomarcador que se encuentra <b>hasta en el 50 %</b> de los carcinomas hepatocelulares <b>avanzados</b>; un valor normal no descarta el tumor.'),
+]
+F_R09 = [
+ _fc('Adenoma hepático', 'Tumor de <b>hepatocitos</b> sin tríadas, > 10 cm, ligado a <b>anticonceptivos y anabolizantes</b>. Se rompe: <b>hemorragia intraabdominal</b>. Subtipo de <b>β-catenina</b> = alto riesgo.'),
+ _fc('Hiperplasia nodular focal', '<b>Cicatriz estrellada central</b> con arterias anómalas; <b>sin riesgo</b> de malignización.'),
+ _fc('Hiperplasia nodular regenerativa', 'Todo el hígado en nódulos <b>sin fibrosis</b>; puede dar hipertensión portal (VIH, LES).'),
+ _fc('Colangiocarcinoma', 'Klatskin (perihiliar) <b>50–60 %</b> · distal <b>20–30 %</b> · intrahepático <b>10 %</b>. Precursor: BilIN 1–3. Mucha desmoplasia.'),
+]
+BLOQUES_R = (('ap2pb01', 1, 'Boca · leucoplasia y eritroplasia', 'Bloque 01 · Leucoplasia y eritroplasia', ENS_R01, Q_R01, F_R01, 'Leucoplasia y eritroplasia'),
+             ('ap2pb09', 9, 'Hígado · nódulos y tumores', 'Bloque 09 · Nódulos y tumores del hígado', ENS_R09, Q_R09, F_R09, 'Hígado · nódulos y tumores'))
+
+HIGADO_EDITS = [
+    ('Más en <b>hombres adultos mayores</b> (dato del apunte; sin cifra confirmada)', 'Más en <b>hombres mayores de 60 años</b> (diapositiva de la cátedra)'),
+    ('(el apunte da un porcentaje que <b>no se pudo confirmar</b>: no se usa; puede ser normal en un CHC)', '(la diapositiva da <b>hasta el 50 %</b> de los avanzados; puede ser normal en un CHC)'),
+    ('Activación de β-catenina e inactivación de p53 (el apunte da porcentajes que <b>no se pudieron confirmar</b>: no se usan)', 'Activación de β-catenina (<b>40 %</b>) e inactivación de p53 (<b>60 %</b>), las dos más frecuentes según la diapositiva'),
+    ('(las proporciones que da el apunte <b>no se pudieron confirmar</b>: no se usan)', '(la diapositiva da <b>50–60 %</b> perihiliares, <b>20–30 %</b> distales y <b>10 %</b> intrahepáticos)'),
+    ('<div class="ap2p-nc"><b>⚠️ Divergencias y puntos sin confirmar:</b> (1) el apunte dice que la rotura del adenoma produce una hemorragia intraabdominal «que genera una peritonitis»; aquí se enseña la complicación como <b>hemorragia dentro del peritoneo (hemoperitoneo)</b>, que es lo que el apunte describe primero, y la «peritonitis» (irritación del peritoneo por la sangre) queda <b>pendiente</b> de confirmar con la cátedra. '
+     '(2) El apunte da tamaño «&gt; 10 cm» para la mayoría de los adenomas: <b>sin confirmar</b>, no se usa como cifra. (3) Los porcentajes de mutación, de alfafetoproteína, de edad (HNF, CHC) y de localización del colangiocarcinoma son del apunte: <b>sin confirmar</b>, <b>no se incluyen</b> en el texto. '
+     '(4) Donde el apunte escribe «VCJ» se leyó <b>vena cava inferior</b>. (5) Estas lesiones <b>no tienen lámina</b> en los documentos del semestre: no hay foto identificada y no se inventó ninguna.</div>',
+     '<div class="ap2p-nc"><b>⚠️ Divergencias y puntos sin confirmar (actualizado con la diapositiva de la Clase 7):</b> (1) el apunte dice que la rotura del adenoma produce una hemorragia intraabdominal «que genera una peritonitis»; la <b>diapositiva dice solo «hemorragia intraabdominal»</b>, así que se enseña <b>hemoperitoneo</b> y la «peritonitis» queda como dato del apunte <b>sin respaldo</b> en la cátedra. '
+     '(2) El tamaño «&gt; 10 cm» del adenoma, los porcentajes de mutación (β-catenina 40 %, p53 60 %), de alfafetoproteína (hasta 50 % de los avanzados), la edad del CHC (hombres &gt; 60 años) y las proporciones del colangiocarcinoma (50–60 / 20–30 / 10 %) <b>quedaron confirmados</b> por la diapositiva; ver el cuadro al final del bloque. '
+     '(3) Donde el apunte escribe «VCJ» se leyó <b>vena cava inferior</b> y la diapositiva dice «VCI». (4) El «más en mujeres» de la hiperplasia nodular focal y el riesgo «bajo» del adenoma HNF1α son del apunte: la diapositiva <b>no</b> los precisa. (5) Estas lesiones <b>no tienen lámina</b> en los documentos del semestre: no hay foto identificada y no se inventó ninguna.</div>'),
+]
 BANCO_FIN2 = None   # se arma en fechamento()
 
 
@@ -496,8 +583,16 @@ def fechamento(t):
         assert s.endswith('</section>')
         s = s[:-len('</section>')] + ens + quiz + mazo + '</section>'
         if sid == 'ap2pb20': s = _troca(s, NOTA20_V, NOTA20_N)
-        if sid == 'ap2pb22':
-            s = _troca(s, 'con queratina en la punta, y <b>sin atipias</b>.</div>', 'con queratina en la punta, <b>sin displasia</b> y con la membrana basal intacta (los coilocitos son el efecto del virus).</div>')
+        t = t[:a] + s + t[b:]
+    # 1-ter) REFUERZO · boca (leucoplasia/eritroplasia) e hígado (diapositiva de la Clase 7): enseñanza, preguntas y mazo AL FINAL de la sección; ediciones EN EL LUGAR solo donde un dato quedó superado
+    for sid, n, _, deck, ens, qs, fcs, nom in BLOQUES_R:
+        a, b = _sec(t, sid); s = t[a:b]
+        assert s.endswith('</section>')
+        quiz = f'<div class="quiz-section">\n<h3>❓ Preguntas · Bloque {n:02d} · refuerzo</h3>\n\n' + ''.join(qs) + '</div>\n\n'
+        mazo = f'<h3>🎴 Flashcards · {nom}</h3>\n<div class="fc-grid" data-deck-title="{nom}">\n' + ''.join(fcs) + '</div>\n\n'
+        if sid == 'ap2pb09':
+            for viejo, nuevo in HIGADO_EDITS: s = _troca(s, viejo, nuevo)
+        s = s[:-len('</section>')] + ens + quiz + mazo + '</section>'
         t = t[:a] + s + t[b:]
     # 1-bis) bloque 18 · laboratorio del slide 16 (leído completo: creatinina, BUN, TFGe, proteinuria, PA); edición EN EL LUGAR de una celda (no cambia índices)
     a, b = _sec(t, 'ap2pb18'); s = t[a:b]
@@ -511,6 +606,7 @@ def fechamento(t):
     t = t[:a] + s + t[b:]
     # 3) banco general: sección nueva «Final · tiroides y piel» (copias SIN id, mismas preguntas), totales
     tot_q = sum(len(x[5]) for x in BLOQUES_F); tot_f = sum(len(x[6]) for x in BLOQUES_F)
+    r_q = sum(len(x[5]) for x in BLOQUES_R); r_f = sum(len(x[6]) for x in BLOQUES_R)
     filas = ''
     c_tot = [0, 0, 0]
     for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F:
@@ -524,10 +620,16 @@ def fechamento(t):
              + ''.join(f'<h4>{deck}</h4>\n' + ''.join(qs) for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F) + '</div>\n')
     a, b = _sec(t, 'ap2pbanco'); s = t[a:b]
     viejo = '<div class="ap2p-ask"><span>244 preguntas en el banco completo</span><span class="g">112 del Parcial 1 + 108 del Parcial 2 + 24 del Final</span><span class="t">308 flashcards (155 + 133 + 20)</span></div>'
-    nuevo = (f'<div class="ap2p-ask"><span>{244 + tot_q} preguntas en el banco completo</span><span class="g">112 del Parcial 1 + 108 del Parcial 2 + {24 + tot_q} del Final</span>'
-             f'<span class="t">{308 + tot_f} flashcards (155 + 133 + {20 + tot_f})</span></div>')
+    nuevo = (f'<div class="ap2p-ask"><span>{244 + tot_q + r_q} preguntas en el banco completo</span><span class="g">112 del Parcial 1 + 108 del Parcial 2 + {24 + tot_q} del Final + {r_q} de refuerzo</span>'
+             f'<span class="t">{308 + tot_f + r_f} flashcards (155 + 133 + {20 + tot_f} + {r_f})</span></div>')
     s = _troca(s, viejo, nuevo, 2)
     assert s.endswith('</div>\n</section>')
+    filas_r = ''.join(f'<tr><th>{deck}</th><td>{len(qs)}</td><td>{len(fcs)}</td></tr>\n' for sid, n, _, deck, ens, qs, fcs, nom in BLOQUES_R)
+    banco += (f'<h3 id="ap2pbanco-refuerzo">Refuerzo · boca e hígado</h3>\n<div class="rmc-scroll">\n<table>\n<thead><tr><th>Bloque</th><th>Preguntas</th><th>Flashcards</th></tr></thead>\n<tbody>\n{filas_r}'
+              f'<tr><th><b>TOTAL REFUERZO</b></th><td><b>{r_q}</b></td><td><b>{r_f}</b></td></tr>\n</tbody>\n</table>\n</div>\n'
+              '<div class="rmc-note"><b>Sobre el origen de estas preguntas:</b> son preguntas de práctica elaboradas por Repasso Med sobre las <b>diapositivas de la cátedra</b> (Clase 1 · cavidad oral: leucoplasia y eritroplasia; Clase 7 · nódulos y tumores del hígado). No son preguntas oficiales de la cátedra.</div>\n'
+              '<div class="quiz-section">\n<h3>Refuerzo · boca e hígado · preguntas por bloque</h3>\n'
+              + ''.join(f'<h4>{deck}</h4>\n' + ''.join(qs) for sid, n, _, deck, ens, qs, fcs, nom in BLOQUES_R) + '</div>\n')
     s = s[:-len('</section>')] + banco + '</section>'
     t = t[:a] + s + t[b:]
     # 4) mazo: barajas de los bloques 19, 20 y 22 y las mismas tarjetas en la ruleta del Final
@@ -535,13 +637,15 @@ def fechamento(t):
     rul = '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las dos láminas del Final (riñón), mezcladas. Tocá cualquier carta para empezar.</p>\n'
     decks = '<h3 id="ap2pmazo-final2">🗂️ Mazo general · Final · tiroides y piel</h3>\n' + ''.join(
         f'<h4>{deck}</h4>\n<div class="fc-grid" data-deck-title="{deck}">\n' + ''.join(fcs) + '</div>\n' for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F)
-    s = _troca(s, rul, '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las láminas del Final con tarjetas (riñón, tiroides y piel), mezcladas. Tocá cualquier carta para empezar.</p>\n')
+    s = _troca(s, rul, '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las dos láminas del Final (riñón), mezcladas. Tocá cualquier carta para empezar. Al final de la ruleta se agregaron las tarjetas de tiroides y de piel (bloques 19, 20 y 22).</p>\n')
     assert s.endswith('</div>\n</section>')
-    s = s[:-len('</div>\n</section>')] + ''.join(f for x in BLOQUES_F for f in x[6]) + '</div>\n' + decks + '</section>'
+    decks_r = '<h3 id="ap2pmazo-refuerzo">🗂️ Mazo de refuerzo · boca e hígado</h3>\n' + ''.join(
+        f'<h4>{deck}</h4>\n<div class="fc-grid" data-deck-title="{deck}">\n' + ''.join(fcs) + '</div>\n' for sid, n, _, deck, ens, qs, fcs, nom in BLOQUES_R)
+    s = s[:-len('</div>\n</section>')] + ''.join(f for x in BLOQUES_F for f in x[6]) + '</div>\n' + decks + decks_r + '</section>'
     t = t[:a] + s + t[b:]
     # 5) cierre: fuente nueva y B3 (imagen de apoyo de pielonefritis comparada con la diapositiva 16)
     bib = '<li><b>Contenido de la cátedra de Anatomía Patológica II · Final.</b> Diapositivas actualizadas de nefroblastoma y de pielonefritis crónica (ficha, notas y una imagen de apoyo).</li>\n'
-    t = _troca(t, bib, bib.replace('</li>', ' También las diapositivas de tiroiditis de Hashimoto, carcinoma papilar de tiroides y condiloma acuminado (ficha, teoría y notas).</li>'))
+    t = _troca(t, bib, bib.replace('</li>', ' También las diapositivas de tiroiditis de Hashimoto, carcinoma papilar de tiroides y condiloma acuminado (ficha, teoría y notas), y las de la Clase 1 (leucoplasia y eritroplasia) y la Clase 7 (nódulos y tumores del hígado).</li>'))
     t = _troca(t, 'Las figuras de la diapositiva de pielonefritis crónica no se pudieron examinar (el archivo de 17 MB supera el límite de descarga).',
                'Las figuras de la diapositiva de pielonefritis crónica se examinaron después, en partes (págs. 1–9): <b>ninguna coincide</b> con esa imagen, que muestra el mismo patrón (túbulos dilatados con material rosado, infiltrado y un vaso engrosado) a menor aumento; por eso sigue como <b>imagen de apoyo</b>.')
     return t.replace('<!-- ap2p-rev:24-11 -->', '<!-- ap2p-rev:24-11 -->\n' + MARCA_F, 1)

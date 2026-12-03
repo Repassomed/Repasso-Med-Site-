@@ -43,7 +43,7 @@ for (const b of ['ap2pb17', 'ap2pb18']) {
   T(!/(.)\1\1/.test(seq.join('')), b + ': letras certas sem corrida de 3 (' + seq.join('') + ')');
 }
 T(total.mcq === 20 && total.vf === 4, 'blocos 17+18: 20 MCQ + 4 V/F (' + total.mcq + '+' + total.vf + ')');
-T(bancoItens.length === 268, 'banco: 268 perguntas = 244 anteriores + 24 novas intencionais (' + bancoItens.length + ')');
+T(bancoItens.length === 277, 'banco: 277 perguntas = 244 anteriores + 33 novas intencionais (' + bancoItens.length + ')');
 /* Preservação (PR #814): as 244 perguntas do banco da base continuam presentes e idênticas; só as 24 novas (todas «Pregunta complementaria») são adicionais. Sem git/base disponível, a verificação é omitida (não relaxa a contagem acima). */
 try {
   const cp = require('child_process'); const BASE = process.env.AP2P_BASE || '101ba5b14ccf0130b56093c2dadec5bc617a0147';
@@ -51,7 +51,7 @@ try {
   const a = OLD.indexOf('<section class="container" id="ap2pbanco"'); const oldItens = itens(OLD.slice(a, OLD.indexOf('</section>', a)));
   T(oldItens.length === 244, 'base: 244 perguntas no banco anterior (' + oldItens.length + ')');
   const faltam = oldItens.filter(x => !bancoItens.includes(x)); T(faltam.length === 0, 'as 244 perguntas anteriores continuam idênticas no banco (faltam ' + faltam.length + ')', faltam.map(x => txt(x).slice(0, 80)));
-  const novas = bancoItens.filter(x => !oldItens.includes(x)); T(novas.length === 24, '24 perguntas novas no banco (' + novas.length + ')');
+  const novas = bancoItens.filter(x => !oldItens.includes(x)); T(novas.length === 33, '33 perguntas novas no banco (' + novas.length + ')');
   T(novas.every(x => /Pregunta complementaria/.test(x) && !/Basada en preguntas de examen/.test(x)), 'as 24 novas têm o rótulo «Pregunta complementaria» (sem alegar prova)');
 } catch (e) { console.log('  (preservação git omitida: ' + String(e.message).slice(0, 80) + ')'); }
 const b18 = sec('ap2pb18') + banco.slice(0, 0);

@@ -66,8 +66,8 @@ sec = lambda h: re.findall(r'<section[^>]*\bid="([^"]+)"', h)
 T(sec(orig) == [s for s in sec(cur) if s in set(sec(orig))], 'las secciones originales siguen en el mismo orden')
 cnt = lambda h, p: len(re.findall(p, h))
 if etapa == 's8':   # acréscimos intencionales: 24 preguntas (bloque + banco) y 24 tarjetas (bloque + baraja + ruleta) de los bloques 19, 20 y 22
-    T(cnt(orig, r'class="quiz-item"') == 488 and cnt(cur, r'class="quiz-item"') == 488 + 2 * 24, 'preguntas: 488 originales + 48 nuevas (24 × bloque + banco)', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
-    T(cnt(orig, r'class="flashcard"') == 924 and cnt(cur, r'class="flashcard"') == 924 + 3 * 24, 'tarjetas: 924 originales + 72 nuevas (24 × bloque + baraja + ruleta)', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
+    T(cnt(orig, r'class="quiz-item"') == 488 and cnt(cur, r'class="quiz-item"') == 488 + 2 * 33, 'preguntas: 488 originales + 66 nuevas (33 × bloque + banco)', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
+    T(cnt(orig, r'class="flashcard"') == 924 and cnt(cur, r'class="flashcard"') == 924 + 3 * 24 + 2 * 6, 'tarjetas: 924 originales + 84 nuevas (24 × bloque + baraja + ruleta; 6 × bloque + baraja)', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
 else:
     T(cnt(orig, r'class="quiz-item"') == cnt(cur, r'class="quiz-item"') == 488, 'preguntas: 488 ocurrencias (244 únicas × bloque + banco), sin cambios', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
     T(cnt(orig, r'class="flashcard"') == cnt(cur, r'class="flashcard"') == 924, 'tarjetas: 924 ocurrencias (308 en los bloques + 616 en el mazo), sin cambios', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
@@ -75,8 +75,10 @@ QI = r'<div class="quiz-item">.*?</div>\s*</div>'; FC = r'<div class="flashcard"
 for n in range(1, 19):
     bid = f'ap2pb{n:02d}'
     a0, b0 = E.seccion(orig, bid); a1, b1 = E.seccion(cur, bid)
-    T(re.findall(QI, orig[a0:b0], re.S) == re.findall(QI, cur[a1:b1], re.S), f'{bid}: preguntas byte a byte')
-    T(re.findall(FC, orig[a0:b0], re.S) == re.findall(FC, cur[a1:b1], re.S), f'{bid}: tarjetas byte a byte')
+    qo, qc = re.findall(QI, orig[a0:b0], re.S), re.findall(QI, cur[a1:b1], re.S); fo, fc = re.findall(FC, orig[a0:b0], re.S), re.findall(FC, cur[a1:b1], re.S)
+    if etapa == 's8' and bid in ('ap2pb01', 'ap2pb09'): qc, fc = qc[:len(qo)], fc[:len(fo)]   # refuerzo al final
+    T(qo == qc, f'{bid}: preguntas byte a byte')
+    T(fo == fc, f'{bid}: tarjetas byte a byte')
 for sid in ('ap2pbanco', 'ap2pmazo', 'ap2pcierre'):
     a0, b0 = E.seccion(orig, sid); a1, b1 = E.seccion(cur, sid)
     # banco y mazo no cambian hasta la etapa s2 inclusive; el cierre cambia en s2 (línea de fuentes de páncreas)
@@ -130,7 +132,7 @@ if presentes:
         T(f'— BLOQUE {n:02d} · FINAL ·' in s, f'{bid}: marcador de sección')
         T(s.count('class="ap2p-lam"') >= 2, f'{bid}: tiene láminas ({s.count(chr(34) + "ap2p-lam" + chr(34))})')
         if etapa == 's8' and n in (19, 20, 22):
-            T(s.count('class="quiz-item"') == 8 and s.count('class="flashcard"') == 8 and '-teoria"' in s, f'{bid}: teoría de la diapositiva + 8 preguntas + 8 tarjetas')
+            T(s.count('class="quiz-item"') == (9 if bid == 'ap2pb22' else 8) and s.count('class="flashcard"') == 8 and '-teoria"' in s, f'{bid}: teoría de la diapositiva + preguntas + 8 tarjetas')
         else:
             T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
         T('Qué falta de los próximos materiales' in s, f'{bid}: registra lo que falta de José')

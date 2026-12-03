@@ -137,8 +137,8 @@ const SHOTS = process.env.RM_SHOTS || '';
       }
       return r;
     });
-    T(nq.bl === 24 && nq.bn === 24 && nq.espejo === 24, '24 preguntas nuevas en los bloques y sus 24 copias en el banco, con el mismo enunciado', nq);
-    T(nq.mcOk === 18 && nq.mcWrong === 18, 'opción múltiple: la correcta marca ¡CORRECTO! en el bloque y una incorrecta marca ¡INCORRECTO! en el banco (18 + 18)', nq);
+    T(nq.bl === 25 && nq.bn === 33 && nq.espejo === 25, '25 preguntas nuevas en los bloques 19/20/22 y sus copias en el banco (más 8 de refuerzo = 33), con el mismo enunciado', nq);
+    T(nq.mcOk === 19 && nq.mcWrong === 19, 'opción múltiple: la correcta marca ¡CORRECTO! en el bloque y una incorrecta marca ¡INCORRECTO! en el banco (19 + 19)', nq);
     T(nq.vfV === 6 && nq.vfF === 6, 'V/F: los dos botones dan el resultado que coincide con la respuesta escrita (6 + 6)', nq);
     T(nq.fc === 24 && nq.barajas === 3 && nq.gira === 24, 'las 3 barajas nuevas abren en el juego y sus 24 tarjetas muestran frente y dorso correctos al girar', nq);
     // sin scroll horizontal
