@@ -24,7 +24,9 @@ const BASE = process.argv[2] || '614ea267dc5a8cfe0efcf6bee0aacc99c9708da0';
 let ok = 0, fail = 0;
 const check = (n, c, d) => { if (c) ok++; else { fail++; console.log('FALHA', n, d === undefined ? '' : JSON.stringify(d)); } };
 
-const head = fs.readFileSync(path.join(REPO, REL), 'utf8');
+// Parte 1 = oráculo de ETAPA: cabeza fijada = main tras la #827 (a60dc569). El árbol vivo posterior (cierre definitivo) se prueba en cierre-definitivo.test.cjs; la parte 2 (UI real) sí corre contra el árbol vivo.
+const HEAD_PIN = 'a60dc569c71919d93e18f810fa5e8223052b48cb';
+const head = cp.execFileSync('git', ['show', HEAD_PIN + ':' + REL], { cwd: REPO, maxBuffer: 1 << 28 }).toString('utf8');
 const base = cp.execFileSync('git', ['show', BASE + ':' + REL], { cwd: REPO, maxBuffer: 1 << 28 }).toString('utf8');
 const src = fs.readFileSync(TOOLS, 'utf8');
 const mAnc = /var ANCHOR_SEL = '([^']+)';/.exec(src), mSub = /var SUB_SEL = '([^']+)';/.exec(src);
@@ -204,7 +206,7 @@ check('ANCHOR_SEL/SUB_SEL esperados (si cambian, rehacer esta prueba)', ANCHOR_S
     await p.evaluate(() => document.getElementById('q-b04q25-bk').scrollIntoView({ block: 'center' })); await p.waitForTimeout(500);
     await p.click('#q-b04q25-bk li[data-option="b"]'); await p.waitForFunction(() => getComputedStyle(document.querySelector('#q-b04q25-bk .answer')).display !== 'none', null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(300);
     const bk = await p.evaluate(() => { const q = document.getElementById('q-b04q25-bk'); const a = q.querySelector('.answer'); return { qv: q.getBoundingClientRect().height > 0, av: getComputedStyle(a).display !== 'none' && a.getBoundingClientRect().height > 0, okB: q.querySelector('li[data-option="b"]').classList.contains('correct'), fb: (q.querySelector('.quiz-feedback') || {}).className, stats: document.querySelector('#bancotox .rmc-bank-stats').textContent.replace(/\s+/g, ' ').trim(), alto: Math.round(q.getBoundingClientRect().height), desborda: document.documentElement.scrollWidth > innerWidth + 2 }; });
-    check(tag + 'banco general: espejo visible; clic REAL en b = correcto con feedback; contadores 357/322; sin desbordar', bk.qv && bk.av && bk.okB && /correct/.test(bk.fb || '') && /357 preguntas/.test(bk.stats) && /322 de múltiple opción/.test(bk.stats) && !bk.desborda, bk);
+    check(tag + 'banco general: espejo visible; clic REAL en b = correcto con feedback; contadores vivos 358/323 (cierre definitivo); sin desbordar', bk.qv && bk.av && bk.okB && /correct/.test(bk.fb || '') && /358 preguntas/.test(bk.stats) && /323 de múltiple opción/.test(bk.stats) && !bk.desborda, bk);
     // trazo + grifo reales (sintéticos, sessionStorage del ensayo) — sólo a 1440 (lápiz/mouse de escritorio)
     if (W === 1440) {
       await go(p, { view: 'block', block: 'toxb04' }, 1400);
