@@ -61,10 +61,11 @@ Ninguna pregunta existente fue reformulada ni sustituida (8-A.1-B: «unida a exi
 | Definición de abuso de droga (F01 Q8) | `q-b12q20` |
 | Minera de oro → mercurio (F01 Q9) | `q-b09q09`, `q-b09q20` |
 | Succionar la herida (F03 Q2) · laboratorio «excepto» (F03 Q3) · foseta loreal (F03 Q4, F07 Q12) | `q-b07q02`, `q-b07q03`, `q-b07q04`, `q-b07q05` |
-| Laboratorio «excepto perfil lipídico» (F04 Q11) | `q-b05q17` |
+| Laboratorio «excepto perfil lipídico» (F04 Q11) — **vínculo corregido el 03/12/2026** (antes `q-b05q17`, que es la absorción de los organofosforados, y era un error) | **`q-b07q03`** (canónica; ver §10.1: variante «perfil lipídico» × «perfil glucémico y amilasas», misma pregunta de la cátedra en otra versión) |
 | Caranguejeiras (F06 Q1, F11 Q13) | `q-b08q02` |
 | Priapismo / araña bananera (F07 Q16) | `q-b08q22` |
-| Cloro inhalatorio (F02 Q15) · quemadura por lavandina (W3 Q18) | `q-b04q01`, `q-b04q22` |
+| Cloro inhalatorio (F02 Q15) | `q-b04q01` |
+| Quemadura **cutánea** por lavandina, pregunta abierta de conducta (W3 Q18) — **vínculo corregido el 03/12/2026** (antes `q-b04q22`, que es la endoscopia tras una **ingestión** y no cubre este caso) | **cobertura PARCIAL por composición**: `q-b04q14` (retirar ropa/accesorios + irrigar ≥ 20 min) y `q-b04q19` (criterios de consulta urgente); **no es equivalencia integral** con la respuesta abierta (ver §10.2) |
 | Acetona, aliento dulce (W4 Q11) | `q-b04q02` |
 | Warfarina + heparina (W3 Q15) · superwarfarínicos (W3 Q17) | `q-b05q08`, `q-b05q25` |
 | Metilfenidato 20 comprimidos (X4 Q18) | `q-b12q22` |
@@ -179,3 +180,36 @@ Base consultada: `main` `6860acb9`, PRs abertas listadas no GitHub (#682, #719, 
 
 ### Demais matérias (resumo do que **depende de José**, registrado por Claude 1; não verificado de novo aqui)
 Neurología: merge #682 → #731 · Ortopedia: slides impressos faltantes da U6 · Oftalmología: fotos/decisão (item 6, corte ROP) · Anestesiología: slides 1–4 e figuras · Dermatología: fonte legível do bloco 06 · AP II teórica: #732 aguarda auditoria.
+
+## 10. Cierre documental de vínculos (03/12/2026 · tarea 7364329089 · sin cambios en el HTML de la materia)
+
+Base: `main` `101ba5b14ccf0130b56093c2dadec5bc617a0147`. Originales reabiertos hoy en Drive: F03 `1-vEJ5l1KmA40ycXxDXNjrn4_BVmAte1T` (texto OCR), F04 `178pEjljHrLKSOWyHes718PnUpgK8-VGr` (texto OCR), W1 `1S1C_W1UwMhXnPhbh46TM7n-IWRUBpk17` (imagen), W3 `1aqjkXZYKdMKUszp2jy0Hoz6P2XhPaakJ` (imagen), F07 `1a_QqvJJ7J5uPcT3avly1BsRLpxNjnL27` (texto OCR), F08 `1NIGmN-aPrEuTBvdg-9dFlovD0c5S3tJa` (imagen). Las marcas y anotaciones de las fotos son **del estudiante**; ninguna foto trae clave oficial.
+
+### 10.1 F04 Q11 → `q-b07q03` (duplicata semántica; variante registrada)
+- F03 Q3 (otra versión de la misma prueba) trae el enunciado «Las pruebas de laboratorio más empleadas para el seguimiento y tratamiento de pacientes mordidos por serpientes son todas las que siguen a continuación, excepto» con las opciones tiempo de coagulación · perfil renal (creatinina, urea) · **perfil glicémico, amilasas pancreáticas** · tiempo de protrombina: es exactamente `q-b07q03` (clave d).
+- F04 Q11 repite el mismo enunciado y las mismas tres opciones válidas, cambiando **sólo el distractor «excepto»: perfil lipídico** en lugar de glucémico/amilasas.
+- Criterio 8-A.1: mismo concepto, mismo conocimiento (el seguimiento del ofidismo evalúa los órganos que el veneno ataca: coagulación y riñón), mismo razonamiento y misma conclusión; el alumno que acierta una acierta la otra por la misma regla ⇒ **no hay ganancia evaluativa**. Decisión: **no se inserta**; canónica `q-b07q03` (reproduce la versión F03, completa y con explicación). Confianza media-alta: de la F04 sólo hay el texto OCR (el dedo cubre parte de la hoja).
+- La explicación de `q-b07q03` enseña el criterio («qué órgano ataca el veneno») y por eso cubre la variante «perfil lipídico»; no se tocó el HTML.
+
+### 10.2 W3 Q18 (quemadura cutánea por lavandina; pregunta abierta, sin clave)
+- Enunciado leído en la imagen: «18- Un hombre de 42 años trabajador de una fábrica artesanal sin condiciones de seguridad ninguna manipulando cloro/lavandina se ha quemado accidentalmente en ambas piernas. Una vez que se recibe en emergencias el paciente, ¿Cuál sería su conducta como médico?» (4 renglones de respuesta).
+- `q-b04q22` es endoscopia tras ingestión: **no** cubre este caso (vínculo retirado).
+- Cobertura real: `q-b04q14` (complementaria; chave c: ≥ 20 min de agua tibia tras retirar ropa y accesorios) y `q-b04q19` (complementaria; criterios de consulta urgente: necrosis, cara/genitales/manos, quemadura extensa o con ampollas, dolor persistente). El resumen del bloque 04 enseña ambas piezas.
+- **No se declara cobertura integral.** El formato abierto de conducta completa no existe en el sitio (todo es opción múltiple o V/F). Una pregunta nueva de opción múltiple sobre la misma conducta repetiría `q-b04q14` con otros distractores (8-A.1: cambiar alternativas no crea una pregunta nueva), por eso **no se insertó**. Queda registrado como **cobertura parcial por composición** y como candidato a futura pregunta integradora **sólo si la cátedra confirma la conducta esperada** (no hay clave).
+
+### 10.3 W1 Q3 (ácido cianhídrico, ámbito prehospitalario)
+- Leída en la imagen (el dedo cubre el borde derecho del enunciado y de las opciones a–c): gas altamente tóxico en un entorno industrial cerrado (sospecha de ácido cianhídrico), paciente con riesgo respiratorio inminente; opciones: a) boca a boca clásica sin barrera · b) lavado gástrico de 8 L de agua fría antes de oxigenar · c) jarabe de ipecacuana por sonda · **d) retirar a la persona del lugar de exposición, trasladarla a un lugar ventilado y administrar oxígeno suplementario; no aplicar respiración artificial directa sin protección por el riesgo de contaminación del socorrista**. No hay clave oficial; d es la única defendible (las otras tres son conductas contraindicadas que el propio bloque enseña).
+- Lo que el sitio ya enseña **antes** de cobrar: resumen del bloque 02 («Inhalado: retirar → ventilar → oxígeno. Nunca boca a boca con cianhídrico o fosfina»), cuadro «vía inhalatoria 1-2-3 · NUNCA boca a boca si el gas es ácido cianhídrico o fosfina», «La regla de oro: primero el rescatador» y el texto del ácido cianhídrico; la ipecacuana y el lavado gástrico están desarrollados en el mismo bloque.
+- Cobertura por pregunta: `q-b02q01` (silo con fosfina: «iniciar respiración boca a boca sin equipo» = INCORRECTA) y la pregunta de examen «Cuando un tóxico es inhalado, las conductas a seguir son ciertas, excepto» (id `q-b02q26`, retirar → respiración artificial si está indicada → oxígeno), más `q-b02q16`/`q-b02q17` (cianhídrico: naturaleza del gas y antídoto).
+- Decisión 8-A.1: la regla evaluada (conducta inicial inhalatoria y prohibición del boca a boca con cianhídrico/fosfina) está enseñada y preguntada; la versión de la foto sólo cambia el agente nombrado y suma dos distractores absurdos ya excluidos por el bloque. **Duplicata semántica; no se inserta**. Lo que no está cubierto es la forma exacta de la pregunta con el agente «cianhídrico» en el enunciado: **registrado como cobertura por conocimiento, no por reproducción de la pregunta**.
+
+### 10.4 F08 caso 17 (lirio del valle)
+- Enunciado impreso (F07): «Unos niños jugando en el patio de su casa, se han intoxicado con una planta llamada Lirio del [valle] y son llevados a la emergencia médica por presentar síntomas cardiovasculares importantes… ¿cuál sería la conducta más adecuada? 2p.» — pregunta abierta. En la F08 sólo hay anotaciones manuscritas del estudiante (antídoto anticuerpos antidigoxina; hidratación; manejo de arritmia; corrección de electrolitos): **no son clave oficial**. Contraste con el material: para el grupo cardíaco con antídoto (digital, adelfa, convallaria) el sitio enseña anticuerpos antidigoxina + control de arritmias + reposición de potasio/electrolitos; la «hidratación» figura como soporte en el grupo digestivo y en las plantas cardiotóxicas **sin** antídoto (acónito, tejo), no como paso propio del lirio del valle.
+- El sitio enseña el grupo «digital, adelfa y convallaria comparten los anticuerpos antidigoxina» y la reposición de potasio y el control de arritmias; preguntas: `q-b10q17` (convallaria o lirio del valle: parte tóxica y riesgo), `q-b10q04` (grupo y antídoto), `q-b10q05` (digital: síntomas + anticuerpos antidigoxina, arritmias y potasio), `q-b10q12` (qué son los anticuerpos), `q-b10q11` (potasio).
+- Decisión: **cobertura de conocimiento por composición; duplicata semántica de una pregunta integradora** (quien conoce `q-b10q04` + `q-b10q05` + `q-b10q17` resuelve el caso); no se inserta. El formato abierto no se reproduce.
+
+### 10.5 Escorpionismo: «compresas calientes» × PCDT
+Sin cambios en el HTML. La #766 ya retiró del sitio la opción «compresas calientes» como respuesta (`q-b08q03` conserva el id y la clave b con «torniquete») y registra la divergencia de la cátedra (fría) con el PCDT 2025 (compresa «tibia», citado con página). Riesgo documentado, **no modificado**: en las pruebas la alternativa «compresas calientes» aparece como medida a descartar (F04 Q7; P2 PDF) sin clave oficial; el alumno puede confundir «tibia» con «caliente». Decisión de texto adicional queda con la coordinación.
+
+### 10.6 Estado y cuentas
+Cuentas **sin cambio**: 356 preguntas únicas, 712 ítems, 321 MC + 35 V/F (351 → 355 → 356 ya integrado: #788, #792). **El inventario global no se toca** (reserva de Claude 4); no hay delta que regenerar.

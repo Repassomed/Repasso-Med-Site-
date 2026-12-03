@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Toxicología · cierre documental de vínculos (tarea 7364329089): verificación estática, solo lectura.
+Uso: python3 -I tools/qa/toxicologia-fechamento/estatico.test.py [ref-base=origin/main]
+Confere: (1) el HTML de la materia es IDÉNTICO al de la base (esta etapa no toca contenido); (2) 356 preguntas / 712 ítems / 321 MC + 35 V/F;
+(3) cada id citado en el pack §10 existe con la clave esperada (leída del HTML); (4) el pack ya no vincula F04 Q11 a q-b05q17 ni W3 Q18 a q-b04q22;
+(5) q-b08q14 conserva la clave c (cambio b→c autorizado) y el espejo coincide con el cuerpo en todas las preguntas."""
+import re, subprocess, sys, html
+H = "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/toxicologia.html"
+PK = "coordination/source-packs/toxicologia-fotos-provas-2026-11-v1.md"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
+ok = fail = 0
+def check(n, c, d=""):
+    global ok, fail
+    if c: ok += 1
+    else: fail += 1; print("FALHA", n, d)
+new = open(H, encoding="utf-8").read(); old = subprocess.check_output(["git", "show", f"{BASE}:{H}"]).decode()
+check("HTML de la materia idéntico a la base (sin cambios de contenido)", new == old)
+D = {}
+for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', new):
+    a = m.start(); D[m.group(1)] = new[a:new.index('</div></div>', a)]
+corpo = [k for k in D if not k.endswith("-bk")]
+mc = [k for k in corpo if "tf-buttons" not in D[k]]
+check("356 preguntas / 712 ítems / 321 MC + 35 V/F", len(corpo) == 356 and len(D) == 712 and len(mc) == 321 and len(corpo) - len(mc) == 35, (len(corpo), len(D), len(mc)))
+check("espejo = cuerpo en todas las preguntas", all(D[k] == D[k + "-bk"].replace(k + "-bk", k) for k in corpo))
+def clave(k):
+    m = re.search(r"<strong>([a-d])\)", D[k]); return m.group(1) if m else None
+def txt(k): return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", D[k])))
+esperado = {  # id: (clave, fragmento del enunciado/respuesta)
+ "q-b07q03": ("d", "Perfil glucémico y amilasas"), "q-b04q14": ("c", "Al menos 20 minutos con abundante agua tibia"),
+ "q-b04q19": ("c", "Eritema leve que cede"), "q-b04q22": ("a", "Endoscopía digestiva alta"), "q-b05q17": (None, "absorben por todas las vías"),
+ "q-b07q08": ("a", "Incisión en el lugar"), "q-b16q01": ("b", "Flumazenil"), "q-b02q01": ("b", "boca a boca"), "q-b02q26": ("a", "broncoscopia"),
+ "q-b10q17": ("d", "convallaria o lirio del valle"), "q-b10q04": ("c", "anticuerpos antidigoxina"), "q-b10q05": ("d", "anticuerpos antidigoxina"),
+ "q-b08q14": ("c", "10 ampollas"),
+}
+for k, (c, frag) in esperado.items():
+    check(f"{k}: existe, clave {c or '(sin comprobar)'}, contiene «{frag}»", k in D and (c is None or clave(k) == c) and frag.lower() in txt(k).lower(), (clave(k) if k in D else "ausente"))
+pk = open(PK, encoding="utf-8").read()
+pre = pk[: pk.index("## 10.")]
+fila64 = [l for l in pre.splitlines() if "F04 Q11" in l and l.startswith("|")]
+fila67 = [l for l in pre.splitlines() if "W3 Q18" in l and l.startswith("|")]
+check("F04 Q11 vinculado a q-b07q03 y no a q-b05q17 como cobertura vigente", fila64 and "`q-b07q03`" in fila64[0] and "| `q-b05q17` |" not in fila64[0])
+check("W3 Q18 vinculado a q-b04q14/q-b04q19 con cobertura PARCIAL; q-b04q22 sólo como vínculo retirado", fila67 and "`q-b04q14`" in fila67[0] and "`q-b04q19`" in fila67[0] and "PARCIAL" in fila67[0] and "no cubre este caso" in fila67[0])
+sec = pk[pk.index("## 10."):]
+for t in ("10.1", "10.2", "10.3", "10.4", "10.5", "10.6"):
+    check(f"§{t} presente", f"### {t}" in sec)
+check("pack: no se declara cobertura integral de W3 Q18", "No se declara cobertura integral" in sec)
+print(f"{ok}/{ok+fail} verificaciones"); sys.exit(1 if fail else 0)
