@@ -5222,6 +5222,31 @@
       "summary": "Repasso Guard HARD FAIL em pr:814.",
       "task_id": "pr:814",
       "worker_id": null
+    },
+    {
+      "category": "anthropic-api",
+      "commit_sha": null,
+      "component": "anthropic-api",
+      "error_id": "ERR-A3D93D4373",
+      "error_type": "transport-error",
+      "fingerprint": "a3d93d43737ce26fccf7",
+      "first_seen": "2026-12-03T03:46:31.986603+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "c6874f48b19749df90cb01c68133d3df",
+      "issue_sync_updated_at": "2026-12-03T03:46:31.986603+00:00",
+      "last_evidence_hash": "b29c04cd40178789e8c4",
+      "last_seen": "2026-12-03T03:46:31.986603+00:00",
+      "occurrence_count": 1,
+      "pr_number": null,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "47030127506",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Anthropic falhou no evento pr:821.",
+      "task_id": "pr:821",
+      "worker_id": null
     }
   ]
 }
