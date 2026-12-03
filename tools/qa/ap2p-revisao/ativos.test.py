@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # AP II Práctica · conferência dos ATIVOS (imagens) da revisão integral — só leitura, sem rede.
-# Uso (da raiz do repositório):  python3 tools/qa/ap2p-revisao/ativos.test.py [--base origin/main]
+# Uso (da raiz do repositório):  python3 tools/qa/ap2p-revisao/ativos.test.py [--base <sha>]  (por defecto, la main ANTERIOR a la integración #786)
 # Confere: (1) cada imagem do manifesto sha256 existe e tem o hash declarado; (2) nenhuma delas existia na base (zero sobrescrita);
 # (3) os arquivos preexistentes da pasta são idênticos (blob) aos da base; (4) todas são WebP válidos; (5) sem colisão de nomes por maiúsculas/minúsculas.
 import hashlib, os, subprocess, sys
 from PIL import Image
 
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel']).decode().strip()
-base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'origin/main'
+BASE_HISTORICA = '97bc109ff52d9c8269515e4be1f7303f3e3bd7d3'   # main antes de la #786: las 142 imágenes aún no existían
+base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else BASE_HISTORICA
 D = 'Repasso-Med-Site--main/Atual - Copia/assets/img/anatoprat2'
 MAN = os.path.join(ROOT, 'docs/nova-era-temas/PROVENIENCIA-IMAGENS-AP2P.sha256')
 ok = bad = 0

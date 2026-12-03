@@ -41,3 +41,9 @@ As 16 fotos `lam-fotos-*.webp` (`assets/img/anatoprat2/`) vêm da pasta «Lamina
 - `lam-final-*.webp` (36): extraídas de `Anatopato II pratica - Final.pdf` (15 pág.); identificação = ficha da página (ver `tools/qa/ap2p-revisao/final_pdf.py`).
 - `lam-final-pancreatitis-s14-*.webp` (2): diapositiva 14 (pancreatite). `lam-p2-adenoma-tubular-*.webp` (3): `Anatopato II pratica - P2.pdf`, pág. 4.
 - Fundo: transparente só quando o contorno circular era limpo; senão original. Tecido intacto. As 16 `lam-fotos-*` foram reprocessadas igual (pasta «Láminas»).
+
+
+## Cierre de contenido (03/12/2026)
+- **Derechos de las 142 imágenes:** la coordinación comunicó (RM-PONTE-V1, 02/12/2026) que el propietario los confirmó; no se extiende a otros materiales. Esta rama **no agrega imágenes** (el HTML reutiliza `lam-fotos-hashimoto`, `lam-final-ca-papilar-4` y `lam-final-condiloma-2` ya existentes).
+- **Imagen de apoyo de pielonefritis (`lam-6d-p2-pielonefritis-01`):** metadatos del Drive revisados (`Pielonefritis Crónica .jpg`: 170 075 bytes, creado en el Drive el 04/08/2026, archivo del 10/06/2026, propietario repasso.med@gmail.com, privado). Dicen quién subió el archivo, no quién lo hizo: **autoría, laminario y aumento siguen sin comprobar**; no se retiró ni reemplazó. Detalle en el pack de la revisión integral §23.6.
+- **Fotos `lam-fotos-*`:** 16, identificadas solo por el nombre del archivo; el diagnóstico no se infiere de la imagen (pack §23.8).

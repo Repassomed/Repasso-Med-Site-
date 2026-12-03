@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 # AP II Práctica · pruebas ESTÁTICAS de cada PR de la cadena (sin red, sin escritura). Válidas en cualquier etapa:
-#   python3 tools/qa/ap2p-revisao/etapas.test.py [--base origin/main]
+#   python3 tools/qa/ap2p-revisao/etapas.test.py [--base <sha>]  (por defecto, la main ANTERIOR a la integración #786)
 # 1) el HTML actual es EXACTAMENTE «base + etapas hasta la última que coincide» (reproducible; sin edición manual fuera del generador);
 # 2) preservación frente a la base: ids, preguntas, tarjetas, imágenes, orden de las secciones, equilibrio de etiquetas;
 # 3) todas las imágenes referenciadas existen en el repositorio; atlas bien formados; fotos fuera del contenedor de preguntas.
 # La prueba completa de la #719 (`ap2p-revisao.test.py`, 541 comprobaciones) llega al final de la cadena y NO se ejecuta aquí porque verifica el estado final.
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import etapas as E
+import etapas as E, bloques_nuevos as BN
 from PIL import Image
 
-base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'origin/main'
+BASE_HISTORICA = '97bc109ff52d9c8269515e4be1f7303f3e3bd7d3'   # main antes de la #786 (HTML sin la revisión)
+base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else BASE_HISTORICA
+NUEVAS_Q_OCURR = 60; NUEVAS_F_OCURR = 96   # cierre de contenido: 30 preguntas (bloque + banco) y 32 tarjetas (bloque + mazo + ruleta) en los bloques 19, 20 y 22
 orig = E.base_html(base)
 cur = open(E.F, encoding='utf-8').read()
 ok = bad = 0
@@ -26,6 +28,7 @@ def T(c, m, x=None):
 t = orig; estados = {'base': t}
 for n, f in E.ETAPAS:
     t = f(t); estados[n] = t
+estados['fechamento'] = BN.fechamento(t)   # cierre de contenido (bloques_nuevos.fechamento), posterior a construir.py
 coinciden = [k for k, v in estados.items() if v == cur]
 T(bool(coinciden), 'el archivo actual = base + etapas (reproducible, sin edición manual fuera del generador)', {k: len(v) for k, v in estados.items()} | {'actual': len(cur)})
 etapa = coinciden[-1] if coinciden else '?'
@@ -34,7 +37,7 @@ print(f'  · etapa detectada: {etapa} · base {len(orig)} B → actual {len(cur)
 # 1b · glosario clicable (s6) y orden de los slides (s7): las comparaciones de preservación se hacen sin las marcas del glosario y, en s7, contra la base con el orden 13→14
 SP = re.compile(r'<span class="rmc-gl">(.*?)<b>\?</b><i><b class="rmc-gl-close">[^<]*</b>(.*?)</i></span>', re.S)
 strip = lambda h: SP.sub(lambda m: m.group(1), h)
-if etapa in ('s6', 's7'):
+if etapa in ('s6', 's7', 'fechamento'):
     T(not any('<span class="rmc-gl">' in m.group(1) for m in re.finditer(r'<span class="rmc-gl">(.*?)</i></span>', cur, re.S)), 'ningún glosario anidado')
     T(cur.count('<span class="rmc-gl">') == cur.count('<b class="rmc-gl-close">'), 'cada glosario tiene su botón de cierre')
     defs = {}
@@ -46,7 +49,7 @@ if etapa in ('s6', 's7'):
     T(strip(estados['s6']) == strip(estados['s5']), 'quitando los glosarios, el texto es idéntico al de la etapa anterior (ninguna palabra se perdió ni se movió)')
     T(all(m.group(0) in cur for m in SP.finditer(orig)), 'los glosarios originales siguen intactos')
     cur = strip(cur)
-if etapa == 's7':
+if etapa in ('s7', 'fechamento'):
     import reordenar as RO
     orig = RO.aplicar(orig)
     labs = lambda h: re.findall(r'section-marker-num">— (BLOQUE \d\d) · PARCIAL 2 · (PÁNCREAS I+)', h)
@@ -64,8 +67,9 @@ T(dup_c <= dup_o, 'no se introdujeron ids duplicados', sorted(dup_c - dup_o)[:5]
 sec = lambda h: re.findall(r'<section[^>]*\bid="([^"]+)"', h)
 T(sec(orig) == [s for s in sec(cur) if s in set(sec(orig))], 'las secciones originales siguen en el mismo orden')
 cnt = lambda h, p: len(re.findall(p, h))
-T(cnt(orig, r'class="quiz-item"') == cnt(cur, r'class="quiz-item"') == 488, 'preguntas: 488 ocurrencias (244 únicas × bloque + banco), sin cambios', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
-T(cnt(orig, r'class="flashcard"') == cnt(cur, r'class="flashcard"') == 924, 'tarjetas: 924 ocurrencias (308 en los bloques + 616 en el mazo), sin cambios', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
+_dq, _df = (NUEVAS_Q_OCURR, NUEVAS_F_OCURR) if etapa == 'fechamento' else (0, 0)
+T(cnt(orig, r'class="quiz-item"') == 488 and cnt(cur, r'class="quiz-item"') == 488 + _dq, f'preguntas: 488 ocurrencias originales (244 únicas × bloque + banco) + {_dq} del cierre de contenido', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
+T(cnt(orig, r'class="flashcard"') == 924 and cnt(cur, r'class="flashcard"') == 924 + _df, f'tarjetas: 924 ocurrencias originales (308 en los bloques + 616 en el mazo) + {_df} del cierre de contenido', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
 QI = r'<div class="quiz-item">.*?</div>\s*</div>'; FC = r'<div class="flashcard">.*?</div></div>'
 for n in range(1, 19):
     bid = f'ap2pb{n:02d}'
@@ -124,7 +128,10 @@ if presentes:
         bid = f'ap2pb{n:02d}'; a, b = E.seccion(cur, bid); s = cur[a:b]
         T(f'— BLOQUE {n:02d} · FINAL ·' in s, f'{bid}: marcador de sección')
         T(s.count('class="ap2p-lam"') >= 2, f'{bid}: tiene láminas ({s.count(chr(34) + "ap2p-lam" + chr(34))})')
-        T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
+        if etapa == 'fechamento' and n in (19, 20, 22):
+            T(s.count('class="quiz-item"') >= 8 and s.count('class="flashcard"') >= 8, f'{bid}: preguntas y tarjetas nuevas (cierre de contenido)', (s.count('class="quiz-item"'), s.count('class="flashcard"')))
+        else:
+            T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
         T('Qué falta de los próximos materiales' in s, f'{bid}: registra lo que falta de José')
         T(all(k in s for k in ('<b>Órgano</b>', '<b>Proceso</b>', '<b>Diagnóstico</b>', '<b>Descripción oficial</b>')), f'{bid}: cada lámina con órgano, proceso, descripción y diagnóstico')
     T('.ap2p-ficha td{overflow-wrap:anywhere}' in cur, 'CSS de la ficha oficial presente')

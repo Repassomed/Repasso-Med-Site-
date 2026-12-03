@@ -59,6 +59,35 @@ const SHOTS = process.env.RM_SHOTS || '';
     T(await fig.asElement().evaluate(el => el.classList.contains('ap2p-big')), 'tocar una vista la amplía');
     await fig.asElement().click(); T(!(await fig.asElement().evaluate(el => el.classList.contains('ap2p-big'))), 'tocar de nuevo la reduce');
 
+    // 3b · cierre de contenido: preguntas y tarjetas nuevas de los bloques 19 (Hashimoto), 20 (carcinoma papilar) y 22 (condiloma)
+    // (app-core.js normaliza las opciones: letras mayúsculas con data-option y sin botón «Ver respuesta»; la respuesta aparece al elegir)
+    for (const [bid, nq, nf] of [['ap2pb19', 10, 11], ['ap2pb20', 11, 11], ['ap2pb22', 9, 10]]) {
+      const r = await p.evaluate(async (bid) => {
+        const s = document.getElementById(bid); s.scrollIntoView({ block: 'start', behavior: 'instant' }); await new Promise(r => setTimeout(r, 120));
+        const items = [...s.querySelectorAll('.quiz-item')]; const out = { q: items.length, f: s.querySelectorAll('.flashcard').length, mc: 0, mcOk: 0, tf: 0, tfOk: 0 };
+        for (const it of items) {
+          const lis = [...it.querySelectorAll('.options li')];
+          if (lis.length) {
+            out.mc++; const letra = ((it.querySelector('.answer strong') || {}).textContent || '').trim().charAt(0).toLowerCase();
+            const ok = lis.find(l => l.dataset.option === letra);
+            if (ok && lis.length === 4) { ok.click(); await new Promise(r => setTimeout(r, 800)); if (it.classList.contains('answered') && ok.classList.contains('correct') && it.querySelector('.answer').classList.contains('show')) out.mcOk++; }
+          }
+          const tfb = [...it.querySelectorAll('.tf-btn')];
+          if (tfb.length) { out.tf++; tfb[0].click(); await new Promise(r => setTimeout(r, 800)); if (it.classList.contains('answered') && it.querySelector('.quiz-feedback') && it.querySelector('.answer').classList.contains('show')) out.tfOk++; }
+        }
+        s.querySelectorAll('.ap2p-qimg img, .fc-grid img').forEach(i => { i.loading = 'eager'; });
+        out.over = s.scrollWidth - document.documentElement.clientWidth;
+        return out;
+      }, bid);
+      await p.waitForTimeout(400);
+      const im = await p.evaluate(bid => [...document.getElementById(bid).querySelectorAll('.ap2p-qimg img, .fc-grid img')].map(i => i.complete && i.naturalWidth > 0), bid);
+      T(r.q === nq && r.f === nf, `${bid}: ${nq} preguntas y ${nf} tarjetas en la página`, r);
+      T(r.mc > 0 && r.mcOk === r.mc, `${bid}: elegir la opción correcta (4 alternativas) la marca correcta y muestra la respuesta (${r.mcOk}/${r.mc})`);
+      T(r.tf > 0 && r.tfOk === r.tf, `${bid}: los botones verdadero/falso responden y muestran la respuesta (${r.tfOk}/${r.tf})`);
+      T(im.length > 0 && im.every(Boolean), `${bid}: imágenes de preguntas y tarjetas cargadas (${im.filter(Boolean).length}/${im.length})`);
+      T(r.over <= 1, `${bid}: sin desborde horizontal (${r.over}px)`);
+    }
+
     // 4 · glosario: cada término abre y cierra su nota sin salirse de la pantalla
     const gl = await p.$$('.rmc-gl');
     T(gl.length >= 290, `${gl.length} términos con glosario en la materia`);

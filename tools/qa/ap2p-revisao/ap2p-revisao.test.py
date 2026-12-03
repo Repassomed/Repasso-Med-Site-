@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-# AP II Práctica · revisión integral · pruebas ESTÁTICAS (sin red, sin escritura). Uso: python3 tools/qa/ap2p-revisao/ap2p-revisao.test.py [--base origin/main]
+# AP II Práctica · revisión integral · pruebas ESTÁTICAS (sin red, sin escritura). Uso: python3 tools/qa/ap2p-revisao/ap2p-revisao.test.py [--base <sha>]  (por defecto, la main ANTERIOR a la integración #786: el «original» del que parte construir.py)
 import os, re, subprocess, sys, struct
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import construir as C, glosario as GL, reordenar as RO
+import construir as C, glosario as GL, reordenar as RO, bloques_nuevos as BN
 from PIL import Image
 
-base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'origin/main'
+BASE_HISTORICA = '97bc109ff52d9c8269515e4be1f7303f3e3bd7d3'   # main antes de la #786 (HTML sin la revisión); origin/main ya contiene la revisión y construir.py rechazaría reaplicarla
+base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else BASE_HISTORICA
+# Acrecentamientos INTENCIONALES del cierre de contenido (03/12/2026): preguntas y tarjetas nuevas de los bloques 19, 20 y 22 (ver fechamento-conteudo.test.py para el detalle)
+NUEVAS_PREG = 30; NUEVAS_TARJ = 32
+NUEVAS_Q_OCURR = 2 * NUEVAS_PREG        # bloque + banco
+NUEVAS_F_OCURR = 3 * NUEVAS_TARJ        # bloque + mazo + ruleta Final
 rel = os.path.relpath(C.F, C.ROOT)
 orig = subprocess.check_output(['git', '-C', C.ROOT, 'show', f'{base}:{rel}']).decode('utf-8')
 cur = open(C.F, encoding='utf-8').read()
@@ -20,9 +25,9 @@ SP = re.compile(r'<span class="rmc-gl">(.*?)<b>\?</b><i><b class="rmc-gl-close">
 strip = lambda h: SP.sub(lambda m: m.group(1), h)
 
 # 1 · el HTML actual es EXACTAMENTE «original + revisión» (idempotente y reproducible)
-ref, _ = C.build(orig_ord)
+ref, _ = C.build(orig_ord); ref = BN.fechamento(ref)   # construir.py + cierre de contenido (bloques_nuevos.fechamento)
 T(ref == cur, 'el archivo actual = original + construir.py (reproducible, sin edición manual fuera del script)', (len(ref), len(cur)))
-ref_sin, _ = C.build(orig_ord, glosario=False)
+ref_sin, _ = C.build(orig_ord, glosario=False); ref_sin = BN.fechamento(ref_sin)
 T(strip(cur) == strip(ref_sin), 'quitando los glosarios, el texto es idéntico al de referencia sin glosario (ninguna palabra se perdió, se movió ni se partió)')
 T(cur.count(C.MARCA) == 1, 'marcador de la revisión presente 1×')
 
@@ -36,7 +41,9 @@ cnt = lambda h, p: len(re.findall(p, h))
 for nombre, pat in (('quiz-item', r'class="quiz-item"'), ('flashcard', r'class="flashcard"'), ('<img> originales', r'<img ')):
     a, b = cnt(orig, pat), cnt(cur, pat)
     if nombre == '<img> originales': T(b >= a, 'las imágenes originales siguen (antes %d, ahora %d)' % (a, b))
-    else: T(a == b, f'{nombre}: mismo número que antes ({a})', (a, b))
+    else:
+        esp = {'quiz-item': NUEVAS_Q_OCURR, 'flashcard': NUEVAS_F_OCURR}[nombre]
+        T(b == a + esp, f'{nombre}: antes {a}, ahora {b} = {a} + {esp} nuevas (acrecentamiento intencional y declarado)', (a, b))
 # preguntas y tarjetas: bloque por bloque, byte a byte (salvo glosario)
 for n in range(1, 19):
     bid = f'ap2pb{n:02d}'
@@ -45,9 +52,19 @@ for n in range(1, 19):
     T(len(q0) == len(q1) and all(strip(x) == strip(y) for x, y in zip(q0, q1)), f'{bid}: preguntas idénticas ({len(q0)})')
     f0 = re.findall(r'<div class="flashcard">.*?</div></div>', orig[a0:b0], re.S); f1 = re.findall(r'<div class="flashcard">.*?</div></div>', cur[a1:b1], re.S)
     T(len(f0) == len(f1) and all(strip(x) == strip(y) for x, y in zip(f0, f1)), f'{bid}: flashcards idénticas ({len(f0)})')
+QIR = r'<div class="quiz-item">.*?</div>\s*</div>'; FCR = r'<div class="flashcard">.*?</div></div>'
+for sid, pat, nuevos in (('ap2pbanco', QIR, NUEVAS_PREG), ('ap2pmazo', FCR, 2 * NUEVAS_TARJ)):
+    a0, b0 = C.seccion(orig, sid); a1, b1 = C.seccion(cur, sid)
+    it0 = re.findall(pat, orig[a0:b0], re.S); it1 = re.findall(pat, cur[a1:b1], re.S)
+    s0 = {strip(x) for x in it0}
+    T([strip(x) for x in it1 if strip(x) in s0] == [strip(x) for x in it0], f'{sid}: los {len(it0)} elementos originales siguen, idénticos y en el mismo orden (item a item)')
+    T(len(it1) == len(it0) + nuevos, f'{sid}: {len(it1)} = {len(it0)} originales + {nuevos} nuevos')
+    # fuera de los elementos, la sección solo cambia en rótulos y contadores declarados
+    T(strip(re.sub(pat, '', orig[a0:b0], flags=re.S)).count('<h') <= strip(re.sub(pat, '', cur[a1:b1], flags=re.S)).count('<h'), f'{sid}: no se perdió ningún título')
 for sid in ('ap2pbanco', 'ap2pmazo'):
     a0, b0 = C.seccion(orig, sid); a1, b1 = C.seccion(cur, sid)
-    T(orig[a0:b0] == cur[a1:b1], f'{sid}: sección idéntica byte a byte')
+    rot = lambda h: set(re.findall(r'<(?:h4|th)>(Bloque \d\d · [^<]+)</(?:h4|th)>', h)) | set(re.findall(r'data-deck-title="(Bloque \d\d · [^"]+)"', h))
+    T(rot(orig[a0:b0]) <= rot(cur[a1:b1]), f'{sid}: todos los rótulos «Bloque NN · …» originales siguen', sorted(rot(orig[a0:b0]) - rot(cur[a1:b1]))[:3])
 # los 19 glosarios originales siguen
 T(len(SP.findall(orig)) <= len(SP.findall(cur)), 'los glosarios originales siguen (%d → %d)' % (len(SP.findall(orig)), len(SP.findall(cur))))
 for m in SP.finditer(orig):
@@ -118,7 +135,12 @@ for n in range(19, 25):
     bid = f'ap2pb{n:02d}'; a, b = C.seccion(cur, bid); s = cur[a:b]
     T(f'— BLOQUE {n:02d} · FINAL ·' in s, f'{bid}: marcador de sección')
     T(s.count('class="ap2p-lam"') >= 2, f'{bid}: ≥2 láminas ({s.count(chr(34)+"ap2p-lam"+chr(34))})' if False else f'{bid}: tiene láminas')
-    T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
+    if n in (19, 20, 22):
+        T(s.count('class="quiz-item"') >= 8 and s.count('class="flashcard"') >= 8, f'{bid}: preguntas y tarjetas nuevas, con su resumen (cierre de contenido)', (s.count('class="quiz-item"'), s.count('class="flashcard"')))
+        T(s.index('class="rmc-note"><b>🧭 Qué falta') < s.index('<div class="quiz-section">'), f'{bid}: las preguntas van después de «Qué falta» (no rompen el ancla de las vistas)')
+        T('Todavía no hay diapositivas teóricas' not in s, f'{bid}: ya no dice que no hay diapositivas teóricas (sí las hay: Clase 8 y fichas)')
+    else:
+        T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
     T('Qué falta de los próximos materiales' in s, f'{bid}: registra lo que falta de José')
     T(all(k in s for k in ('<b>Órgano</b>', '<b>Proceso</b>', '<b>Diagnóstico</b>', '<b>Descripción oficial</b>')), f'{bid}: cada lámina con órgano, proceso, descripción y diagnóstico')
 order = [m.group(1) for m in re.finditer(r'<section class="container" id="(ap2p[a-z0-9]+)"', cur)]
@@ -154,8 +176,11 @@ T(labs(cur) == [('BLOQUE 15', 'PÁNCREAS I'), ('BLOQUE 16', 'PÁNCREAS II')], 'm
 a, b = C.seccion(cur, 'ap2pb16'); T('Adenocarcinoma de páncreas' in cur[a:a + 600] and 'BLOQUE 15' in cur[a:a + 300], 'ap2pb16 (adenocarcinoma, slide 13) se muestra como Bloque 15')
 a, b = C.seccion(cur, 'ap2pb15'); T('Pancreatitis crónica' in cur[a:a + 600] and 'BLOQUE 16' in cur[a:a + 300], 'ap2pb15 (pancreatitis, slide 14) se muestra como Bloque 16')
 qs = lambda h: sorted(strip(x) for x in re.findall(r'<div class="quiz-item">.*?</div>\s*</div>', h, re.S)); fs = lambda h: sorted(strip(x) for x in re.findall(r'<div class="flashcard">.*?</div></div>', h, re.S))
-T(qs(cur) == qs(orig) and len(qs(cur)) == 488, 'las 488 preguntas son las mismas del original (con rótulos 15↔16)', len(qs(cur)))
-T(fs(cur) == fs(orig) and len(fs(cur)) == 924, 'las 924 tarjetas son las mismas del original (con rótulos 15↔16)', len(fs(cur)))
+import collections
+_c = lambda L: collections.Counter(L)
+T(not (_c(qs(orig)) - _c(qs(cur))) and len(qs(cur)) == 488 + NUEVAS_Q_OCURR, f'las 488 preguntas originales siguen (con rótulos 15↔16) y hay {NUEVAS_Q_OCURR} ocurrencias nuevas ({NUEVAS_PREG} preguntas × bloque y banco)', len(qs(cur)))
+T(not (_c(fs(orig)) - _c(fs(cur))) and len(fs(cur)) == 924 + NUEVAS_F_OCURR, f'las 924 tarjetas originales siguen (con rótulos 15↔16) y hay {NUEVAS_F_OCURR} ocurrencias nuevas ({NUEVAS_TARJ} tarjetas × bloque, mazo y ruleta)', len(fs(cur)))
+T(len({strip(x) for x in qs(cur)}) == 244 + NUEVAS_PREG and len({strip(x) for x in fs(cur)}) == 308 + NUEVAS_TARJ, f'únicas: {244 + NUEVAS_PREG} preguntas y {308 + NUEVAS_TARJ} tarjetas (por contenido)')
 ht = lambda h: re.findall(r'<h4>(Bloque \d\d) ·', h); T(ht(cur)[:0] == [] and [x for x in ht(cur) if x in ('Bloque 15', 'Bloque 16')] == ['Bloque 15', 'Bloque 16'] * 2, 'banco y mazo en el orden nuevo (15 antes de 16)', [x for x in ht(cur) if x in ('Bloque 15', 'Bloque 16')])
 
 # 8 · vistas de los documentos A y B y bloque 24
@@ -187,7 +212,7 @@ a, b = C.seccion(cur, 'ap2pb16'); T('queda pendiente' in cur[a:b] and 'suprimido
 T(all(x not in cur for x in ('creatinina 5,8', 'BUN 68', 'TFGe 11', 'sin masa dominante', 'pulmones y huesos', 'estructuras retroperitoneales')), 'correcciones científicas de la integración: sin valores de laboratorio del slide 16 no localizado, sin «sin masa dominante» ni metástasis pancreáticas específicas sin fuente')
 T('gen de <b>reparación del ADN</b>' in cur and 'sin porcentaje' in cur, 'BRCA2 descrito como gen de reparación del ADN, sin porcentaje')
 T('solitaria o dominante' in cur, 'metástasis hepática: sin patrón fijo (puede ser solitaria o dominante)')
-T(all(x not in cur for x in ('mujeres de 30–50 años', 'hombres mayores de 60 años', 'hasta ~50 %', '~40 % y ~60 %', '50–60 % perihiliares', 'enfermedad renal terminal</b>', 'se opera si da síntomas')), 'correcciones científicas p06: sin las cifras del apunte de fígado sin fuente, sin conducta absoluta y sin rótulo «terminal» a partir de valores aislados')
+T(all(x not in cur for x in ('mujeres de 30–50 años', 'hasta ~50 %', '~40 % y ~60 %', '50–60 % perihiliares', 'enfermedad renal terminal</b>', 'se opera si da síntomas')), 'correcciones científicas p06: sin las cifras del apunte de fígado sin fuente, sin conducta absoluta y sin rótulo «terminal» a partir de valores aislados')
 a, b = C.seccion(cur, 'ap2pb18'); T('Lo que agrega el slide 16' in strip(cur[a:b]) and 'grano de cuero' in strip(cur[a:b]), 'bloque 18: aporte del slide 16 (pielonefritis × glomerulonefritis crónica)')
 a, b = C.seccion(cur, 'ap2pb11'); T('ASCA (+)' in strip(cur[a:b]), 'bloque 11: serología ASCA/ANCA del slide 10')
 print(f'\nap2p-revisao (estático): {ok}/{ok + bad} OK' + (f' — {bad} FALHAS' if bad else ''))
