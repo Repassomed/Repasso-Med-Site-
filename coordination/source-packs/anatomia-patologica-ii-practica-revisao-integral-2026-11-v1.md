@@ -332,3 +332,49 @@ Conclusão: **sem identificadores de pacientes detectados; autorização de uso 
 - 12 pontos de atlas de fotos identificadas só pelo nome passaram de afirmação («es…») a «**compatible con…**» (atlas 01, 04, 06, 10, 13, 15, 21).
 - Seções de fotos «Láminas»: o diagnóstico da tabela vem com «(de la ficha oficial; la foto se asocia a esta lámina solo por el nombre del archivo)» e a introdução declara «campos sugestivos».
 - HTML regenerado por `etapas.py --ate s7 --escrever` (reprodutível); `ATLAS-AP2P.md` sincronizado com o HTML.
+
+## 23 · Fechamento 03/12/2026 · tarefa 7364339217 (parecer 7364142775) — B1 a B6
+
+Gerador: passo puro `bloques_nuevos.fechamento(t)` aplicado DEPOIS de `construir.build()` (etapa `s8` em `etapas.test.py`). Reprodução: `fechamento(build(97bc109f:html))` = HTML do PR (testado byte a byte). `construir.py` e `etapas.py` não foram alterados (fora da lista de arquivos permitidos).
+
+### 23.1 Matriz fonte → bloco → decisão → destino
+
+| Fonte (Drive) | Lida? | Bloco | Decisão | Destino |
+|---|---|---|---|---|
+| «Tireoides Hashimoto.pdf» (`1SPU7nUe…`) · diapositiva da cátedra | sim, página a página | `ap2pb19` | teoria (definição, autoimunidade anti-Tg/anti-TPO/receptor de TSH, mecanismo T CD8+/citocinas/anticorpos, macro, micro com centros germinais e células de Hürthle, ficha) + 8 questões + 8 flashcards | `#ap2pb19-hashimoto-teoria`, quiz do bloco, banco `#ap2pbanco-final2`, mazo `#ap2pmazo-final2` + ruleta Final |
+| «Carcinoma Papilar de Tiroides.pdf» (`1WaHqK-L…`) | sim | `ap2pb20` | teoria (frequência > 85 % segundo a diapositiva, disseminação, papilas, núcleos, psamoma, plegamiento da membrana NUCLEAR, macro, diferencial com medular/adenoma) + 8 + 8 | `#ap2pb20-papilar-teoria`, idem |
+| «Condiloma acuminado.pdf» (`13TiewJc…`) | sim | `ap2pb22` | teoria (VPH 6/11 de baixo risco, sítios anogenitais incl. vulva e colo, patogenia, coilócitos, acantose/papilomatose/hiperqueratose, membrana basal íntegra, recorrência, vacina, diferencial com carcinoma escamoso) + 8 + 8 | `#ap2pb22-condiloma-teoria`, idem |
+| «15 - Nefroblastoma….pdf» (`1oD1MZ11…`) · justificativas do material oficial | sim (já integrado antes) | `ap2pb17` | **B4**: anaplasia (núcleos gigantes, mitoses tri/multipolares), sem anaplasia = favorável, anaplasia difusa = desfavorável, TP53 e pior resposta à quimioterapia — o banco JÁ cobrava isso; o resumo passa a ensinar ANTES (8-A.2) | `#ap2pb17-pronostico` (sem questões novas) |
+| Robbins 9ª ed. (`1usY4aHJ…`, `1xTXL4DC…` comprimido) e Harsh Mohan 6ª ed. (`1V54jb4A…`, `1pbYqAPq…`) | **NÃO** — o conector devolve texto vazio ou só marcadores de página | — | **bloqueio de fonte registrado**: nada no site é atribuído a esses livros | — |
+| «Retroalimentação Anatopatologia P2 (1).pdf» (`1zGgPIfI…`) | sim | `ap2pb09` | só evidência interna para B1 (casos de ruptura com sangramento e hipotensão); **não** rotula questões como «Basada en preguntas de examen» e não aparece na página | — |
+| «Pielonefritis Crónica .jpg» (`1hW-IAh6…`) × diapositiva 16 em partes (pasta `1N48MK…`, págs. 1–9) | sim | `ap2pb18` / cierre | **B3**: correlação máxima 0,79 (p. 4-9, fig. 005), campo e aumento visivelmente diferentes → **sem correspondência**; segue «imagen de apoyo», nada removido | frase do cierre atualizada |
+
+### 23.2 B1 · bibliografia do mapa do fígado (`ap2pb09`)
+- Retirado: «contrastado con… la bibliografía habitual de patología hepática» e «lo habitual en la bibliografía es hemorragia intraperitoneal». Motivo: nenhum livro-texto pôde ser lido (23.1). Novo texto: «contrastado con los bloques 08–09 y el slide 08 de la cátedra (no se contrastó con un libro de texto)».
+- Divergência (1) reescrita a partir do próprio apunte («hemorragia intraabdominal que genera una peritonitis»): ensina-se a hemorragia dentro do peritônio (**hemoperitoneo**); a «peritonitis» fica **pendente** com a cátedra.
+- Fora do escopo B1 e registrados como pendência (não alterados): «fila india… bibliografía habitual» em `ap2pb21` (lobulillar) e «literatura de histología» (glândulas de Brunner, `ap2pb10`).
+
+### 23.3 B5 · as 7 discrepâncias dos documentos A/B
+| Discrepância | Nova fonte? | Resultado |
+|---|---|---|
+| (f) papilar «membrana celular» | sim — diapositiva do papilar | **resolvida**: é a membrana **nuclear**; nota do bloco 20 atualizada |
+| condiloma · órgão (piel × vulva) | sim — diapositiva do condiloma | **conciliada**: órgão piel, sítios anogenitais incluindo vulva |
+| tuberculose/«miocardiocitos», teratoma, orquite, melanoma sem atipia, hemangioma «epitelio», lipossarcoma vazio | não | **pendentes** — seguem sinalizadas na página, sem alteração |
+
+Achado novo: a diapositiva do condiloma define acantose como «engrosamiento de la dermis»; a página sinaliza (⚠️) e ensina a definição correta (estrato espinoso da epiderme), coerente com o glossário.
+
+### 23.4 B6 · candidatos a duplicata de CHC (`ap2pb09`, 8-A.1-B)
+Os 3 itens (identificação da lâmina; caso com AFP; «tumor primario más frecuente») → **RELACIONADA MAS DISTINTA**: cada um exige conhecimento diferente (morfologia × clínica/laboratório × epidemiologia). Mantidos os 3, sem reformulação.
+
+### 23.5 Relatório 8-A.11 das questões novas
+- Auditoria de duplicatas: as 24 comparadas com as 244 existentes (texto e raciocínio). Os blocos 19–24 não tinham questões e nenhuma das 244 cobria Hashimoto, carcinoma papilar ou condiloma (nem coilócitos/VPH). O tema próximo já existente é a anaplasia de Wilms (bloco 17): **não** foi criada questão nova sobre ele; B4 só ensina o que o banco já cobrava. Resultado: **24 NOVAS**, 0 duplicatas, 0 substituições.
+- Rótulo: «Pregunta complementaria» (8-A.4); nenhuma «Basada en preguntas de examen».
+- Gabarito (18 MC): a 5 · b 4 · c 4 · d 5; sem três letras iguais seguidas. V/F: 6 (3 V, 3 F). Alternativas de 10 questões reescritas antes da publicação para tirar a pista de tamanho (a correta não passa de 1,25× a maior incorreta) — sem mudar a resposta científica.
+- Pistas visuais: enunciados e alternativas sem negrito; alt das imagens não revela o diagnóstico (teste).
+- Contagens: banco 244 → **268** (112 + 108 + **48**); flashcards 308 → **332** (155 + 133 + **44**); ocorrências no HTML: `quiz-item` 488 → 536, `flashcard` 924 → 996 (24 × bloco/banco; 24 × bloco/baraja/ruleta).
+- Preservação: as 244 questões e 308 flashcards originais seguem byte a byte e na mesma ordem (banco e mazo idênticos à base depois de desfazer só os acréscimos — teste).
+
+### 23.6 Limites
+- Robbins e Harsh Mohan ilegíveis pelo conector: nenhuma afirmação vem deles.
+- Blocos 21, 23 e 24 continuam sem questões (sem diapositiva teórica).
+- Autorização das 142 imagens segue pendente (22.9); nenhuma imagem nova nesta tarefa.

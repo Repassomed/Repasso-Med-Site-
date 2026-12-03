@@ -34,6 +34,8 @@ Seções de revisão (banco, mazo, cierre) usam o logotipo oficial; `ap2pportada
 
 **Reconferência 20/11:** `lam-6d-p2-pielonefritis-01.webp` é um recorte do campo circular de uma foto de microscópio (ocular, smartphone) do JPG «Pielonefritis Crónica .jpg». Autoria, aula, laminário e aumento **não estão comprovados**; o PDF 16 não pôde ser aberto por inteiro (> 10 MB), logo a comparação com suas figuras **não foi feita**. Ver source pack, seção «Reconferência».
 
+**Comparação 03/12/2026 (B3, tarefa 7364339217):** a diapositiva 16 foi lida em partes (págs. 1–9) e todas as figuras embutidas foram comparadas com o JPG: correlação máxima 0,79 (págs. 4–9, figura 005), com campo e aumento visivelmente diferentes → **nenhuma corresponde**. A imagem continua como «imagen de apoyo» (não removida); autoria e laminário seguem **não comprovados**. Source pack §23.1.
+
 ## Fotos novas da pasta «Laminas» (24/11/2026) · identificação
 As 16 fotos `lam-fotos-*.webp` (`assets/img/anatoprat2/`) vêm da pasta «Laminas» do Drive («Site Repasso Med → Biblioteca → 6 semestre → Anatopatologia II Pratica»). Cada uma é uma **foto de celular de um campo circular de microscópio** (960×1280, fundo preto); foi recortada em quadrado em volta do círculo e reduzida (≤ 777 px). **A identificação é só o nome do arquivo**; não há escala, aumento, autoria nem data de aula. Quando a imagem não permite apontar estruturas com segurança (CHC, pancreatite, adenocarcinoma de páncreas, nefroblastoma, segunda foto de esôfago) fica como vista **sem pontos**. A foto «Adenocarcinoma de colon» não diz se é mucinoso: foi para o bloco 13 como vista geral. Matriz completa: `coordination/source-packs/anatomia-patologica-ii-practica-revisao-integral-2026-11-v1.md` §5.
 
