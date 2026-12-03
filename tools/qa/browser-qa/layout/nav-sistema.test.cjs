@@ -93,7 +93,9 @@ const jsonGo = (s) => { try { return JSON.parse(s); } catch (e) { return null; }
     ok(topo.fTop < topo.mTop && topo.mBot <= topo.tTop && topo.n === 5 && topo.h >= 43.5 && topo.l >= 0 && topo.r <= topo.sr, `os 5 modos ficam no ALTO da lateral: «Índice general» (${topo.fTop}) → modos (${topo.mTop}–${topo.mBot}) → árvore (${topo.tTop}); alvos ≥ 44 px, dentro da lateral`, topo);
     const rev = await page.evaluate(() => ({ txt: /Revisión reunida/.test(document.getElementById('rm-l2-side').textContent) || /Revisión reunida/.test(document.body.innerText), banco: !!document.getElementById('s2-banco'), fcs: !!document.getElementById('s2-flashcards'), nBanco: document.querySelectorAll('#s2-banco .quiz-item').length, nFc: document.querySelectorAll('#s2-flashcards .flashcard').length, fim: !!document.querySelector('#rm-l2-side .rm-l2-fim, #rm-l2-side [data-view="banco"], #rm-l2-side [data-view="todos-flashcards"]') }));
     ok(!rev.txt && !rev.fim, 'seção lateral «Revisión reunida» (atalhos Banco/Todos) removida');
-    ok(rev.banco && rev.fcs && rev.nBanco === 120 && rev.nFc === 172, `Banco General (120) e Flashcards de todos (172) seguem no conteúdo, só ocultos (${rev.nBanco} · ${rev.nFc})`, rev);
+    /* 02/12: a contagem de questões da Semiología II NÃO é mais fixa em 120 (o conteúdo real cresceu com as provas «basada»: 127 nos blocos e 127 no banco). Vem do inventário do repositório (gerado do DOM real e conferido por inventario-fresco.py). */
+    const NQ = JSON.parse(require('fs').readFileSync(require('path').resolve(__dirname, '../../../../docs/layout-ensaio/inventario.json'), 'utf8')).materias.find(m => m.slug === 'semiologia-ii').questoes.corpo;
+    ok(rev.banco && rev.fcs && rev.nBanco === NQ && rev.nFc === 172, `Banco General (${NQ}) e Flashcards de todos (172) seguem no conteúdo, só ocultos (${rev.nBanco} · ${rev.nFc})`, rev);
     /* contagens do card = DOM */
     const cnt = await page.evaluate(() => [...document.querySelectorAll('.rm-sis-card[data-rm-go]')].map(c => {
       const id = c.dataset.rmGo, s = document.getElementById(id), txt = c.textContent.replace(/\s+/g, ' ');

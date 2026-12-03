@@ -97,7 +97,9 @@ const ok = (c, m) => { total++; if (!c) { falhas++; console.log('  ✗ ' + m); }
     const badges = [...g('.s2-quiz-card[data-rm-n]')].map(d => d.getAttribute('data-rm-n') + '=' + d.querySelectorAll('.quiz-item').length);
     return { cartao, q, fc, fcDist, metas: metas.length, m4, esperado4, cards, tags, badgesOk: [...g('.s2-quiz-card[data-rm-n]')].every(d => d.getAttribute('data-rm-n').startsWith(d.querySelectorAll('.quiz-item').length + ' ')), nb: badges.length };
   });
-  ok(dados.cartao['Preguntas'] === '120' && +dados.q === 120, `cartão Preguntas = ${dados.cartao['Preguntas']} = ${dados.q} quiz-item dos blocos (o banco geral repete as mesmas: não soma)`);
+  /* 02/12: contagem real (127) vinda do inventário do repositório, não mais fixa em 120 */
+  const NQ = JSON.parse(require('fs').readFileSync(require('path').resolve(__dirname, '../../../../docs/layout-ensaio/inventario.json'), 'utf8')).materias.find(m => m.slug === 'semiologia-ii').questoes.corpo;
+  ok(dados.cartao['Preguntas'] === String(NQ) && +dados.q === NQ, `cartão Preguntas = ${dados.cartao['Preguntas']} = ${dados.q} quiz-item dos blocos (o banco geral repete as mesmas: não soma)`);
   ok(dados.cartao['Flashcards'] === '184' && +dados.fcDist === 184 && +dados.fc === 172, `cartão Flashcards = ${dados.cartao['Flashcards']} = ${dados.fcDist} distintos (${dados.fc} nos blocos + os que só existem no banco; #457 C5)`);
   ok(dados.cartao['Infografías'] === '34' && dados.cartao['Auscultación'] === '6', `cartões Infografías = ${dados.cartao['Infografías']} · Auscultación = ${dados.cartao['Auscultación']}`);
   ok(dados.metas === 14 && dados.esperado4.every(e => dados.m4.indexOf(e) !== -1), `meta dos 14 títulos lida do DOM (bloque 04: «${dados.m4}»)`);
