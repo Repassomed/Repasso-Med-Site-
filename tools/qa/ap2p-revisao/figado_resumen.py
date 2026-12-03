@@ -1,10 +1,10 @@
 # AP II Práctica · bloque 09 (CHC): integración del apunte manuscrito «Anatopato II · Resumen final · Patologías del hígado» (26 págs.; partes resumo_final_pag_001…026).
-# Método (Ley de actualización continua): transcripción fiel página a página (scratchpad/notas), contraste con los bloques 08–09, con el slide 08 (consigna del CHC + caso clínico) y con la bibliografía habitual
-# de patología hepática; se integra lo pertinente y lo que difiere o no se pudo confirmar queda SEÑALADO como tal. El apunte es complemento: no sustituye la fuente de la cátedra.
+# Método (Ley de actualización continua): transcripción fiel página a página (scratchpad/notas), contraste con los bloques 08–09 y con el slide 08 (consigna del CHC + caso clínico)
+# (B1 · 03/12/2026: no se consultó libro de texto —Robbins/Harsh Mohan ilegibles en el Drive—, así que no se atribuye nada a «la bibliografía»); se integra lo pertinente y lo que difiere o no se pudo confirmar queda SEÑALADO como tal. El apunte es complemento: no sustituye la fuente de la cátedra.
 from bloques_nuevos import comparativo
 
-FUENTE = ('<b>Fuente:</b> apunte manuscrito «Resumen final · Patologías del hígado» (págs. 3–26), leído página por página, contrastado con los bloques 08–09, el slide 08 y la bibliografía habitual de patología hepática. '
-          'Lo que el apunte dice distinto de la bibliografía, o que no se pudo confirmar, está señalado.')
+FUENTE = ('<b>Fuente:</b> apunte manuscrito «Resumen final · Patologías del hígado» (págs. 3–26), leído página por página, contrastado con los bloques 08–09 y el slide 08 de la cátedra (no se contrastó con un libro de texto). '
+          'Lo que el apunte dice distinto de esos materiales, o que no se pudo confirmar, está señalado.')
 
 def seccion():
     o = ['\n<h3>🧩 Nódulos y tumores del hígado · el mapa completo</h3>\n',
@@ -55,7 +55,7 @@ def seccion():
         ['Intrahepático', 'Crece a lo largo del sistema porta; <b>adenocarcinoma</b> bien o moderadamente diferenciado con glándulas o túbulos definidos y <b>desmoplasia</b>; metástasis linfovasculares y perineurales']]))
     o.append('<div class="rmc-note"><b>🫀 Otras dos ideas del apunte:</b> <b>metástasis hepática</b>: puede verse como <b>varias masas</b> de tamaño variable repartidas por el hígado o, a veces, como una masa <b>solitaria o dominante</b> (no hay un patrón fijo); las grandes pueden tener necrosis central y aspecto <b>umbilicado</b>; los exámenes de laboratorio pueden ser <b>normales o alterados</b> (la fosfatasa alcalina suele subir; bilirrubina y transaminasas varían) y no bastan por sí solos para confirmarla o descartarla. '
              'Y el <b>hepatoblastoma</b> es el tumor hepático más frecuente de la primera infancia.</div>\n')
-    o.append('<div class="ap2p-nc"><b>⚠️ Divergencias y puntos sin confirmar:</b> (1) el apunte dice que la rotura del adenoma «genera una peritonitis»; lo habitual en la bibliografía es <b>hemorragia intraperitoneal (hemoperitoneo)</b>: se enseña así y queda <b>pendiente</b> confirmarlo con la cátedra. '
+    o.append('<div class="ap2p-nc"><b>⚠️ Divergencias y puntos sin confirmar:</b> (1) el apunte dice que la rotura del adenoma produce una hemorragia intraabdominal «que genera una peritonitis»; aquí se enseña la complicación como <b>hemorragia dentro del peritoneo (hemoperitoneo)</b>, que es lo que el apunte describe primero, y la «peritonitis» (irritación del peritoneo por la sangre) queda <b>pendiente</b> de confirmar con la cátedra. '
              '(2) El apunte da tamaño «&gt; 10 cm» para la mayoría de los adenomas: <b>sin confirmar</b>, no se usa como cifra. (3) Los porcentajes de mutación, de alfafetoproteína, de edad (HNF, CHC) y de localización del colangiocarcinoma son del apunte: <b>sin confirmar</b>, <b>no se incluyen</b> en el texto. '
              '(4) Donde el apunte escribe «VCJ» se leyó <b>vena cava inferior</b>. (5) Estas lesiones <b>no tienen lámina</b> en los documentos del semestre: no hay foto identificada y no se inventó ninguna.</div>\n')
     return ''.join(o)

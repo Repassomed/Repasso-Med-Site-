@@ -206,3 +206,332 @@ def todos():
      bloque(22, 'PIEL Y PARTES BLANDAS', '🧴', 'Piel y partes blandas', 'Seis láminas: <em>piel, grasa y vasos</em>.', ESTADO, COMP22, L22, PEND22),
      bloque(23, 'REPRODUCTOR MASCULINO', '🧬', 'Sistema reproductor masculino · testículo y próstata', 'Seis láminas: <em>testículo y próstata</em>.', ESTADO, COMP23, L23, PEND23),
     ]
+
+
+# =====================================================================================================================
+# FECHAMENTO DE CONTEÚDO · 03/12/2026 (tarefa 7364339217) — passo PURO aplicado DEPOIS de construir.build():
+#   final = fechamento(construir.build(original)[0])
+# Não altera todos(): os blocos 19–24 que já existem continuam byte a byte (glosario, marcas e âncoras preservados);
+# o passo só ACRESCENTA elementos novos e troca, com contagem exata, 6 frases que ficaram desatualizadas.
+# FONTES (lidas pelo conector do Drive em 03/12, texto das diapositivas da cátedra, pasta «Slides atualizados»):
+#   «Tireoides Hashimoto.pdf» · «Carcinoma Papilar de Tiroides.pdf» · «Condiloma acuminado.pdf» · «15 - Nefroblastoma…pdf».
+#   Robbins e Harsh Mohan (pastas do Drive) foram tentados e NÃO são legíveis pelo conector (texto vazio / sem camada de texto):
+#   NADA aqui vem desses livros. As perguntas são complementares (não há prova destes temas).
+# =====================================================================================================================
+IMG = '/assets/img/anatoprat2/'
+
+
+def _sec(t, sid):
+    a = t.index(f'<section class="container" id="{sid}"'); b = t.index('</section>', a) + len('</section>')
+    return a, b
+
+
+def _troca(s, velho, novo, n=1):
+    assert s.count(velho) == n, (velho[:70], s.count(velho))
+    return s.replace(velho, novo)
+
+
+def _mc(stem, opts, ok, expl, distr, img=None, idlam=False, caso=False):
+    tags = '<span class="quiz-tag variante">Pregunta complementaria</span>' + ('<span class="quiz-tag ap2p-idlam">Identificación de lámina</span>' if idlam else '') + ('<span class="quiz-tag ap2p-caso">Caso clínico</span>' if caso else '')
+    fig = f'<figure class="ap2p-qimg"><img src="{IMG}{img[0]}" alt="{img[1]}" loading="lazy" decoding="async"><figcaption>Lámina del laminario de la cátedra.</figcaption></figure>\n' if img else ''
+    L = 'abcd'
+    li = ''.join(f'<li>{L[i]}) {o}</li>' for i, o in enumerate(opts))
+    k = L.index(ok)
+    return (f'<div class="quiz-item">\n<p class="quiz-question">{tags} {stem}</p>\n{fig}<ul class="options">{li}</ul>\n'
+            f'<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>\n<div class="answer">\n'
+            f'<p><strong>{ok}) {opts[k]}.</strong></p>\n<p>{expl}</p>\n<p>{distr}</p>\n</div>\n</div>\n')
+
+
+def _vf(stem, verdadero, expl):
+    v = 'true' if verdadero else 'false'
+    return (f'<div class="quiz-item">\n<p class="quiz-question"><span class="quiz-tag variante vf">Pregunta complementaria · verdadero o falso</span> {stem}</p>\n'
+            f'<div class="tf-buttons">\n<button class="tf-btn" data-tf="V" onclick="checkTF(this, {v})">VERDADERO</button>\n'
+            f'<button class="tf-btn" data-tf="F" onclick="checkTF(this, {v})">FALSO</button>\n</div>\n<div class="answer">\n'
+            f'<p><strong>{"VERDADERO" if verdadero else "FALSO"}.</strong></p>\n<p>{expl}</p>\n</div>\n</div>\n')
+
+
+def _fc(frente, verso, img=None):
+    if img:
+        f = f'<span class="fc-q">{frente}</span><img style="max-height:31vh" src="{IMG}{img[0]}" alt="{img[1]}" loading="lazy" decoding="async">'
+    else:
+        f = f'<b>{frente}</b>'
+    return f'<div class="flashcard"><div class="fc-front">{f}</div><div class="fc-back">{verso}</div></div>\n'
+
+
+def _tab(titulo, filas):
+    r = ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>\n' for a, b in filas)
+    return f'<div class="ap2p-tab">\n<div class="ap2p-tab-h">{titulo}</div>\n<div class="rmc-scroll"><table>\n<tbody>\n{r}</tbody>\n</table></div>\n</div>\n'
+
+
+# ------------------------------------------------------------------ 19 · Tiroiditis de Hashimoto (diapositiva «Tireoides Hashimoto.pdf»)
+ENS19 = ('<div class="rmc-postit" id="ap2pb19-hashimoto-teoria"><h4><span>📚</span>Tiroiditis de Hashimoto · lo que enseña la diapositiva de la cátedra</h4>\n'
+ '<p><b>Qué es.</b> Una enfermedad <b>autoinmune crónica</b>: el sistema inmune deja de tolerar a la propia tiroides y la va <b>destruyendo de a poco</b>. Por eso también se la llama <b>tiroiditis linfocitaria crónica</b>. '
+ 'Es la causa más común de <b>hipotiroidismo</b> en las regiones con <b>aporte adecuado de yodo</b>: cuantos menos folículos quedan, menos hormona se fabrica.</p>\n'
+ '<p><b>De la causa al daño, en tres pasos.</b> ① Se pierde la tolerancia a antígenos de la tiroides: la <b>tiroglobulina (Tg)</b>, la <b>peroxidasa tiroidea (TPO)</b> y, a veces, el <b>receptor de TSH</b>. '
+ '② Responden los <b>linfocitos T CD4+</b> y se fabrican <b>autoanticuerpos</b> (anti-Tg y anti-TPO). '
+ '③ Las células foliculares mueren por tres vías: los <b>linfocitos T CD8+</b> las atacan directamente, las <b>citocinas</b> (IFN-γ y TNF) les inducen <b>apoptosis</b> y los <b>anticuerpos citotóxicos</b> completan el daño. '
+ 'Hay terreno genético: la diapositiva cita <b>HLA-DR3</b> y <b>HLA-DR5</b>.</p>\n</div>\n'
+ + _tab('🔬 Hashimoto en la pieza y en la lámina', [
+    ('Macroscopía', 'Glándula <b>difusamente agrandada</b>, <b>firme</b>, de superficie <b>pálida o grisácea</b>; al corte, pálida y algo amarillenta, ligeramente nodular, con la cápsula intacta. Puede estar solo moderadamente aumentada y, en las fases tardías, quedar <b>atrófica y fibrosa</b>.'),
+    ('Microscopía', '① <b>Infiltrado linfocitario difuso</b> (linfocitos, células plasmáticas y algunos macrófagos). ② <b>Folículos linfoides con centros germinales</b>, como en un ganglio. ③ <b>Atrofia y destrucción de los folículos tiroideos</b>. ④ <b>Metaplasia oncocítica</b>: las <b>células de Hürthle</b>, células foliculares grandes de citoplasma rosado y granular. ⑤ <b>Fibrosis leve</b> en tabiques.'),
+    ('Ficha de la diapositiva', 'Órgano <b>tiroides</b> · Proceso <b>inflamación crónica</b> · atrofia o destrucción de los folículos, infiltrado linfocitario, nódulos linfoides con centros germinativos y células de Hürthle · Dx <b>tiroiditis de Hashimoto</b>. Coincide con la ficha del documento del semestre.'),
+    ('Cómo no confundirla', 'El <b>bocio coloide</b> tiene folículos <b>grandes llenos de coloide</b> y epitelio aplanado, <b>sin</b> infiltrado; el <b>adenoma folicular</b> es un <b>nódulo</b> de folículos pequeños o normales separado por tejido fibroso, también <b>sin</b> infiltrado. En Hashimoto los folículos se <b>pierden</b> y en su lugar quedan <b>linfocitos con centros germinales</b>.'),
+ ]))
+
+Q19 = [
+ _mc('Este campo de tiroides muestra folículos con coloide rosado rodeados por un infiltrado denso de células pequeñas y oscuras. Según la ficha de la lámina, ¿qué proceso y qué diagnóstico corresponden?',
+     ['Adaptación · bocio coloide multinodular', 'Inflamación crónica · tiroiditis de Hashimoto', 'Neoplasia benigna · adenoma folicular', 'Neoplasia maligna · carcinoma papilar'], 'b',
+     'Los <b>linfocitos que rodean y reemplazan a los folículos</b> son una <b>inflamación crónica</b>: la ficha la diagnostica como <b>tiroiditis de Hashimoto</b>.',
+     'a) el bocio también tiene coloide, pero en folículos <b>grandes</b> con epitelio aplanado y <b>sin</b> infiltrado. c) el adenoma es un nódulo de folículos pequeños o normales, sin infiltrado. d) el papilar forma <b>papilas</b> con eje fibrovascular.',
+     img=('lam-final-hashimoto-2.webp', 'Tiroides con folículos de coloide rosado rodeados de un infiltrado linfocitario denso.'), idlam=True),
+ _mc('¿Qué hallazgo, que recuerda a un ganglio linfático, es el más característico para reconocer la tiroiditis de Hashimoto en la lámina?',
+     ['Coloide abundante dentro de folículos con epitelio aplanado', 'Cuerpos de psamoma entre papilas', 'Depósito de amiloide en el estroma', 'Folículos linfoides con centros germinales'], 'd',
+     'Los <b>folículos linfoides con centros germinales</b> (centro más pálido donde los linfocitos maduran) muestran una respuesta inmune <b>organizada y crónica</b> dentro de la tiroides.',
+     'a) es el bocio coloide. b) es el carcinoma papilar. c) es el carcinoma medular (bloque 20).'),
+ _mc('La ficha de Hashimoto menciona células de Hürthle. ¿Qué son?',
+     ['Células foliculares oncocíticas, grandes y de citoplasma rosado granular', 'Linfocitos activados que forman los centros germinales del infiltrado', 'Macrófagos espumosos cargados del coloide de folículos rotos', 'Células plasmáticas que producen los anticuerpos anti-TPO'], 'a',
+     'La diapositiva las define como <b>metaplasia oncocítica</b>: la célula <b>folicular</b> cambia y queda <b>grande, con citoplasma rosado y granular</b> (rico en mitocondrias).',
+     'b), c) y d) son células del infiltrado inflamatorio: están en la lámina, pero no son las células de Hürthle, que <b>derivan del epitelio folicular</b>.'),
+ _mc('Según la diapositiva, ¿qué mecanismo destruye directamente a las células foliculares en la tiroiditis de Hashimoto?',
+     ['Neutrófilos que forman abscesos dentro de los folículos', 'Coloide acumulado que comprime y atrofia los folículos', 'Linfocitos T CD8+ y apoptosis inducida por citocinas (IFN-γ, TNF)', 'Células neoplásicas que invaden y reemplazan los folículos'], 'c',
+     'El daño es <b>autoinmune</b>: los <b>T CD8+</b> matan a las células foliculares, las <b>citocinas</b> que activan los T CD4+ les inducen <b>apoptosis</b> y los <b>anticuerpos citotóxicos</b> (anti-Tg, anti-TPO) se suman.',
+     'a) los neutrófilos y los abscesos son de una inflamación <b>aguda</b>. b) el exceso de coloide es el bocio. d) es una neoplasia, no una tiroiditis.'),
+ _mc('Una paciente adulta, de una región con aporte adecuado de yodo, tiene hipotiroidismo, una tiroides difusamente agrandada y firme y anticuerpos anti-TPO y anti-tiroglobulina positivos. ¿Qué diagnóstico apoya el cuadro y qué esperarías ver en la lámina?',
+     ['Bocio coloide multinodular · folículos dilatados con mucho coloide', 'Tiroiditis de Hashimoto · infiltrado linfoide con centros germinales', 'Adenoma folicular · nódulo de folículos pequeños, sin atipias', 'Carcinoma papilar · papilas con núcleos en vidrio esmerilado'], 'b',
+     'Autoanticuerpos contra <b>TPO y Tg</b> + hipotiroidismo + glándula difusa y firme = <b>Hashimoto</b>, la causa más común de hipotiroidismo donde el yodo alcanza. En la lámina: <b>linfocitos con centros germinales</b> y <b>folículos que se pierden</b>.',
+     'a) el bocio no se explica por autoanticuerpos y no tiene infiltrado. c) y d) son <b>nódulos</b> neoplásicos, no un agrandamiento difuso autoinmune.', caso=True),
+ _mc('¿Contra qué antígenos se dirige la autoinmunidad en la tiroiditis de Hashimoto, según la diapositiva?',
+     ['Factor intrínseco y células parietales gástricas', 'Calcitonina y amiloide del estroma tiroideo', 'Antígeno de superficie del virus de la hepatitis B', 'Tiroglobulina y peroxidasa tiroidea (TPO)'], 'd',
+     'Se pierde la tolerancia a la <b>tiroglobulina (Tg)</b> y a la <b>peroxidasa tiroidea (TPO)</b>; a veces también al <b>receptor de TSH</b>.',
+     'a) son los blancos de la <b>gastritis autoinmune</b> (bloque 05). b) la calcitonina y el amiloide se relacionan con el carcinoma medular. c) se relaciona con la hepatitis B y el carcinoma hepatocelular (bloque 09).'),
+ _vf('En las fases tardías de la tiroiditis de Hashimoto la glándula puede quedar atrófica y fibrosa.', True,
+     '<b>Verdadero.</b> Al principio está agrandada y firme; con los años, la destrucción de folículos la deja <b>pequeña y fibrosa</b>.'),
+ _vf('En la tiroiditis de Hashimoto los folículos aumentan de tamaño y se llenan de coloide.', False,
+     '<b>Falso.</b> Los folículos se <b>atrofian y se destruyen</b>. Folículos grandes llenos de coloide son del <b>bocio coloide</b>.'),
+]
+F19 = [
+ _fc('¿Qué diagnóstico describe la ficha de este campo?', 'Folículos con coloide <b>rodeados de linfocitos</b>: <b>inflamación crónica</b> · <b>tiroiditis de Hashimoto</b>.', ('lam-final-hashimoto-2.webp', 'Folículos tiroideos con coloide rodeados de infiltrado linfocitario')),
+ _fc('Hashimoto · qué es', 'Tiroiditis <b>autoinmune crónica</b> (linfocitaria crónica) que destruye el parénquima; causa más común de <b>hipotiroidismo</b> donde hay yodo suficiente.'),
+ _fc('Antígenos y anticuerpos', '<b>Tiroglobulina</b> y <b>peroxidasa tiroidea</b> (a veces receptor de TSH) · anticuerpos <b>anti-Tg</b> y <b>anti-TPO</b>.'),
+ _fc('Cómo mueren las células foliculares', 'T <b>CD8+</b> citotóxicos · <b>apoptosis</b> por citocinas (IFN-γ, TNF) de los T CD4+ · anticuerpos citotóxicos. Terreno: <b>HLA-DR3/DR5</b>.'),
+ _fc('Microscopía · cinco hallazgos', 'Infiltrado linfocitario difuso · <b>centros germinales</b> · folículos <b>atróficos</b> · <b>células de Hürthle</b> · fibrosis leve.'),
+ _fc('Células de Hürthle', '<b>Metaplasia oncocítica</b> de la célula folicular: grande, de citoplasma <b>rosado y granular</b>.'),
+ _fc('Macroscopía', 'Glándula <b>difusamente agrandada, firme</b> y pálida; en fases tardías, <b>atrófica y fibrosa</b>.'),
+ _fc('⚠️ Error frecuente · Bloque 19', 'Hashimoto <b>no</b> es bocio: en el bocio sobra coloide y no hay infiltrado; en Hashimoto los folículos <b>se pierden</b> y aparecen <b>centros germinales</b>.'),
+]
+
+# ------------------------------------------------------------------ 20 · Carcinoma papilar (diapositiva «Carcinoma Papilar de Tiroides.pdf»)
+ENS20 = ('<div class="rmc-postit" id="ap2pb20-papilar-teoria"><h4><span>📚</span>Carcinoma papilar · lo que enseña la diapositiva de la cátedra</h4>\n'
+ '<p><b>Qué es.</b> La <b>neoplasia maligna más frecuente de la tiroides</b> (la diapositiva da <b>más del 85 %</b>). Se extiende sobre todo <b>dentro de la glándula</b>, a los <b>ganglios linfáticos cervicales</b> y por <b>invasión local</b>. '
+ 'La metástasis a distancia es <b>menos frecuente</b>; cuando ocurre, va por <b>vía hematógena</b> (hueso, pulmón).</p>\n'
+ '<p><b>Cómo leer la lámina: primero la arquitectura, después el núcleo.</b> A bajo aumento se ven las <b>papilas</b>: dedos ramificados con un <b>eje fibrovascular</b>, cubiertos por una o varias capas de células cúbicas. '
+ 'A mayor aumento, el diagnóstico se apoya en los <b>núcleos</b>: grandes (<b>cariomegalia</b>), con la cromatina dispersa que los deja <b>claros, casi vacíos</b> (<b>vidrio esmerilado</b>), con <b>hendiduras</b>, '
+ '<b>líneas oscuras en el eje largo</b> que dan el aspecto de <b>«grano de café»</b>, y <b>superpuestos</b>. La diapositiva usa la mnemotecnia de <b>«Anita la huérfana»</b>: esos núcleos claros recuerdan los ojos vacíos del personaje.</p>\n</div>\n'
+ + _tab('🔬 Carcinoma papilar en la pieza y en la lámina', [
+    ('Macroscopía', 'El aspecto <b>varía con el tamaño</b>; suelen ser <b>frágiles y carnosos</b>, y la diapositiva los describe <b>bien circunscritos y encapsulados</b>. Pueden tener <b>fibrosis, calcificación y cambios quísticos</b>; al corte, a veces se ven focos papilares.'),
+    ('Arquitectura', '<b>Papilas ramificadas con eje fibrovascular</b>, cubiertas por células atípicas · <b>cuerpos de psamoma</b>: calcificaciones dentro de la lesión.'),
+    ('Núcleos', '<b>Cariomegalia</b> · <b>vidrio esmerilado</b> · <b>hendiduras</b> · <b>«grano de café»</b> · <b>superposición</b> · <b>plegamiento de la membrana nuclear sobre sí misma</b>.'),
+    ('Ficha de la diapositiva', 'Órgano <b>glándula tiroides</b> · Proceso <b>neoplasia maligna</b> · proyecciones fibrovasculares cubiertas por células con cariomegalia, vidrio esmerilado, plegamiento de la membrana nuclear, hendiduras, «grano de café» y cuerpos de psamoma · Dx <b>carcinoma papilar de tiroides</b>.'),
+    ('Cómo no confundirlo', 'El <b>carcinoma medular</b> no forma papilas: tiene <b>células pleomórficas</b> y <b>amiloide</b> en el estroma. El <b>adenoma folicular</b> (bloque 19) forma <b>folículos</b>, sin papilas y con células <b>sin atipia</b>.'),
+ ]))
+
+Q20 = [
+ _mc('Este campo de tiroides muestra proyecciones ramificadas, cada una con un eje fino de tejido conectivo, que se asoman a espacios claros. ¿Qué diagnóstico describe la ficha?',
+     ['Adenoma folicular de tiroides', 'Carcinoma medular de tiroides', 'Carcinoma papilar de tiroides', 'Tiroiditis de Hashimoto'], 'c',
+     'Proyecciones ramificadas con <b>eje fibrovascular</b> = <b>papilas</b>: la arquitectura del <b>carcinoma papilar</b>. La confirmación está en los núcleos, a mayor aumento.',
+     'a) forma <b>folículos</b>, no papilas. b) son células pleomórficas con <b>amiloide</b>. d) es un infiltrado linfocitario con centros germinales.',
+     img=('lam-final-ca-papilar-2.webp', 'Tiroides con papilas ramificadas de ejes finos que se proyectan hacia luces claras.'), idlam=True),
+ _mc('En un carcinoma papilar, ¿qué conjunto de hallazgos nucleares describen la ficha y la diapositiva?',
+     ['Vidrio esmerilado, hendiduras, «grano de café» y superposición', 'Núcleos pequeños, redondos y regulares, de cromatina fina y sin atipia', 'Núcleos desplazados a la periferia por una vacuola de mucina', 'Núcleos gigantes e hipercromáticos con mitosis multipolares'], 'a',
+     'El núcleo del papilar es <b>grande y claro</b> (vidrio esmerilado), con <b>hendiduras</b>, <b>líneas en el eje largo</b> («grano de café») y <b>superposición</b>.',
+     'b) es el núcleo de un epitelio <b>sin atipia</b>, como el del adenoma folicular. c) es la célula en <b>anillo de sello</b> (bloque 06). d) es la <b>anaplasia</b> (bloque 17).'),
+ _mc('¿Qué son los cuerpos de psamoma que describe la ficha del carcinoma papilar?',
+     ['Depósitos de amiloide en el estroma', 'Gotas de coloide dentro de los folículos', 'Inclusiones de pigmento biliar', 'Calcificaciones dentro de la lesión'], 'd',
+     'Son <b>calcificaciones</b> que aparecen <b>dentro de la lesión</b>; se ven como cuerpos redondos, en capas, de color violeta.',
+     'a) el amiloide es del carcinoma medular. b) el coloide es normal en el folículo y abunda en el bocio. c) la bilis es del hígado (bloque 09).'),
+ _mc('¿Cómo se disemina con más frecuencia el carcinoma papilar de tiroides, según la diapositiva?',
+     ['Por vía hematógena, con metástasis tempranas a pulmón y hueso', 'Dentro de la glándula y por vía linfática a los ganglios cervicales', 'Por la cavidad peritoneal', 'Solo por contigüidad, sin llegar a los ganglios'], 'b',
+     'Lo típico es la diseminación <b>intraglandular</b> y <b>linfática</b> a los <b>ganglios cervicales</b>, además de la invasión local.',
+     'a) la vía hematógena existe, pero es <b>menos frecuente</b> y no es la habitual. c) no es la vía de este tumor. d) la invasión local existe, pero los ganglios son el destino más típico.'),
+ _mc('Entre las dos láminas de cáncer de tiroides, ¿qué dato de la ficha separa al carcinoma medular del papilar?',
+     ['Papilas ramificadas con eje fibrovascular', 'Cuerpos de psamoma: calcificaciones en capas', 'Células pleomórficas con amiloide en el estroma', 'Núcleos claros en vidrio esmerilado, con hendiduras'], 'c',
+     'El <b>medular</b> se reconoce por las <b>células pleomórficas</b> y el <b>amiloide</b> en el estroma.',
+     'a), b) y d) son los rasgos del <b>papilar</b>: verlos aleja del medular.'),
+ _mc('Al corte de una pieza de carcinoma papilar, ¿qué hallazgos pueden aparecer, según la diapositiva?',
+     ['Fibrosis, calcificación y cambios quísticos', 'Una cicatriz central estrellada con arterias anómalas', 'Una glándula difusamente agrandada y pálida, sin nódulo', 'Una superficie esponjosa y rojo-azulada'], 'a',
+     'La diapositiva describe tumores <b>frágiles y carnosos</b> que pueden mostrar <b>fibrosis, calcificación y cambios quísticos</b>, y a veces <b>focos papilares</b> visibles al corte.',
+     'b) es la hiperplasia nodular focal del hígado (bloque 09). c) es la tiroiditis de Hashimoto. d) es el hemangioma cavernoso.'),
+ _vf('La diapositiva aclara que el «plegamiento» del carcinoma papilar es de la membrana nuclear, que se pliega sobre sí misma.', True,
+     '<b>Verdadero.</b> El documento del semestre escribía «membrana celular»; la diapositiva dice <b>membrana nuclear</b>, y es la que da las hendiduras y las seudoinclusiones.'),
+ _vf('El carcinoma papilar es un tumor maligno poco frecuente de la tiroides.', False,
+     '<b>Falso.</b> Es la <b>neoplasia maligna más frecuente</b> de la tiroides (más del 85 % en la diapositiva).'),
+]
+F20 = [
+ _fc('¿Qué arquitectura muestra este campo?', '<b>Papilas ramificadas</b> con eje fibrovascular: <b>carcinoma papilar de tiroides</b>.', ('lam-final-ca-papilar-2.webp', 'Papilas ramificadas de tiroides con ejes finos')),
+ _fc('Carcinoma papilar · frecuencia', 'La <b>neoplasia maligna más frecuente</b> de la tiroides (más del 85 % en la diapositiva).'),
+ _fc('Diseminación', '<b>Intraglandular</b>, <b>ganglios cervicales</b> e invasión local · a distancia es menos frecuente y <b>hematógena</b> (hueso, pulmón).'),
+ _fc('Núcleos del papilar', '<b>Cariomegalia</b> · <b>vidrio esmerilado</b> («Anita la huérfana») · <b>hendiduras</b> · <b>«grano de café»</b> · superposición · pliegue de la <b>membrana nuclear</b>.'),
+ _fc('Cuerpos de psamoma', '<b>Calcificaciones</b> dentro de la lesión: redondas, en capas, violetas.'),
+ _fc('Macroscopía', 'Frágiles y carnosos; la diapositiva los describe circunscritos y encapsulados · fibrosis, calcificación, quistes, focos papilares.'),
+ _fc('Papilar vs. medular', 'Papilar: <b>papilas + núcleos claros + psamomas</b>. Medular: <b>células pleomórficas + amiloide</b>.'),
+ _fc('⚠️ Error frecuente · Bloque 20', 'Las papilas orientan, pero el diagnóstico se confirma en los <b>núcleos</b> · el pliegue es de la membrana <b>nuclear</b>, no de la celular.'),
+]
+
+# ------------------------------------------------------------------ 22 · Condiloma acuminado (diapositiva «Condiloma acuminado.pdf»)
+ENS22 = ('<div class="rmc-postit" id="ap2pb22-condiloma-teoria"><h4><span>📚</span>Condiloma acuminado · lo que enseña la diapositiva de la cátedra</h4>\n'
+ '<p><b>Qué es.</b> Una <b>lesión verrugosa benigna</b> del epitelio escamoso del tracto <b>anogenital</b>, causada por el <b>virus del papiloma humano (VPH)</b>, sobre todo los tipos <b>6 y 11</b>, de <b>bajo riesgo</b> oncogénico. '
+ 'Se transmite por <b>contacto sexual</b> y es más frecuente en adultos jóvenes sexualmente activos. Aparece en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>; puede ser única o múltiple y, a veces, las lesiones confluyen en grandes masas verrugosas.</p>\n'
+ '<p><b>Por qué es benigna.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b> del epitelio. Los tipos 6 y 11 <b>habitualmente no se integran</b> al ADN de la célula: el epitelio prolifera, pero <b>sin atipia</b> y con la <b>membrana basal intacta</b>. '
+ 'Los tipos de <b>alto riesgo</b> (16, 18, 31, 33) pueden causar displasia o carcinoma in situ, pero no suelen estar en el condiloma. Por eso <b>no progresa a cáncer</b>, salvo coinfección con tipos de alto riesgo; sí puede <b>recurrir</b> después del tratamiento, porque el VPH persiste.</p>\n</div>\n'
+ + _tab('🔬 Condiloma en la pieza y en la lámina', [
+    ('Macroscopía', 'Lesiones <b>exofíticas</b>, blandas, <b>verrugosas o papilomatosas</b>, rosadas, blanquecinas o grises; superficie <b>húmeda o queratinizada</b> según el sitio; de milímetros a varios centímetros.'),
+    ('Microscopía', '① <b>Hiperplasia del epitelio escamoso</b> (epitelio engrosado). ② <b>Acantosis</b>. ③ <b>Papilomatosis</b>: prolongaciones del epitelio en forma de dedo. ④ <b>Hiperqueratosis</b> (puede haber paraqueratosis). ⑤ <b>Coilocitos</b>: células superficiales con núcleo <b>agrandado, irregular y oscuro</b> y un <b>halo claro alrededor</b>, el efecto citopático típico del VPH. ⑥ <b>Membrana basal intacta</b>: lesión benigna, no invasiva.'),
+    ('Ficha de la diapositiva', 'Órgano <b>piel</b> · Proceso <b>neoplasia benigna</b> · hiperplasia del epitelio escamoso, acantosis, papilomatosis, hiperqueratosis, coilocitos y membrana basal intacta · Dx <b>condiloma acuminado</b>. La diapositiva ubica la lesión en la piel y mucosas <b>anogenitales</b>: así se entienden el «piel» del documento y el «vulva» del laminario Final.'),
+    ('Tratamiento y prevención', 'Escisión, crioterapia, electrocoagulación o tópicos; control y tratamiento de la pareja; <b>vacuna contra el VPH</b>.'),
+    ('Cómo no confundirlo', 'El <b>carcinoma escamoso de piel</b> tiene <b>queratinocitos atípicos en nidos</b> con <b>perlas de queratina</b> que <b>invaden</b> la dermis. El condiloma también es escamoso y queratinizado, pero <b>sin atipias</b> y sin pasar la membrana basal.'),
+ ])
+ + '<div class="ap2p-nc"><b>⚠️ Fuente:</b> la diapositiva escribe «acantosis: engrosamiento de la <b>dermis</b>». La acantosis es el engrosamiento del <b>estrato espinoso del epitelio</b> (la epidermis), como define el glosario de esta materia; se enseña así.</div>\n')
+
+Q22 = [
+ _mc('Este campo de piel muestra un epitelio escamoso grueso que forma proyecciones en dedo, con queratina en la superficie y sin nidos en la dermis. ¿Qué diagnóstico describe la ficha?',
+     ['Carcinoma escamoso de piel', 'Melanoma', 'Hemangioma cavernoso', 'Condiloma acuminado'], 'd',
+     'Epitelio <b>engrosado</b> (acantosis) que forma <b>papilas</b> (papilomatosis) con <b>queratina</b> en la superficie y sin invasión: es el <b>condiloma acuminado</b>.',
+     'a) también es escamoso, pero forma <b>nidos atípicos con perlas de queratina</b> que invaden. b) muestra pigmento marrón en la dermis. c) son canales vasculares.',
+     img=('lam-final-condiloma-2.webp', 'Piel con papilas de epitelio escamoso grueso y queratina en la superficie.'), idlam=True),
+ _mc('En la lámina de condiloma, ¿dónde se buscan los coilocitos y cómo se reconocen?',
+     ['En la capa basal: células pequeñas con núcleo redondo y regular', 'En las capas superficiales: núcleo agrandado e irregular con halo claro', 'En la dermis: células con pigmento marrón alrededor del núcleo', 'En las capas superficiales: células sin núcleo, llenas de queratina'], 'b',
+     'El <b>coilocito</b> es una célula de las <b>capas superficiales</b> del epitelio con núcleo <b>agrandado, irregular y oscuro</b> rodeado de un <b>halo claro</b>: el efecto citopático del VPH.',
+     'a) describe células basales normales. c) el pigmento marrón en la dermis orienta a melanoma. d) son las escamas de la hiperqueratosis, no coilocitos.'),
+ _mc('¿Qué tipos de VPH causan principalmente el condiloma acuminado?',
+     ['6 y 11, de bajo riesgo oncogénico', '16 y 18, de alto riesgo oncogénico', '31 y 33, de alto riesgo oncogénico', '16 y 31, de alto riesgo oncogénico'], 'a',
+     'El condiloma se debe sobre todo a los tipos <b>6 y 11</b>, de <b>bajo riesgo</b>, que habitualmente <b>no se integran</b> al ADN de la célula.',
+     'b), c) y d) son tipos de <b>alto riesgo</b>: pueden dar displasia o carcinoma in situ, pero no suelen estar en el condiloma.'),
+ _mc('En la ficha del condiloma, ¿qué hallazgo indica que la lesión es benigna?',
+     ['La hiperqueratosis de la superficie', 'La papilomatosis con ejes de dermis', 'La membrana basal íntegra, sin invasión', 'La acantosis del estrato espinoso'], 'c',
+     'Lo que separa una lesión benigna de una invasora es que el epitelio <b>no atraviesa la membrana basal</b>.',
+     'a), b) y d) están en la ficha, pero describen cuánto <b>crece</b> el epitelio: también aparecen en lesiones malignas y por sí solos no prueban benignidad.'),
+ _mc('Un paciente tratado por condilomas anogenitales vuelve meses después con lesiones nuevas en la misma zona. ¿Qué explicación da la diapositiva?',
+     ['La lesión se transformó en un carcinoma invasor', 'El tratamiento dejó una cicatriz que imita la lesión', 'Una reacción alérgica al tratamiento tópico', 'La persistencia del VPH en el epitelio'], 'd',
+     'El condiloma <b>puede recurrir</b> después del tratamiento porque el <b>VPH persiste</b>; por eso también se controla y trata a la pareja.',
+     'a) el condiloma no progresa a cáncer salvo coinfección por tipos de alto riesgo, y una recurrencia no lo indica. b) y c) no explican lesiones verrugosas nuevas.', caso=True),
+ _mc('En las fichas del bloque, ¿qué separa al condiloma acuminado del carcinoma escamoso de piel?',
+     ['El carcinoma forma nidos atípicos que invaden; el condiloma no tiene atipia', 'Solo el condiloma produce queratina; el carcinoma no la forma', 'Solo el carcinoma muestra coilocitos en las capas superficiales', 'El condiloma invade la dermis y el carcinoma respeta la membrana basal'], 'a',
+     'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>atipia</b> y en la <b>invasión</b>, que son del carcinoma.',
+     'b) los dos producen queratina. c) los coilocitos son la huella del VPH, típicos del condiloma: no son exclusivos del carcinoma. d) es al revés: el carcinoma invade y el condiloma respeta la membrana basal.'),
+ _vf('Los VPH 6 y 11 suelen integrarse al ADN de la célula, y por eso el condiloma progresa con frecuencia a cáncer.', False,
+     '<b>Falso.</b> Los tipos 6 y 11 <b>habitualmente no se integran</b> y el condiloma <b>no progresa a cáncer</b>, salvo coinfección con tipos de alto riesgo.'),
+ _vf('El condiloma acuminado puede aparecer en el cuello uterino, además de la vulva, el periné y la región perianal.', True,
+     '<b>Verdadero.</b> La diapositiva lo ubica en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>.'),
+]
+F22 = [
+ _fc('¿Qué diagnóstico describe la ficha de este campo?', 'Epitelio escamoso <b>engrosado en papilas</b> con queratina, sin atipias: <b>condiloma acuminado</b>.', ('lam-final-condiloma-2.webp', 'Papilas de epitelio escamoso grueso con queratina')),
+ _fc('Condiloma · qué es', 'Lesión <b>verrugosa benigna</b> del epitelio escamoso <b>anogenital</b> por <b>VPH 6 y 11</b> (bajo riesgo); transmisión sexual.'),
+ _fc('Dónde aparece', 'Vulva, periné, región perianal, pene, uretra distal, <b>cuello uterino</b>; único o múltiple.'),
+ _fc('Microscopía', 'Hiperplasia escamosa · <b>acantosis</b> · <b>papilomatosis</b> · <b>hiperqueratosis</b> · <b>coilocitos</b> · <b>membrana basal intacta</b>.'),
+ _fc('Coilocito', 'Célula superficial con núcleo <b>agrandado, irregular y oscuro</b> y <b>halo perinuclear claro</b>: efecto citopático del VPH.'),
+ _fc('Bajo vs. alto riesgo', '<b>6 y 11</b>: condiloma, no suelen integrarse al ADN · <b>16, 18, 31, 33</b>: displasia y carcinoma in situ.'),
+ _fc('Pronóstico y prevención', 'Benigno, <b>recurre</b> por persistencia del VPH; no progresa a cáncer salvo coinfección de alto riesgo · <b>vacuna</b> contra el VPH.'),
+ _fc('⚠️ Error frecuente · Bloque 22', 'Queratina <b>no</b> es cáncer: el condiloma la tiene, pero <b>sin atipias</b> y con la membrana basal <b>intacta</b>.'),
+]
+
+# ------------------------------------------------------------------ 17 · B4: pronóstico y anaplasia (diapositiva «15 - Nefroblastoma…pdf»)
+ENS17 = ('<div class="rmc-postit" id="ap2pb17-pronostico"><h4><span>🎯</span>Pronóstico: histología favorable o desfavorable</h4>\n'
+ '<p>En el nefroblastoma, lo que más pesa en el pronóstico desde la anatomía patológica es la <b>anaplasia</b>: <b>núcleos gigantes, muy atípicos e hipercromáticos</b>, con <b>mitosis atípicas tripolares o multipolares</b>. '
+ 'Sin anaplasia, la histología es <b>favorable</b>, como en el caso de arriba. Con anaplasia, la histología es <b>desfavorable</b>; cuando la anaplasia es <b>difusa</b>, es el <b>factor pronóstico adverso más importante</b>. '
+ 'Estos tumores suelen tener mutaciones de <b>TP53</b> y responden peor a la quimioterapia.</p>\n'
+ '<p>No confundas la anaplasia con los otros hallazgos del tumor: el <b>músculo estriado</b> en el estroma o el predominio de un componente (blastema, túbulos) <b>no</b> cambian el pronóstico por sí solos. Y recordá el gen principal: <b>WT1</b>, en el cromosoma <b>11p13</b>.</p>\n</div>\n')
+
+BANCO_FIN2 = None   # se arma en fechamento()
+
+
+def _pendiente(txt):
+    return f'<div class="rmc-note"><b>🧭 Qué falta de los próximos materiales:</b> {txt}</div>'
+
+
+ESTADO_V = ESTADO
+ESTADO_19 = ('<p>Este bloque nace <b>de las láminas</b>: el documento del semestre trae, para cada una, <b>órgano, proceso, descripción y diagnóstico</b>. '
+             'Para la <b>tiroiditis de Hashimoto</b> ya llegó la <b>diapositiva teórica</b> de la cátedra: su contenido está en el recuadro de abajo y en las preguntas del final. '
+             'Para el <b>bocio</b> y el <b>adenoma folicular</b> todavía no hay diapositivas, así que de ellos solo se enseña la ficha.</p>')
+ESTADO_20 = ('<p>Este bloque nace <b>de las láminas</b>: el documento del semestre trae, para cada una, <b>órgano, proceso, descripción y diagnóstico</b>. '
+             'Para el <b>carcinoma papilar</b> ya llegó la <b>diapositiva teórica</b> de la cátedra: su contenido está en el recuadro de abajo y en las preguntas del final. '
+             'Para el <b>carcinoma medular</b> todavía no hay diapositiva, así que de él solo se enseña la ficha.</p>')
+ESTADO_22 = ('<p>Este bloque nace <b>de las láminas</b>: el documento del semestre trae, para cada una, <b>órgano, proceso, descripción y diagnóstico</b>. '
+             'Para el <b>condiloma acuminado</b> ya llegó la <b>diapositiva teórica</b> de la cátedra: su contenido está en el recuadro de abajo y en las preguntas del final. '
+             'Para las otras cinco láminas todavía no hay diapositivas, así que de ellas solo se enseña la ficha.</p>')
+PEND_V = {
+ 'ap2pb19': ('causas, genes, clínica y tratamiento de bocio, Hashimoto y adenoma folicular; criterios para separar adenoma de carcinoma; <b>fotos</b> del bocio y del adenoma folicular.',
+             'teoría del <b>bocio</b> y del <b>adenoma folicular</b> (causas, clínica, criterios para separar adenoma de carcinoma) y la clínica y el tratamiento de Hashimoto, que la diapositiva no trae. La <b>teoría de Hashimoto</b> ya está en el bloque.'),
+ 'ap2pb20': ('origen celular, genes (p. ej. los que asocia el material), clínica, pronóstico y tratamiento; <b>otros</b> cánceres de tiroides si la cátedra los incluye; <b>foto</b> del carcinoma medular; confirmación de la frase sobre la «membrana».',
+             'teoría del <b>carcinoma medular</b> (origen celular, genes, clínica); genes, pronóstico y tratamiento del papilar, que la diapositiva no trae; <b>otros</b> cánceres de tiroides si la cátedra los incluye; <b>foto</b> del carcinoma medular. La frase sobre la «membrana» ya quedó aclarada: es la membrana <b>nuclear</b>.'),
+ 'ap2pb22': ('teoría de piel y partes blandas (clasificación de los tumores cutáneos, VPH, factores de riesgo, clínica, tratamiento); <b>fotos</b> de ca. escamoso de piel, melanoma, lipoma, hemangioma y liposarcoma; la <b>descripción del liposarcoma</b>; la confirmación de la ficha del melanoma.',
+             'teoría de las otras cinco láminas (carcinoma escamoso de piel, melanoma, lipoma, hemangioma, liposarcoma); <b>fotos</b> de esas cinco láminas; la <b>descripción del liposarcoma</b>; la confirmación de la ficha del melanoma. La <b>teoría del condiloma</b> ya está en el bloque.'),
+}
+NOTA20_V = '<div class="ap2p-nc"><b>⚠️ Fuente:</b> el documento escribe «plegamiento de la <b>membrana celular</b>»; hay que confirmar con el material teórico si se refiere a la membrana nuclear. En la foto los núcleos <b>no</b> se resuelven (ni el vidrio esmerilado ni los psamomas).</div>'
+NOTA20_N = '<div class="ap2p-nc"><b>⚠️ Fuente:</b> el documento escribe «plegamiento de la <b>membrana celular</b>»; la <b>diapositiva de la cátedra</b> aclara que es la <b>membrana nuclear</b>, que se pliega sobre sí misma. En la foto los núcleos <b>no</b> se resuelven (ni el vidrio esmerilado ni los psamomas).</div>'
+
+BLOQUES_F = (('ap2pb19', 19, 'Tiroides · enfermedades', 'Bloque 19 · Tiroiditis de Hashimoto', ENS19, Q19, F19, ESTADO_19, 'Hashimoto'),
+             ('ap2pb20', 20, 'Tiroides · cánceres', 'Bloque 20 · Carcinoma papilar de tiroides', ENS20, Q20, F20, ESTADO_20, 'Carcinoma papilar'),
+             ('ap2pb22', 22, 'Piel y partes blandas', 'Bloque 22 · Condiloma acuminado', ENS22, Q22, F22, ESTADO_22, 'Condiloma acuminado'))
+
+
+def _cuenta(qs):
+    caso = sum(1 for q in qs if 'ap2p-idlam' in q or 'ap2p-caso' in q); vf = sum(1 for q in qs if 'tf-buttons' in q)
+    return caso, vf, len(qs) - caso - vf
+
+
+def fechamento(t):
+    """Passo puro: recebe o HTML de construir.build() e devolve o HTML com o fechamento de 03/12/2026."""
+    MARCA_F = '<!-- ap2p-fechamento:03-12 -->'
+    assert MARCA_F not in t, 'fechamento ya aplicado'
+    # 1) bloques 19, 20 y 22: estado, enseñanza de la diapositiva, preguntas y tarjetas, «qué falta»
+    for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F:
+        a, b = _sec(t, sid); s = t[a:b]
+        s = _troca(s, ESTADO_V, est)
+        s = _troca(s, '<h3>🗺️ Láminas del bloque</h3>', ens + '<h3>🗺️ Láminas del bloque</h3>')
+        viejo, nuevo = PEND_V[sid]
+        quiz = f'<div class="quiz-section">\n<h3>❓ Preguntas · Bloque {n:02d}</h3>\n\n' + ''.join(qs) + '</div>\n\n'
+        mazo = f'<h3>🎴 Flashcards · {nom}</h3>\n<div class="fc-grid" data-deck-title="{nom}">\n' + ''.join(fcs) + '</div>\n\n'
+        s = _troca(s, _pendiente(viejo), quiz + mazo + _pendiente(nuevo))
+        if sid == 'ap2pb20': s = _troca(s, NOTA20_V, NOTA20_N)
+        t = t[:a] + s + t[b:]
+    # 2) bloque 17 · B4 (pronóstico y anaplasia), después del caso
+    a, b = _sec(t, 'ap2pb17'); s = t[a:b]
+    anc = 'sin anaplasia (<b>histología favorable</b>).</p>\n</div>\n'
+    s = _troca(s, anc, anc + ENS17)
+    t = t[:a] + s + t[b:]
+    # 3) banco general: sección nueva «Final · tiroides y piel» (copias SIN id, mismas preguntas), totales
+    tot_q = sum(len(x[5]) for x in BLOQUES_F); tot_f = sum(len(x[6]) for x in BLOQUES_F)
+    filas = ''
+    c_tot = [0, 0, 0]
+    for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F:
+        c, v, k = _cuenta(qs); c_tot = [c_tot[0] + c, c_tot[1] + v, c_tot[2] + k]
+        filas += f'<tr><th>{deck}</th><td>{c}</td><td>{v}</td><td>{k}</td><td><b>{len(qs)}</b></td><td>{len(fcs)}</td></tr>\n'
+    filas += f'<tr><th><b>TOTAL FINAL · TIROIDES Y PIEL</b></th><td><b>{c_tot[0]}</b></td><td><b>{c_tot[1]}</b></td><td><b>{c_tot[2]}</b></td><td><b>{tot_q}</b></td><td><b>{tot_f}</b></td></tr>\n'
+    banco = (f'<h3 id="ap2pbanco-final2">Final · tiroides y piel</h3>\n<div class="rmc-scroll">\n<table>\n<thead><tr><th>Bloque</th><th>Caso o lámina</th><th>V/F</th><th>Conceptual</th><th>Total</th><th>Flashcards</th></tr></thead>\n<tbody>\n{filas}</tbody>\n</table>\n</div>\n'
+             f'<div class="ap2p-ask"><span>{tot_q} preguntas de tiroides y piel</span><span class="g">{c_tot[0]} de caso o lámina</span><span class="t">{c_tot[1] + c_tot[2]} conceptuales y V/F</span><span>{tot_f} flashcards</span></div>\n'
+             '<div class="rmc-note"><b>Sobre el origen de estas preguntas:</b> son preguntas de práctica elaboradas por Repasso Med sobre las <b>diapositivas de la cátedra</b> (tiroiditis de Hashimoto, carcinoma papilar de tiroides y condiloma acuminado), las fichas del semestre y las láminas del laminario Final. No son preguntas oficiales de la cátedra.</div>\n'
+             '<div class="quiz-section">\n<h3>Final · tiroides y piel · preguntas por bloque</h3>\n'
+             + ''.join(f'<h4>{deck}</h4>\n' + ''.join(qs) for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F) + '</div>\n')
+    a, b = _sec(t, 'ap2pbanco'); s = t[a:b]
+    viejo = '<div class="ap2p-ask"><span>244 preguntas en el banco completo</span><span class="g">112 del Parcial 1 + 108 del Parcial 2 + 24 del Final</span><span class="t">308 flashcards (155 + 133 + 20)</span></div>'
+    nuevo = (f'<div class="ap2p-ask"><span>{244 + tot_q} preguntas en el banco completo</span><span class="g">112 del Parcial 1 + 108 del Parcial 2 + {24 + tot_q} del Final</span>'
+             f'<span class="t">{308 + tot_f} flashcards (155 + 133 + {20 + tot_f})</span></div>')
+    s = _troca(s, viejo, nuevo, 2)
+    assert s.endswith('</div>\n</section>')
+    s = s[:-len('</section>')] + banco + '</section>'
+    t = t[:a] + s + t[b:]
+    # 4) mazo: barajas de los bloques 19, 20 y 22 y las mismas tarjetas en la ruleta del Final
+    a, b = _sec(t, 'ap2pmazo'); s = t[a:b]
+    rul = '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las dos láminas del Final (riñón), mezcladas. Tocá cualquier carta para empezar.</p>\n'
+    decks = '<h3 id="ap2pmazo-final2">🗂️ Mazo general · Final · tiroides y piel</h3>\n' + ''.join(
+        f'<h4>{deck}</h4>\n<div class="fc-grid" data-deck-title="{deck}">\n' + ''.join(fcs) + '</div>\n' for sid, n, _, deck, ens, qs, fcs, est, nom in BLOQUES_F)
+    s = _troca(s, rul, decks + '<h3>🎡 Ruleta de láminas · Final · barajada</h3>\n<p>Las láminas del Final con tarjetas (riñón, tiroides y piel), mezcladas. Tocá cualquier carta para empezar.</p>\n')
+    assert s.endswith('</div>\n</section>')
+    s = s[:-len('</div>\n</section>')] + ''.join(f for x in BLOQUES_F for f in x[6]) + '</div>\n</section>'
+    t = t[:a] + s + t[b:]
+    # 5) cierre: fuente nueva y B3 (imagen de apoyo de pielonefritis comparada con la diapositiva 16)
+    bib = '<li><b>Contenido de la cátedra de Anatomía Patológica II · Final.</b> Diapositivas actualizadas de nefroblastoma y de pielonefritis crónica (ficha, notas y una imagen de apoyo).</li>\n'
+    t = _troca(t, bib, bib + '<li><b>Contenido de la cátedra de Anatomía Patológica II · Final · tiroides y piel.</b> Diapositivas de tiroiditis de Hashimoto, carcinoma papilar de tiroides y condiloma acuminado (ficha, teoría y notas).</li>\n')
+    t = _troca(t, 'Las figuras de la diapositiva de pielonefritis crónica no se pudieron examinar (el archivo de 17 MB supera el límite de descarga).',
+               'Las figuras de la diapositiva de pielonefritis crónica se examinaron después, en partes (págs. 1–9): <b>ninguna coincide</b> con esa imagen, que muestra el mismo patrón (túbulos dilatados con material rosado, infiltrado y un vaso engrosado) a menor aumento; por eso sigue como <b>imagen de apoyo</b>.')
+    return t.replace('<!-- ap2p-rev:24-11 -->', '<!-- ap2p-rev:24-11 -->\n' + MARCA_F, 1)
