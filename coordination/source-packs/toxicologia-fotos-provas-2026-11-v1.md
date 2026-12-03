@@ -61,10 +61,11 @@ Ninguna pregunta existente fue reformulada ni sustituida (8-A.1-B: «unida a exi
 | Definición de abuso de droga (F01 Q8) | `q-b12q20` |
 | Minera de oro → mercurio (F01 Q9) | `q-b09q09`, `q-b09q20` |
 | Succionar la herida (F03 Q2) · laboratorio «excepto» (F03 Q3) · foseta loreal (F03 Q4, F07 Q12) | `q-b07q02`, `q-b07q03`, `q-b07q04`, `q-b07q05` |
-| Laboratorio «excepto perfil lipídico» (F04 Q11) | `q-b05q17` |
+| Laboratorio «excepto perfil lipídico» (F04 Q11) — **vínculo corregido el 03/12/2026** (antes `q-b05q17`, que es la absorción de los organofosforados, y era un error) | **`q-b07q03`** (canónica; ver §10.1: variante «perfil lipídico» × «perfil glucémico y amilasas», misma pregunta de la cátedra en otra versión) |
 | Caranguejeiras (F06 Q1, F11 Q13) | `q-b08q02` |
 | Priapismo / araña bananera (F07 Q16) | `q-b08q22` |
-| Cloro inhalatorio (F02 Q15) · quemadura por lavandina (W3 Q18) | `q-b04q01`, `q-b04q22` |
+| Cloro inhalatorio (F02 Q15) | `q-b04q01` |
+| Quemadura **cutánea** por lavandina, pregunta abierta de conducta (W3 Q18) — **vínculo corregido el 03/12/2026** (antes `q-b04q22`, que es la endoscopia tras una **ingestión** y no cubre este caso) | **cobertura PARCIAL por composición**: `q-b04q14` (retirar ropa/accesorios + irrigar ≥ 20 min) y `q-b04q19` (criterios de consulta urgente); **no es equivalencia integral** con la respuesta abierta (ver §10.2) |
 | Acetona, aliento dulce (W4 Q11) | `q-b04q02` |
 | Warfarina + heparina (W3 Q15) · superwarfarínicos (W3 Q17) | `q-b05q08`, `q-b05q25` |
 | Metilfenidato 20 comprimidos (X4 Q18) | `q-b12q22` |
@@ -179,3 +180,61 @@ Base consultada: `main` `6860acb9`, PRs abertas listadas no GitHub (#682, #719, 
 
 ### Demais matérias (resumo do que **depende de José**, registrado por Claude 1; não verificado de novo aqui)
 Neurología: merge #682 → #731 · Ortopedia: slides impressos faltantes da U6 · Oftalmología: fotos/decisão (item 6, corte ROP) · Anestesiología: slides 1–4 e figuras · Dermatología: fonte legível do bloco 06 · AP II teórica: #732 aguarda auditoria.
+
+## 10. Cierre documental de vínculos (03/12/2026 · tarea 7364329089 · corrección 7364772284 · sin cambios en el HTML de la materia)
+
+Base: `main` `101ba5b14ccf0130b56093c2dadec5bc617a0147`. **Regla del propietario vigente:** para el contenido médico sólo valen los materiales autorizados del Drive (cátedra, pruebas, slides, libros) y la literatura médica base efectivamente consultada. **Esta sección no introduce ninguna referencia clínica externa.** Literatura base (Goldfrank, Ellenhorn u otra): **no consultada en esta ronda** (no se tuvo acceso a ella); por eso ningún punto clínico de esta sección se apoya en ella.
+
+### 10.0 Fuentes realmente abiertas hoy y calidad de lectura
+| Fuente (Drive, id exacto) | Cómo se leyó | Calidad / límites |
+|---|---|---|
+| F03 `17e25ada-….jpg` · id `1-vEJ5l1KmA40ycXxDXNjrn4_BVmAte1T` (captura 23 de 46) | **imagen abierta** | clara; marcas verdes/rojas **del estudiante** |
+| F04 `f33fbd05-….jpg` · id **`178pEjljHrLKSOWyHes718PnUpgK8-VGr`** (captura 25 de 46) | **imagen abierta** + texto OCR del conector | hoja inclinada, el dedo cubre el borde izquierdo de Q8–Q10; Q11 legible («Perfil lipídico»); el OCR automático salió corrupto («Per ipidico»): **no se usó como prueba**. *Corrección de grafía:* el id correcto empieza `178pEjlj…`; una entrega anterior lo escribió `178pEljH…` por error de transcripción |
+| F07 `93fbfa49-….jpg` · id `1a_QqvJJ7J5uPcT3avly1BsRLpxNjnL27` (pág. 3, 22/05/2026) | **imagen abierta** | el borde derecho de la hoja corta el enunciado de la pregunta 17 (ver §10.4) |
+| F08 `5a4b14b1-….jpg` · id `1NIGmN-aPrEuTBvdg-9dFlovD0c5S3tJa` (pág. 4, 22/05/2026) | **imagen abierta** | clara; manuscrito verde **del estudiante** |
+| W1 `WhatsApp … 10.20.00 (1).jpeg` · id `1S1C_W1UwMhXnPhbh46TM7n-IWRUBpk17` (pág. 2 de la P1 19/09/2026) | **imagen abierta** | el dedo cubre el borde derecho del enunciado y de las opciones a–c de la pregunta 3 |
+| W3 `WhatsApp … 10.19.59.jpeg` · id `1aqjkXZYKdMKUszp2jy0Hoz6P2XhPaakJ` (pág. 4 de la P1 19/09/2026) | **imagen abierta** | legible; pregunta 18 abierta |
+| `Clase 8 Otros tipos de accidentes.pptx` · id `1oXBbTNR7rfoUYTyUCFF6XUokafhm_V-e` | **texto** extraído por el conector (el archivo, de 31,8 MB, supera el límite de 10 MB para descarga/imagen) | **sin lectura visual de ninguna lámina** |
+Ninguna foto trae clave oficial; las marcas y anotaciones son del estudiante y **no son clave**. Los ids de §10.1–10.4 provienen del HTML de la `main` `101ba5b1` (enunciado y clave leídos allí).
+
+### Criterio de clasificación usado (8-A.1)
+- **Cobertura de conocimiento**: el sitio enseña lo que la pregunta exige, pero ninguna pregunta del banco reproduce esa exigencia.
+- **Cobertura parcial por composición**: varias preguntas cubren piezas; ninguna evalúa la tarea integrada. **No equivale a duplicata.**
+- **Duplicata de la misma exigencia evaluativa**: quien acierta la existente no puede fallar la recibida. Sólo se usa así cuando se comprobó.
+Ningún caso integrador se clasifica como duplicata por sumar preguntas distintas.
+
+### 10.1 F04 Q11 → `q-b07q03` · **duplicata de la misma exigencia evaluativa** (variante registrada)
+- F03 Q3 (otra versión de la prueba; imagen clara): «…son todas las que siguen a continuación, excepto» con TC · perfil renal (creatinina, urea) · **perfil glicémico, amilasas pancréticas** · TP: es el texto de `q-b07q03` (clave publicada d).
+- F04 Q11 (imagen): mismo enunciado y mismas tres opciones válidas; sólo cambia el distractor: **perfil lipídico**.
+- Mismo conocimiento (el seguimiento del ofidismo evalúa coagulación y riñón), mismo razonamiento, misma conclusión; quien resuelve una no puede fallar la otra por falta de conocimiento adicional ⇒ no hay ganancia evaluativa. Canónica: `q-b07q03`. Vínculo anterior `q-b05q17` (absorción de los organofosforados) **retirado por error**. Confianza: media-alta (F04 con el dedo cubriendo el borde izquierdo; Q11 legible).
+- Límite: esta equivalencia es un juicio mío; no es clave oficial.
+
+### 10.2 W3 Q18 (pregunta abierta de conducta; quemadura cutánea por lavandina) · **cobertura PARCIAL por composición; brecha real**
+- Enunciado leído en la imagen: «18- Un hombre de 42 años trabajador de una fábrica artesanal sin condiciones de seguridad ninguna manipulando cloro/lavandina se ha quemado accidentalmente en ambas piernas. Una vez que se recibe en emergencias el paciente, ¿Cuál sería su conducta como médico?» (renglones de respuesta, sin opciones y sin clave).
+- `q-b04q22` es endoscopia tras ingestión: **no** cubre el caso (vínculo retirado).
+- Piezas existentes: `q-b04q14` (complementaria; clave c: ≥ 20 min de agua tibia tras retirar ropa y accesorios) y `q-b04q19` (complementaria; criterios de consulta urgente). Ninguna evalúa la tarea integrada de la prueba (aplicar a un caso concreto, en secuencia, el lavado y los criterios de gravedad).
+- **No se declara cobertura integral y no se clasifica como duplicata.** Brecha real: no existe en el sitio un ítem de **conducta completa** para este caso (el sitio no tiene formato abierto). **Posible ganancia evaluativa** ⇒ **propuesta para un alcance futuro (con cambio de HTML, fuera de esta ronda)**, sólo si antes se confirma la conducta esperada en una fuente permitida (lámina/clase de la cátedra sobre cloro cutáneo y literatura base), sin clave oficial inventada. Esa fuente permitida **no se abrió en esta ronda**.
+
+### 10.3 W1 Q3 (ácido cianhídrico, ámbito prehospitalario) · **cobertura de conocimiento + exigencia próxima; no es duplicata exacta**
+- Imagen: gas altamente tóxico en un entorno industrial cerrado, sospecha de ácido cianhídrico, riesgo respiratorio inminente (la parte derecha del enunciado está cubierta por el dedo); opciones: a) boca a boca sin barrera · b) lavado gástrico de 8 L de agua fría antes de oxigenar · c) ipecacuana por vía nasogástrica · d) retirar del lugar, ventilar, oxígeno suplementario y no aplicar respiración artificial directa sin protección. Sin clave oficial; d es la única coherente con lo que el propio bloque enseña (las otras tres contradicen lo enseñado).
+- El sitio enseña **antes** (bloque 02): resumen («Nunca boca a boca con cianhídrico o fosfina»), cuadro de la vía inhalatoria y «primero el rescatador», ipecacuana y lavado gástrico.
+- Preguntas: `q-b02q26` (examen: conducta en tóxico inhalado «excepto»), `q-b02q01` (fosfina; boca a boca incorrecto), `q-b02q16`/`q-b02q17` (cianhídrico: gas y antídoto). **Ninguna presenta ácido cianhídrico en un caso prehospitalario con estas alternativas.**
+- Corrección de mi clasificación anterior («duplicata semántica; no se inserta»): la regla evaluada está enseñada y preguntada con otro agente, **pero la forma de cobro de la prueba no está reproducida**. Ganancia evaluativa **baja a media** (8-A.1-B favorece la versión reconstruida de prueba sobre una genérica). **Propuesta futura opcional** (HTML, otra ronda), rotulada «Basada en preguntas de examen» con enunciado reconstruido y declarado como tal, sin clave oficial.
+
+### 10.4 F08 caso 17 (lirio) · **cobertura parcial por composición; brecha real**
+- Imagen F07: «17- Unos niños jugando en el patio de su casa, se han intoxicado con una planta llamada Lirio del […] son llevados a la emergencia médica por presentar síntomas cardiovasculares importantes, Dig[…] sería la conducta más adecuada. 2p.» — **el borde derecho cortó el enunciado**; que la planta sea el *lirio del valle* (convallaria) es una **inferencia**, no una lectura. Pregunta abierta, sin clave.
+- Imagen F08: anotaciones manuscritas verdes del estudiante (antídoto anticuerpos antidigoxina; hidratación; manejo de arritmias; corrección de electrolitos): **no son clave oficial**.
+- Piezas existentes: `q-b10q17` (convallaria o lirio del valle: parte tóxica y riesgo), `q-b10q04` (grupo y antídoto), `q-b10q05` (digital: antidigoxina + arritmias + potasio), `q-b10q12`, `q-b10q11`. «Hidratación» figura en el sitio como soporte del grupo digestivo y de las cardiotóxicas sin antídoto, no como paso del lirio.
+- Corrección de mi clasificación anterior («duplicata de una pregunta integradora»): sumar preguntas distintas **no** prueba la misma exigencia evaluativa. Brecha: ningún ítem evalúa la **conducta completa** ante niños con síntomas cardiovasculares por esta planta. **Posible ganancia** ⇒ propuesta futura (HTML, otra ronda), con fuente permitida y sin clave oficial; condición previa: recuperar el enunciado completo o declararlo reconstruido.
+
+### 10.5 Escorpionismo: «compresas calientes» · **divergencia entre fuentes del propio sitio; pendiente de fuente permitida**
+- Fuentes permitidas abiertas: foto F04 Q7 (imagen, hoja inclinada): «…son ciertas las siguientes medidas, excepto: a) elevación del área afectada · b) aplicación de compresas calientes para disminuir el dolor · c) analgésicos y antibióticos · d) limpieza del sitio de la picadura con agua y jabón», con un «?» del estudiante (sin clave); y el **texto** de la Clase 8 (`1oXBbTNR7rfoUYTyUCFF6XUokafhm_V-e`, sin lectura visual): «compresas con agua fresca o fría».
+- El HTML actual de la materia contiene, desde etapas anteriores (#766), una redacción distinta («compresa tibia») apoyada en una referencia externa. **No la verifiqué, no la repito ni la valido aquí**; se **preserva como histórico** y no se toca.
+- **Pendiente:** una fuente **permitida** (lámina/clase de la cátedra revisada visualmente o literatura base) que resuelva qué temperatura y qué pregunta de prueba valen. Hasta entonces: **sin cambio de gabarito ni de texto clínico**; el riesgo de confusión entre «tibia» y «caliente» queda documentado. **Solicito decisión del propietario** sobre qué fuente permitida usar.
+- La escala de dosis del suero en la Clase 8 (texto) difiere de la que figura hoy en el sitio; **no se enseña como conducta ni se compara con fuentes externas** en este documento.
+
+### 10.6 Estado y cuentas
+Cuentas **sin cambio**: 356 preguntas únicas, 712 ítems, 321 MC + 35 V/F (351 → 355 → 356 ya integrado en #788 y #792). Ninguna pregunta insertada, modificada ni retirada en esta PR. **El inventario global no se toca**; no hay delta que regenerar.
+
+### 10.7 Qué NO prueba el teste focal
+`tools/qa/toxicologia-fechamento/estatico.test.py` comprueba sólo: HTML idéntico a la base, cuentas 356/712/321+35, espejo = cuerpo, que ciertos ids existan con la clave y el fragmento esperados, y que este pack contenga las correcciones. **No verifica la fuente original, no valida equivalencia semántica ni la corrección clínica**: eso depende de la lectura de las imágenes (§10.0) y del juicio de la coordinación.
