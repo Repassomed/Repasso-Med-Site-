@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Neurología · fixture de canónicas (sintética)</title>
-<!-- FIXTURE SINTÉTICA: todo el contenido es inventado (sin contenido médico real, sin datos de alumnos). Los ids reproducen los de la #797 solo como nombres.
+<!-- ESTADO PERSISTIDO SINTÉTICO (#fx-estado): lo que en producción estaría en el banco de datos del alumno (grifos/notas/trazos/respuestas); aquí es inventado y explícito.
+     FIXTURE SINTÉTICA: todo el contenido es inventado (sin contenido médico real, sin datos de alumnos). Los ids reproducen los de la #797 solo como nombres.
      Se abre localmente (file://); no hace pedidos de red. Carga el app-core.js real en modo lectura y el prototipo canonicas.js. -->
 <style>body{font-family:system-ui,sans-serif;margin:0;padding:12px}.quiz-item{border:1px solid #ccd;margin:8px 0;padding:8px;display:block}.answer{display:none}.answer.show{display:block}.options li{cursor:pointer}.options li.correct{background:#cfc}.options li.wrong{background:#fcc}.tf-btn.correct{background:#cfc}.tf-btn.wrong{background:#fcc}.tab-content{display:none}.tab-content.active{display:block}.rm-hl{background:#ff0}section{margin-bottom:24px}</style>
 </head><body>
@@ -107,18 +108,20 @@
 <ul class="options"><li>a) Opción uno.</li><li>b) Opción dos.</li><li>c) Opción tres.</li><li>d) Opción cuatro.</li></ul>
 <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
 <div class="answer"><p><strong>d) Opción cuatro.</strong></p><p>Explicación inventada uni.</p></div></div>
-<div class="quiz-item" id="bq-neu-2509-05">
+<div class="quiz-item" id="bq-neu-2509-05" tabindex="0">
 <p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba BETA</b> se caracteriza por:</p>
 <ul class="options"><li>a) Propiedad p1 de BETA.</li><li>b) Propiedad p2 de BETA.</li><li>c) Propiedad p3 de BETA.</li><li>d) Propiedad p4 de BETA.</li></ul>
 <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
 <div class="answer"><p><strong>a) Propiedad p1 de BETA.</strong></p><p>Versión con análisis detallado de cada distractor (texto inventado): b) …, c) …, d) ….</p></div></div>
-<div class="quiz-item" id="bq-neu234">
+<div class="quiz-item" id="bq-neu234" aria-hidden="false" style="margin-top:3px">
 <p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba BETA</b> se caracteriza por:</p>
 <ul class="options"><li>a) Propiedad p1 de BETA.</li><li>b) Propiedad p2 de BETA.</li><li>c) Propiedad p3 de BETA.</li><li>d) Propiedad p4 de BETA.</li></ul>
 <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
 <div class="answer"><p><strong>a) Propiedad p1 de BETA.</strong></p><p>Versión con mecanismo adicional (texto inventado) y distractores más breves.</p></div></div>
 </section>
 </div></div>
+<script type="application/json" id="fx-estado">{"origem":"sintetico-explicito","itens":{"bq-neu148":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu289":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-sim1":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-sim2":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-key1":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-key2":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-vf1":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-uni":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-2509-05":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu234":{"grifos":0,"notas":0,"tracos":0,"respondido":false}}}</script>
+<div id="fx-fora"></div>
 <script src="../../../Repasso-Med-Site--main/Atual%20-%20Copia/assets/app-core.js"></script>
 <script src="canonicas.js"></script>
 </body></html>

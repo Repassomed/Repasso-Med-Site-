@@ -1,8 +1,7 @@
-/* Neurología · canônicas · testes do protótipo (OFFLINE, sintéticos, Chromium local).
+/* Neurología · canônicas · testes do protótipo (OFFLINE, sintéticos, Chromium local) · rodada de correção 7367048167.
    Uso: NODE_PATH=$(npm root -g) node tools/qa/neurologia-canonicas/canonicas.test.cjs [--estatico]
-   Partes: (A) estática (arquivos, APIs proibidas, fixture sem conteúdo real); (B) leitura da neurologia.html da main SEM executar nenhum script dela
-   (os <script> são removidos antes de entrar no navegador: nenhuma rede, nenhum dado real); (C) fixture sintética com o motor REAL de marcações
-   (assets/rm-tools.js) e o app-core.js real, só leitura. Nada é escrito fora de /tmp do próprio processo. */
+   Cada asserção imprime «✓»/«✗» (log completo). Partes: (A) estática; (B) leitura da neurologia.html da main SEM scripts (nenhuma rede, nenhum dado real);
+   (C) fixture sintética com o motor REAL de marcações (assets/rm-tools.js) e o app-core.js real, só leitura, uma página nova por cenário. */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const REPO = path.resolve(__dirname, '..', '..', '..');
@@ -11,34 +10,39 @@ const NEU = path.join(SITE, 'netlify/functions/materias-privadas/neurologia.html
 const FIX = path.join(__dirname, 'fixture.html'), JS = path.join(__dirname, 'canonicas.js');
 const DOC = path.join(REPO, 'docs/nova-era-temas/NEUROLOGIA-CANONICAS-FIXTURE.md');
 let ok = 0, bad = 0;
-const T = (c, m, x) => { if (c) ok++; else { bad++; console.log('  ✗ FALHA:', m, x !== undefined ? '→ ' + JSON.stringify(x).slice(0, 300) : ''); } };
+const T = (c, m, x) => { if (c) { ok++; console.log('  ✓ ' + m); } else { bad++; console.log('  ✗ FALHA: ' + m + (x !== undefined ? ' → ' + JSON.stringify(x).slice(0, 400) : '')); } };
+const H = t => console.log('\n## ' + t);
 
 /* ------------------------------ A · estático ------------------------------ */
+H('A · estático');
 const src = fs.readFileSync(JS, 'utf8'), fix = fs.readFileSync(FIX, 'utf8'), doc = fs.existsSync(DOC) ? fs.readFileSync(DOC, 'utf8') : '';
+const code = src.replace(/\/\*[\s\S]*?\*\//g, '');
 T(fs.existsSync(JS) && fs.existsSync(FIX), 'canonicas.js e fixture.html existem');
-for (const proibido of [/\bfetch\s*\(/, /XMLHttpRequest/, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/, /supabase/i, /\beval\s*\(/, /new Function/, /sendBeacon/, /WebSocket/, /\.remove\(\)|removeChild\(el|insertBefore|appendChild\((?!st)/])
-  T(!proibido.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), 'canonicas.js sem ' + proibido, proibido.source);
-T(src.includes("st.parentNode.removeChild(st)") && !/\.remove\(\)/.test(src), 'a única remoção de nó é a do <style> criado pelo próprio protótipo (nunca um item de questão)');
+for (const proibido of [/\bfetch\s*\(/, /XMLHttpRequest/, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/, /supabase/i, /\beval\s*\(/, /new Function/, /sendBeacon/, /WebSocket/, /\.remove\(\)/, /innerHTML|outerHTML|insertAdjacentHTML/])
+  T(!proibido.test(code), 'canonicas.js sem ' + proibido.source);
+T((code.match(/removeChild\(/g) || []).length === 2 && /it\.toggle\.parentNode\.removeChild\(it\.toggle\)/.test(code) && /st\.parentNode\.removeChild\(st\)/.test(code), 'as ÚNICAS remoções de nó são o botão e o <style> criados pelo próprio módulo (nunca um item de questão)');
 T(!/https?:\/\//.test(fix.replace(/<!--[\s\S]*?-->/g, '')), 'fixture sem URL externa');
-T(!/facies|parkinson|trig[eé]mino|neuralgia/i.test(fix), 'fixture sem conteúdo médico real (só texto inventado)');
-T(/inventad/i.test(fix), 'fixture declara que o conteúdo é inventado');
-T(doc.length > 2000, 'documentação presente (NEUROLOGIA-CANONICAS-FIXTURE.md)');
+T(!/facies|parkinson|trig[eé]mino|neuralgia|miastenia/i.test(fix), 'fixture sem conteúdo médico real (só texto inventado)');
+T(/inventad/i.test(fix) && /fx-estado/.test(fix) && /sintetico-explicito/.test(fix), 'fixture declara conteúdo inventado e traz o ESTADO PERSISTIDO sintético explícito (#fx-estado)');
+T(doc.length > 4000 && /fail closed|falha fechado|fail-closed/i.test(doc), 'documentação presente e atualizada (fail closed)');
 const v2 = fs.readFileSync(path.join(SITE, 'assets/rm-tools-v2.js'), 'utf8');
 const SUB_SEL = (v2.match(/var SUB_SEL = '([^']+)'/) || [])[1];
 T(SUB_SEL === 'p,li,h2,h3,h4,h5,table,figure,blockquote', 'SUB_SEL de produção (âncora de traço) = o que o teste replica', SUB_SEL);
+const rt = fs.readFileSync(path.join(SITE, 'assets/rm-tools.js'), 'utf8');
+T(/var SKIP = 'button,[\s\S]*?\[data-rm-ui\]'/.test(rt), 'o motor real ignora `button` e `[data-rm-ui]` no índice de texto (o botão do protótipo não entra nele)');
 const headNeu = cp.execFileSync('git', ['hash-object', NEU], { cwd: REPO }).toString().trim();
 let baseNeu = ''; try { baseNeu = cp.execFileSync('git', ['rev-parse', 'HEAD:Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/neurologia.html'], { cwd: REPO }).toString().trim(); } catch (e) { }
 T(!baseNeu || headNeu === baseNeu, 'neurologia.html do checkout = a do commit (não foi alterada)', { headNeu, baseNeu });
-
-console.log('A (estático): ' + ok + ' ok · ' + bad + ' falhas');
 if (process.argv.includes('--estatico')) { console.log('\ncanonicas (estático): ' + ok + '/' + (ok + bad) + (bad ? ' — ' + bad + ' FALHAS' : ' OK')); process.exit(bad ? 1 : 0); }
 
 const { chromium } = require('playwright');
 const fileUrl = p => 'file://' + p.split('/').map(encodeURIComponent).join('/');
+const SUBS = SUB_SEL;
+const MAPA_MCQ = { 'bq-neu234': 'bq-neu-2509-05' }, MAPA_DEF = { 'bq-neu289': 'bq-neu148' };
 
 (async () => {
   const br = await chromium.launch();
-  const reqsExternas = [];
+  const reqsExternas = [], storages = []; let opacas = 0;
   async function pagina(url) {
     const ctx = await br.newContext({ viewport: { width: 900, height: 700 } });
     await ctx.route(/^(?!file:|about:|data:|blob:)/, r => { reqsExternas.push(r.request().url()); r.abort(); });
@@ -47,245 +51,362 @@ const fileUrl = p => 'file://' + p.split('/').map(encodeURIComponent).join('/');
     if (url) await p.goto(url);
     return p;
   }
-
-  /* ------------------ B · leitura da neurologia.html (sem scripts) ------------------ */
-  {
-    const html = fs.readFileSync(NEU, 'utf8').replace(/<script[\s\S]*?<\/script>/gi, '');
-    const p = await pagina();
-    await p.setContent(html, { waitUntil: 'domcontentloaded' });
-    await p.addScriptTag({ path: JS });
-    const r = await p.evaluate(() => {
-      const R = RMCanonicas.varrer(document.body);
-      const pares = R.grupos.map(g => ({ ids: g.ids, classes: g.classes }));
-      const q = id => document.getElementById(id);
-      const a = id => RMCanonicas.assinatura(q(id));
-      const espelhos = []; document.querySelectorAll('.quiz-item[id^="q-neu"]').forEach(el => { const b = q('b' + el.id); espelhos.push(!!b && RMCanonicas.assinatura(b).sigCompleta === RMCanonicas.assinatura(el).sigCompleta); });
-      const info = id => { const s = a(id); return { tipo: s.tipo, chave: s.chave, nExpl: s.explicacao.length, reconstruida: /reconstruid/i.test(s.explicacao), opcoes: s.opcoes.length }; };
-      return { R: { ids: R.ids, oc: R.ocorrencias, dist: R.distintas, semelhantes: R.semelhantes.length }, pares, espelhosOk: espelhos.filter(Boolean).length, espelhosN: espelhos.length,
-        i148: info('q-neu148'), i289: info('q-neu289'), i2509: info('q-neu-2509-05'), i234: info('q-neu234'),
-        textoIgual148: a('q-neu148').sigPergunta === a('q-neu289').sigPergunta, textoIgual2509: a('q-neu-2509-05').sigPergunta === a('q-neu234').sigPergunta,
-        corpoEBanco: [document.getElementById('q-neu148').closest('section').id, document.getElementById('q-neu289').closest('section').id, document.getElementById('q-neu-2509-05').closest('section').id, document.getElementById('q-neu234').closest('section').id, document.getElementById('bq-neu148').closest('section').id] };
-    });
-    console.log('B · neurologia.html (leitura): ' + JSON.stringify(r.R) + ' semelhantes(só sinal)=' + r.R.semelhantes);
-    T(r.R.ids === 317 && r.R.oc === 634, 'real: 317 ids / 634 ocorrências (como a #797)', r.R);
-    T(r.R.dist === 315, 'real: 315 perguntas distintas (enunciado + conjunto de alternativas), como a #797', r.R.dist);
-    T(r.espelhosN === 317 && r.espelhosOk === 317, 'real: os 317 ids têm espelho bq- idêntico no banco (paridade corpo/banco, comparação completa)', { n: r.espelhosN, ok: r.espelhosOk });
-    const chaves = r.pares.map(g => g.ids.slice().sort().join('=')).sort();
-    T(chaves.length === 2 && chaves[0] === 'q-neu-2509-05=q-neu234' && chaves[1] === 'q-neu148=q-neu289', 'real: exatamente os 2 pares exatos (nenhum outro grupo repetido)', chaves);
-    T(r.pares.every(g => g.classes.every(c => c === 'MESMA_AVALIACAO')), 'real: ambos são MESMA_AVALIACAO (enunciado + alternativas + chave iguais; explicação diferente — NÃO são byte-idênticos)', r.pares);
-    T(r.textoIgual148 && r.textoIgual2509, 'real: texto + alternativas iguais nos dois pares');
-    T(r.i148.tipo === 'DEFINE' && r.i289.tipo === 'DEFINE' && r.i2509.tipo === 'MCQ' && r.i234.tipo === 'MCQ' && r.i2509.chave === r.i234.chave && !!r.i2509.chave, 'real: par 2 tem a MESMA chave (texto da alternativa certa); par 1 é DEFINE (sem alternativas)', { a: r.i2509, b: r.i234 });
-    T(r.i289.reconstruida && !r.i148.reconstruida, 'real (par 1): q-neu289 se declara «reconstruida»; q-neu148 não → q-neu148 é a canônica sustentada', { i148: r.i148, i289: r.i289 });
-    T(r.i148.nExpl > r.i289.nExpl, 'real (par 1): a resposta de q-neu148 é mais completa que a de q-neu289 (caracteres)', { a: r.i148.nExpl, b: r.i289.nExpl });
-    console.log('   par 2 · tamanho da explicação: q-neu-2509-05=' + r.i2509.nExpl + ' · q-neu234=' + r.i234.nExpl + ' (comparação MISTA: ver doc; canônica mantida por determinação, sem alterar nada)');
-    T(r.corpoEBanco[0] === 'neub03' && r.corpoEBanco[1] === 'neub03' && r.corpoEBanco[2] === 'neub05' && r.corpoEBanco[3] === 'neub09' && r.corpoEBanco[4] === 'banconeu', 'real: par 1 no MESMO bloco (neub03); par 2 em blocos diferentes (neub05, neub09); banco = banconeu', r.corpoEBanco);
-    T(r.R.semelhantes >= 0, 'real: contagem de «semelhantes» é só informativa (' + r.R.semelhantes + ')');
-    await p.context().close();
-  }
-
-  /* ------------------ C · fixture sintética + motor real ------------------ */
-  const MAPA_BASE = { 'q-neu289': 'q-neu148', 'q-neu234': 'q-neu-2509-05' };
-  const BANCO = ['fxbanco'];
-  async function fixture(extra) {
+  async function fixture() {
     const p = await pagina(fileUrl(FIX));
     await p.addScriptTag({ path: path.join(SITE, 'assets/rm-tools.js') });
     await p.evaluate(() => { RepassoMed.normalizeQuizzes(document.getElementById('tab-neu-fixture')); });
     return p;
   }
+  async function fim(p) { try { storages.push(await p.evaluate(() => ({ ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie }))); } catch (e) { opacas++; } await p.context().close(); }
+  // helpers executados DENTRO da página
+  const PRE = `
+    window.RAIZ = document.getElementById('tab-neu-fixture');
+    window.EST = () => JSON.parse(document.getElementById('fx-estado').textContent);
+    window.OPT = (extra) => Object.assign({ secoes: ['fxbanco'], estado: EST() }, extra || {});
+    window.DUMP = (r) => [r].concat([...r.querySelectorAll('*')]).map(e => e.tagName + '|' + [...e.attributes].map(a => a.name + '=' + a.value).sort().join(';')).join('\\n');
+    window.ITENS = (sec) => [...document.querySelectorAll('#' + sec + ' .quiz-item')].map(e => e.id);
+  `;
 
-  // C0 · globais e ambiente
+  /* ============ B · leitura da neurologia.html da main (sem executar scripts) ============ */
+  H('B · neurologia.html da main (leitura; <script> removidos)');
   {
-    const p = await pagina('about:blank');
-    const antes = await p.evaluate(() => Object.keys(window));
-    await p.addScriptTag({ path: JS });
-    const depois = await p.evaluate(() => Object.keys(window));
-    const novos = depois.filter(k => !antes.includes(k));
-    T(novos.length === 1 && novos[0] === 'RMCanonicas', 'o protótipo cria UM global (RMCanonicas) e nada mais', novos);
-    await p.context().close();
+    const html = fs.readFileSync(NEU, 'utf8').replace(/<script[\s\S]*?<\/script>/gi, '');
+    const p = await pagina(); await p.setContent(html, { waitUntil: 'domcontentloaded' }); await p.addScriptTag({ path: JS });
+    const r = await p.evaluate(() => {
+      const v = RMCanonicas.varrer(document.body); const q = id => document.getElementById(id), a = id => RMCanonicas.assinatura(q(id));
+      const esp = []; document.querySelectorAll('.quiz-item[id^="q-neu"]').forEach(el => { const b = q('b' + el.id); esp.push(!!b && RMCanonicas.assinatura(b).sigCompleta === RMCanonicas.assinatura(el).sigCompleta); });
+      const info = id => { const s = a(id); return { tipo: s.tipo, chave: s.chave, estado: s.chaveEstado, nExpl: s.explicacao.length, reconstruida: /reconstruid/i.test(s.explicacao) }; };
+      return { v: { ids: v.ids, oc: v.ocorrencias, ta: v.textoAlternativas, av: v.avaliacoes, inv: v.chavesInvalidas, sem: v.semelhantes.length, grupos: v.grupos }, esp: [esp.length, esp.filter(Boolean).length],
+        i148: info('q-neu148'), i289: info('q-neu289'), i2509: info('q-neu-2509-05'), i234: info('q-neu234'),
+        secs: ['q-neu148', 'q-neu289', 'q-neu-2509-05', 'q-neu234', 'bq-neu148'].map(i => q(i).closest('section').id) };
+    });
+    T(r.v.ids === 317, 'recontagem 1 · IDS: 317 (q-neu…)', r.v.ids);
+    T(r.v.oc === 634, 'recontagem 2 · OCORRÊNCIAS: 634 (317 corpo + 317 espelhos bq-)', r.v.oc);
+    T(r.v.ta === 315, 'recontagem 3 · TEXTO+ALTERNATIVAS distintas: 315 (a medida da #797)', r.v.ta);
+    T(r.v.av === 315, 'recontagem 4 · AVALIAÇÃO distinta (texto+alternativas+chave): 315 (DEFINE sem chave conta pelo enunciado)', r.v.av);
+    T(r.v.inv.length === 0, 'chaves MCQ/VF: nenhuma ausente/inválida/contraditória/ambígua na main (letra de data-correct/negrito coerente)', r.v.inv);
+    T(r.esp[0] === 317 && r.esp[1] === 317, 'os 317 ids têm espelho bq- idêntico no banco (comparação completa)', r.esp);
+    const g = Object.fromEntries(r.v.grupos.map(x => [x.ids.slice().sort().join('='), x.classes[0]]));
+    T(Object.keys(g).length === 2, 'exatamente 2 grupos repetidos', g);
+    T(g['q-neu-2509-05=q-neu234'] === 'MESMA_AVALIACAO', 'par 2 (MCQ, mesma chave, explicações diferentes) = MESMA_AVALIACAO', g);
+    T(g['q-neu148=q-neu289'] === 'DEFINE_REVISAO_HUMANA', 'par 1 (DEFINE, respostas diferentes) = DEFINE_REVISAO_HUMANA: NÃO colapsa automaticamente', g);
+    T(r.i289.reconstruida && !r.i148.reconstruida && r.i148.nExpl > r.i289.nExpl, 'par 1: q-neu289 se declara «reconstruida»; q-neu148 é mais completa → evidência a favor de q-neu148 (decisão fica humana)', { a: r.i148, b: r.i289 });
+    T(r.i2509.estado === 'ok' && r.i234.estado === 'ok' && r.i2509.chave === r.i234.chave, 'par 2: chaves válidas e iguais', { a: r.i2509, b: r.i234 });
+    console.log('   par 2 · explicação: q-neu-2509-05=' + r.i2509.nExpl + ' · q-neu234=' + r.i234.nExpl + ' caracteres (complementares; canônica definitiva PENDENTE)');
+    T(r.secs.join() === 'neub03,neub03,neub05,neub09,banconeu', 'par 1 no MESMO bloco (neub03); par 2 em neub05/neub09; banco = banconeu', r.secs);
+    await fim(p);
   }
 
-  // C1 · baseline, aplicação, contagens, ids, ordem, paridade
-  const p = await fixture();
-  T(await p.evaluate(() => typeof window.RMTools === 'object' && typeof RMTools.resolverAncora === 'function'), 'fixture: motor REAL de marcações (rm-tools.js) carregado');
-  T(await p.evaluate(() => document.querySelectorAll('.interactive-options').length) === 14, 'fixture: normalização real do app-core aplicada (14 MCQ interativas = 7 no corpo + 7 no banco)');
-  const base = await p.evaluate((SUB) => {
-    const tab = document.getElementById('tab-neu-fixture');
-    const todos = [...document.querySelectorAll('.quiz-item')];
-    const snap = {
-      html: tab.outerHTML,
-      ids: todos.map(e => e.id),
-      pais: todos.map(e => e.parentElement.id + '|' + [...e.parentElement.children].indexOf(e)),
-      sub: [...document.querySelectorAll('#tab-neu-fixture section')].map(s => [s.id, [...s.querySelectorAll(SUB)].map(e => e.tagName).join(',')]),
-      semAttrs: todos.every(e => !e.hasAttribute('data-rm-dup') && !e.hasAttribute('aria-hidden')),
-      cont: RMCanonicas.contar(document.getElementById('fxbanco').parentElement, { secoes: ['fxbanco'] }),
-      varr: (() => { const v = RMCanonicas.varrer(document.body); return { ids: v.ids, oc: v.ocorrencias, dist: v.distintas, grupos: v.grupos, sem: v.semelhantes }; })()
-    };
-    return snap;
-  }, SUB_SEL);
-  T(base.varr.ids === 10 && base.varr.oc === 20, 'fixture: 10 ids / 20 ocorrências (corpo + banco)', base.varr);
-  T(base.varr.grupos.length === 3, 'fixture: 3 grupos repetidos (2 pares exatos + 1 par de chave diferente)', base.varr.grupos);
-  const g = Object.fromEntries(base.varr.grupos.map(x => [x.ids.slice().sort().join('='), x.classes[0]]));
-  T(g['q-neu148=q-neu289'] === 'MESMA_AVALIACAO' && g['q-neu-2509-05=q-neu234'] === 'MESMA_AVALIACAO', 'fixture: pares exatos = MESMA_AVALIACAO (explicações diferentes: não byte-idênticos)', g);
-  T(g['q-neu-key1=q-neu-key2'] === 'CHAVE_DIFERENTE', 'fixture: mesmo enunciado/alternativas com GABARITO diferente = CHAVE_DIFERENTE (nunca colapsa)', g);
-  T(JSON.stringify(base.varr.sem) === JSON.stringify([['q-neu-sim1', 'q-neu-sim2']]), 'fixture: SEMELHANTE (alternativa trocada) só é sinalizado', base.varr.sem);
-  T(base.varr.dist === 7, 'fixture: 7 perguntas distintas por texto + alternativas (GAMMA, sim1, sim2, DELTA, EPSILON, ZETA, BETA)', base.varr.dist);
-  T(base.cont.ocorrencias === 10 && base.cont.ocultas === 0 && base.cont.visiveis === 10, 'fixture: banco antes = 10 itens, 0 ocultos', base.cont);
+  /* ============ C · fixture ============ */
+  H('C0 · globais');
+  { const p = await pagina('about:blank'); const a = await p.evaluate(() => Object.keys(window)); await p.addScriptTag({ path: JS }); const d = await p.evaluate(() => Object.keys(window)); const n = d.filter(k => !a.includes(k));
+    T(n.length === 1 && n[0] === 'RMCanonicas', 'o protótipo cria UM global (RMCanonicas)', n); await fim(p); }
 
-  // marcações sintéticas (texto) e âncoras de traço, ANTES
-  const marcas = await p.evaluate(() => {
-    const bloco = document.getElementById('fxbanco'), RT = RMTools, idx = RT.indexar(bloco), n = idx.norm;
-    function reg(txt, occ) { let pos = -1, k = -1; do { pos = n.indexOf(txt, pos + 1); k++; } while (k < occ); if (pos < 0) return null; return { exact_text: txt, prefix: n.slice(Math.max(0, pos - 40), pos), suffix: n.slice(pos + txt.length, pos + txt.length + 40), occurrence: occ }; }
-    const alvos = [['objeto de prueba GAMMA', 0], ['objeto de prueba GAMMA', 1], ['Versión completa de la respuesta de prueba', 0], ['Versión reconstruida de la respuesta de prueba', 0], ['Versión con mecanismo adicional', 0], ['objeto de prueba BETA', 0], ['objeto de prueba BETA', 1], ['Pregunta única inventada ZETA', 0], ['Texto introductorio del banco', 0], ['Explicación inventada sim2', 0]];
-    const hs = alvos.map(a => reg(a[0], a[1])).filter(Boolean);
-    const res = hs.map(h => { const r = RT.resolverAncora(bloco, h); return r ? { ini: r.ini, fim: r.fim, nivel: r.nivel, txt: r.idx.norm.slice(r.ini, r.fim) } : null; });
-    return { hs, res, alvos: alvos.length };
-  });
-  T(marcas.hs.length === marcas.alvos && marcas.res.every(x => x && x.nivel === 1), 'âncoras de texto sintéticas (' + marcas.alvos + ') resolvem ANTES no nível 1 (exato) com o motor real', { n: marcas.hs.length, res: marcas.res.map(x => x && x.nivel) });
+  H('C1 · aplicação positiva (par 2 MCQ) · prova em navegador antes/depois');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    T(await p.evaluate(() => document.querySelectorAll('.interactive-options').length) === 14, 'fixture: app-core real normalizou as 14 MCQ');
+    const base = await p.evaluate((SUB) => {
+      const bloco = document.getElementById('fxbanco'), RT = RMTools, idx = RT.indexar(bloco), n = idx.norm;
+      function reg(txt, occ) { let pos = -1, k = -1; do { pos = n.indexOf(txt, pos + 1); k++; } while (k < occ); if (pos < 0) return null; return { exact_text: txt, prefix: n.slice(Math.max(0, pos - 40), pos), suffix: n.slice(pos + txt.length, pos + txt.length + 40), occurrence: occ }; }
+      const alvos = [['objeto de prueba BETA', 0], ['objeto de prueba BETA', 1], ['Versión con análisis detallado', 0], ['Versión con mecanismo adicional', 0], ['objeto de prueba GAMMA', 0], ['objeto de prueba GAMMA', 1], ['Pregunta única inventada ZETA', 0], ['Texto introductorio del banco', 0], ['Explicación inventada sim2', 0], ['Versión completa de la respuesta de prueba', 0]];
+      const hs = alvos.map(a => reg(a[0], a[1])).filter(Boolean);
+      const rect = h => { const r = RT.resolverAncora(bloco, h); if (!r) return null; const a = r.idx.map[r.ini], b = r.idx.map[r.fim - 1]; const rg = document.createRange(); rg.setStart(a.node, a.off); rg.setEnd(b.node, b.off + 1); const q = rg.getClientRects(); return { n: q.length, w: Math.round(q[0] ? q[0].width : 0), h: Math.round(q[0] ? q[0].height : 0), nivel: r.nivel, ini: r.ini, txt: r.idx.norm.slice(r.ini, r.fim) }; };
+      const aliasEl = document.getElementById('bq-neu234');
+      return {
+        dump: DUMP(RAIZ), hs, rects: hs.map(rect), idxNorm: idx.norm, subs: [...document.querySelectorAll('#tab-neu-fixture section')].map(s => [s.id, [...s.querySelectorAll(SUB)].map(e => e.tagName).join(',')]),
+        ordem: ITENS('fxbanco'), antesAlias: aliasEl.previousElementSibling && aliasEl.previousElementSibling.id, depoisAlias: aliasEl.nextElementSibling && aliasEl.nextElementSibling.id,
+        expl: { alias: aliasEl.querySelector('.answer').textContent, canon: document.getElementById('bq-neu-2509-05').querySelector('.answer').textContent }, ariaOrig: aliasEl.getAttribute('aria-hidden'), styleOrig: aliasEl.getAttribute('style'), tabOrig: document.getElementById('bq-neu-2509-05').getAttribute('tabindex'),
+        rec: RMCanonicas.varrer(document.body)
+      };
+    }, SUBS);
+    const VIS0 = base.rects.map(r => r.n > 0);
+    T(base.hs.length === 10 && base.rects.every(r => r && r.nivel === 1), 'ANTES: 10 marcações sintéticas resolvem no nível 1 (motor real)', base.rects);
+    T(VIS0.filter(Boolean).length === 6 && [2, 3, 8, 9].every(i => !VIS0[i]), 'ANTES (layout medido): 6 marcações têm retângulo visível; as 4 em explicações (.answer) só aparecem depois de responder — comportamento normal do app-core, não do módulo', VIS0);
+    T(base.rec.ids === 10 && base.rec.ocorrencias === 20 && base.rec.textoAlternativas === 7 && base.rec.avaliacoes === 8, 'recontagem separada da fixture: ids 10 · ocorrências 20 · texto+alternativas 7 · avaliações 8 (key1/key2 têm chaves diferentes)', base.rec);
+    T(base.rec.chavesInvalidas.length === 0, 'fixture limpa: nenhuma chave inválida');
+    const rel = await p.evaluate(() => RMCanonicas.aplicar(RAIZ, RMCanonicas.espelhar({ 'q-neu234': 'q-neu-2509-05' }, 'bq-'), OPT()));
+    T(rel.erro === null && rel.aplicados.length === 1 && rel.aplicados[0].alias === 'bq-neu234' && rel.aplicados[0].classe === 'MESMA_AVALIACAO' && rel.recusados.length === 0, 'aplicar: 1 alias recolhido (bq-neu234 → bq-neu-2509-05), 0 recusas', rel);
+    const dep = await p.evaluate(({ SUB, hs }) => {
+      const bloco = document.getElementById('fxbanco'), al = document.getElementById('bq-neu234'), RT = RMTools;
+      const rect = h => { const r = RT.resolverAncora(bloco, h); if (!r) return null; const a = r.idx.map[r.ini], b = r.idx.map[r.fim - 1]; const rg = document.createRange(); rg.setStart(a.node, a.off); rg.setEnd(b.node, b.off + 1); const q = rg.getClientRects(); return { n: q.length, w: Math.round(q[0] ? q[0].width : 0), h: Math.round(q[0] ? q[0].height : 0), nivel: r.nivel, ini: r.ini, txt: r.idx.norm.slice(r.ini, r.fim) }; };
+      const btn = document.getElementById('rm-canon-toggle-bq-neu234');
+      return { ordem: ITENS('fxbanco'), subs: [...document.querySelectorAll('#tab-neu-fixture section')].map(s => [s.id, [...s.querySelectorAll(SUB)].map(e => e.tagName).join(',')]), idxNorm: RT.indexar(bloco).norm,
+        rects: hs.map(rect), display: getComputedStyle(al).display, ariaHidden: al.getAttribute('aria-hidden'), altura: al.getBoundingClientRect().height,
+        btn: btn && { tag: btn.tagName, type: btn.type, exp: btn.getAttribute('aria-expanded'), ctl: btn.getAttribute('aria-controls'), ui: btn.getAttribute('data-rm-ui'), nome: btn.textContent, prox: btn.nextElementSibling === al },
+        canon: document.getElementById('bq-neu-2509-05').getAttribute('data-rm-aliases'), corpoSemAttrs: [...document.querySelectorAll('#fxb03 *, #fxb05 *, #fxb09 *')].every(e => !e.hasAttribute('data-rm-dup') && e.getAttribute('data-rm-ui') === null),
+        cont: RMCanonicas.contar(document.body, { secoes: ['fxbanco'] }), contCorpo: RMCanonicas.contar(document.body, { secoes: ['fxb03', 'fxb05', 'fxb09'] }) };
+    }, { SUB: SUBS, hs: base.hs });
+    T(JSON.stringify(dep.ordem) === JSON.stringify(base.ordem), 'nenhum item perdido/renomeado/reordenado no banco (mesma lista de ids na mesma ordem)');
+    T(JSON.stringify(dep.subs) === JSON.stringify(base.subs), 'estrutura SUB_SEL por seção idêntica COM o botão presente (o botão não é alvo de âncora de traço)');
+    T(dep.idxNorm === base.idxNorm, 'índice de texto do motor real (indexar) IDÊNTICO com o alias recolhido e o botão presente');
+    T(dep.display === 'none' && dep.altura === 0 && dep.ariaHidden === 'true', 'alias recolhido: display none, altura 0, aria-hidden=true (não há texto «fantasma» para leitor de tela)', dep);
+    T(dep.btn && dep.btn.tag === 'BUTTON' && dep.btn.type === 'button' && dep.btn.exp === 'false' && dep.btn.ctl === 'bq-neu234' && dep.btn.ui === 'canon-toggle' && dep.btn.prox, 'botão acessível: <button type=button>, aria-expanded=false, aria-controls=alias, imediatamente antes do alias', dep.btn);
+    T(dep.rects.every((r, i) => r && r.nivel === 1 && r.txt === base.rects[i].txt && r.ini === base.rects[i].ini), 'DEPOIS: as 10 marcações resolvem na MESMA posição/nível/texto (motor real)');
+    const vis = dep.rects.map((r, i) => (r.n > 0) === (base.rects[i].n > 0));
+    const ocultas = dep.rects.map((r, i) => r.n === 0 && base.rects[i].n > 0).filter(Boolean).length;
+    T(ocultas === 1 && dep.rects.every((r, i) => (r.n > 0) === (VIS0[i] && i !== 1)), 'VISIBILIDADE medida: recolhido, só a marcação do enunciado do alias (BETA, 2ª ocorrência) perde o retângulo; as outras 5 visíveis seguem iguais', { vis, ocultas });
+    T(dep.corpoSemAttrs && dep.contCorpo.ocultas === 0 && dep.contCorpo.visiveis === 10, 'corpo intocado: 10 itens visíveis, nenhum atributo/botão', dep.contCorpo);
+    T(dep.cont.ids === 10 && dep.cont.ocorrencias === 10 && dep.cont.ocultas === 1 && dep.cont.visiveis === 9 && dep.cont.avaliacoes === 8, 'banco: ids 10 · ocorrências 10 · ocultas 1 · visíveis 9; avaliações distintas 8 (recontagem separada)', dep.cont);
+    // reabrir pelo teclado (acessível), no MESMO lugar
+    await p.focus('#rm-canon-toggle-bq-neu234'); await p.keyboard.press('Enter');
+    const ab = await p.evaluate(({ hs, base }) => {
+      const bloco = document.getElementById('fxbanco'), al = document.getElementById('bq-neu234'), RT = RMTools, btn = document.getElementById('rm-canon-toggle-bq-neu234');
+      const rect = h => { const r = RT.resolverAncora(bloco, h); const a = r.idx.map[r.ini], b = r.idx.map[r.fim - 1]; const rg = document.createRange(); rg.setStart(a.node, a.off); rg.setEnd(b.node, b.off + 1); const q = rg.getClientRects(); return { n: q.length, w: Math.round(q[0] ? q[0].width : 0), h: Math.round(q[0] ? q[0].height : 0) }; };
+      const antes = al.previousElementSibling; const r = al.getBoundingClientRect();
+      return { exp: btn.getAttribute('aria-expanded'), display: getComputedStyle(al).display, ariaHidden: al.getAttribute('aria-hidden'), altura: r.height, ordem: ITENS('fxbanco'),
+        prev: antes === btn, prevPrev: btn.previousElementSibling && btn.previousElementSibling.id, next: al.nextElementSibling && al.nextElementSibling.id,
+        rects: hs.map(rect), foco: document.activeElement === btn, alias: RMCanonicas.resolver(RAIZ, 'bq-neu234') };
+    }, { hs: base.hs, base: base.rects });
+    T(ab.exp === 'true' && ab.display !== 'none' && ab.altura > 0 && ab.ariaHidden === base.ariaOrig, 'Enter no botão reabre o alias: aria-expanded=true, visível, aria aria-hidden volta ao valor ORIGINAL (' + base.ariaOrig + ')', ab);
+    T(JSON.stringify(ab.ordem) === JSON.stringify(base.ordem) && ab.prevPrev === base.antesAlias && ab.next === base.depoisAlias, 'localização ORIGINAL: o alias reaberto está entre os mesmos vizinhos de antes (' + base.antesAlias + ' · ' + base.depoisAlias + ')', ab);
+    T(ab.rects.every((r, i) => (r.n > 0) === VIS0[i] && r.w === base.rects[i].w && r.h === base.rects[i].h), 'reaberto: as marcações voltam EXATAMENTE ao estado de antes (mesmos retângulos visíveis, mesma largura/altura; medido no layout, não deduzido dos índices)', ab.rects);
+    T(ab.foco && ab.alias.alias && !ab.alias.oculto && ab.alias.destino === 'bq-neu234', 'foco permanece no botão; resolver() reporta alias aberto → destino = ele mesmo', ab.alias);
+    // as duas explicações complementares preservadas e visíveis
+    const ex = await p.evaluate(() => {
+      document.getElementById('bq-neu234').querySelector('li[data-option="a"]').click(); document.getElementById('bq-neu-2509-05').querySelector('li[data-option="a"]').click();
+      return new Promise(r => setTimeout(() => { const v = id => { const a = document.getElementById(id).querySelector('.answer'); const q = a.getBoundingClientRect(); return { h: q.height, t: a.textContent }; }; r({ alias: v('bq-neu234'), canon: v('bq-neu-2509-05') }); }, 900));
+    });
+    T(ex.alias.t === base.expl.alias && ex.canon.t === base.expl.canon && ex.alias.t !== ex.canon.t, 'as DUAS explicações do par permanecem intactas e diferentes (textos idênticos aos de antes)');
+    T(ex.alias.h > 0 && ex.canon.h > 0, 'ambas as explicações ficam visíveis em navegador depois de responder (alias reaberto e canônica)', { a: ex.alias.h, c: ex.canon.h });
+    await p.evaluate(() => document.getElementById('rm-canon-toggle-bq-neu234').click());
+    T(await p.evaluate(() => getComputedStyle(document.getElementById('bq-neu234')).display === 'none' && document.getElementById('bq-neu234').getAttribute('aria-hidden') === 'true' && document.getElementById('rm-canon-toggle-bq-neu234').getAttribute('aria-expanded') === 'false'), 'clique no botão recolhe de novo (aria-expanded=false, display none)');
+    T(p.erros.length === 0, 'sem erro de página', p.erros);
+    await fim(p);
+  }
 
-  // aplicação com mapa DECLARADO
-  const rel = await p.evaluate((a) => {
-    const mapa = Object.assign({}, RMCanonicas.espelhar(a.base, 'bq-'));
-    return RMCanonicas.aplicar(document.body, mapa, { secoes: a.banco });
-  }, { base: MAPA_BASE, banco: BANCO });
-  T(rel.aplicados.length === 2 && rel.recusados.length === 0, 'aplicar: 2 aliases do banco escondidos (bq-neu289, bq-neu234), 0 recusas', rel);
-  const dep = await p.evaluate((SUB) => {
-    const tab = document.getElementById('tab-neu-fixture'), todos = [...document.querySelectorAll('.quiz-item')];
-    const vis = e => e.offsetParent !== null || getComputedStyle(e).display !== 'none';
-    return {
-      ids: todos.map(e => e.id), pais: todos.map(e => e.parentElement.id + '|' + [...e.parentElement.children].indexOf(e)),
-      sub: [...document.querySelectorAll('#tab-neu-fixture section')].map(s => [s.id, [...s.querySelectorAll(SUB)].map(e => e.tagName).join(',')]),
-      ocultos: todos.filter(e => getComputedStyle(e).display === 'none').map(e => e.id),
-      corpoSemAttrs: [...document.querySelectorAll('#fxb03 .quiz-item,#fxb05 .quiz-item,#fxb09 .quiz-item')].every(e => !e.hasAttribute('data-rm-dup')),
-      cont: RMCanonicas.contar(document.body, { secoes: ['fxbanco'] }), contCorpo: RMCanonicas.contar(document.body, { secoes: ['fxb03', 'fxb05', 'fxb09'] }),
-      alias: ['bq-neu289', 'bq-neu234'].map(i => { const e = document.getElementById(i); return { i, dup: e.getAttribute('data-rm-dup'), temResp: !!e.querySelector('.answer'), temBtn: !!e.querySelector('.reveal-btn') || !!e.querySelector('.interactive-options'), txt: e.textContent.length }; }),
-      canon: ['bq-neu148', 'bq-neu-2509-05'].map(i => { const e = document.getElementById(i); return { i, al: e.getAttribute('data-rm-aliases'), visivel: getComputedStyle(e).display !== 'none' }; })
-    };
-  }, SUB_SEL);
-  T(JSON.stringify(dep.ids) === JSON.stringify(base.ids), 'nenhum id perdido, renomeado ou reordenado (mesma lista de ids na mesma ordem)');
-  T(JSON.stringify(dep.pais) === JSON.stringify(base.pais), 'nenhum elemento movido (pai + posição de todos os itens idênticos)');
-  T(JSON.stringify(dep.sub) === JSON.stringify(base.sub), 'estrutura de âncora de traço (SUB_SEL por seção) idêntica: sec>índice não se desloca');
-  T(JSON.stringify(dep.ocultos.sort()) === JSON.stringify(['bq-neu234', 'bq-neu289']), 'só os 2 aliases do banco ficam display:none', dep.ocultos);
-  T(dep.corpoSemAttrs && dep.contCorpo.ocultas === 0 && dep.contCorpo.visiveis === 10, 'o corpo (blocos) fica intocado: 10 itens visíveis, 0 atributos', dep.contCorpo);
-  T(dep.cont.ocorrencias === 10 && dep.cont.ocultas === 2 && dep.cont.visiveis === 8 && dep.cont.ids === 10, 'banco: 10 ocorrências no DOM, 2 ocultas, 8 visíveis (uma versão canônica por avaliação); ids = 10', dep.cont);
-  T(dep.alias.every(a => a.temResp && a.temBtn && a.dup) && dep.canon.every(c => c.visivel && c.al), 'aliases escondidos mantêm resposta/botão no DOM; canônicas visíveis e marcadas', dep);
-  T(8 + 2 === dep.contCorpo.ocorrencias, 'paridade corpo/banco: visíveis + ocultas do banco = itens do corpo (8 + 2 = 10)');
-  const par = await p.evaluate(() => [...document.querySelectorAll('#fxb03 .quiz-item,#fxb05 .quiz-item,#fxb09 .quiz-item')].map(e => { const b = document.getElementById('b' + e.id); return !!b && RMCanonicas.assinatura(b).sigCompleta === RMCanonicas.assinatura(e).sigCompleta; }));
-  T(par.length === 10 && par.every(Boolean), 'cada item do corpo tem espelho bq- idêntico no banco (comparação completa, inclusive os aliases)');
+  H('C2 · desfazer: restauração EXATA, limitada à raiz, teardown');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(() => {
+      const out = {}; const antes = DUMP(RAIZ);
+      // elemento FORA da raiz com atributo forjado e uma 2ª raiz
+      const fora = document.getElementById('fx-fora'); fora.innerHTML = '<div class="quiz-item" id="forja" data-rm-dup="x" aria-hidden="true"></div>';
+      const dumpFora = fora.outerHTML; const estiloAntes = !!document.getElementById('rm-canon-style');
+      out.antesEstilo = estiloAntes;
+      const rel = RMCanonicas.aplicar(RAIZ, { 'bq-neu234': 'bq-neu-2509-05' }, OPT());
+      RMCanonicas.irPara(RAIZ, 'bq-neu148', { semScroll: true });        // põe tabindex temporário numa canônica que não tinha
+      out.tmp = document.getElementById('bq-neu148').getAttribute('tabindex');
+      out.resolverForja = RMCanonicas.resolver(RAIZ, 'forja'); out.resolverFora = RMCanonicas.resolver(fora, 'forja');
+      out.durante = { estilo: !!document.getElementById('rm-canon-style'), btn: !!document.getElementById('rm-canon-toggle-bq-neu234'), aria: document.getElementById('bq-neu234').getAttribute('aria-hidden') };
+      out.desf = RMCanonicas.desfazer(RAIZ); out.desf2 = RMCanonicas.desfazer(RAIZ);
+      out.depois = DUMP(RAIZ); out.igual = (antes === out.depois); out.foraIntacto = fora.outerHTML === dumpFora;
+      out.estiloDepois = !!document.getElementById('rm-canon-style'); out.btnDepois = !!document.getElementById('rm-canon-toggle-bq-neu234');
+      out.attrs = { aria: document.getElementById('bq-neu234').getAttribute('aria-hidden'), style: document.getElementById('bq-neu234').getAttribute('style'), tabCanon: document.getElementById('bq-neu-2509-05').getAttribute('tabindex'), tab148: document.getElementById('bq-neu148').getAttribute('tabindex') };
+      out.invalida = [RMCanonicas.desfazer(null), RMCanonicas.desfazer(document), RMCanonicas.desfazer({})];
+      out.rel = rel.aplicados.length; return out;
+    });
+    T(r.rel === 1 && r.tmp === '-1' && r.durante.estilo && r.durante.btn && r.durante.aria === 'true', 'durante: alias recolhido, botão e <style> presentes, tabindex temporário na canônica sem tabindex', r.durante);
+    T(r.igual, 'desfazer(): DUMP completo (todos os elementos, todos os atributos e estilos) IDÊNTICO ao anterior à aplicação');
+    T(r.attrs.aria === 'false' && r.attrs.style === 'margin-top:3px' && r.attrs.tabCanon === '0' && r.attrs.tab148 === null, 'atributos PRÉ-EXISTENTES restaurados exatamente (aria-hidden="false", style, tabindex="0") e o tabindex temporário removido', r.attrs);
+    T(!r.estiloDepois && !r.btnDepois && r.antesEstilo === false, '<style> e botão criados pelo módulo foram removidos');
+    T(r.foraIntacto, 'desfazer limitado à raiz: elemento FORA da raiz com data-rm-dup forjado fica intacto');
+    T(!r.resolverForja.alias && !r.resolverFora.alias, 'resolver() ignora atributo forjado: só aliases REGISTRADOS pelo módulo na raiz contam', { a: r.resolverForja, b: r.resolverFora });
+    T(r.desf === true && r.desf2 === false && r.invalida.every(x => x === false), 'desfazer é idempotente (2ª chamada = false) e rejeita raiz inválida (null, document, objeto)', r);
+    await fim(p);
+  }
 
-  // âncoras de texto DEPOIS (motor real) e âncoras de traço (elementos idênticos)
-  const marcas2 = await p.evaluate((hs) => hs.map(h => { const r = RMTools.resolverAncora(document.getElementById('fxbanco'), h); return r ? { ini: r.ini, fim: r.fim, nivel: r.nivel, txt: r.idx.norm.slice(r.ini, r.fim) } : null; }), marcas.hs);
-  T(JSON.stringify(marcas2) === JSON.stringify(marcas.res), 'marcações de texto: as ' + marcas.alvos + ' resolvem DEPOIS na MESMA posição, mesmo nível e mesmo texto (inclui as do alias escondido e as de texto repetido, occurrence 0/1)');
-  const elTr = await p.evaluate((SUB) => { const sec = document.getElementById('fxbanco'); const l = [...sec.querySelectorAll(SUB)]; return l.map((e, i) => ({ id: 'fxbanco>' + i, tag: e.tagName, txt: e.textContent.slice(0, 40) })); }, SUB_SEL);
-  const elTr0 = base.sub.find(x => x[0] === 'fxbanco');
-  T(elTr.length === elTr0[1].split(',').length, 'âncoras de traço do banco: mesmo número de alvos depois (' + elTr.length + ')');
+  H('C3 · navegação por hash · hash malformado · instalação repetida · teardown');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(async () => {
+      const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
+      let adds = 0, rems = 0; const A = window.addEventListener.bind(window), R = window.removeEventListener.bind(window);
+      window.addEventListener = (t, f, ...x) => { if (t === 'hashchange') adds++; return A(t, f, ...x); }; window.removeEventListener = (t, f, ...x) => { if (t === 'hashchange') rems++; return R(t, f, ...x); };
+      RMCanonicas.aplicar(RAIZ, { 'bq-neu234': 'bq-neu-2509-05' }, OPT());
+      const h1 = RMCanonicas.instalarHash(window, RAIZ), h2 = RMCanonicas.instalarHash(window, RAIZ), h3 = RMCanonicas.instalarHash(window, RAIZ);
+      o.idempotente = h1 === h2 && h2 === h3 && adds === 1;
+      location.hash = '#bq-neu234'; await sleep(150);
+      o.alias = { hash: location.hash, foco: document.activeElement && document.activeElement.id, rect: document.getElementById('bq-neu-2509-05').getBoundingClientRect().height > 0 };
+      location.hash = '#q-neu234'; await sleep(100); o.corpo = location.hash;
+      let erro = null; try { location.hash = '#%E0%A4%A'; await sleep(100); } catch (e) { erro = String(e); } o.malformado = { erro, hash: location.hash }; window.__sem = true;
+      try { location.hash = '#%'; await sleep(60); location.hash = '#%FF%FE'; await sleep(60); o.malformado2 = location.hash; } catch (e) { o.malformado2 = 'ERRO ' + e; }
+      location.hash = '#bq-neu-2509-05'; await sleep(100); o.canonica = location.hash;
+      // alias REABERTO: o link do alias fica no próprio alias (não redireciona)
+      document.getElementById('rm-canon-toggle-bq-neu234').click(); location.hash = '#bq-neu148'; await sleep(60); location.hash = '#bq-neu234'; await sleep(120); o.abertoHash = location.hash;
+      document.getElementById('rm-canon-toggle-bq-neu234').click(); location.hash = '#bq-neu148'; await sleep(60);
+      o.destruir = RMCanonicas.destruir(window, RAIZ); o.removido = rems === 1;
+      location.hash = '#bq-neu234'; await sleep(120); o.aposTeardown = location.hash;
+      o.estadoApos = { dup: document.querySelectorAll('[data-rm-dup]').length, btn: document.querySelectorAll('.rm-canon-toggle').length, estilo: !!document.getElementById('rm-canon-style') };
+      o.desinst2 = RMCanonicas.desinstalarHash(window); return o;
+    });
+    T(r.idempotente, 'instalarHash repetido não duplica ouvintes (1 addEventListener, mesmo handler)');
+    T(r.alias.hash === '#bq-neu-2509-05' && r.alias.foco === 'bq-neu-2509-05' && r.alias.rect, '#bq-neu234 (alias recolhido) → canônica bq-neu-2509-05, com foco e visível', r.alias);
+    T(r.corpo === '#q-neu234', '#q-neu234 no CORPO continua no próprio item (não é alias no corpo)', r.corpo);
+    T(r.malformado.erro === null && r.malformado.hash === '#%E0%A4%A' && r.malformado2 === '#%FF%FE', 'hash malformado (%E0%A4%A, %, %FF%FE): sem exceção e sem redirecionamento', r);
+    T(r.abertoHash === '#bq-neu234', 'alias REABERTO: #bq-neu234 não redireciona (o aluno já está vendo o alias)', r.abertoHash);
+    T(r.destruir === true && r.removido && r.aposTeardown === '#bq-neu234', 'destruir(): remove o ouvinte (1 removeEventListener) e desfaz; depois do teardown o hash do alias não redireciona', r);
+    T(r.estadoApos.dup === 0 && r.estadoApos.btn === 0 && !r.estadoApos.estilo && r.desinst2 === false, 'teardown completo: sem atributos, botões nem <style>; desinstalar de novo = false', r);
+    await fim(p);
+  }
 
-  // controle NEGATIVO: remover o alias (alternativa destrutiva) QUEBRA as âncoras — o teste detecta
-  const neg = await p.evaluate((a) => {
-    const sec = document.getElementById('fxbanco'); const SUB = a.SUB;
-    const antes = [...sec.querySelectorAll(SUB)].map(e => e.textContent.slice(0, 30));
-    const clone = sec.cloneNode(true); const rem = clone.querySelector('#bq-neu289'); rem.parentNode.removeChild(rem);
-    const depois = [...clone.querySelectorAll(SUB)].map(e => e.textContent.slice(0, 30));
-    const bloco = document.createElement('div'); bloco.id = 'neg-bloco'; bloco.appendChild(clone); document.body.appendChild(bloco);
-    const r = RMTools.resolverAncora(clone, a.h);
-    const original = RMTools.resolverAncora(sec, a.h);
-    bloco.parentNode.removeChild(bloco);
-    return { indicesIguais: JSON.stringify(antes) === JSON.stringify(depois), nAntes: antes.length, nDepois: depois.length, remocao: r ? r.nivel : null, original: original ? original.nivel : null };
-  }, { SUB: SUB_SEL, h: marcas.hs[3] });
-  T(!neg.indicesIguais && neg.nDepois < neg.nAntes, 'controle negativo: REMOVER o alias desloca os índices sec>i (o método destrutivo é rejeitado)', neg);
-  T(neg.original === 1 && neg.remocao !== 1, 'controle negativo: REMOVER o alias faz a marcação do texto do alias deixar de resolver no nível 1 (motor real)', neg);
+  H('C4 · interações com o app-core real (depois da aplicação)');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(async () => {
+      const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
+      RMCanonicas.aplicar(RAIZ, { 'bq-neu234': 'bq-neu-2509-05' }, OPT());
+      const rev = id => { const it = document.getElementById(id); it.querySelector('.reveal-btn').click(); return it.querySelector('.answer').classList.contains('show'); };
+      o.revDef = rev('bq-neu148'); o.revCorpo = rev('q-neu289');
+      const mc = document.getElementById('bq-neu-uni'), li = [...mc.querySelectorAll('li[data-option]')]; li.find(x => x.dataset.option === 'a').click(); await sleep(60);
+      o.mcq = mc.classList.contains('answered') && li.find(x => x.dataset.option === 'a').classList.contains('wrong') && li.find(x => x.dataset.option === 'd').classList.contains('correct');
+      const vf = document.getElementById('bq-neu-vf1'); vf.querySelector('.tf-btn[data-tf="V"]').click(); await sleep(60); o.vf = vf.classList.contains('answered') && vf.querySelector('.tf-btn[data-tf="V"]').classList.contains('correct');
+      const c = document.getElementById('bq-neu-2509-05'); c.querySelector('li[data-option="a"]').click(); await sleep(60); o.canon = c.querySelector('li[data-option="a"]').classList.contains('correct');
+      o.gabaritos = ['bq-neu-2509-05', 'bq-neu234'].map(i => document.getElementById(i).dataset.correct);
+      o.resp = ['bq-neu148', 'bq-neu289', 'bq-neu-2509-05', 'bq-neu234'].map(i => document.getElementById(i).querySelector('.answer').textContent.length > 20);
+      return o;
+    });
+    T(r.revDef && r.revCorpo && r.mcq && r.vf && r.canon, 'reveal (DEFINE), MCQ (erro/acerto) e V/F funcionam com o app-core real depois da aplicação', r);
+    T(r.gabaritos.join() === 'a,a' && r.resp.every(Boolean), 'gabaritos (data-correct) e respostas intactos, inclusive no alias recolhido', r);
+    await fim(p);
+  }
 
-  // navegação: dois ids antigos
-  const nav = await p.evaluate(async () => {
-    RMCanonicas.instalarHash(window);
-    const out = {};
-    location.hash = '#bq-neu289'; await new Promise(r => setTimeout(r, 120));
-    out.hashBanco289 = location.hash; out.foco289 = document.activeElement && document.activeElement.id;
-    const r1 = document.getElementById('bq-neu148').getBoundingClientRect(); out.visivel289 = r1.height > 0 && r1.bottom > 0 && r1.top < innerHeight;
-    location.hash = '#bq-neu234'; await new Promise(r => setTimeout(r, 120));
-    out.hashBanco234 = location.hash; out.foco234 = document.activeElement && document.activeElement.id;
-    location.hash = '#q-neu289'; await new Promise(r => setTimeout(r, 120));
-    out.hashCorpo289 = location.hash;
-    out.res = ['q-neu148', 'q-neu289', 'q-neu-2509-05', 'q-neu234', 'bq-neu148', 'bq-neu289', 'bq-neu-2509-05', 'bq-neu234', 'q-inexistente'].map(i => RMCanonicas.resolver(document, i));
-    return out;
-  });
-  T(nav.hashBanco289 === '#bq-neu148' && nav.foco289 === 'bq-neu148' && nav.visivel289, 'navegação: #bq-neu289 (alias escondido) → canônica bq-neu148, com foco e visível na tela', nav);
-  T(nav.hashBanco234 === '#bq-neu-2509-05' && nav.foco234 === 'bq-neu-2509-05', 'navegação: #bq-neu234 → bq-neu-2509-05', nav);
-  T(nav.hashCorpo289 === '#q-neu289', 'navegação: #q-neu289 no CORPO continua no próprio item (não é alias no corpo)', nav);
-  const R = Object.fromEntries(nav.res.map(r => [r.id, r]));
-  T(R['bq-neu289'].alias && R['bq-neu289'].destino === 'bq-neu148' && R['bq-neu234'].destino === 'bq-neu-2509-05' && !R['q-neu289'].alias && !R['q-neu234'].alias && !R['q-inexistente'].destino && R['q-neu148'].destino === 'q-neu148', 'resolver(): os 4 ids antigos continuam acessíveis (corpo: si mesmos; banco: aliases → canônicas); id inexistente → sem destino', R);
+  H('C5 · NEGATIVOS · chave MCQ/VF ausente, inválida, contraditória, ambígua (fail closed)');
+  {
+    const casos = [
+      ['MCQ chave ausente', 'mcq', "const a=document.getElementById('bq-neu234'); a.removeAttribute('data-correct'); a.querySelector('.answer strong').textContent='sin letra'", 'ausente'],
+      ['MCQ letra inexistente', 'mcq', "const a=document.getElementById('bq-neu234'); a.setAttribute('data-correct','e'); a.querySelector('.answer strong').textContent='e) inexistente'", 'invalida'],
+      ['MCQ contraditória (data-correct × negrito)', 'mcq', "document.getElementById('bq-neu234').setAttribute('data-correct','b')", 'contraditoria'],
+      ['MCQ ambígua (alternativas repetidas)', 'mcq', "const a=document.getElementById('bq-neu234'); const l=a.querySelectorAll('li'); l[1].textContent=l[0].textContent.replace(/^\\s*[a-e]/i,'b')", 'ambigua'],
+      ['MCQ chave inválida na CANÔNICA', 'mcq', "document.getElementById('bq-neu-2509-05').setAttribute('data-correct','z')", 'contraditoria'],
+      ['VF botões divergentes', 'vf', "document.getElementById('bq-vf-b').querySelectorAll('.tf-btn')[1].setAttribute('onclick','checkTF(this, false)')", 'ambigua'],
+      ['VF texto da resposta contradiz os botões', 'vf', "document.getElementById('bq-vf-b').querySelector('.answer strong').textContent='FALSO.'", 'contraditoria'],
+      ['VF botões ausentes', 'vf', "document.getElementById('bq-vf-b').querySelectorAll('.tf-btn').forEach(b=>b.removeAttribute('onclick'))", 'ausente'],
+      ['VF rótulos data-tf repetidos', 'vf', "document.getElementById('bq-vf-b').querySelectorAll('.tf-btn')[1].setAttribute('data-tf','V')", 'invalida'],
+      ['VF argumento inválido', 'vf', "document.getElementById('bq-vf-b').querySelectorAll('.tf-btn').forEach(b=>b.setAttribute('onclick','checkTF(this, maybe)'))", 'invalida']
+    ];
+    for (const [nome, tipo, mut, esperado] of casos) {
+      const p = await fixture(); await p.evaluate(PRE);
+      const r = await p.evaluate(({ tipo, mut }) => {
+        const bank = document.getElementById('fxbanco');
+        if (tipo === 'vf') { const c = document.getElementById('bq-neu-vf1').cloneNode(true); c.id = 'bq-vf-b'; bank.appendChild(c); }
+        const est = EST(); est.itens['bq-vf-b'] = { grifos: 0, notas: 0, tracos: 0, respondido: false };
+        new Function(mut)();
+        const mapa = tipo === 'vf' ? { 'bq-vf-b': 'bq-neu-vf1' } : { 'bq-neu234': 'bq-neu-2509-05' };
+        const antes = DUMP(RAIZ); const rel = RMCanonicas.aplicar(RAIZ, mapa, { secoes: ['fxbanco'], estado: est });
+        const v = RMCanonicas.varrer(RAIZ);
+        return { aplicados: rel.aplicados.length, motivo: rel.recusados[0] && rel.recusados[0].motivo, inalterado: antes === DUMP(RAIZ), nIns: v.chavesInvalidas.length };
+      }, { tipo, mut });
+      T(r.aplicados === 0 && r.motivo === 'classe-CHAVE_INVALIDA' && r.inalterado && r.nIns >= 1, nome + ' → recusa (classe-CHAVE_INVALIDA), DOM inalterado, varrer() lista a chave inválida [' + esperado + ']', r);
+      await fim(p);
+    }
+    // controle positivo do V/F válido
+    const p = await fixture(); await p.evaluate(PRE);
+    const rp = await p.evaluate(() => { const c = document.getElementById('bq-neu-vf1').cloneNode(true); c.id = 'bq-vf-b'; document.getElementById('fxbanco').appendChild(c); const est = EST(); est.itens['bq-vf-b'] = { grifos: 0, notas: 0, tracos: 0, respondido: false }; const rel = RMCanonicas.aplicar(RAIZ, { 'bq-vf-b': 'bq-neu-vf1' }, { secoes: ['fxbanco'], estado: est }); return { ap: rel.aplicados.length, cls: rel.aplicados[0] && rel.aplicados[0].classe }; });
+    T(rp.ap === 1 && rp.cls === 'IDENTICO', 'controle positivo: V/F válido e idêntico é recolhido (classe IDENTICO)', rp);
+    await fim(p);
+  }
 
-  // interações (app-core real) depois da aplicação
-  const inter = await p.evaluate(async () => {
-    const out = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const reveal = id => { const it = document.getElementById(id); it.querySelector('.reveal-btn').click(); return it.querySelector('.answer').classList.contains('show'); };
-    out.revDef = reveal('bq-neu148'); out.revMcq = true; out.revCorpoAlias = reveal('q-neu289');
-    const mc = document.getElementById('bq-neu-uni'); const li = [...mc.querySelectorAll('li[data-option]')]; out.mcqInterativa = li.length === 4 && mc.dataset.correct === 'd';
-    li.find(x => x.dataset.option === 'a').click(); await sleep(60); out.mcqErro = mc.classList.contains('answered') && li.find(x => x.dataset.option === 'a').classList.contains('wrong') && li.find(x => x.dataset.option === 'd').classList.contains('correct');
-    const vf = document.getElementById('bq-neu-vf1'); vf.querySelector('.tf-btn[data-tf="V"]').click(); await sleep(60); out.vfOk = vf.classList.contains('answered') && vf.querySelector('.tf-btn[data-tf="V"]').classList.contains('correct');
-    const c2 = document.getElementById('bq-neu-2509-05'); const l2 = [...c2.querySelectorAll('li[data-option]')]; l2.find(x => x.dataset.option === 'a').click(); await sleep(60); out.canon2Ok = l2.find(x => x.dataset.option === 'a').classList.contains('correct');
-    out.respostasIntactas = ['bq-neu148', 'bq-neu289', 'bq-neu-2509-05', 'bq-neu234'].map(i => document.getElementById(i).querySelector('.answer').textContent.length > 20);
-    out.gabaritos = ['bq-neu-2509-05', 'bq-neu234'].map(i => document.getElementById(i).dataset.correct);
-    return out;
-  });
-  T(inter.revDef && inter.revMcq && inter.revCorpoAlias, 'interação: «Ver respuesta» funciona nas canônicas do banco e no item do corpo cujo id é alias no banco', inter);
-  T(inter.mcqInterativa && inter.mcqErro && inter.vfOk && inter.canon2Ok, 'interação: MCQ (erro e acerto) e V/F com o app-core real depois da aplicação', inter);
-  T(inter.respostasIntactas.every(Boolean) && inter.gabaritos[0] === 'a' && inter.gabaritos[1] === 'a', 'respostas e gabaritos (data-correct) intactos, inclusive nos aliases escondidos', inter);
+  H('C6 · NEGATIVOS · DEFINE com resposta diferente exige revisão humana');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(() => {
+      const o = {}; const antes = DUMP(RAIZ);
+      const a = RMCanonicas.aplicar(RAIZ, MAPA = { 'bq-neu289': 'bq-neu148' }, OPT()); o.semAprov = { ap: a.aplicados.length, m: a.recusados.map(x => x.motivo) }; o.igual1 = antes === DUMP(RAIZ);
+      const b = RMCanonicas.aplicar(RAIZ, { 'bq-neu289': 'bq-neu148' }, OPT({ revisaoHumana: ['bq-outro'] })); o.outraAprov = { ap: b.aplicados.length, m: b.recusados.map(x => x.motivo) };
+      const c = RMCanonicas.aplicar(RAIZ, { 'bq-neu289': 'bq-neu148' }, OPT({ revisaoHumana: 'bq-neu289' })); o.aprovNaoLista = { ap: c.aplicados.length, m: c.recusados.map(x => x.motivo) };
+      o.classe = RMCanonicas.classificar(RMCanonicas.assinatura(document.getElementById('bq-neu289')), RMCanonicas.assinatura(document.getElementById('bq-neu148')));
+      const d = RMCanonicas.aplicar(RAIZ, { 'bq-neu289': 'bq-neu148' }, OPT({ revisaoHumana: ['bq-neu289'] })); o.comAprov = { ap: d.aplicados.length, cls: d.aplicados[0] && d.aplicados[0].classe };
+      o.ambasExistem = !!document.getElementById('bq-neu289').querySelector('.answer') && !!document.getElementById('bq-neu148').querySelector('.answer');
+      return o;
+    });
+    T(r.classe === 'DEFINE_REVISAO_HUMANA', 'DEFINE com respostas diferentes é classificado DEFINE_REVISAO_HUMANA', r.classe);
+    T(r.semAprov.ap === 0 && r.semAprov.m[0] === 'define-exige-revisao-humana' && r.igual1, 'sem aprovação humana: recusa e DOM inalterado', r.semAprov);
+    T(r.outraAprov.ap === 0 && r.aprovNaoLista.ap === 0, 'aprovação de OUTRO id, ou fora de lista (string), não vale', r);
+    T(r.comAprov.ap === 1 && r.comAprov.cls === 'DEFINE_REVISAO_HUMANA' && r.ambasExistem, 'só com aprovação explícita por id o alias é recolhido (continua reabrível e com a resposta no DOM)', r.comAprov);
+    await fim(p);
+  }
 
-  // alias escondido não é clicável (offsetParent null) — limite documentado
-  T(await p.evaluate(() => { const e = document.getElementById('bq-neu289'); return e.offsetParent === null && e.getBoundingClientRect().height === 0; }), 'alias escondido tem altura 0 (não aceita traço novo nem clique): limite documentado');
+  H('C7 · NEGATIVOS · raiz, tipo quiz-item, seção do banco, ids únicos, mapa');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(() => {
+      const o = {}; const M = { 'bq-neu234': 'bq-neu-2509-05' }; const A = (raiz, mapa, opt) => { const antes = document.body.innerHTML; const rel = RMCanonicas.aplicar(raiz, mapa, opt || OPT()); return { erro: rel.erro, ap: rel.aplicados.length, rec: rel.recusados.map(x => x.motivo), igual: antes === document.body.innerHTML }; };
+      // raiz
+      const solto = document.createElement('div'); solto.innerHTML = RAIZ.innerHTML;
+      o.raiz = { nula: A(null, M), doc: A(document, M), texto: A(document.createTextNode('x'), M), string: A('#tab-neu-fixture', M), objeto: A({}, M), desconectada: A(solto, M) };
+      // mapa
+      o.mapa = { nulo: A(RAIZ, null), array: A(RAIZ, ['x']), valorNaoString: A(RAIZ, { 'bq-neu234': 5 }), valorVazio: A(RAIZ, { 'bq-neu234': '' }), mesmo: A(RAIZ, { 'bq-neu234': 'bq-neu234' }),
+        cadeia: A(RAIZ, { 'bq-neu234': 'bq-neu-2509-05', 'bq-neu-2509-05': 'bq-neu-uni' }), ciclo: A(RAIZ, { 'bq-neu234': 'bq-neu-2509-05', 'bq-neu-2509-05': 'bq-neu234' }), cadeia3: A(RAIZ, { a1: 'b1', b1: 'c1' }) };
+      // seções
+      o.secoes = { nenhuma: A(RAIZ, M, { estado: EST() }), vazia: A(RAIZ, M, OPT({ secoes: [] })), inexistente: A(RAIZ, M, OPT({ secoes: ['nao-existe'] })), naoSecao: A(RAIZ, M, OPT({ secoes: ['fx-estado'] })), tipoErrado: A(RAIZ, M, OPT({ secoes: 'fxbanco' })) };
+      // alias no banco, canônica no corpo (outra seção) e vice-versa; alias do corpo
+      o.escopo = { canonNoCorpo: A(RAIZ, { 'bq-neu234': 'q-neu-2509-05' }, OPT({ secoes: ['fxbanco'] })), aliasNoCorpo: A(RAIZ, { 'q-neu234': 'q-neu-2509-05' }, OPT({ secoes: ['fxbanco'] })), duasSecoes: A(RAIZ, { 'q-neu234': 'bq-neu-2509-05' }, OPT({ secoes: ['fxbanco', 'fxb09'] })) };
+      // não-quiz-item com id
+      const dec = document.createElement('div'); dec.id = 'bq-decoy'; dec.innerHTML = '<p>x</p>'; document.getElementById('fxbanco').appendChild(dec);
+      const dec2 = document.createElement('p'); dec2.id = 'bq-decoy2'; document.getElementById('fxbanco').appendChild(dec2);
+      const est = EST(); est.itens['bq-decoy'] = est.itens['bq-decoy2'] = { grifos: 0, notas: 0, tracos: 0, respondido: false };
+      o.tipo = { divSemClasse: A(RAIZ, { 'bq-decoy': 'bq-neu-2509-05' }, { secoes: ['fxbanco'], estado: est }), pComClasse: A(RAIZ, { 'bq-decoy2': 'bq-neu-2509-05' }, { secoes: ['fxbanco'], estado: est }), canonNaoQuiz: A(RAIZ, { 'bq-neu234': 'bq-decoy' }, { secoes: ['fxbanco'], estado: est }) };
+      // ids duplicados DENTRO da raiz
+      const dup = document.getElementById('bq-neu234').cloneNode(true); document.getElementById('fxbanco').appendChild(dup);
+      o.idDup = { dentro: A(RAIZ, M) }; dup.parentNode.removeChild(dup);
+      // ids duplicados FORA da raiz (DOM fora da raiz)
+      const fora = document.createElement('div'); fora.className = 'quiz-item'; fora.id = 'bq-neu234'; document.getElementById('fx-fora').appendChild(fora);
+      o.idDup.fora = A(RAIZ, M); const fora2 = document.createElement('div'); fora2.id = 'bq-neu-2509-05'; document.getElementById('fx-fora').appendChild(fora2); o.idDup.foraCanon = A(RAIZ, { 'bq-neu234': 'bq-neu-2509-05' });
+      document.getElementById('fx-fora').innerHTML = '';
+      // elemento só fora da raiz
+      const x = document.createElement('div'); x.className = 'quiz-item'; x.id = 'so-fora'; document.getElementById('fx-fora').appendChild(x); o.soFora = A(RAIZ, { 'so-fora': 'bq-neu-2509-05' }); document.getElementById('fx-fora').innerHTML = '';
+      o.controle = A(RAIZ, M);
+      return o;
+    });
+    const nada = x => x.ap === 0 && x.igual;
+    T(Object.values(r.raiz).every(x => x.erro === 'raiz-invalida' && nada(x)), 'raiz inválida (null, document, nó de texto, string, objeto, árvore desconectada) → erro raiz-invalida, nada alterado', r.raiz);
+    T(r.mapa.nulo.erro === 'mapa-invalido' && r.mapa.array.erro === 'mapa-invalido' && r.mapa.valorNaoString.erro === 'mapa-invalido' && r.mapa.valorVazio.erro === 'mapa-invalido', 'mapa inválido (null, array, valor não-string, valor vazio) → recusado', r.mapa);
+    T(r.mapa.cadeia.erro === 'mapa-com-cadeia-ou-ciclo' && r.mapa.ciclo.erro === 'mapa-com-cadeia-ou-ciclo' && r.mapa.cadeia3.erro === 'mapa-com-cadeia-ou-ciclo' && nada(r.mapa.cadeia) && nada(r.mapa.ciclo) && nada(r.mapa.cadeia3), 'cadeia A→B→C e ciclo A↔B → o mapa INTEIRO é recusado e nada é aplicado (inclusive o par legítimo do mesmo mapa)', r.mapa);
+    T(r.mapa.mesmo.ap === 0 && r.mapa.mesmo.rec.join() === 'mapa-com-cadeia-ou-ciclo', 'auto-referência (A→A) → recusada como ciclo', r.mapa.mesmo);
+    T(['nenhuma', 'vazia', 'inexistente', 'naoSecao', 'tipoErrado'].every(k => nada(r.secoes[k])) && r.secoes.nenhuma.erro === 'secoes-nao-declaradas' && r.secoes.vazia.erro === 'secoes-nao-declaradas' && r.secoes.inexistente.erro === 'secao-do-banco-invalida' && r.secoes.naoSecao.erro === 'secao-do-banco-invalida' && r.secoes.tipoErrado.erro === 'secoes-nao-declaradas', 'seção do banco ausente, vazia, inexistente, que não é <section>, ou não-array → recusada', r.secoes);
+    T(nada(r.escopo.canonNoCorpo) && r.escopo.canonNoCorpo.rec[0] === 'canonica-fora-do-escopo' && nada(r.escopo.aliasNoCorpo) && r.escopo.aliasNoCorpo.rec[0] === 'fora-do-escopo' && nada(r.escopo.duasSecoes) && r.escopo.duasSecoes.rec[0] === 'secoes-diferentes', 'alias/canônica fora da seção declarada, ou em seções diferentes → recusado', r.escopo);
+    T(Object.values(r.tipo).every(nada) && r.tipo.divSemClasse.rec[0] === 'nao-quiz-item' && r.tipo.pComClasse.rec[0] === 'nao-quiz-item' && r.tipo.canonNaoQuiz.rec[0] === 'nao-quiz-item', 'elemento que não é .quiz-item (div sem classe, <p>, canônica) → nao-quiz-item', r.tipo);
+    T(nada(r.idDup.dentro) && r.idDup.dentro.rec[0] === 'id-duplicado-na-raiz', 'id duplicado DENTRO da raiz → recusa', r.idDup.dentro);
+    T(nada(r.idDup.fora) && r.idDup.fora.rec[0] === 'id-duplicado-fora-da-raiz' && nada(r.idDup.foraCanon), 'id igual em elemento FORA da raiz (alias ou canônica) → recusa (DOM fora da raiz considerado)', r.idDup);
+    T(nada(r.soFora) && r.soFora.rec[0] === 'id-ausente', 'elemento existente só fora da raiz não é resolvido', r.soFora);
+    T(r.controle.ap === 1 && r.controle.rec.length === 0, 'controle positivo depois de limpar o DOM de teste: o par legítimo é aplicado', r.controle);
+    await fim(p);
+  }
 
-  // desfazer → DOM idêntico ao original
-  await p.evaluate(() => { RMCanonicas.desfazer(document.body); });
-  const fim = await p.evaluate(() => ({ html: document.getElementById('tab-neu-fixture').outerHTML, estilo: !!document.getElementById('rm-canon-style') }));
-  const norm = h => h.replace(/ class="[^"]*(answered|show|shown|correct|wrong)[^"]*"/g, '').replace(/ disabled=""/g, '');
-  // as interações do teste (reveal/clique) mudam classes; compara a estrutura sem elas e sem atributos de interação
-  const semInt = h => h.replace(/\s+class="([^"]*)"/g, (m, c) => { const k = c.split(/\s+/).filter(x => !/^(answered|show|shown|correct|wrong)$/.test(x)).join(' '); return k ? ' class="' + k + '"' : ''; }).replace(/<div class="quiz-feedback[\s\S]*?<\/div>/g, '').replace(/\s+disabled=""/g, '').replace(/>(Ocultar|Ver) respuesta</g, '>R<');
-  T(!fim.estilo && !/data-rm-dup|data-rm-aliases|data-rm-tabindex-tmp/.test(fim.html) && !/id="bq-neu289"[^>]*aria-hidden/.test(fim.html), 'desfazer(): sem atributos nem <style> do protótipo');
-  T(semInt(fim.html) === semInt(base.html), 'desfazer(): DOM igual ao original (ignorando só as classes de interação feitas pelo próprio teste)');
-  T(p.erros.length === 0, 'sem erros de página', p.erros);
+  H('C8 · NEGATIVOS · estado persistido desconhecido / marcas não pintadas');
+  {
+    const casos = [
+      ['sem opts.estado', o => { delete o.estado; return o; }, 'estado-persistido-desconhecido'],
+      ['estado null', o => { o.estado = null; return o; }, 'estado-persistido-desconhecido'],
+      ['estado sem itens', o => { o.estado = { origem: 'x' }; return o; }, 'estado-persistido-desconhecido'],
+      ['alias ausente do estado', o => { delete o.estado.itens['bq-neu234']; return o; }, 'estado-do-alias-desconhecido'],
+      ['estado malformado (string)', o => { o.estado.itens['bq-neu234'] = { grifos: '0', notas: 0, tracos: 0, respondido: false }; return o; }, 'estado-invalido'],
+      ['estado negativo', o => { o.estado.itens['bq-neu234'].notas = -1; return o; }, 'estado-invalido'],
+      ['campo faltando', o => { delete o.estado.itens['bq-neu234'].respondido; return o; }, 'estado-invalido'],
+      ['GRIFO persistido ainda NÃO pintado (sem .rm-hl no DOM)', o => { o.estado.itens['bq-neu234'].grifos = 1; return o; }, 'alias-com-estado-persistido'],
+      ['NOTA persistida', o => { o.estado.itens['bq-neu234'].notas = 2; return o; }, 'alias-com-estado-persistido'],
+      ['TRAÇO persistido', o => { o.estado.itens['bq-neu234'].tracos = 1; return o; }, 'alias-com-estado-persistido'],
+      ['estado RESPONDIDO persistido', o => { o.estado.itens['bq-neu234'].respondido = true; return o; }, 'alias-com-estado-persistido']
+    ];
+    for (const [nome, fn, esperado] of casos) {
+      const p = await fixture(); await p.evaluate(PRE);
+      const r = await p.evaluate(({ f, M }) => { const o = new Function('o', 'return (' + f + ')(o)')({ secoes: ['fxbanco'], estado: EST() }); const antes = DUMP(RAIZ); const rel = RMCanonicas.aplicar(RAIZ, M, o); return { ap: rel.aplicados.length, m: rel.recusados[0] && rel.recusados[0].motivo, igual: antes === DUMP(RAIZ), semHl: !document.querySelector('.rm-hl') }; }, { f: fn.toString(), M: MAPA_MCQ });
+      T(r.ap === 0 && r.m === esperado && r.igual && r.semHl, nome + ' → recusa «' + esperado + '», nada escondido, sem .rm-hl no DOM (ausência de .rm-hl NÃO é ausência de marcas)', r);
+      await fim(p);
+    }
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(() => {
+      const o = {}; const al = document.getElementById('bq-neu234');
+      const s = document.createElement('span'); s.className = 'rm-hl'; al.querySelector('.quiz-question').appendChild(s);
+      const a = RMCanonicas.aplicar(RAIZ, { 'bq-neu234': 'bq-neu-2509-05' }, OPT()); o.hl = { ap: a.aplicados.length, m: a.recusados[0] && a.recusados[0].motivo }; s.parentNode.removeChild(s);
+      al.classList.add('answered'); const b = RMCanonicas.aplicar(RAIZ, { 'bq-neu234': 'bq-neu-2509-05' }, OPT()); o.resp = { ap: b.aplicados.length, m: b.recusados[0] && b.recusados[0].motivo }; al.classList.remove('answered');
+      const e = EST(); e.itens['bq-neu-2509-05'] = { grifos: 5, notas: 5, tracos: 5, respondido: true };               // estado da CANÔNICA não impede
+      const c = RMCanonicas.aplicar(RAIZ, { 'bq-neu234': 'bq-neu-2509-05' }, { secoes: ['fxbanco'], estado: e }); o.canonComEstado = c.aplicados.length;
+      return o;
+    });
+    T(r.hl.ap === 0 && r.hl.m === 'alias-com-marcacao-no-dom', 'marca já pintada (.rm-hl) no alias → recusa', r.hl);
+    T(r.resp.ap === 0 && r.resp.m === 'alias-com-marcacao-no-dom', 'alias respondido no DOM (.answered) → recusa', r.resp);
+    T(r.canonComEstado === 1, 'estado persistido da CANÔNICA não impede (só o do alias importa: é o que ficaria invisível)', r);
+    await fim(p);
+  }
 
-  // C2 · recusas de segurança (página nova, sem interações)
-  const q = await fixture();
-  const rec = await q.evaluate(() => {
-    const out = {};
-    const A = (m) => RMCanonicas.aplicar(document.body, m, { secoes: ['fxbanco'] });
-    out.chave = A({ 'bq-neu-key2': 'bq-neu-key1' }).recusados[0].motivo;
-    out.sim = A({ 'bq-neu-sim2': 'bq-neu-sim1' }).recusados[0].motivo;
-    out.corpo = A({ 'q-neu289': 'q-neu148' }).recusados[0].motivo;
-    out.cadeia = A({ 'bq-neu289': 'bq-neu148', 'bq-neu148': 'bq-neu-uni' }).recusados.map(r => r.motivo);
-    out.ausente = A({ 'bq-nao-existe': 'bq-neu148' }).recusados[0].motivo;
-    out.mesmo = A({ 'bq-neu148': 'bq-neu148' }).recusados[0].motivo;
-    out.distinto = A({ 'bq-neu-uni': 'bq-neu148' }).recusados[0].motivo;
-    out.nada = document.querySelectorAll('[data-rm-dup]').length;
-    // alias com marcação existente (.rm-hl) não é escondido
-    const s = document.createElement('span'); s.className = 'rm-hl'; const al = document.getElementById('bq-neu289'); al.querySelector('.quiz-question').appendChild(s);
-    out.marcado = A({ 'bq-neu289': 'bq-neu148' }).recusados[0].motivo; out.nadaMarcado = document.querySelectorAll('[data-rm-dup]').length;
-    s.remove();
-    // alias já respondido não é escondido
-    document.getElementById('bq-neu289').classList.add('answered');
-    out.respondido = A({ 'bq-neu289': 'bq-neu148' }).recusados[0].motivo;
-    document.getElementById('bq-neu289').classList.remove('answered');
-    // chave trocada em runtime (gabarito alterado) → recusa
-    const b2 = document.getElementById('bq-neu-2509-05'); const cor = b2.dataset.correct; b2.dataset.correct = 'b';
-    out.gabaritoAlterado = A({ 'bq-neu234': 'bq-neu-2509-05' }).recusados[0].motivo; b2.dataset.correct = cor;
-    return out;
-  });
-  T(rec.chave === 'classe-CHAVE_DIFERENTE', 'recusa: enunciado + alternativas iguais com GABARITO diferente', rec.chave);
-  T(rec.sim === 'classe-SEMELHANTE', 'recusa: semelhante não é colapsado', rec.sim);
-  T(rec.corpo === 'fora-do-escopo', 'recusa: item do corpo (fora do escopo do banco)', rec.corpo);
-  T(rec.cadeia.includes('canonica-e-alias'), 'recusa: cadeia alias → canônica → outra', rec.cadeia);
-  T(rec.ausente === 'id-ausente' && rec.mesmo === 'mesmo-id', 'recusa: id inexistente e mesmo id', rec);
-  T(rec.distinto === 'classe-DISTINTO' && rec.nada === 0, 'recusa: perguntas distintas; nenhuma tentativa recusada escondeu algo', rec);
-  T(rec.marcado === 'alias-com-marcacao' && rec.nadaMarcado === 0, 'recusa: alias com marcação existente (.rm-hl) não é escondido', rec);
-  T(rec.respondido === 'alias-ja-respondido', 'recusa: alias já respondido não é escondido', rec);
-  T(rec.gabaritoAlterado === 'classe-CHAVE_DIFERENTE', 'recusa: se o gabarito de uma canônica mudar, a aplicação para (alteração de gabarito exige decisão)', rec.gabaritoAlterado);
-  await q.context().close();
-
-  // C3 · dados reais / rede / armazenamento
-  const st = await p.evaluate(() => ({ ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie }));
+  /* ============ rede / armazenamento ============ */
+  H('Isolamento');
   T(reqsExternas.length === 0, 'nenhum pedido de rede externa em toda a bateria', reqsExternas);
-  T(st.ls === 0 && st.ss === 0 && st.ck === '', 'nenhum localStorage/sessionStorage/cookie usado', st);
-  await p.context().close(); await br.close();
+  console.log('   (páginas de origem opaca sem acesso a storage: ' + opacas + ' — about:blank/setContent)');
+  T(storages.length >= 20 && storages.every(s => s.ls === 0 && s.ss === 0 && s.ck === ''), 'nenhum localStorage/sessionStorage/cookie usado em nenhuma página (' + storages.length + ' páginas)', storages.find(s => s.ls || s.ss || s.ck));
+  await br.close();
   console.log('\ncanonicas (estático + navegador): ' + ok + '/' + (ok + bad) + (bad ? ' — ' + bad + ' FALHAS' : ' OK'));
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
