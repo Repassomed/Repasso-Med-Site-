@@ -332,3 +332,92 @@ Conclusão: **sem identificadores de pacientes detectados; autorização de uso 
 - 12 pontos de atlas de fotos identificadas só pelo nome passaram de afirmação («es…») a «**compatible con…**» (atlas 01, 04, 06, 10, 13, 15, 21).
 - Seções de fotos «Láminas»: o diagnóstico da tabela vem com «(de la ficha oficial; la foto se asocia a esta lámina solo por el nombre del archivo)» e a introdução declara «campos sugestivos».
 - HTML regenerado por `etapas.py --ate s7 --escrever` (reprodutível); `ATLAS-AP2P.md` sincronizado com o HTML.
+
+## 23 · Fechamento 03/12/2026 · tarefa 7364339217 (parecer 7364142775) — B1 a B6
+
+Gerador: passo puro `bloques_nuevos.fechamento(t)` aplicado DEPOIS de `construir.build()` (etapa `s8` em `etapas.test.py`). Reprodução: `fechamento(build(97bc109f:html))` = HTML do PR (testado byte a byte). `construir.py` e `etapas.py` não foram alterados (fora da lista de arquivos permitidos).
+
+### 23.1 Matriz fonte → bloco → decisão → destino
+
+| Fonte (Drive) | Lida? | Bloco | Decisão | Destino |
+|---|---|---|---|---|
+| «Tireoides Hashimoto.pdf» (`1SPU7nUe…`) · diapositiva da cátedra | sim, página a página | `ap2pb19` | teoria (definição, autoimunidade anti-Tg/anti-TPO/receptor de TSH, mecanismo T CD8+/citocinas/anticorpos, macro, micro com centros germinais e células de Hürthle, ficha) + 8 questões + 8 flashcards | `#ap2pb19-hashimoto-teoria`, quiz do bloco, banco `#ap2pbanco-final2`, mazo `#ap2pmazo-final2` + ruleta Final |
+| «Carcinoma Papilar de Tiroides.pdf» (`1WaHqK-L…`) | sim | `ap2pb20` | teoria (frequência > 85 % segundo a diapositiva, disseminação, papilas, núcleos, psamoma, plegamiento da membrana NUCLEAR, macro, diferencial com medular/adenoma) + 8 + 8 | `#ap2pb20-papilar-teoria`, idem |
+| «Condiloma acuminado.pdf» (`13TiewJc…`) | sim | `ap2pb22` | teoria (VPH 6/11 de baixo risco, sítios anogenitais incl. vulva e colo, patogenia, coilócitos, acantose/papilomatose/hiperqueratose, membrana basal íntegra, recorrência, vacina, diferencial com carcinoma escamoso) + 8 + 8 | `#ap2pb22-condiloma-teoria`, idem |
+| «15 - Nefroblastoma….pdf» (`1oD1MZ11…`) · justificativas do material oficial | sim (já integrado antes) | `ap2pb17` | **B4**: anaplasia (núcleos gigantes, mitoses tri/multipolares), sem anaplasia = favorável, anaplasia difusa = desfavorável, TP53 e pior resposta à quimioterapia — o banco JÁ cobrava isso; o resumo passa a ensinar ANTES (8-A.2) | `#ap2pb17-pronostico` (sem questões novas) |
+| Robbins 9ª ed. (`1usY4aHJ…`, `1xTXL4DC…` comprimido) e Harsh Mohan 6ª ed. (`1V54jb4A…`, `1pbYqAPq…`) | **NÃO** — o conector devolve texto vazio ou só marcadores de página | — | **bloqueio de fonte registrado**: nada no site é atribuído a esses livros | — |
+| «Retroalimentação Anatopatologia P2 (1).pdf» (`1zGgPIfI…`) | sim | `ap2pb09` | só evidência interna para B1 (casos de ruptura com sangramento e hipotensão); **não** rotula questões como «Basada en preguntas de examen» e não aparece na página | — |
+| «Pielonefritis Crónica .jpg» (`1hW-IAh6…`) × diapositiva 16 em partes (pasta `1N48MK…`, págs. 1–9) | sim | `ap2pb18` / cierre | **B3**: correlação máxima 0,79 (p. 4-9, fig. 005), campo e aumento visivelmente diferentes → **sem correspondência**; segue «imagen de apoyo», nada removido | frase do cierre atualizada |
+
+**Citações exatas por afirmação relevante (só materiais autorizados do Drive; arquivo → ID → trecho):**
+| Afirmação na página | Arquivo (ID) | Trecho |
+|---|---|---|
+| Hashimoto: infiltrado, centros germinativos, células de Hürthle; antígenos Tg/TPO/receptor de TSH «(a veces)»; CD8+/CD4+/citocinas (IFNγ, TNF); HLA-DR3/DR5; macro/micro | «Tireoides Hashimoto.pdf» (`1SPU7nUepiPraYnZXu6F-he7YtjBlwwYt`) | «destrucción progresiva del parénquima tiroideo, con infiltrado linfocitario, formación de centros germinales y metaplasia oncocítica (cel. de Hürthle)»; «Tiroglobulina (Tg) / Peroxidasa Tiroidea (TPO) / Receptor de TSH (a veces)»; «Citotoxicidad mediada por Linfocitos T CD8+ … Apoptosis inducida por citocinas (IFNγ TNF)» |
+| Papilar: > 85 %, disseminação, papilas, psamoma, vidro esmerilado, **plegamiento da membrana nuclear**, hendiduras, «grano de café» | «Carcinoma Papilar de Tiroides.pdf» (`1WaHqK-LHCYA7C_qVzZm6zFlAOiuZOhh6`) | «Neoplasia maligna más frecuente → >85%»; «superposición por plegamiento de la membrana nuclear sobre sí»; «Plegamiento de la membrana nuclear sobre sí mismo»; «líneas hipercromáticas en el eje largo del núcleo … grano de café» |
+| Condiloma: VPH 6/11 baixo risco, não se integram ao ADN, 16/18/31/33 alto risco, recorre por persistência, não progride salvo coinfecção, localizações incl. colo uterino, coilocitos, membrana basal | «Condiloma acuminado.pdf» (`13TiewJc5G7vNGiERnBxwA3I4Q8NQ33bH`) | «VPH principalmente tipo 6 y 11 de bajo riesgo oncogénico»; «Habitualmente no se integran al ADN del huésped»; «Puede recurrir post. tto. debido a la persistencia del VPH — No progresa a cáncer, salvo con coinfección por tipos de alto riesgo»; «Vulva, perine, region perianal, pene, uretra distal y cuello uterino»; «cel epiteliales superficiales con núcleos agrandados e irregulares y un halo perinuclear claro» |
+| Wilms: anaplasia = histologia desfavorável, TP53, pior resposta à quimioterapia; anaplasia difusa = fator adverso mais importante; WT1 11p13 | «15 - Nefroblastoma_261015_110332 (1).pdf» (`1oD1MZ11EaV6CnFjY9FFBM1Unr8AM-2cX`), caso clínico + gabarito | «Ausencia de anaplasia … (histología favorable)»; pergunta 2, resposta C «Presencia de anaplasia (nuclear y multipolar) difusa»; justificativa: «La presencia de anaplasia (… núcleos gigantes con atipia extrema y mitosis tripolares/multipolares) define la categoría de histología desfavorable. Estos tumores suelen mostrar mutaciones en TP53 y tienen mayor resistencia a la quimioterapia convencional»; resposta 3 B «WT1 … 11p13» |
+
+**Frase sobre «predominio de componentes» (Wilms).** A versão anterior afirmava que músculo estriado ou o predomínio de um componente «não mudam o prognóstico por si sós». **A fonte não diz isso**: só mostra, como alternativas **incorretas** da pergunta 2, a «diferenciação estromal hacia músculo esquelético» e o «predominio de túbulos maduros sobre el blastema». O texto da página foi **delimitado** a isso («na pergunta da diapositiva … são as opções incorretas; a diapositiva não diz mais sobre seu valor prognóstico»). Verificado no HTML antes/depois (ver §23.8).
+
+### 23.2 B1 · bibliografia do mapa do fígado (`ap2pb09`)
+- Retirado: «contrastado con… la bibliografía habitual de patología hepática» e «lo habitual en la bibliografía es hemorragia intraperitoneal». Motivo: nenhum livro-texto pôde ser lido (23.1). Novo texto: «contrastado con los bloques 08–09 y el slide 08 de la cátedra (no se contrastó con un libro de texto)».
+- Divergência (1) reescrita a partir do próprio apunte («hemorragia intraabdominal que genera una peritonitis»): ensina-se a hemorragia dentro do peritônio (**hemoperitoneo**); a «peritonitis» fica **pendente** com a cátedra.
+- Fora do escopo B1 e registrados como pendência (não alterados): «fila india… bibliografía habitual» em `ap2pb21` (lobulillar) e «literatura de histología» (glândulas de Brunner, `ap2pb10`).
+
+### 23.3 B5 · as 7 discrepâncias (a)–(g) dos documentos A/B (§6) — reconciliação
+Declaradas: **7** = (a)–(g) da linha «Discrepâncias de fonte» da §6. Resultado: **1 resolvida + 6 pendentes**. (A versão anterior desta seção dizia «2 resolvidas + 6 pendentes» = 8: o item «condiloma · órgão» **não** é uma das sete; é uma divergência à parte, conciliada, listada abaixo da tabela.)
+
+| Item | Fonte | Nova fonte lida? | Estado | Pendência |
+|---|---|---|---|---|
+| (a) pulmão: «tuberculose» com «miocardiócitos» (doc A p.2) | doc A | não | **pendente**; descrição não usada, sinalizada na página | confirmar descrição correta com a cátedra |
+| (b) teratoma testicular «benigna» × «alta malignidade» (doc B p.1) | doc B | não | **pendente** (bloco 23, sem questões) | classificação pela cátedra |
+| (c) orquite «aguda» com predomínio linfoplasmocitário (doc A p.3) | doc A | não | **pendente** (bloco 23) | classificação pela cátedra |
+| (d) melanoma sem descrição de atipia (doc A p.2) | doc A | não | **pendente** (bloco 22) | descrição/atipia pela cátedra |
+| (e) hemangioma com «epitélio plano simples» (doc B p.1) | doc B | não | **pendente** (termo) | termo pela cátedra |
+| (f) carcinoma papilar «plegamiento da membrana celular» (doc B p.5) | doc B + «Carcinoma Papilar de Tiroides.pdf» (`1WaHqK-LHCYA7C_qVzZm6zFlAOiuZOhh6`) | **sim** | **resolvida**: a diapositiva diz «plegamiento de la membrana núclear sobre sí» e «Plegamiento de la membrana nuclear sobre sí mismo» (ficha: «Descripción: … Plegamiento de la membrana nuclear sobre sí»); nota do bloco 20 atualizada | — |
+| (g) liposarcoma com ficha em branco (doc B p.6) | doc B | não | **pendente** (bloco 22) | descrição pela cátedra |
+
+Divergência à parte (fora de a–g): **condiloma · órgão** (documento «piel» × laminário Final «vulva») — **conciliada** com «Condiloma acuminado.pdf» (`13TiewJc5G7vNGiERnBxwA3I4Q8NQ33bH`): «Organo: Piel», localização «Vulva, perine, region perianal, pene, uretra distal y cuello uterino».
+
+**Achado da fonte (acantose).** O texto extraído de «Condiloma acuminado.pdf» traz, em fragmentos de diapositiva, «Hiperplasia del epit escamoso … engrosamiento de la dermis … Acantosis: engrosamiento del[…] la dermis»; a «Descripción» da própria lámina diz «hiperplasia del epit escamoso demostrando el **engrosamiento epitelial**, Acantosis, Papilomatosis, hiperqueratosis, presencia de coilocitos típico y membr. basal intacta». O conector devolve texto, não imagem: não foi possível ver o diagrama. A página ensina «engrosamiento do epitélio» (apoiado pela descrição da lámina) e declara a linha «dermis» **pendente de confirmação com a cátedra**; **não** se cita glossário nem livro.
+
+### 23.4 B6 · candidatos a duplicata de CHC (`ap2pb09`, 8-A.1-B)
+Os 3 itens (identificação da lâmina; caso com AFP; «tumor primario más frecuente») → **RELACIONADA MAS DISTINTA**: cada um exige conhecimento diferente (morfologia × clínica/laboratório × epidemiologia). Mantidos os 3, sem reformulação.
+
+### 23.5 Relatório 8-A.11 das questões novas
+- Auditoria de duplicatas (8-A.1/8-A.1-B): as 24 comparadas com as 244 existentes e entre si. **Correção desta rodada:** a versão anterior afirmava que nenhuma das 244 cobria coilócitos/VPH; **isso era falso**. Existem 5 questões antigas (blocos 01/04, neoplasias de cabeça e pescoço/esôfago/estômago, rotuladas «Pregunta complementaria»): VPH-16 e risco de carcinoma epidermoide de cabeça e pescoço; coilócitos em carcinoma epidermoide da base da língua → efeito citopático do VPH; TP53 na via não viral; carcinoma escamoso de esôfago com abundantes coilócitos → participação do VPH; *H. pylori* e adenocarcinoma gástrico intestinal (esta última sem relação com VPH). Também há flashcards antigos «¿Qué es un coilocito?» (halo perinuclear claro e núcleo arrugado) e «VPH: subtipo de mayor riesgo» (apenas flashcards, não questões).
+- **Matriz (raciocínio avaliativo):** (nova → mais próxima antiga → decisão)
+  - Q18 coilócitos no condiloma (onde se buscam e como se reconhecem: camadas superficiais, núcleo aumentado/irregular, halo) → antiga «coilócitos em ca. da base da língua: o que indicam?» e «esôfago com coilócitos»: **RELACIONADA MAS DISTINTA** — as antigas pedem *inferir VPH a partir de coilócitos num carcinoma*; a nova pede *localizar e reconhecer a morfologia* na lâmina do condiloma. Quem acerta as antigas pode errar a nova (não sabe onde estão nem como se veem). Mantida.
+  - Q19 tipos de VPH do condiloma (6/11 baixo risco) → antiga «subtipo de VPH com maior risco em cabeça e pescoço: VPH-16»: **RELACIONADA MAS DISTINTA** (baixo risco do condiloma × alto risco oncológico; contrastes 16/18/31/33). Mantida.
+  - Q23 (original: «6 e 11 se integram ao ADN e por isso o condiloma progride») → Q19, Q20 e Q21 (opção a): **DUPLICATA SEMÂNTICA** entre as novas (mesma cadeia: 6/11 baixo risco → não integram → não progride). **Substituída por V/F com ganho avaliativo próprio** (patogenia: «o VPH infecta diretamente as células superficiais, sem microlesões» = FALSO; entra por microlesões e infecta as células basais; os coilócitos aparecem depois nas camadas superficiais — fonte: slide «Condiloma acuminado.pdf», «VPH infecta cel. basales del epit. a traves de microlesiones»; ensinado antes no bloco 22, parágrafo «Por qué es benigna»). Mantém a contagem (24), o gabarito V/F (3V+3F: continua FALSO) e os espelhos bloco/banco.
+  - Q24 condiloma no colo uterino (V/F) → sem antiga correspondente (localização); distinta de Q17. Mantida.
+  - Q10 (núcleos do papilar) × Q15 (V/F plegamiento da membrana nuclear): **RELACIONADAS MAS DISTINTAS** (conjunto de achados × a estrutura que se dobra); Q15 também fecha a divergência «membrana celular» (§23.3 f). Q14 (macro) × Q9/Q13: distintas (macro × arquitetura × diferencial). Hashimoto Q1–Q8: sem antiga correspondente; entre si cobrem lâmina, centros germinativos, Hürthle, mecanismo, caso clínico, antígenos e 2 V/F, sem repetir raciocínio (Q6 antígenos × Q4 mecanismo: autoanticorpos × citotoxicidade T — distintas).
+  - Casos integrativos: Q5 (Hashimoto, clínico) e Q21 (recorrência do condiloma) exigem raciocínio diferente das questões antigas (nenhuma antiga é caso de tireoide ou de condiloma). Q18 não duplica o caso antigo de esôfago: aquele infere etiologia; este reconhece morfologia.
+  - **Decisão final: 23 mantidas como novas + 1 substituída (Q23) = 24 novas, 0 duplicatas remanescentes, 0 exclusões de questões antigas, chaves intactas.** Nenhuma questão antiga foi apagada ou renomeada.
+- Rótulo: «Pregunta complementaria» (8-A.4); nenhuma «Basada en preguntas de examen».
+- Gabarito (18 MC): a 5 · b 4 · c 4 · d 5; sem três letras iguais seguidas. V/F: 6 (3 V, 3 F). Alternativas de 10 questões reescritas antes da publicação para tirar a pista de tamanho (a correta não passa de 1,25× a maior incorreta) — sem mudar a resposta científica.
+- Pistas visuais: enunciados e alternativas sem negrito/cor/marca (teste estático das 24). **Título/legenda/alt:** os enunciados de identificação («Identificación de lámina») descrevem os achados sem citar o diagnóstico no enunciado; o teste do `alt` sozinho **não** prova ausência de pistas visuais — conferido também por inspeção do texto dos 3 atlas/legendas dos blocos 19/20/22 (§23.8). Nenhuma imagem renomeada, JS global intocado.
+- Contagens: banco 244 → **268** (112 + 108 + **48**); flashcards 308 → **332** (155 + 133 + **44**); ocorrências no HTML: `quiz-item` 488 → 536, `flashcard` 924 → 996 (24 × bloco/banco; 24 × bloco/baraja/ruleta).
+- Preservação: as 244 questões e 308 flashcards originais seguem byte a byte e na mesma ordem (banco e mazo idênticos à base depois de desfazer só os acréscimos — teste).
+
+### 23.6 Limites
+- Robbins e Harsh Mohan ilegíveis pelo conector: nenhuma afirmação vem deles.
+- Blocos 21, 23 e 24 continuam sem questões (sem diapositiva teórica).
+- **Direitos das 142 imagens:** o proprietário confirmou expressamente (comentário da coordenação em https://github.com/Repassomed/Repasso-Med-Site-/pull/786#issuecomment-7326999120, 01/12/2026) possuir os direitos/autorização dos titulares para publicar **as 142 imagens específicas** da §22.9. Isso **não** se estende a outras imagens, e **não** equivale à identificação histológica nem à procedência de cada imagem (continuam como na §22.9–22.10: «campo sugestivo» etc.). Nenhuma imagem nova nesta tarefa. Pielonefrite (`lam-6d-p2-pielonefritis-01.webp`): limitação mantida (autoria/laminário/aumento não comprovados; correlação máx. 0,79 com a diapositiva 16, sem correspondência). Blocos 21, 23 e 24 sem material (sem questões).
+
+### 23.7 Reentrega 03/12/2026 · correção 7365406911 (PR #814) — o que mudou
+1. Teste `tools/qa/nova-era/ap2p-final-b17-b18.test.cjs`: igualdade fixa `244` → `268` (sem afrouxar nada); novo bloco prova item a item que as **244** perguntas do banco da base (`101ba5b1`) continuam **idênticas** no banco, que as **24** novas são exatamente as adicionadas e que todas são «Pregunta complementaria» (nenhuma «Basada en preguntas de examen»).
+2. §23.5 corrigida (afirmação falsa sobre coilócitos/VPH) + matriz de duplicatas; Q23 substituída (V/F de patogenia, ver §23.5).
+3. Fontes: citações exatas na §23.1; frase «predominio de componentes» delimitada ao que a diapositiva mostra; «acantose» sem apoio em glossário/livro (ver §23.3); «seudoinclusiones» retirada da explicação de Q15 (a diapositiva do papilar não as cita); «hipercromáticos» retirado da definição de anaplasia (a diapositiva diz «núcleos gigantes con atipia extrema»).
+4. §23.3 reconciliada (7 = 1 resolvida + 6 pendentes) e §23.6 com a confirmação de direitos das 142 imagens (restrita a elas).
+
+### 23.8 Texto efetivo antes/depois (contagem de ocorrências no HTML; `457c4626` → HEAD desta reentrega)
+| Texto | antes | depois |
+|---|---|---|
+| «predominio de un componente» (afirmação sem fonte) | 1 | 0 |
+| «predominio de túbulos maduros» (delimitado à pergunta da diapositiva) | 0 | 1 |
+| «engrosamiento epitelial» (nota de acantose) | 0 | 1 |
+| «seudoinclusiones» | 2 | 0 |
+| «infecta directamente las células superficiales» (Q23 nova; bloco + banco) | 0 | 2 |
+| «estrato espinoso» (inclui outras matérias/seções já existentes) | 15 | 12 |
+Pistas visuais (inspeção, não só `alt`): nas 3 perguntas com imagem (Hashimoto/papilar/condiloma «Identificación de lámina») o enunciado descreve achados sem nomear o diagnóstico, a legenda visível é só «Lámina del laminario de la cátedra.» e o arquivo não aparece ao aluno; os `alt` descrevem achados (ex.: «infiltrado linfocitario denso», «papilas ramificadas») e **não** nomeiam o diagnóstico, mas o `alt` só é lido por leitor de tela e **não prova** ausência de pistas; o título do bloco (tema) é visível, como nas perguntas antigas do mesmo tipo. Nenhuma imagem renomeada; JS global intocado.
