@@ -50,6 +50,7 @@ for k, tag in (("q-b08q26", "oficial"), ("q-b08q27", "variante")):
 c = Counter(re.search(r'<strong>([a-d])\)', n[k]).group(1) for k in corpo if "tf-buttons" not in n[k])
 check("letras a/b/c/d sin viés (≤ 2 de diferencia): a80 b79 c81 d80", dict(c) == {"a": 80, "b": 79, "c": 81, "d": 80} and max(c.values()) - min(c.values()) <= 2, dict(c))
 # ---- REGRESIÓN VIVA: el árbol actual conserva todo lo de la etapa fijada; lo que cambió está declarado y sin tocar clave/alternativas salvo lo registrado ----
+# NOTA: las listas esperadas de abajo son una INSTANTÁNEA del árbol al cierre definitivo (03/12/2026): documentan la evolución autorizada posterior a la etapa; una etapa futura debe actualizarlas de forma explícita.
 _live = open(P, encoding="utf-8").read()
 def _it(t):
     D = {}
@@ -63,5 +64,5 @@ _claves = sorted(k for k in _cambia if _op(_L[k]) != _op(_S[k]) or _ky(_L[k]) !=
 check("REGRESIÓN VIVA: ningún ítem de la etapa fijada desapareció del árbol vivo", all(k in _L for k in _S), [k for k in _S if k not in _L])
 check("REGRESIÓN VIVA: los ítems que difieren de la etapa son los declarados (evolución autorizada posterior; ver pack §11/§12)", _cambia == ['q-b08q02', 'q-b08q02-bk', 'q-b08q03', 'q-b08q03-bk', 'q-b08q10', 'q-b08q10-bk', 'q-b08q13', 'q-b08q13-bk', 'q-b08q21', 'q-b08q21-bk', 'q-b08q23', 'q-b08q23-bk', 'q-b10q04', 'q-b10q04-bk', 'q-b10q11', 'q-b10q11-bk'], _cambia)
 check("REGRESIÓN VIVA: alternativas/clave sólo difieren en q-b08q03 (etapa #766: opción b ahora = torniquete) y q-b08q13 (reformulada en #792)", _claves == ['q-b08q03', 'q-b08q03-bk', 'q-b08q13', 'q-b08q13-bk'], _claves)
-check("REGRESIÓN VIVA: espejo = cuerpo en el árbol vivo y 358 preguntas · 716 ítems", all(_L[k] == _L[k + "-bk"].replace(k + "-bk", k) for k in _L if not k.endswith("-bk")) and len([k for k in _L if not k.endswith("-bk")]) == 358 and len(_L) == 716)
+check("REGRESIÓN VIVA: espejo = cuerpo en el árbol vivo y 357 preguntas · 714 ítems", all(_L[k] == _L[k + "-bk"].replace(k + "-bk", k) for k in _L if not k.endswith("-bk")) and len([k for k in _L if not k.endswith("-bk")]) == 357 and len(_L) == 714)
 print(f"toxicologia-p2-pdf estático: {ok} OK · {fail} FALHA"); sys.exit(1 if fail else 0)

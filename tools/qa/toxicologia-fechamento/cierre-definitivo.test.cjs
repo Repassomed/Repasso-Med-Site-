@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-/* Toxicología · cierre definitivo (convallaria, potasio, compresas, q-b10q20): prueba contra el HTML REAL de la materia, BASE (main a60dc569) vs árbol de trabajo.
+/* Toxicología · cierre definitivo (convallaria, potasio, compresas): prueba contra el HTML REAL de la materia, BASE (main a60dc569) vs árbol de trabajo.
    Uso: NODE_PATH=$(npm root -g) node tools/qa/toxicologia-fechamento/cierre-definitivo.test.cjs [base-ref=a60dc569c71919d93e18f810fa5e8223052b48cb]
    PARTE 1 (DOM offline, red abortada): (a) índices de trazo: en toda sección la lista de elementos anotables de la base es PREFIJO de la de HEAD (mismo tag/id; el texto
    sólo difiere en los elementos de la lista EDITADOS_TXT, contados) y sólo toxb10 y bancotox crecen, AL FINAL; (b) ids: los de la base se conservan, únicos, nuevos = 3 previstos;
-   (c) conteos 358 / 716 / 323 MC + 35 V/F, bloque 10 = 20; flashcards sin cambio; espejo = cuerpo; ítems de la base idénticos salvo 4 explicaciones (+ espejos) con alternativas y
-   clave intactas; (d) textos corregidos presentes y sin la redacción retirada; (e) q-b10q20: clave c única, rótulo «Basada…», sin pista de longitud.
+   (c) conteos 357 / 714 / 322 MC + 35 V/F (sin pregunta nueva: F08 caso 17 queda PENDIENTE), bloque 10 = 19; flashcards sin cambio; espejo = cuerpo; ítems de la base idénticos salvo 4 explicaciones (+ espejos) con alternativas y
+   clave intactas; (d) textos corregidos presentes y sin la redacción retirada; (e) q-b10q20 NO existe (decisión del parecer 7366326528 mantenida).
    PARTE 2 (UI REAL con tools/qa/ensaio-layout): diseño TRADICIONAL (modo 'controle') y Nova Era/Layout V2 + navegación (modo 'nav'), a 1440 y 390 px: carga sin errores, bloque 10
    (complemento visible, modo Preguntas, clic REAL en la opción correcta y en una incorrecta), bloque 08 (texto de compresas visible), flashcards, banco general (espejo + contadores),
    y en 'nav' a 1440 herramientas: grifo y trazo REALES sobre texto EDITADO y sobre el complemento, persistencia tras recargar (Supabase simulado; sin datos de alumnos).
@@ -52,37 +52,34 @@ const ED_ITEMS = ['q-b08q03', 'q-b08q21', 'q-b10q04', 'q-b10q11'];
     if (y.length > x.length) crecen.push(id + ':+' + (y.length - x.length));
   }
   check('NINGÚN índice existente cambia de elemento (tag/id idénticos en el prefijo de TODAS las secciones)', estruct === 0, estruct);
-  check('sólo toxb10 y bancotox crecen, y al final', JSON.stringify(crecen.map(s => s.split(':')[0]).sort()) === JSON.stringify(['bancotox', 'toxb10']), crecen);
+  check('sólo toxb10 crece, y al final (3 elementos: h3 + 2 p del complemento)', JSON.stringify(crecen) === JSON.stringify(['toxb10:+3']), crecen);
   const secTx = [...new Set(cambios.map(c => c.split('>')[0]))].sort();
   check('texto de elementos existentes cambia sólo en toxb08, toxb10 y bancotox (ediciones declaradas, sin mover índices)', JSON.stringify(secTx) === JSON.stringify(['bancotox', 'toxb08', 'toxb10']), secTx);
   // (b) ids
   const sB = new Set(b.ids), sH = new Set(h.ids), nuevos = [...sH].filter(i => !sB.has(i)).sort();
   check('ids de la base conservados; únicos en HEAD', [...sB].every(i => sH.has(i)) && h.ids.length === sH.size);
-  check('ids nuevos = exactamente 3 (complemento, pregunta, espejo)', JSON.stringify(nuevos) === JSON.stringify(['q-b10q20', 'q-b10q20-bk', 'toxb10-complemento-convallaria']), nuevos);
+  check('id nuevo = exactamente 1 (el complemento; ninguna pregunta nueva)', JSON.stringify(nuevos) === JSON.stringify(['toxb10-complemento-convallaria']), nuevos);
   check('ninguna sección nueva', h.sectionIds.length === b.sectionIds.length);
   // (c) conteos
   const corpo = h.items.filter(i => !i.id.endsWith('-bk')), mc = corpo.filter(i => !i.tf), D = Object.fromEntries(h.items.map(i => [i.id, i.html])), DB = Object.fromEntries(b.items.map(i => [i.id, i.html]));
-  check('358 preguntas / 716 ítems / 323 MC + 35 V/F', corpo.length === 358 && h.items.length === 716 && mc.length === 323 && corpo.length - mc.length === 35, [corpo.length, h.items.length, mc.length]);
+  check('357 preguntas / 714 ítems / 322 MC + 35 V/F (= base)', corpo.length === 357 && h.items.length === 714 && mc.length === 322 && corpo.length - mc.length === 35, [corpo.length, h.items.length, mc.length]);
   check('base 357 / 714 (control)', b.items.length === 714);
-  check('bloque 10: 20 preguntas (19 + 1); flashcards sin cambio', corpo.filter(i => i.sec === 'toxb10').length === 20 && h.fc === b.fc, [h.fc, b.fc]);
+  check('bloque 10: 19 preguntas (sin cambio); flashcards sin cambio', corpo.filter(i => i.sec === 'toxb10').length === 19 && h.fc === b.fc, [h.fc, b.fc]);
   check('espejo = cuerpo en todas las preguntas', corpo.every(i => D[i.id] === D[i.id + '-bk'].replace(i.id + '-bk', i.id)));
   const ops = x => (x.match(/<li[^>]*>.*?<\/li>/gs) || []), key = x => ((x.match(/<strong>([a-d])\)/) || [])[1] || null);
   const difieren = Object.keys(DB).filter(k => DB[k] !== D[k]).sort();
   const edEsp = ED_ITEMS.concat(ED_ITEMS.map(k => k + '-bk')).sort();
   check('ítems de la base idénticos salvo 4 explicaciones (+ espejos)', JSON.stringify(difieren) === JSON.stringify(edEsp), difieren);
   check('esas 8 conservan alternativas y clave idénticas', difieren.every(k => JSON.stringify(ops(DB[k])) === JSON.stringify(ops(D[k])) && key(DB[k]) === key(D[k])));
-  const claves = [...D['q-b10q20'].matchAll(/<strong>([a-d])\)/g)].map(m => m[1]);
-  check('q-b10q20: una única clave = c; cuatro alternativas; rótulo «Basada en preguntas de examen», nunca «oficial»', claves.length === 1 && claves[0] === 'c' && ops(D['q-b10q20']).length === 4 && /Basada en preguntas de examen/.test(D['q-b10q20']) && !/Pregunta oficial/i.test(D['q-b10q20']));
-  const L = ops(D['q-b10q20']).map(s => s.replace(/<[^>]+>/g, '').length), maxI = L.indexOf(Math.max(...L));
-  check('q-b10q20 (8-A.6-D): la correcta no es la única más larga por >25 % sobre la siguiente', !(maxI === 2 && Math.max(...L) > 1.25 * [...L.slice(0, 2), ...L.slice(3)].sort((a, c) => c - a)[0]), L);
-  check('q-b10q20 en toxb10 y su espejo en bancotox', h.items.find(i => i.id === 'q-b10q20').sec === 'toxb10' && h.items.find(i => i.id === 'q-b10q20-bk').sec === 'bancotox');
-  check('contadores del banco 358 / 323 / 35 / 16', /<span>358 preguntas<\/span>\s*<span>323 de múltiple opción<\/span>\s*<span>35 de verdadero o falso<\/span>\s*<span>16 bloques<\/span>/.test(head));
+  check('F08 caso 17 queda PENDIENTE: q-b10q20 no existe ni en la base ni en HEAD (parecer 7366326528 / #818)', !head.includes('q-b10q20') && !base.includes('q-b10q20'));
+  check('exactamente 14 elementos existentes con texto editado en sitio (5 toxb08 + 4 toxb10 + 5 bancotox; índices intactos)', cambios.length === 14, cambios);
+  check('contadores del banco 357 / 322 / 35 / 16', /<span>357 preguntas<\/span>\s*<span>322 de múltiple opción<\/span>\s*<span>35 de verdadero o falso<\/span>\s*<span>16 bloques<\/span>/.test(head));
   check('texto histórico «Diecinueve preguntas construidas…» y «(19 preguntas)» del bloque 10 intactos', head.includes('<p>Diecinueve preguntas construidas sobre el contenido de la cátedra') && head.includes('Bloque 10 · Plantas tóxicas <small>(19 preguntas)</small>'));
   // (d) textos
   const sinGl = t => t.replace(/<span class="rmc-gl"[^>]*>/g, '');
   check('compresas: sin «compresa tibia» ni PCDT/«divergencia» en el bloque 08 y en los mazos', !/compresa tibia|PCDT oficial de Brasil 2025 \(p\. 16|sugiere compresa|divergencia registrada/.test(head.replace(/<td><b>Suero antiescorpiónico<\/b>[^\n]*PCDT 2025, Cuadro 5[^\n]*/, '')), (head.match(/.{40}(compresa tibia|divergencia registrada).{40}/) || [])[0]);
   check('compresas: «agua fresca o fría» (cátedra) en tabla, resumen, explicaciones y mazos (11 apariciones)', (head.match(/compresas con agua fresca o fría/g) || []).length === 11, (head.match(/compresas con agua fresca o fría/g) || []).length);
-  check('potasio: sin «reposición de potasio» incondicional ni «Sin corregir el potasio, las arritmias no responden»', !/reposición de potasio<\/b>\.<\/div>/.test(head) && !/Sin corregir el potasio, las arritmias no responden/.test(head) && /potasio según el valor medido/.test(head));
+  check('potasio: sin «reposición de potasio» incondicional ni «Sin corregir el potasio, las arritmias no responden»', !/reposición de potasio<\/b>\.<\/div>/.test(head) && !/Sin corregir el potasio, las arritmias no responden/.test(head) && /potasio según lo que se comprueba en el paciente/.test(head));
   check('convallaria: fila de la tabla y tarjeta con la conducta de la cátedra (hidratación, electrolitos, arritmias, antidigoxina si grave)', /<td>Hidratación, electrolitos y arritmias; <b>anticuerpos antidigoxina<\/b> si la toxicidad es grave<\/td>/.test(head) && (head.match(/Conducta \(cátedra\): <b>hidratación, corrección de electrolitos, manejo de arritmias<\/b>/g) || []).length === 3);
   check('soroterapia NO tocada: tabla (3/6 frascos) y q-b08q14 (clave c, 10 ampollas) idénticas a la base', DB['q-b08q14'] === D['q-b08q14'] && head.includes('leve sin suero · moderado 3 frascos-ampolla · grave 6'));
 
@@ -109,10 +106,10 @@ const ED_ITEMS = ['q-b08q03', 'q-b08q21', 'q-b10q04', 'q-b10q11'];
       return { vis: f(ap) && [...ap.querySelectorAll(':scope > p')].every(f), n: ap.querySelectorAll(':scope > p').length, alto: Math.round(ap.getBoundingClientRect().height), celda: !!t, desborda: document.documentElement.scrollWidth > innerWidth + 2 }; }, caja);
     check(tag + 'bloque 10: complemento visible (2 párrafos), celda de la convallaria con la conducta, sin desborde horizontal', m && m.vis && m.n === 2 && m.alto > 150 && m.celda && !m.desborda, m);
     if (nav) { await go(p, { view: 'modeblk', mode: 'preguntas', block: 'toxb10' }, 1200);
-      const mp = await p.evaluate(() => ({ n: [...document.querySelectorAll('#toxb10 .quiz-item')].filter(e => e.getBoundingClientRect().height > 0).length, q: !!document.getElementById('q-b10q20') })); check(tag + 'modo Preguntas del bloque 10: 20 visibles incl. q-b10q20', mp.q && mp.n === 20, mp); }
-    const cl = await p.evaluate(() => { const q = document.getElementById('q-b10q20'); return { correct: q.dataset.correct, op: q.querySelectorAll('li[data-option]').length, oc: q.querySelector('li[data-option="a"]').getAttribute('onclick') }; });
-    check(tag + 'app-core normaliza q-b10q20: 4 opciones clicables, data-correct = c', cl.correct === 'c' && cl.op === 4 && cl.oc === 'checkAnswer(this)', cl);
-    const bad = await clic(p, 'q-b10q20', 'a'); check(tag + 'clic REAL en incorrecta (a): respuesta visible, a marcada incorrecta y c correcta', bad.av && bad.ans && /wrong|incorrect/.test(bad.sel) && /correct/.test(bad.okc), bad);
+      const mp = await p.evaluate(() => ({ n: [...document.querySelectorAll('#toxb10 .quiz-item')].filter(e => e.getBoundingClientRect().height > 0).length, q: !!document.getElementById('q-b10q17') })); check(tag + 'modo Preguntas del bloque 10: 19 visibles', mp.q && mp.n === 19, mp); }
+    const cl = await p.evaluate(() => { const q = document.getElementById('q-b10q17'); return { correct: q.dataset.correct, op: q.querySelectorAll('li[data-option]').length, oc: q.querySelector('li[data-option="a"]').getAttribute('onclick') }; });
+    check(tag + 'app-core normaliza q-b10q17 (convallaria, existente): 4 opciones clicables, data-correct = d', cl.correct === 'd' && cl.op === 4 && cl.oc === 'checkAnswer(this)', cl);
+    const bad = await clic(p, 'q-b10q17', 'a'); check(tag + 'clic REAL en incorrecta (a): respuesta visible, a marcada incorrecta y d correcta', bad.av && bad.ans && /wrong|incorrect/.test(bad.sel) && /correct/.test(bad.okc), bad);
     // bloque 08: texto de compresas visible
     if (nav) await go(p, { view: 'block', block: 'toxb08' }, 1400); else await p.evaluate(() => document.getElementById('toxb08').scrollIntoView()); await p.waitForTimeout(500);
     const c8 = await p.evaluate((C) => { const f = eval(C); const td = [...document.querySelectorAll('#toxb08 table td')].find(t => /compresas con agua fresca o fría/.test(t.textContent)); if (td) td.scrollIntoView({ block: 'center' }); return { td: !!td && f(td), tibia: /compresa tibia/.test(document.getElementById('toxb08').textContent) }; }, caja);
@@ -121,9 +118,9 @@ const ED_ITEMS = ['q-b08q03', 'q-b08q21', 'q-b10q04', 'q-b10q11'];
       const fc = await p.evaluate(() => ({ n: document.querySelectorAll('#toxb10 .flashcard').length, conv: [...document.querySelectorAll('#toxb10 .flashcard')].some(x => /Conducta \(cátedra\)/.test(x.textContent)) })); check(tag + 'flashcards del bloque 10 presentes con la conducta de la convallaria', fc.n > 0 && fc.conv, fc); }
     // banco general
     if (nav) await go(p, { view: 'block', block: 'bancotox' }, 1600); else await p.evaluate(() => document.getElementById('bancotox').scrollIntoView()); await p.waitForTimeout(600);
-    const bk = await clic(p, 'q-b10q20-bk', 'c');
+    const bk = await clic(p, 'q-b10q17-bk', 'd');
     const st = await p.evaluate(() => ({ s: document.querySelector('.rmc-bank-stats').textContent.replace(/\s+/g, ' '), desborda: document.documentElement.scrollWidth > innerWidth + 2 }));
-    check(tag + 'banco general: espejo de q-b10q20 responde (clic REAL en c = correcta), contadores 358/323, sin desborde', bk.av && /correct/.test(bk.sel) && /358 preguntas/.test(st.s) && /323 de múltiple opción/.test(st.s) && !st.desborda, [bk, st]);
+    check(tag + 'banco general: espejo de q-b10q17 responde (clic REAL en d = correcta), contadores 357/322, sin desborde', bk.av && /correct/.test(bk.sel) && /357 preguntas/.test(st.s) && /322 de múltiple opción/.test(st.s) && !st.desborda, [bk, st]);
     if (nav && W === 1440) {
       // herramientas reales sobre texto EDITADO (mismo índice) y sobre el complemento
       await go(p, { view: 'block', block: 'toxb10' }, 1400);
