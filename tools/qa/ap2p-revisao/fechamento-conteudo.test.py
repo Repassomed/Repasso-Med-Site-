@@ -109,6 +109,25 @@ for sid in BLQ:
 T({'VERDADERO', 'FALSO'} <= set(claves['vf']), 'hay V/F con respuesta verdadera y con respuesta falsa', claves['vf'])
 T(not all(mc[i + 1] == chr(ord(mc[i]) + 1) for i in range(len(mc) - 1)), 'las claves no siguen una escalera a-b-c-d')
 
+# 6b · Ley 8-A.6-C (pistas de longitud) y 8-A.7 (letras) sobre las MCQ nuevas y sobre TODAS las de la materia (cada pregunta una vez; el banco repite las del bloque)
+def mcq_info(q):
+    ops = [norm(o) for o in re.findall(r'<li>[a-d]\) (.*?)</li>', q, re.S)]
+    a = re.search(r'<div class="answer">\s*<p><strong>([a-d])\)', q, re.S)
+    return ('abcd'.index(a.group(1)), ops) if a and len(ops) == 4 else None
+nuevas_mc = [mcq_info(q) for _, q in nuevos if 'class="options"' in q]
+def long_stats(ms, m=0.10):
+    unico = sum(1 for k, ops in ms if len(ops[k]) == max(len(o) for o in ops) and [len(o) for o in ops].count(len(ops[k])) == 1)
+    larga = sum(1 for k, ops in ms if len(ops[k]) >= max(len(o) for i, o in enumerate(ops) if i != k) * (1 + m))
+    corta = sum(1 for k, ops in ms if len(ops[k]) <= min(len(o) for i, o in enumerate(ops) if i != k) * (1 - m))
+    return unico, larga, corta
+u, lg, ct = long_stats(nuevas_mc); N = len(nuevas_mc)
+T(u / N <= 0.25 and lg / N <= 0.25 and ct / N <= 0.25, f'pistas de longitud (8-A.6-C), MCQ nuevas: la correcta es la única más larga en {u}/{N}; claramente (≥ 10 %) más larga en {lg}, más corta en {ct}')
+todas_mc = [mcq_info(q) for n in range(1, 23) for q in QI.findall(sec(cur, f'ap2pb{n:02d}')) if 'class="options"' in q]
+seq = ''.join('abcd'[k] for k, _ in todas_mc if True)
+c = collections.Counter(seq); esp = len(seq) / 4; chi = sum((c[x] - esp) ** 2 / esp for x in 'abcd')
+corrida = max(len(m.group(0)) for m in re.finditer(r'(.)\1*', seq))
+T(chi < 7.81 and corrida <= 4 and seq.count('abcd') + seq.count('dcba') <= 8, f'letras (8-A.7) sobre las {len(seq)} MCQ únicas de la materia: {dict(sorted(c.items()))}, χ² = {chi:.2f} (< 7,81 = p 0,05 con 3 g.l.), corrida máxima {corrida}, «abcd»/«dcba»: {seq.count("abcd") + seq.count("dcba")}')
+
 # 7 · Ley 8-A.2: el resumen del bloque ENSEÑA lo que cada pregunta cobra (antes de las preguntas)
 for sid in BLQ:
     s = sec(cur, sid); ens = norm(s[:s.index('<div class="quiz-section">')]); items = nq[sid]
