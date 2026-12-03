@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Toxicología · cierre documental de vínculos (tarea 7364329089): verificación estática, solo lectura.
-Uso: python3 -I tools/qa/toxicologia-fechamento/estatico.test.py [ref-base=origin/main]
-Confere: (1) el HTML de la materia es IDÉNTICO al de la base (esta etapa no toca contenido); (2) 356 preguntas / 712 ítems / 321 MC + 35 V/F;
+Uso: python3 -I tools/qa/toxicologia-fechamento/estatico.test.py   (el argumento de base ya no se usa: los oráculos de etapa están fijados en d1499bd8)
+Confere: (1) [oráculo de etapa, blob fijado d1499bd8] el HTML de esa etapa tiene la huella esperada; (2) [oráculo de etapa] 356 preguntas / 712 ítems / 321 MC + 35 V/F; árbol vivo: nada del estado #812 se perdió;
 (3) cada id citado en el pack §10 existe con la clave esperada (leída del HTML); (4) el pack ya no vincula F04 Q11 a q-b05q17 ni W3 Q18 a q-b04q22;
 (5) q-b08q14 conserva la clave c (cambio b→c autorizado) y el espejo coincide con el cuerpo en todas las preguntas;
 (6) el §10 del pack: ids de Drive exactos, secciones 10.0–10.7, F04 con la grafía correcta, y el §10.5 sin referencias clínicas externas.
@@ -10,25 +10,30 @@ sólo comprueba consistencia mecánica entre el HTML, el pack y los ids citados.
 import re, subprocess, sys, html
 H = "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/toxicologia.html"
 PK = "coordination/source-packs/toxicologia-fotos-provas-2026-11-v1.md"
-BASE = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
 ok = fail = 0
 def check(n, c, d=""):
     global ok, fail
     if c: ok += 1
     else: fail += 1; print("FALHA", n, d)
-# Oráculo HISTÓRICO de esa etapa (#812): se evalúa sobre el blob fijado de la rama que lo cerró (d1499bd8), no sobre el árbol vivo, que evoluciona
-# en etapas posteriores (ver lacunas-integradoras.test.py). Nada se relaja: las 38 verificaciones siguen exigiendo exactamente lo mismo a ese estado.
+# Oráculos HISTÓRICOS de esa etapa (#812): sólo estos DOS se evalúan sobre el blob fijado de la rama que cerró la etapa (d1499bd8), porque el
+# árbol vivo evoluciona en etapas posteriores (ver lacunas-integradoras.test.py): (1) HTML idéntico (huella sha256) y (2) cuentas 356/712/321+35.
+# Todo lo demás (espejo = cuerpo, claves, fragmentos, pack §10) se sigue evaluando sobre el árbol VIVO, sin relajar nada.
 PIN = "d1499bd861d1609b17be2fd6fe0af1571bb735ce"
 import hashlib
-old = subprocess.check_output(["git", "show", f"{PIN}:{H}"]); new = old.decode()
-check("HTML de la etapa #812 (blob fijado) con huella sha256 esperada (sin cambios de contenido en esa etapa)", hashlib.sha256(old).hexdigest() == "95e8f44f7036d645974577e43ba5f555861b1d1aa446161583a4b1d05d5310a8")
-D = {}
-for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', new):
-    a = m.start(); D[m.group(1)] = new[a:new.index('</div></div>', a)]
+pin = subprocess.check_output(["git", "show", f"{PIN}:{H}"])
+check("HTML de la etapa #812 (blob fijado) con huella sha256 esperada (sin cambios de contenido en esa etapa)", hashlib.sha256(pin).hexdigest() == "95e8f44f7036d645974577e43ba5f555861b1d1aa446161583a4b1d05d5310a8")
+def items(t):
+    D = {}
+    for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
+        a = m.start(); D[m.group(1)] = t[a:t.index('</div></div>', a)]
+    return D
+DP = items(pin.decode()); corpoP = [k for k in DP if not k.endswith("-bk")]; mcP = [k for k in corpoP if "tf-buttons" not in DP[k]]
+check("356 preguntas / 712 ítems / 321 MC + 35 V/F (estado #812, blob fijado)", len(corpoP) == 356 and len(DP) == 712 and len(mcP) == 321 and len(corpoP) - len(mcP) == 35, (len(corpoP), len(DP), len(mcP)))
+new = open(H, encoding="utf-8").read()
+D = items(new)
 corpo = [k for k in D if not k.endswith("-bk")]
-mc = [k for k in corpo if "tf-buttons" not in D[k]]
-check("356 preguntas / 712 ítems / 321 MC + 35 V/F", len(corpo) == 356 and len(D) == 712 and len(mc) == 321 and len(corpo) - len(mc) == 35, (len(corpo), len(D), len(mc)))
-check("espejo = cuerpo en todas las preguntas", all(D[k] == D[k + "-bk"].replace(k + "-bk", k) for k in corpo))
+check("árbol vivo: todo ítem del estado #812 sigue presente e idéntico (nada se perdió)", all(D.get(k) == v for k, v in DP.items()))
+check("espejo = cuerpo en todas las preguntas (árbol vivo)", all(D[k] == D[k + "-bk"].replace(k + "-bk", k) for k in corpo))
 def clave(k):
     m = re.search(r"<strong>([a-d])\)", D[k]); return m.group(1) if m else None
 def txt(k): return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", D[k])))
