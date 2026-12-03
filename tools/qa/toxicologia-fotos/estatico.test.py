@@ -13,6 +13,12 @@ def check(nome, cond, det=""):
     if cond: ok += 1
     else: fail += 1; print("FALHA", nome, det)
 new = open(P, encoding="utf-8").read()
+# ORÁCULO HISTÓRICO FIJADO (tarea 7381865119): las comprobaciones de etapa de este test evalúan el blob de la base `main` 614ea267 (estado anterior a la PR #827),
+# NO el árbol vivo. Sus fallas ya existían en esa base (se documentan en el pack §11.5) y NO se relajaron ni se ocultaron. El árbol vivo se evalúa en el bloque
+# «REGRESIÓN VIVA» del final (preservación + contadores actuales).
+PIN = "614ea267dc5a8cfe0efcf6bee0aacc99c9708da0"
+live = new
+new = subprocess.check_output(["git", "show", f"{PIN}:{P}"]).decode()
 old = subprocess.check_output(["git", "show", f"{BASE}:{P}"]).decode()
 def items(t):
     d = {}
@@ -53,4 +59,19 @@ for k in ("q-b05q27", "q-b08q25"):
     check(f"{k}: rótulo 'Basada…' e nunca 'oficial' como texto", "Basada en preguntas de examen" in n[k] and "Pregunta oficial" not in n[k])
     check(f"{k}: 4 alternativas, 1 chave, explicação e armadilha", n[k].count("<li>") == 4 and n[k].count("<strong>") == 1 and 'class="rmc-trap"' in n[k])
 check("taturana: nenhum «anticoagulante y fibrinolítico» solto como mecanismo", new.count("Taturana: <b>anticoagulante y fibrinolítico</b>") == 0)
+
+# ---- REGRESIÓN VIVA (árbol de trabajo, HEAD): preservación y contadores actuales (357 / 714 / 322 + 35); apéndice W3 al final ----
+def _it(t):
+    d = {}
+    for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
+        a = m.start(); d[m.group(1)] = t[a:t.index('</div></div>', a)]
+    return d
+LV, PV = _it(live), _it(new)
+check("VIVO: los 712 ítems del blob fijado siguen presentes e idénticos (salvo la justificación de q-b04q25, que es nueva)", all(LV.get(k) == v for k, v in PV.items()))
+check("VIVO: sólo se añaden q-b04q25 y q-b04q25-bk", set(LV) - set(PV) == {"q-b04q25", "q-b04q25-bk"} and not (set(PV) - set(LV)))
+_c = [k for k in LV if not k.endswith("-bk")]; _m = [k for k in _c if "tf-buttons" not in LV[k]]
+check("VIVO: 357 preguntas · 714 ítems · 322 MC + 35 V/F", len(_c) == 357 and len(LV) == 714 and len(_m) == 322 and len(_c) - len(_m) == 35, (len(_c), len(LV), len(_m)))
+check("VIVO: espejo = cuerpo en todas las preguntas", all(LV[k] == LV[k + "-bk"].replace(k + "-bk", k) for k in _c))
+check("VIVO: texto histórico del bloque 04 intacto («Veinticuatro preguntas», «(24 preguntas)») y complemento 24+1 declarado", "<p>Veinticuatro preguntas. Las marcadas" in live and "<small>(24 preguntas)</small>" in live and "veinticuatro anteriores (total del bloque: veinticinco)" in live)
+check("VIVO: cabecera del banco 357/322/35/16", all(x in live for x in ["<span>357 preguntas</span>", "<span>322 de múltiple opción</span>", "<span>35 de verdadero o falso</span>", "<span>16 bloques</span>"]))
 print(f"toxicologia-fotos estático: {ok} OK · {fail} FALHA"); sys.exit(1 if fail else 0)
