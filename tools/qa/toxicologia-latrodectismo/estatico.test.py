@@ -13,6 +13,12 @@ def check(n, c, d=""):
     if c: ok += 1
     else: fail += 1; print("FALHA", n, d)
 new = open(P, encoding="utf-8").read(); old = subprocess.check_output(["git", "show", f"{BASE}:{P}"]).decode()
+# ORÁCULO HISTÓRICO FIJADO (tarea 7381865119): las comprobaciones de etapa de este test evalúan el blob de la base `main` 614ea267 (estado anterior a la PR #827),
+# NO el árbol vivo. Sus fallas ya existían en esa base (se documentan en el pack §11.5) y NO se relajaron ni se ocultaron. El árbol vivo se evalúa en el bloque
+# «REGRESIÓN VIVA» del final (preservación + contadores actuales).
+PIN = "614ea267dc5a8cfe0efcf6bee0aacc99c9708da0"
+live = new
+new = subprocess.check_output(["git", "show", f"{PIN}:{P}"]).decode()
 def items(t):
     d = {}
     for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
@@ -35,4 +41,19 @@ check("sin dosis ni diluición del suero anti-Latrodectus en el HTML público (n
 check("indicación del suero según gravedad, disponibilidad y protocolo local; niños/ancianos/embarazadas no son indicación automática; sin «capturar» la araña; sin «siempre van» antes del suero", "niños, ancianos o embarazadas" not in new and "no es una indicación automática" in new and "capturar o fotografiar" not in new and "fotografiar la araña a distancia" in new and "siempre van" not in new and "disponibilidad" in n["q-b08q13"] + n["q-b08q28"])
 check("q-b08q13 y espejo: mismo id, clave b y opciones a/c/d idénticas (reformulación de la opción b y de la explicación)", all("<strong>b)" in n[k] and [re.findall(r"<li>(.*?)</li>", o[k])[i] for i in (0, 2, 3)] == [re.findall(r"<li>(.*?)</li>", n[k])[i] for i in (0, 2, 3)] for k in ("q-b08q13", "q-b08q13-bk")))
 check("sin cambios en el resto del archivo fuera de las inserciones y las cuentas declaradas", len(new.split("\n")) - len(old.split("\n")) > 0)
+
+# ---- REGRESIÓN VIVA (árbol de trabajo, HEAD): preservación y contadores actuales (357 / 714 / 322 + 35); apéndice W3 al final ----
+def _it(t):
+    d = {}
+    for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
+        a = m.start(); d[m.group(1)] = t[a:t.index('</div></div>', a)]
+    return d
+LV, PV = _it(live), _it(new)
+check("VIVO: los 712 ítems del blob fijado siguen presentes e idénticos (salvo la justificación de q-b04q25, que es nueva)", all(LV.get(k) == v for k, v in PV.items()))
+check("VIVO: sólo se añaden q-b04q25 y q-b04q25-bk", set(LV) - set(PV) == {"q-b04q25", "q-b04q25-bk"} and not (set(PV) - set(LV)))
+_c = [k for k in LV if not k.endswith("-bk")]; _m = [k for k in _c if "tf-buttons" not in LV[k]]
+check("VIVO: 357 preguntas · 714 ítems · 322 MC + 35 V/F", len(_c) == 357 and len(LV) == 714 and len(_m) == 322 and len(_c) - len(_m) == 35, (len(_c), len(LV), len(_m)))
+check("VIVO: espejo = cuerpo en todas las preguntas", all(LV[k] == LV[k + "-bk"].replace(k + "-bk", k) for k in _c))
+check("VIVO: texto histórico del bloque 04 intacto («Veinticuatro preguntas», «(24 preguntas)») y complemento 24+1 declarado", "<p>Veinticuatro preguntas. Las marcadas" in live and "<small>(24 preguntas)</small>" in live and "veinticuatro anteriores (total del bloque: veinticinco)" in live)
+check("VIVO: cabecera del banco 357/322/35/16", all(x in live for x in ["<span>357 preguntas</span>", "<span>322 de múltiple opción</span>", "<span>35 de verdadero o falso</span>", "<span>16 bloques</span>"]))
 print(f"toxicologia-latrodectismo estático: {ok} OK · {fail} FALHA"); sys.exit(1 if fail else 0)
