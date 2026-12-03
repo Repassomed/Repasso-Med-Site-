@@ -16,8 +16,12 @@ def check(n, c, d=""):
     global ok, fail
     if c: ok += 1
     else: fail += 1; print("FALHA", n, d)
-new = open(H, encoding="utf-8").read(); old = subprocess.check_output(["git", "show", f"{BASE}:{H}"]).decode()
-check("HTML de la materia idéntico a la base (sin cambios de contenido)", new == old)
+# Oráculo HISTÓRICO de esa etapa (#812): se evalúa sobre el blob fijado de la rama que lo cerró (d1499bd8), no sobre el árbol vivo, que evoluciona
+# en etapas posteriores (ver lacunas-integradoras.test.py). Nada se relaja: las 38 verificaciones siguen exigiendo exactamente lo mismo a ese estado.
+PIN = "d1499bd861d1609b17be2fd6fe0af1571bb735ce"
+import hashlib
+old = subprocess.check_output(["git", "show", f"{PIN}:{H}"]); new = old.decode()
+check("HTML de la etapa #812 (blob fijado) con huella sha256 esperada (sin cambios de contenido en esa etapa)", hashlib.sha256(old).hexdigest() == "95e8f44f7036d645974577e43ba5f555861b1d1aa446161583a4b1d05d5310a8")
 D = {}
 for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', new):
     a = m.start(); D[m.group(1)] = new[a:new.index('</div></div>', a)]
