@@ -79,10 +79,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/rm-ponte-empty"
           cat > "$RUNNER_TEMP/rm-ponte-prompt.txt" <<'EOF'
-          Você é o executor do piloto Repasso Med. Semiología II, insuficiência cardíaca, bloco s2-b07. Revisão de clareza, exclusivamente editorial. Fonte pública: legenda existente do bloco. Não use ferramentas, rede, fontes privadas ou dados de alunos. Aplique G0 (voz natural, ciência e profundidade), Lei 8-A (não alterar questões), atualização contínua e annotation-safety: preserve conteúdo clínico, HTML, IDs, banco, notas, grifos e traços. Dot lê as leis integrais e audita a entrega. A única substituição candidata é:
-          Antes: El corazón no bombea lo suficiente para las demandas del cuerpo.
-          Depois: El corazón no bombea lo suficiente para satisfacer las demandas del cuerpo.
-          Decida se a mudança de redação preserva o conceito e melhora a clareza. Se sim, status entrega. Se houver dúvida, status bloqueado. Não devolva texto livre, justificativa ou qualquer dado adicional. Não faça nenhuma outra ação. A aplicação e a entrega são feitas por código determinístico; nenhum merge ou publicação.
+          Você é o executor do piloto Repasso Med. Semiología II, insuficiência cardíaca, bloco s2-b07. Melhoria de acessibilidade. Fonte pública: descrição já existente no atributo aria-label do SVG de congestão. O atributo é lido por tecnologia assistiva e não faz parte do texto visível. Não use ferramentas, rede, fontes privadas ou dados de alunos. Aplique G0 (voz natural, ciência e profundidade), Lei 8-A (não alterar questões), atualização contínua e annotation-safety: preserve o texto visível, conteúdo clínico, estrutura HTML/SVG, IDs, banco, notas, grifos e traços. Dot lê as leis integrais e audita a entrega. A única substituição candidata é:
+          Antes: Hacia dónde se congestiona la sangre: la insuficiencia izquierda congestiona el pulmón (disnea, ortopnea, disnea paroxística nocturna, estertores, edema agudo de pulmón) y la derecha congestiona el cuerpo (edema de miembros inferiores, ingurgitación yugular, hepatomegalia, reflujo hepatoyugular)
+          Depois: Congestión en la insuficiencia cardíaca. Izquierda: congestión pulmonar con disnea, ortopnea, disnea paroxística nocturna, estertores y edema agudo de pulmón. Derecha: congestión sistémica con edema de miembros inferiores, ingurgitación yugular, hepatomegalia y reflujo hepatoyugular.
+          Decida se a mudança de redação preserva o conceito e melhora a descrição para leitores de tela. Se sim, status entrega. Se houver dúvida, status bloqueado. Não devolva texto livre, justificativa ou qualquer dado adicional. Não faça nenhuma outra ação. A aplicação e a entrega são feitas por código determinístico; nenhum merge ou publicação.
           EOF
       - name: Claude Code (uma invocação, sem ferramentas)
         id: claude
