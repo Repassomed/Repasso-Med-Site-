@@ -56,12 +56,12 @@ Criterio: Ley de la pregunta canónica más completa (8-A.1-B). La **forma real 
 | 25 | B4.2 Cite cuadro clínico bronquitis aguda | 01 p.17 | **Nueva** CITE | b02 + banco |
 | 26 | B4.3 Cite parámetros de control del asma | 02 p.14 | **Nueva** CITE | b03 + banco |
 | 27 | B4.4 Cite ejemplos neumotórax secundario | b05 | Existente → **relabel basada** | b05 + banco |
-| 28 | B5.1 Explique signos Rx PA del enfisema | b03 | Existente (misma producción) → **relabel basada** | b03 + banco |
+| 28 | B5.1 Explique signos Rx PA del enfisema | b03 | Existente reformulada en el lugar: «Explique los signos radiológicos del enfisema en la proyección PA» (EXPLIQUE, basada); respuesta y explicación sin cambio | b03 + banco |
 | 29 | B5.2 Explique examen físico del neumotórax | 05 p.6 | **Nueva** EXPLIQUE | b05 + banco |
 | 30 | B5.3 Explique bronquitis aguda × crónica | 01 p.17 | **Nueva** EXPLIQUE | b02 + banco |
 
 ## Cantidades (v2)
-- **24 nuevas** (23 basadas · 1 complementaria (A8)), 0 reformuladas, **4 relabel**, **1 duplicata exacta mantenida** (A7), 1 referencia cruzada (B2.2 = A10). 0 pendientes bloqueantes; pendientes de confirmación docente: desencadenantes EPOC vs exacerbación (B4.1) y V2 ubicación vs territorio (A8).
+- **24 nuevas** (23 basadas · 1 complementaria (A8)), 0 reformuladas, **3 relabel + 1 reformulada en el lugar (B5.1)**, **1 duplicata exacta mantenida** (A7), 1 referencia cruzada (B2.2 = A10). 0 pendientes bloqueantes; pendientes de confirmación docente: desencadenantes EPOC vs exacerbación (B4.1) y V2 ubicación vs territorio (A8).
 - Conteo: bloques 127 → **151** = banco 151 (b01 17→19 · b02 9→11 · b03 28→39 · b04 12→17 · b05 16→17 · b09 12→13 · b10 6→8; b06, b07, b08 sin cambio). Flashcards 366 sin cambio. Sin límite artificial de cantidad.
 - Enseñanza previa: todo estaba en el resumen salvo la ventana de 7 días del egreso (agregada y marcada «criterio de la cátedra» en b04 y tablas). Destaque silencioso: líneas nuevas en «Ideas centrales» de b02–b05, b07, b09, b10 (sin efecto en índices de trazo).
 - Rótulos: «Basada en preguntas de examen» (enunciados B tal como llegaron; los fragmentos A reconstruidos se identifican aquí); solo A8 es «Pregunta complementaria». Claves de las MCQ nuevas: b, c, a, d, c repartidas en bloques distintos, sin racha.
@@ -74,3 +74,7 @@ Criterio: Ley de la pregunta canónica más completa (8-A.1-B). La **forma real 
 ## Pruebas
 semio2-647 24/24 (actualizado a 151; b06/b07/b08/guía/flashcards idénticos; b01–b05, b09, b10, banco y tablas solo inserciones y cambios declarados) · semio2-647-browser 24/24 (tradicional y nav, 4 anchos) · nao-ativacao sin fallas (✓ en todas las líneas; sin línea de total).
 Inventario compartido: regenerada **solo** la entrada `semiologia-ii` (254 → 302 = 151 + 151) con `inventario.cjs`.
+
+## Corrección focal (comentario de la coordinación en #835)
+- Los botones V/F de B3.1 (bloque), B3.2 y B3.3 (banco) tenían el valor esperado invertido; corregidos (`checkTF(this, true|false)` = respuesta correcta). 12 clics (3 ítems × 2 copias × V y F) verificados en el navegador: feedback, botón correcto y gabarito concuerdan.
+- B5.1 reformulada en el lugar en bloque y banco; consulta agregada: 0 grifos contienen ese enunciado.
