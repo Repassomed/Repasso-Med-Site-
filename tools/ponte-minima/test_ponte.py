@@ -6,8 +6,8 @@ import unittest
 from unittest.mock import patch
 import ponte as p
 
-# Recorte fiel do HTML main: tab-semio2, section s2-b07 e legenda (linha 4493 aprox.).
-HTML = '<div class="tab-content rm-cuaderno" id="tab-semio2"><section class="container" id="s2-b07"><p class="s2-cap">'+p.BEFORE+'</p></section></div>'
+# Recorte fiel do HTML main: tab-semio2, section s2-b07 e SVG de congestão.
+HTML = '<div class="tab-content rm-cuaderno" id="tab-semio2"><section class="container" id="s2-b07"><div class="illustration"><svg role="img" '+p.aria_attr(p.BEFORE)+'><text>Congestión</text></svg></div></section></div>'
 HEAD = 'a'*40
 ENV = {'GITHUB_REPOSITORY':p.REPO,'GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_REF':'refs/heads/main','GITHUB_ACTOR':p.OWNER,'GITHUB_TRIGGERING_ACTOR':p.OWNER,'GITHUB_RUN_ATTEMPT':'1','GITHUB_SHA':HEAD,'PUBLIC_ACK':'true','BRIDGE_ENABLED':'true','OLD_COORD':'false','OLD_BRIDGE':'false','OLD_RUNNER':'false'}
 
@@ -41,6 +41,12 @@ class Preparation(unittest.TestCase):
         with self.assertRaises(SystemExit): self.prepare(self.setup_api(html=HTML.replace('s2-b07','s2-b08')))
     def test_duplicate(self):
         with self.assertRaises(SystemExit): self.prepare(self.setup_api(html=HTML+HTML))
+    def test_rejects_visible_text(self):
+        html = HTML.replace(p.aria_attr(p.BEFORE), '').replace('Congestión', p.aria_attr(p.BEFORE))
+        with self.assertRaises(SystemExit): self.prepare(self.setup_api(html=html))
+    def test_rejects_duplicate_attribute(self):
+        html = HTML.replace('role="img"', 'role="img" aria-label="outro"')
+        with self.assertRaises(SystemExit): self.prepare(self.setup_api(html=html))
     def test_private_source(self):
         with self.assertRaises(SystemExit): self.prepare(self.setup_api(task=dict(p.TASK,id='RM-PUBLICO-1',fontes=[{'arquivo':'private.pdf','referencia':'Drive'}])))
     def test_no_ack(self):
