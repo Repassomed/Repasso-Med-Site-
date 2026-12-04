@@ -278,3 +278,48 @@ Convallaria/potasio (F08 caso 17; enunciado cortado, identidad de la planta no c
   - **Corrección:** ambos tests evalúan sus comprobaciones de etapa sobre el **blob fijado** `614ea267dc5a8cfe0efcf6bee0aacc99c9708da0` (no sobre el árbol vivo) y agregan un bloque «REGRESIÓN VIVA» (6 comprobaciones: 712 ítems idénticos, sólo `q-b04q25`+espejo nuevos, 357/714/322+35, espejo = cuerpo, texto histórico y 24+1, cabecera 357/322/35/16). Resultado: **fotos 65 OK · 5 FALHA; latrodectismo 16 OK · 2 FALHA** = exactamente las fallas preexistentes de la base, **sin relajar ni ocultar ninguna**; las nuevas desaparecen porque ya no se miden contra el árbol que cambió a propósito.
   - Otras fallas preexistentes (no tocadas, fuera del alcance): `toxicologia-coerencia` 3, `toxicologia-dose` 3, `toxicologia-p2-pdf` 6 (idénticas en la base 614ea267 y en HEAD).
 - **Prueba focal:** `apendice-w3.test.cjs` ahora incluye una parte 2 con el **ensayo de UI real** (`tools/qa/ensaio-layout/lib.cjs`: index.html real, app-core/rm-tools-v2/Layout V2/rm-materia-nav reales, Supabase simulado en sessionStorage, red externa abortada): navegación, modo Preguntas, clic REAL en la opción (app-core retira el botón y usa `checkAnswer`; la respuesta aparece a los 650 ms), banco, grifo y trazo reales (sintéticos) y recarga. No se usaron datos de alumnos; no es Safari/iPadOS ni Apple Pencil.
+
+## 12. Cierre definitivo de Toxicología (03/12/2026) · base `main` a60dc569 (tras la #827) · corregido tras el parecer sobre la #832
+
+**Alcance:** convallaria, potasio, compresas/suero (sólo diferenciación aditiva), documentación de F08 caso 17, W1 Q3 y referencias externas. Una sola PR. Sin merge, deploy, SQL de escritura ni activación. Archivos de Claude 4 y globales: no tocados. **Sustituye al contenido de convallaria de la #818 (abierta); no deben mezclarse (no la cierro yo).**
+
+### 12.1 Fuentes
+| Fuente | Qué | Para qué |
+|---|---|---|
+| `Clase 10 Plantas Tóxicas.pptx` · `1BB5sZC_L0j-rlwmVhoCDjOi9rVoqZv67` — **diapositivas 12 y 14** (confirmadas directamente por la coordinación) | convallaria: «Hidratación, corrección de electrolitos, manejo de arritmias y posible uso de anticuerpos antidigoxina si se presenta toxicidad grave»; digital: «controlar las arritmias, reponer electrolitos —especialmente potasio— y monitorear de cerca» | convallaria, potasio |
+| `Clase 8 Otros tipos de accidentes.pptx` · `1oXBbTNR7rfoUYTyUCFF6XUokafhm_V-e` — **diapositiva 35** (confirmada por la coordinación; yo sólo leí el texto, sin lámina) | escorpionismo: compresas con agua fresca o fría | diferenciación cátedra vs PCDT |
+| `07 FINAL - Toxicología….pdf` · `1DAKsjCkgVVr9W4j7kcM-ZLwc7zzIMQZt` (texto) | loxoscelismo leve: «compresas frías» | contexto |
+| Fotos F07/F08 (§10.0) | caso 17 cortado | F08 |
+| Literatura base | ninguna consultada | — |
+
+### 12.2 Qué cambió (decisiones del parecer de la #832)
+1. **Compresas/escorpionismo: NO se revierte la #766.** Se restauró byte a byte todo el texto de la base (tabla, lámina, resumen, explicaciones, tarjetas). Se agregó **sólo un complemento aditivo al final de toxb08** (`toxb08-complemento-compresas`: h3 + 2 p) que **distingue**: *cátedra* (Clase 8, diap. 35: compresas con agua fresca o fría) vs *protocolo brasileño* (PCDT 2025: compresa tibia), y declara que **no unifica ni corrige** las escalas del suero ni toca la respuesta de `q-b08q14`. toxb08 queda estructuralmente COMPATIBLE (#825: inserción al fin).
+2. **Potasio:** `q-b10q02` (acebo; clave **a**, intacta): la alternativa b —distractor de la digital— decía «…y reposición de potasio»; ahora «…y corrección de los electrolitos alterados» (y su espejo). Se mantiene lo ya hecho: cuadro «Dos mecanismos…», explicaciones de `q-b10q04` y `q-b10q11` (+ espejos) y tarjeta «Las 3 que comparten antídoto» (3 copias) sin reposición automática. Queda un único «reposición de potasio» en una alternativa **incorrecta** de `q-b10q04` (d) y en el enunciado de `q-b10q11` («¿por qué es esencial reponer potasio?», frase de la cátedra, diap. 12) — se conservan porque son enunciado/distractor docente y su explicación ya aclara que no es automática.
+3. **Fundamentación docente vs criterio clínico:** el complemento de toxb10 (h3 + 3 p) cita la Clase 10 diap. 12 y 14 y separa: *lo que enseña la cátedra* (lista de medidas; sin cifras ni dosis) de *lo que es decisión clínica individual* (cuánto potasio, y si corresponde reponerlo).
+4. **Convallaria:** celda de la tabla y tarjeta (3 copias) con la conducta de la cátedra.
+5. **Contadores:** sin cambio — **357 preguntas · 714 ítems · 322 MC + 35 V/F**, bloque 10 = 19, flashcards 472 / 1416 ocurrencias. Ninguna pregunta nueva; **F08 caso 17 sigue PENDIENTE** (parecer 7366326528); **W1 Q3** no insertada (duplicata de `q-b02q01/26/16/17`). Soroterapia: sin cambio.
+6. **Editorial no literal en la fuente (para visto bueno de José):** «según lo que se comprueba en el paciente», «no como una reposición automática», «decisión clínica individual».
+
+### 12.3 Antes / después (G0 §13)
+- **`q-b10q02` alt. b:** «…control de arritmias y reposición de potasio» → «…control de arritmias y corrección de los electrolitos alterados».
+- **`q-b10q11` (explicación):** «Sin corregir el potasio, las arritmias no responden» → «La cátedra no da cifras: la corrección de electrolitos es individual, según los valores del paciente, y no una reposición automática».
+- **Tabla de la convallaria:** «Anticuerpos antidigoxina» → «Hidratación, electrolitos y arritmias; anticuerpos antidigoxina si la toxicidad es grave».
+- **toxb08 (nuevo):** el alumno ve explícito «Cátedra… agua fresca o fría / Protocolo brasileño… tibia», sin que se pierda ninguna de las dos.
+
+### 12.4 Documentado sin cambio
+| Punto | Estado |
+|---|---|
+| Soroterapia (`q-b08q14` c = 10, autorizada por José; tabla 3/6 PCDT; clase de la cátedra con otra escala) | Sin cambio; escalas no se mezclan ni unifican (dicho en el complemento). Decisión de fondo: José/cátedra. |
+| F08 caso 17 | Pendiente (enunciado cortado; duplicata semántica de `q-b10q04/05/17`). |
+| W1 Q3 | No insertada (duplicata). |
+| Referencias externas previas (PCDT, Ministerio, Butantan) | No verificadas por mí; se preservan. |
+| Hiperpotasemia en intoxicación aguda por glucósidos | Fuera de fuente; no se afirma ni se niega. |
+
+### 12.5 Marcas de alumnos: preservación EFECTIVA (no sólo estructural)
+- Elementos con texto editado: **8** (antes 14): toxb10 índices 39, 43, 78, 100, 163; bancotox 1914, 1936, 1999. toxb08: 0.
+- #825 sobre el HEAD final: toxb08 COMPATIBLE (inserción al fin); toxb10 y bancotox INCOMPATIBLE **sólo** por esas ediciones de texto en sitio (los índices no se mueven; lo nuevo va al fin: toxb10 229–232). La herramienta no puede aprobar una edición de texto; por eso se agregó la demostración real siguiente.
+- **Demostración (cierre-definitivo.test.cjs, parte 3, motor real, Supabase simulado):** fase A sirve el HTML de la BASE y crea, con lápiz y marcador reales, un trazo sobre cada uno de los 8 elementos y un grifo sobre el inicio de cada párrafo editado (revelando antes las explicaciones con clic real); fase B recarga con el HTML NUEVO. Resultado: ver cuerpo de la PR (todos los trazos vuelven con el mismo anchor, visibles y pegados |dx|≤4; los grifos sobre texto no editado vuelven). **Límite honesto:** un grifo cuyo texto seleccionado incluya la frase editada quedaría huérfano (el grifo se ancla por texto); un trazo sobre un elemento cuyo largo cambió conserva el anchor pero puede quedar ligeramente desalineado si la línea cambia.
+- Consulta agregada de sólo lectura (03/12/2026): `user_ink_strokes` 0 de 40 con referencia a Toxicología; `user_notes` 0 de 1; `user_highlights` 2 de 4453 con coincidencia textual «toxico/toxb» (no inspeccionadas). Riesgo bajo, no cero.
+
+### 12.6 Pruebas
+Detalle y resultados en el cuerpo de la PR. Tests históricos fijados a su etapa + «REGRESIÓN VIVA» (listas = instantáneas del 03/12/2026): coerencia (base d9515adc → cabeza a4457e27 = #766), dose, p2-pdf, fotos (4b39eb2e → d9ff440b), latrodectismo (aa7b3ad0 → 614ea267); `apendice-w3` fijado a su cabeza a60dc569; `fechamento/estatico`; `inventario`.
