@@ -135,5 +135,7 @@ T('lo que separa lo benigno de lo maligno' not in n22 and 'no suelen estar en el
 T('evaluación clínica de la pareja' in n22 and 'sin examinarlos' in n22 and 'tratamiento de todas las parejas' not in n22, 'condiloma: pareja = evaluación clínica, no tratamiento indiscriminado')
 a, b = C.seccion(cur, 'ap2pb01'); n01 = txt(cur[a:b][cur[a:b].index('id="ap2pb01-leuco-eritro-teoria"'):])
 T('sospecha no es diagnóstico' in n01 and 'malignas hasta demostrar' not in n01 and 'sospechosas de malignidad' in n01, 'leucoplasia: sospecha de malignidad ≠ diagnóstico confirmado')
+a, b = C.seccion(cur, 'ap2pb01'); s01 = txt(cur[a:b])
+T('carcinoma invasor' in s01 and 'carcinoma in situ' in s01 and 'el carcinoma exige' not in s01 and 'sin invasión no es carcinoma.' not in s01 and 'único criterio' not in s01 and 'sin ella, lo anterior sería una leucoplasia' not in s01, 'bloque 01: ya no enseña que sin invasión no hay carcinoma (in situ ≠ invasor); sin absolutos antiguos')
 print(f'\nap2p fechamento-conteudo: {ok}/{ok + bad} OK' + (f' — {bad} FALHAS' if bad else ''))
 sys.exit(1 if bad else 0)

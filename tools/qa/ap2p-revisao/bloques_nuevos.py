@@ -567,6 +567,24 @@ def _cuenta(qs):
     return caso, vf, len(qs) - caso - vf
 
 
+# CORRECCIÓN 04/12 · bloque 01: «carcinoma» ≠ solo invasor (el carcinoma in situ es maligno e intraepitelial; la diapositiva de la Clase 1 cita displasia grave con focos de carcinoma in situ en la leucoplasia y CIS en la eritroplasia). (viejo, nuevo, ocurrencias)
+B01_FIX = [
+    ('<b>Sin invasión no es carcinoma.</b>', '<b>Sin invasión no es carcinoma invasor</b> (puede haber displasia o carcinoma in situ).', 4),
+    ('<p>La invasión es el único criterio que hace el diagnóstico. La queratina sólo gradúa.</p>', '<p>La invasión es lo que hace el diagnóstico de carcinoma <b>invasor</b> (displasia y carcinoma in situ son intraepiteliales). La queratina sólo gradúa.</p>', 1),
+    ('Sin ella, lo anterior sería una leucoplasia.', 'Sin ella, lo anterior sería una lesión intraepitelial (leucoplasia, displasia o, como mucho, carcinoma in situ).', 1),
+    ('Hiperqueratosis + acantosis <em>sin</em> nidos en el estroma = leucoplasia, no carcinoma.', 'Hiperqueratosis + acantosis <em>sin</em> nidos en el estroma = leucoplasia, no carcinoma invasor.', 1),
+    ('· sin <b>invasión</b> es leucoplasia ·', '· sin <b>invasión</b> no hay carcinoma invasor (leucoplasia, displasia o in situ) ·', 3),
+    ('El carcinoma exige <b>células atípicas invadiendo el estroma</b> por debajo de la membrana basal.', 'El carcinoma <b>invasor</b> se reconoce por <b>células atípicas que invaden el estroma</b> más allá de la membrana basal; si la atipia no invade, es displasia o, a lo sumo, carcinoma in situ (maligno pero intraepitelial). Ni la hiperqueratosis ni la acantosis bastan para ninguno de los tres.', 2),
+]
+
+
+def aplica_b01(t, estricto=True):
+    for v, n, k in B01_FIX:
+        assert (not estricto) or t.count(v) in (1, k), (v[:60], t.count(v), k)  # 1 = build sin glosario
+        t = t.replace(v, n)
+    return t
+
+
 def fechamento(t):
     """Passo puro: recebe o HTML de construir.build() e devolve o HTML com o fechamento de 03/12/2026."""
     MARCA_F = '<!-- ap2p-fechamento:03-12 -->'
@@ -648,4 +666,5 @@ def fechamento(t):
     t = _troca(t, bib, bib.replace('</li>', ' También las diapositivas de tiroiditis de Hashimoto, carcinoma papilar de tiroides y condiloma acuminado (ficha, teoría y notas), y las de la Clase 1 (leucoplasia y eritroplasia) y la Clase 7 (nódulos y tumores del hígado).</li>'))
     t = _troca(t, 'Las figuras de la diapositiva de pielonefritis crónica no se pudieron examinar (el archivo de 17 MB supera el límite de descarga).',
                'Las figuras de la diapositiva de pielonefritis crónica se examinaron después, en partes (págs. 1–9): <b>ninguna coincide</b> con esa imagen, que muestra el mismo patrón (túbulos dilatados con material rosado, infiltrado y un vaso engrosado) a menor aumento; por eso sigue como <b>imagen de apoyo</b>.')
+    t = aplica_b01(t)
     return t.replace('<!-- ap2p-rev:24-11 -->', '<!-- ap2p-rev:24-11 -->\n' + MARCA_F, 1)

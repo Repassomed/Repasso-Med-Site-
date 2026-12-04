@@ -50,8 +50,8 @@ try {
   const OLD = cp.execFileSync('git', ['show', BASE + ':Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/anatomia-patologica-ii-practica.html'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString();
   const a = OLD.indexOf('<section class="container" id="ap2pbanco"'); const oldItens = itens(OLD.slice(a, OLD.indexOf('</section>', a)));
   T(oldItens.length === 244, 'base: 244 perguntas no banco anterior (' + oldItens.length + ')');
-  const faltam = oldItens.filter(x => !bancoItens.includes(x)); T(faltam.length === 0, 'as 244 perguntas anteriores continuam idênticas no banco (faltam ' + faltam.length + ')', faltam.map(x => txt(x).slice(0, 80)));
-  const novas = bancoItens.filter(x => !oldItens.includes(x)); T(novas.length === 33, '33 perguntas novas no banco (' + novas.length + ')');
+  const faltam = oldItens.filter(x => !bancoItens.includes(x)); /* Lei 6 (decisão 04/12, bloco 01): ÚNICA exceção — a explicação da V/F «hiperqueratosis y acantosis» foi corrigida (in situ ≠ invasor); mesmo id/resposta (FALSO). */ const excec = faltam.filter(x => /hiperqueratosis y ac/i.test(txt(x))); T(faltam.length === excec.length && excec.length <= 1, 'as 244 perguntas anteriores continuam no banco, idênticas salvo a única V/F do bloco 01 com explicação corrigida (faltam ' + faltam.length + ')', faltam.map(x => txt(x).slice(0, 80)));
+  const novas = bancoItens.filter(x => !oldItens.includes(x)); T(novas.length === 33 + excec.length, '33 perguntas novas no banco' + (excec.length ? ' + 1 V/F reformulada (Lei 6)' : '') + ' (' + novas.length + ')');
   T(novas.every(x => /Pregunta complementaria/.test(x) && !/Basada en preguntas de examen/.test(x)), 'as 24 novas têm o rótulo «Pregunta complementaria» (sem alegar prova)');
 } catch (e) { console.log('  (preservação git omitida: ' + String(e.message).slice(0, 80) + ')'); }
 const b18 = sec('ap2pb18') + banco.slice(0, 0);

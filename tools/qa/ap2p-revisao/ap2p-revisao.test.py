@@ -11,7 +11,7 @@ orig = subprocess.check_output(['git', '-C', C.ROOT, 'show', f'{base}:{rel}']).d
 cur = open(C.F, encoding='utf-8').read()
 ok = bad = 0
 orig_ord = orig                       # original tal cual
-orig = RO.aplicar(orig)               # original con el orden de slides 13→14 (solo cambian posiciones y rótulos 15↔16): base de las comparaciones por sección
+orig = BN.aplica_b01(RO.aplicar(orig), False)               # (+ corrección 04/12 del bloque 01, aplicada también a la base de comparación) # original con el orden de slides 13→14 (solo cambian posiciones y rótulos 15↔16): base de las comparaciones por sección
 def T(c, m, x=None):
     global ok, bad
     if c: ok += 1

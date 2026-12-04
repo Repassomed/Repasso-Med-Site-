@@ -45,11 +45,14 @@ if etapa in ('s6', 's7', 's8'):
     T(not [k for k, v in defs.items() if any(len(re.sub(r'<[^>]+>', '', d)) > 330 for d in v)], 'definiciones cortas (≤ 330 caracteres)')
     T(len(defs) >= 40, 'al menos 40 términos distintos en el glosario (%d)' % len(defs))
     T(strip(estados['s6']) == strip(estados['s5']), 'quitando los glosarios, el texto es idéntico al de la etapa anterior (ninguna palabra se perdió ni se movió)')
-    T(all(m.group(0) in cur for m in SP.finditer(orig)), 'los glosarios originales siguen intactos')
+    import bloques_nuevos as _BN0; _o = _BN0.aplica_b01(orig, False) if etapa == 's8' else orig
+    T(all(m.group(0) in cur for m in SP.finditer(_o)), 'los glosarios originales siguen intactos')
     cur = strip(cur)
 if etapa in ('s7', 's8'):
     import reordenar as RO
     orig = RO.aplicar(orig)
+    if etapa == 's8':
+        import bloques_nuevos as _BN; orig = _BN.aplica_b01(orig, False)   # corrección 04/12 del bloque 01 (misma sustitución en la base de comparación)
     labs = lambda h: re.findall(r'section-marker-num">— (BLOQUE \d\d) · PARCIAL 2 · (PÁNCREAS I+)', h)
     T(labs(cur) == [('BLOQUE 15', 'PÁNCREAS I'), ('BLOQUE 16', 'PÁNCREAS II')], 'marcadores visibles: Bloque 15 = Páncreas I, Bloque 16 = Páncreas II', labs(cur))
     a, b = E.seccion(cur, 'ap2pb16'); T('Adenocarcinoma de páncreas' in cur[a:a + 600] and 'BLOQUE 15' in cur[a:a + 300], 'ap2pb16 (adenocarcinoma, slide 13) se muestra como Bloque 15')
