@@ -1,6 +1,6 @@
 # Ponte mínima — piloto público, ainda inativo
 
-O repositório continuará público por decisão de José. PR em rascunho; nenhuma autorização de merge, ativação ou publicação. Nenhum workflow anterior, Guard ou Nova Era foi alterado.
+O repositório continuará público por decisão de José. Esta configuração não concede autorização de merge, ativação ou publicação. Nenhum workflow anterior, Guard ou Nova Era foi alterado.
 
 ## Uma vez, somente após aprovação da PR
 
@@ -12,7 +12,7 @@ O repositório continuará público por decisão de José. PR em rascunho; nenhu
 ## Escopo explícito do único piloto
 
 - Arquivo de matéria permitido: `Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html` (o nome da pasta não torna privado o blob de um repositório público).
-- Aba `tab-semio2`, seção `s2-b07` (Insuficiencia Cardíaca), nó `p.s2-cap`, exatamente um trecho literal único. Fonte: a própria legenda pública existente. Sem slides privados, Drive, dados de alunos ou material externo. Uma proposta de melhoria redacional, sem mudança clínica. Não se aplica a outras matérias ou blocos. Para ampliar o piloto, nova revisão de escopo pelo proprietário.
+- Aba `tab-semio2`, seção `s2-b07` (Insuficiencia Cardíaca), atributo `aria-label` do SVG de congestão (`div.illustration > svg[role=img]`), exatamente um valor literal único. Fonte: o próprio rótulo público existente. Sem slides privados, Drive, dados de alunos ou material externo. Uma melhoria para leitores de tela, sem tocar texto selecionável, geometria, IDs ou estrutura. Não se aplica a outras matérias ou blocos. Para ampliar o piloto, nova revisão de escopo pelo proprietário.
 - Dot registra a tarefa abaixo **somente após aprovação e reserva na #67**. ID numérico único; todos os outros valores são fixos para este piloto. O Claude decide se a substituição pré-delimitada é aceitável; não recebe checkout do site, ferramenta de leitura/escrita/rede, token GitHub com escrita nem prompt livre. O código determinístico aplica o trecho aprovado. Se faltar evidência de annotation-safety, não despachar. Nenhum texto livre gerado pelo modelo é publicado; relatórios têm campos fixos. A própria issue é pública: o proprietário/Dot deve evitar inserir qualquer dado privado desde a criação (a ponte não consegue desfazer exposição já ocorrida).
 
 ```json
@@ -21,12 +21,12 @@ O repositório continuará público por decisão de José. PR em rascunho; nenhu
   "materia": "semiologia-ii",
   "bloco": "s2-b07",
   "arquivos": ["Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html"],
-  "objetivo": "Revisão de clareza textual sem mudança de conceito clínico.",
-  "fontes": [{"arquivo": "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html", "referencia": "s2-b07; legenda pública existente"}],
-  "preservar": "HTML, IDs, âncoras, conteúdo clínico, banco, grifos, notas e traços.",
-  "aceite": "Uma substituição textual única; sem alterar estrutura ou conceito.",
-  "trecho_antes": "El corazón no bombea lo suficiente para las demandas del cuerpo.",
-  "trecho_depois": "El corazón no bombea lo suficiente para satisfacer las demandas del cuerpo.",
+  "objetivo": "Melhorar a acessibilidade da ilustração sem mudar seu significado.",
+  "fontes": [{"arquivo": "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html", "referencia": "s2-b07; rótulo acessível público da ilustração"}],
+  "preservar": "Texto visível, estrutura HTML/SVG, IDs, âncoras, conteúdo clínico, banco, grifos, notas e traços.",
+  "aceite": "Alterar apenas o valor de aria-label do SVG autorizado, sem mudar estrutura ou conceito.",
+  "trecho_antes": "Hacia dónde se congestiona la sangre: la insuficiencia izquierda congestiona el pulmón (disnea, ortopnea, disnea paroxística nocturna, estertores, edema agudo de pulmón) y la derecha congestiona el cuerpo (edema de miembros inferiores, ingurgitación yugular, hepatomegalia, reflujo hepatoyugular)",
+  "trecho_depois": "Congestión en la insuficiencia cardíaca. Izquierda: congestión pulmonar con disnea, ortopnea, disnea paroxística nocturna, estertores y edema agudo de pulmón. Derecha: congestión sistémica con edema de miembros inferiores, ingurgitación yugular, hepatomegalia y reflujo hepatoyugular.",
   "publico": true,
   "reserva_central_67": true
 }
@@ -40,4 +40,4 @@ Claim atômico `rm-ponte-claim/ID` após preparação positiva; não liberar/rep
 
 Dot acompanha PR nova ou comentário `RM-PONTE-ENTREGA`, valida SHA, diff, fontes, Guard, annotation-safety, G0/8-A e parecer. Se não houver evento, consulta diretamente a PR/run; GitHub pode suprimir eventos de GITHUB_TOKEN. [Guard manual](https://github.com/Repassomed/Repasso-Med-Site-/actions/workflows/guard.yml) somente se necessário após autorização. Inscrição automática do Dot não configurada; comentário é handoff, não comprovação de recepção. Só José faz merge/publicação.
 
-Validação local sem IA: `cd tools/ponte-minima && python3 -m unittest -v test_ponte`. 12 testes com API simulada e recorte fiel do HTML. Arquivo completo de main inspecionado separadamente: aba, bloco, ocorrência única do trecho, ausência do candidato. Não se alegam teste de Actions, proteção de ambiente, elegibilidade OAuth ou auditoria semântica ponta a ponta. O piloto não alterou HTML. A inscrição do Dot e a primeira execução real continuam pendentes.
+Validação local sem IA: `cd tools/ponte-minima && python3 -m unittest -v test_ponte`. Testes com API simulada e recorte fiel do HTML. Conferir separadamente no arquivo de main a aba, o bloco e o atributo autorizado. Não se alegam teste de Actions, proteção de ambiente, elegibilidade OAuth ou auditoria semântica ponta a ponta. O piloto não alterou HTML. A inscrição do Dot e a primeira execução real continuam pendentes.
