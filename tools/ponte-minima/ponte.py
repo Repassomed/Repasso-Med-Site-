@@ -14,14 +14,14 @@ OWNER = 'Repassomed'
 OWNER_ID = 309948376
 FILE = 'Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html'
 MARK = '<!-- RM-PONTE-TAREFA -->'
-BEFORE = 'El corazón no bombea lo suficiente para las demandas del cuerpo.'
-AFTER = 'El corazón no bombea lo suficiente para satisfacer las demandas del cuerpo.'
+BEFORE = 'Hacia dónde se congestiona la sangre: la insuficiencia izquierda congestiona el pulmón (disnea, ortopnea, disnea paroxística nocturna, estertores, edema agudo de pulmón) y la derecha congestiona el cuerpo (edema de miembros inferiores, ingurgitación yugular, hepatomegalia, reflujo hepatoyugular)'
+AFTER = 'Congestión en la insuficiencia cardíaca. Izquierda: congestión pulmonar con disnea, ortopnea, disnea paroxística nocturna, estertores y edema agudo de pulmón. Derecha: congestión sistémica con edema de miembros inferiores, ingurgitación yugular, hepatomegalia y reflujo hepatoyugular.'
 TASK = {
     'materia': 'semiologia-ii', 'bloco': 's2-b07', 'arquivos': [FILE],
-    'objetivo': 'Revisão de clareza textual sem mudança de conceito clínico.',
-    'fontes': [{'arquivo': FILE, 'referencia': 's2-b07; legenda pública existente'}],
-    'preservar': 'HTML, IDs, âncoras, conteúdo clínico, banco, grifos, notas e traços.',
-    'aceite': 'Uma substituição textual única; sem alterar estrutura ou conceito.',
+    'objetivo': 'Melhorar a acessibilidade da ilustração sem mudar seu significado.',
+    'fontes': [{'arquivo': FILE, 'referencia': 's2-b07; rótulo acessível público da ilustração'}],
+    'preservar': 'Texto visível, estrutura HTML/SVG, IDs, âncoras, conteúdo clínico, banco, grifos, notas e traços.',
+    'aceite': 'Alterar apenas o valor de aria-label do SVG autorizado, sem mudar estrutura ou conceito.',
     'trecho_antes': BEFORE, 'trecho_depois': AFTER,
     'publico': True, 'reserva_central_67': True,
 }
@@ -80,6 +80,10 @@ def parse_task(body):
     return t['id']
 
 
+def aria_attr(value):
+    return 'aria-label="' + value + '"'
+
+
 class Scope(HTMLParser):
     VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
     FORBIDDEN = set('script style textarea title template noscript svg button input select option form a'.split())
@@ -87,7 +91,18 @@ class Scope(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.stack, self.hits, self.blocks, self.tabs = [], 0, 0, 0
     def handle_starttag(self, tag, attrs):
+        raw = self.get_starttag_text()
+        labels = [v for k, v in attrs if k == 'aria-label']
         attrs = dict(attrs)
+        if tag == 'svg' and labels == [BEFORE] and attrs.get('role') == 'img':
+            tabs = [a.get('id') for _, a in self.stack if (a.get('id') or '').startswith('tab-')]
+            blocks = [a.get('id') for t, a in self.stack if t == 'section']
+            parent = self.stack[-1] if self.stack else ('', {})
+            if (tabs == ['tab-semio2'] and blocks == ['s2-b07']
+                    and parent[0] == 'div' and 'illustration' in (parent[1].get('class') or '').split()
+                    and not any(t in self.FORBIDDEN for t, _ in self.stack)
+                    and len(re.findall(r'(?<=\s)'+re.escape(aria_attr(BEFORE))+r'(?=\s|>)', raw)) == 1):
+                self.hits += 1
         self.blocks += attrs.get('id') == 's2-b07'
         self.tabs += attrs.get('id') == 'tab-semio2'
         if tag not in self.VOID:
@@ -98,20 +113,12 @@ class Scope(HTMLParser):
         for i in range(len(self.stack)-1, -1, -1):
             if self.stack[i][0] == tag:
                 del self.stack[i:]; break
-    def handle_data(self, data):
-        if data != BEFORE or not self.stack:
-            return
-        tag, attrs = self.stack[-1]
-        tabs = [a.get('id') for _, a in self.stack if (a.get('id') or '').startswith('tab-')]
-        blocks = [a.get('id') for t, a in self.stack if t == 'section']
-        if tag == 'p' and 's2-cap' in (attrs.get('class') or '').split() and tabs == ['tab-semio2'] and blocks == ['s2-b07'] and not any(t in self.FORBIDDEN for t, _ in self.stack):
-            self.hits += 1
 
 
 def check_text(html):
-    require(html.count(BEFORE) == 1 and AFTER not in html, 'Trecho ausente, duplicado ou já corrigido.')
+    require(html.count(aria_attr(BEFORE)) == 1 and aria_attr(AFTER) not in html, 'Atributo ausente, duplicado ou já corrigido.')
     p = Scope(); p.feed(html); p.close()
-    require((p.hits, p.blocks, p.tabs) == (1, 1, 1), 'Aba, bloco ou nó textual não comprovados.')
+    require((p.hits, p.blocks, p.tabs) == (1, 1, 1), 'Aba, bloco ou atributo aria-label não comprovados.')
 
 
 def read_target(head):
@@ -172,11 +179,11 @@ def deliver():
         post('issues/'+t['numero']+'/comments', {'body': '<!-- RM-PONTE-BLOQUEADO -->\nID: '+t['id']+'\nSem alteração. Dot deve reconciliar; sem reenvio.'})
         return
     head = t['head']; html = read_target(head); check_text(html)
-    new = html.replace(BEFORE, AFTER, 1)
+    new = html.replace(aria_attr(BEFORE), aria_attr(AFTER), 1)
     base = gh('git/commits/'+head)['tree']['sha']
     blob = post('git/blobs', {'content': base64.b64encode(new.encode()).decode(), 'encoding':'base64'})['sha']
     tree = post('git/trees', {'base_tree':base, 'tree':[{'path':FILE,'mode':'100644','type':'blob','sha':blob}]})['sha']
-    commit = post('git/commits', {'message':t['id']+': correção textual', 'tree':tree,'parents':[head]})['sha']
+    commit = post('git/commits', {'message':t['id']+': descrição acessível da ilustração', 'tree':tree,'parents':[head]})['sha']
     require(sha_ok(commit), 'Commit inválido.')
     if t['correcao']:
         branch, current = check_pr(t['numero'])
@@ -186,7 +193,7 @@ def deliver():
         branch = 'rm-ponte/issue-'+t['numero']
         require(gh('git/ref/heads/main')['object']['sha'] == head, 'main mudou; reconciliar.')
         post('git/refs', {'ref':'refs/heads/'+branch,'sha':commit})
-    body = ('<!-- RM-PONTE-ENTREGA -->\nID: '+t['id']+'\nCommit: '+commit+'\nMatéria: Semiología II; bloco s2-b07.\nArquivos permitidos:\n- `'+FILE+'`\nFonte: legenda pública existente. Alteração: uma substituição textual pré-delimitada.\nValidação: unicidade, aba/bloco/nó e blob; sem mudança de HTML. QA de annotation-safety, Guard e auditoria independente pendentes.\nSTATUS: AGUARDANDO AUDITORIA DOT. Só José mescla e publica.')
+    body = ('<!-- RM-PONTE-ENTREGA -->\nID: '+t['id']+'\nCommit: '+commit+'\nMatéria: Semiología II; bloco s2-b07.\nArquivos permitidos:\n- `'+FILE+'`\nFonte: rótulo acessível público. Alteração: só o valor de aria-label do SVG.\nValidação: unicidade, aba/bloco/elemento e blob; sem mudança de texto visível ou estrutura. QA de annotation-safety, Guard e auditoria independente pendentes.\nSTATUS: AGUARDANDO AUDITORIA DOT. Só José mescla e publica.')
     if t['correcao']:
         post('issues/'+t['numero']+'/comments', {'body':body})
     else:
