@@ -92,6 +92,55 @@ const SHOTS = process.env.RM_SHOTS || '';
     // fichas oficiales: sin desborde horizontal propio (no hace falta deslizar para leer una ficha)
     const desb = await p.evaluate(() => [...document.querySelectorAll('.ap2p-ficha .rmc-scroll')].filter(e => e.scrollWidth > e.clientWidth + 1).length);
     T(desb === 0, 'ninguna ficha oficial necesita scroll horizontal propio (' + desb + ' con desborde)', desb);
+    // 5 · fechamento 03/12 (bloques 19, 20 y 22): las preguntas nuevas se responden en el bloque (opción correcta / V) y en el banco (opción incorrecta / F);
+    //     el sitio debe marcar correcto/incorrecto según la respuesta escrita, y las tarjetas nuevas deben girar
+    const nq = await p.evaluate(async () => {
+      const sl = ms => new Promise(r => setTimeout(r, ms));
+      const items = sid => [...document.querySelectorAll(`#${sid} .quiz-item`)];
+      const banco = [...document.querySelectorAll('#ap2pbanco .quiz-item')];
+      const h = document.getElementById('ap2pbanco-final2'); const bn = banco.filter(x => h && (h.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const bl = [...items('ap2pb19'), ...items('ap2pb20'), ...items('ap2pb22')];
+      const r = { bl: bl.length, bn: bn.length, mcOk: 0, mcWrong: 0, vfV: 0, vfF: 0, total: 0, espejo: 0 };
+      const resp = it => (it.querySelector('.answer strong') || {}).textContent || '';
+      for (let i = 0; i < bl.length; i++) {
+        const a = bl[i], b = bn[i]; if (!b) continue; r.total++;
+        if (a.querySelector('.quiz-question').textContent === b.querySelector('.quiz-question').textContent) r.espejo++;
+        const ops = a.querySelectorAll('.interactive-options li');
+        if (ops.length) {
+          const ok = resp(a).trim().charAt(0).toLowerCase();
+          const ca = [...ops].find(li => (li.dataset.option || '').toLowerCase() === ok); ca.scrollIntoView({ block: 'center' }); ca.click(); await sl(30);
+          if (a.querySelector('.quiz-feedback.correct') && ca.classList.contains('correct')) r.mcOk++;
+          const ob = [...b.querySelectorAll('.interactive-options li')].find(li => (li.dataset.option || '').toLowerCase() !== ok); ob.click(); await sl(30);
+          if (b.querySelector('.quiz-feedback.wrong') && ob.classList.contains('wrong') && b.querySelector('.interactive-options li.correct').dataset.option.toLowerCase() === ok) r.mcWrong++;
+        } else {
+          const esV = /VERDADERO/.test(resp(a));
+          a.querySelector('.tf-btn[data-tf="V"]').click(); await sl(30);
+          if (a.querySelector('.quiz-feedback.' + (esV ? 'correct' : 'wrong'))) r.vfV++;
+          b.querySelector('.tf-btn[data-tf="F"]').click(); await sl(30);
+          if (b.querySelector('.quiz-feedback.' + (esV ? 'wrong' : 'correct'))) r.vfF++;
+        }
+      }
+      // tarjetas: cada baraja nueva abre en el juego (▶ Jugar), muestra sus 8 cartas, gira y se recorre entera
+      r.fc = 0; r.gira = 0; r.barajas = 0;
+      for (const sid of ['ap2pb19', 'ap2pb20', 'ap2pb22']) {
+        const g = document.querySelector(`#${sid} .fc-grid`); const n = g.querySelectorAll('.flashcard').length; r.fc += n;
+        const w = g.previousElementSibling; w.querySelector('.rmfc-play').click(); await sl(60);
+        const ov = document.querySelector('.rmfc-overlay.show'); if (!ov) continue;
+        if (ov.querySelector('.rmfc-prog').textContent === `1 / ${n}`) r.barajas++;
+        for (let k = 0; k < n; k++) {
+          const fr = ov.querySelector('.rmfc-front').innerHTML, src = g.querySelectorAll('.flashcard .fc-front')[k].innerHTML;
+          ov.querySelector('.rmfc-card').click(); await sl(20);
+          if (fr === src && ov.querySelector('.rmfc-inner').classList.contains('flipped') && ov.querySelector('.rmfc-back').innerHTML === g.querySelectorAll('.flashcard .fc-back')[k].innerHTML) r.gira++;
+          ov.querySelector('[data-a="next"]').click(); await sl(20);
+        }
+        ov.querySelector('[data-a="close"]').click(); await sl(30);
+      }
+      return r;
+    });
+    T(nq.bl === 25 && nq.bn === 33 && nq.espejo === 25, '25 preguntas nuevas en los bloques 19/20/22 y sus copias en el banco (más 8 de refuerzo = 33), con el mismo enunciado', nq);
+    T(nq.mcOk === 19 && nq.mcWrong === 19, 'opción múltiple: la correcta marca ¡CORRECTO! en el bloque y una incorrecta marca ¡INCORRECTO! en el banco (19 + 19)', nq);
+    T(nq.vfV === 6 && nq.vfF === 6, 'V/F: los dos botones dan el resultado que coincide con la respuesta escrita (6 + 6)', nq);
+    T(nq.fc === 24 && nq.barajas === 3 && nq.gira === 24, 'las 3 barajas nuevas abren en el juego y sus 24 tarjetas muestran frente y dorso correctos al girar', nq);
     // sin scroll horizontal
     T(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'sin scroll horizontal de página');
     if (SHOTS) {

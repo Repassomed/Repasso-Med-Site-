@@ -1,7 +1,7 @@
 /* AP II Práctica · blocos 17 (Nefroblastoma) e 18 (Pielonefritis crónica) · PR #689 · conferência das 24 perguntas (12 por bloco) e da identificação da imagem de pielonefrite.
    ESTÁTICO: (1) sem pistas visuais: a alternativa certa não tem negrito/cor/ênfase/marca e o enunciado V/F não tem ênfase; (2) V/F com OS DOIS botões iguais: data-tf V e F, ambos checkTF(this, X) com o MESMO X,
    e X = «a afirmação é verdadeira» (= o que a resposta diz); (3) MCQ: 4 alternativas a–d e a letra do gabarito existe e o texto da resposta = o da alternativa; (4) cada pergunta do bloco existe IDÊNTICA no banco
-   (ap2pbanco) e a contagem 244 do banco confere; (5) letras certas sem corrida de 3; (6) a imagem de pielonefrite NÃO é apresentada como figura do PDF nem como «laminario de la cátedra» (origem não comprovada).
+   (ap2pbanco) e a contagem 268 do banco confere (244 anteriores + 24 novas intencionais da PR #814); (5) letras certas sem corrida de 3; (6) a imagem de pielonefrite NÃO é apresentada como figura do PDF nem como «laminario de la cátedra» (origem não comprovada).
    NAVEGADOR (omitir com --estatico): em duas passadas (alternativa/botão CERTO e depois ERRADO) responde as 20 MCQ e os 4 V/F: marcação correta e explicação aparece.   Uso: NODE_PATH=$(npm root -g) node tools/qa/nova-era/ap2p-final-b17-b18.test.cjs [--estatico] */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -43,7 +43,17 @@ for (const b of ['ap2pb17', 'ap2pb18']) {
   T(!/(.)\1\1/.test(seq.join('')), b + ': letras certas sem corrida de 3 (' + seq.join('') + ')');
 }
 T(total.mcq === 20 && total.vf === 4, 'blocos 17+18: 20 MCQ + 4 V/F (' + total.mcq + '+' + total.vf + ')');
-T(bancoItens.length === 244, 'banco: 244 perguntas (' + bancoItens.length + ')');
+T(bancoItens.length === 277, 'banco: 277 perguntas = 244 anteriores + 33 novas intencionais (' + bancoItens.length + ')');
+/* Preservação (PR #814): as 244 perguntas do banco da base continuam presentes e idênticas; só as 24 novas (todas «Pregunta complementaria») são adicionais. Sem git/base disponível, a verificação é omitida (não relaxa a contagem acima). */
+try {
+  const cp = require('child_process'); const BASE = process.env.AP2P_BASE || '101ba5b14ccf0130b56093c2dadec5bc617a0147';
+  const OLD = cp.execFileSync('git', ['show', BASE + ':Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/anatomia-patologica-ii-practica.html'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString();
+  const a = OLD.indexOf('<section class="container" id="ap2pbanco"'); const oldItens = itens(OLD.slice(a, OLD.indexOf('</section>', a)));
+  T(oldItens.length === 244, 'base: 244 perguntas no banco anterior (' + oldItens.length + ')');
+  const faltam = oldItens.filter(x => !bancoItens.includes(x)); /* Lei 6 (decisão 04/12, bloco 01): ÚNICA exceção — a explicação da V/F «hiperqueratosis y acantosis» foi corrigida (in situ ≠ invasor); mesmo id/resposta (FALSO). */ const excec = faltam.filter(x => /hiperqueratosis y ac/i.test(txt(x))); T(faltam.length === excec.length && excec.length <= 1, 'as 244 perguntas anteriores continuam no banco, idênticas salvo a única V/F do bloco 01 com explicação corrigida (faltam ' + faltam.length + ')', faltam.map(x => txt(x).slice(0, 80)));
+  const novas = bancoItens.filter(x => !oldItens.includes(x)); T(novas.length === 33 + excec.length, '33 perguntas novas no banco' + (excec.length ? ' + 1 V/F reformulada (Lei 6)' : '') + ' (' + novas.length + ')');
+  T(novas.every(x => /Pregunta complementaria/.test(x) && !/Basada en preguntas de examen/.test(x)), 'as 24 novas têm o rótulo «Pregunta complementaria» (sem alegar prova)');
+} catch (e) { console.log('  (preservação git omitida: ' + String(e.message).slice(0, 80) + ')'); }
 const b18 = sec('ap2pb18') + banco.slice(0, 0);
 for (const trecho of [/laminario de la cátedra/i, /bajo aumento/i]) T(!trecho.test(sec('ap2pb18').replace('ni que provenga del laminario de la cátedra', '')), 'bloco 18: sem ' + trecho + ' (a imagem de pielonefrite tem origem não comprovada)');
 T(/no es una figura del PDF/.test(sec('ap2pb18')) && /otro archivo/.test(sec('ap2pb18')) && /misma lámina/.test(sec('ap2pb18')), 'bloco 18: diz que a imagem é de outro arquivo e que não se comprovou ser a lâmina do PDF');

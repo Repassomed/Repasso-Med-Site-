@@ -7,7 +7,7 @@
 # La prueba completa de la #719 (`ap2p-revisao.test.py`, 541 comprobaciones) llega al final de la cadena y NO se ejecuta aquí porque verifica el estado final.
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import etapas as E
+import etapas as E, bloques_nuevos as BN
 from PIL import Image
 
 base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'origin/main'
@@ -26,6 +26,7 @@ def T(c, m, x=None):
 t = orig; estados = {'base': t}
 for n, f in E.ETAPAS:
     t = f(t); estados[n] = t
+if 's7' in estados: estados['s8'] = BN.fechamento(estados['s7'])   # s8 · fechamento 03/12/2026 (B1–B6): paso puro posterior a s7, en bloques_nuevos.fechamento
 coinciden = [k for k, v in estados.items() if v == cur]
 T(bool(coinciden), 'el archivo actual = base + etapas (reproducible, sin edición manual fuera del generador)', {k: len(v) for k, v in estados.items()} | {'actual': len(cur)})
 etapa = coinciden[-1] if coinciden else '?'
@@ -34,7 +35,7 @@ print(f'  · etapa detectada: {etapa} · base {len(orig)} B → actual {len(cur)
 # 1b · glosario clicable (s6) y orden de los slides (s7): las comparaciones de preservación se hacen sin las marcas del glosario y, en s7, contra la base con el orden 13→14
 SP = re.compile(r'<span class="rmc-gl">(.*?)<b>\?</b><i><b class="rmc-gl-close">[^<]*</b>(.*?)</i></span>', re.S)
 strip = lambda h: SP.sub(lambda m: m.group(1), h)
-if etapa in ('s6', 's7'):
+if etapa in ('s6', 's7', 's8'):
     T(not any('<span class="rmc-gl">' in m.group(1) for m in re.finditer(r'<span class="rmc-gl">(.*?)</i></span>', cur, re.S)), 'ningún glosario anidado')
     T(cur.count('<span class="rmc-gl">') == cur.count('<b class="rmc-gl-close">'), 'cada glosario tiene su botón de cierre')
     defs = {}
@@ -44,11 +45,14 @@ if etapa in ('s6', 's7'):
     T(not [k for k, v in defs.items() if any(len(re.sub(r'<[^>]+>', '', d)) > 330 for d in v)], 'definiciones cortas (≤ 330 caracteres)')
     T(len(defs) >= 40, 'al menos 40 términos distintos en el glosario (%d)' % len(defs))
     T(strip(estados['s6']) == strip(estados['s5']), 'quitando los glosarios, el texto es idéntico al de la etapa anterior (ninguna palabra se perdió ni se movió)')
-    T(all(m.group(0) in cur for m in SP.finditer(orig)), 'los glosarios originales siguen intactos')
+    import bloques_nuevos as _BN0; _o = _BN0.aplica_b01(orig, False) if etapa == 's8' else orig
+    T(all(m.group(0) in cur for m in SP.finditer(_o)), 'los glosarios originales siguen intactos')
     cur = strip(cur)
-if etapa == 's7':
+if etapa in ('s7', 's8'):
     import reordenar as RO
     orig = RO.aplicar(orig)
+    if etapa == 's8':
+        import bloques_nuevos as _BN; orig = _BN.aplica_b01(orig, False)   # corrección 04/12 del bloque 01 (misma sustitución en la base de comparación)
     labs = lambda h: re.findall(r'section-marker-num">— (BLOQUE \d\d) · PARCIAL 2 · (PÁNCREAS I+)', h)
     T(labs(cur) == [('BLOQUE 15', 'PÁNCREAS I'), ('BLOQUE 16', 'PÁNCREAS II')], 'marcadores visibles: Bloque 15 = Páncreas I, Bloque 16 = Páncreas II', labs(cur))
     a, b = E.seccion(cur, 'ap2pb16'); T('Adenocarcinoma de páncreas' in cur[a:a + 600] and 'BLOQUE 15' in cur[a:a + 300], 'ap2pb16 (adenocarcinoma, slide 13) se muestra como Bloque 15')
@@ -64,14 +68,20 @@ T(dup_c <= dup_o, 'no se introdujeron ids duplicados', sorted(dup_c - dup_o)[:5]
 sec = lambda h: re.findall(r'<section[^>]*\bid="([^"]+)"', h)
 T(sec(orig) == [s for s in sec(cur) if s in set(sec(orig))], 'las secciones originales siguen en el mismo orden')
 cnt = lambda h, p: len(re.findall(p, h))
-T(cnt(orig, r'class="quiz-item"') == cnt(cur, r'class="quiz-item"') == 488, 'preguntas: 488 ocurrencias (244 únicas × bloque + banco), sin cambios', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
-T(cnt(orig, r'class="flashcard"') == cnt(cur, r'class="flashcard"') == 924, 'tarjetas: 924 ocurrencias (308 en los bloques + 616 en el mazo), sin cambios', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
+if etapa == 's8':   # acréscimos intencionales: 24 preguntas (bloque + banco) y 24 tarjetas (bloque + baraja + ruleta) de los bloques 19, 20 y 22
+    T(cnt(orig, r'class="quiz-item"') == 488 and cnt(cur, r'class="quiz-item"') == 488 + 2 * 33, 'preguntas: 488 originales + 66 nuevas (33 × bloque + banco)', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
+    T(cnt(orig, r'class="flashcard"') == 924 and cnt(cur, r'class="flashcard"') == 924 + 3 * 24 + 2 * 6, 'tarjetas: 924 originales + 84 nuevas (24 × bloque + baraja + ruleta; 6 × bloque + baraja)', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
+else:
+    T(cnt(orig, r'class="quiz-item"') == cnt(cur, r'class="quiz-item"') == 488, 'preguntas: 488 ocurrencias (244 únicas × bloque + banco), sin cambios', (cnt(orig, r'class="quiz-item"'), cnt(cur, r'class="quiz-item"')))
+    T(cnt(orig, r'class="flashcard"') == cnt(cur, r'class="flashcard"') == 924, 'tarjetas: 924 ocurrencias (308 en los bloques + 616 en el mazo), sin cambios', (cnt(orig, r'class="flashcard"'), cnt(cur, r'class="flashcard"')))
 QI = r'<div class="quiz-item">.*?</div>\s*</div>'; FC = r'<div class="flashcard">.*?</div></div>'
 for n in range(1, 19):
     bid = f'ap2pb{n:02d}'
     a0, b0 = E.seccion(orig, bid); a1, b1 = E.seccion(cur, bid)
-    T(re.findall(QI, orig[a0:b0], re.S) == re.findall(QI, cur[a1:b1], re.S), f'{bid}: preguntas byte a byte')
-    T(re.findall(FC, orig[a0:b0], re.S) == re.findall(FC, cur[a1:b1], re.S), f'{bid}: tarjetas byte a byte')
+    qo, qc = re.findall(QI, orig[a0:b0], re.S), re.findall(QI, cur[a1:b1], re.S); fo, fc = re.findall(FC, orig[a0:b0], re.S), re.findall(FC, cur[a1:b1], re.S)
+    if etapa == 's8' and bid in ('ap2pb01', 'ap2pb09'): qc, fc = qc[:len(qo)], fc[:len(fo)]   # refuerzo al final
+    T(qo == qc, f'{bid}: preguntas byte a byte')
+    T(fo == fc, f'{bid}: tarjetas byte a byte')
 for sid in ('ap2pbanco', 'ap2pmazo', 'ap2pcierre'):
     a0, b0 = E.seccion(orig, sid); a1, b1 = E.seccion(cur, sid)
     # banco y mazo no cambian hasta la etapa s2 inclusive; el cierre cambia en s2 (línea de fuentes de páncreas)
@@ -124,7 +134,10 @@ if presentes:
         bid = f'ap2pb{n:02d}'; a, b = E.seccion(cur, bid); s = cur[a:b]
         T(f'— BLOQUE {n:02d} · FINAL ·' in s, f'{bid}: marcador de sección')
         T(s.count('class="ap2p-lam"') >= 2, f'{bid}: tiene láminas ({s.count(chr(34) + "ap2p-lam" + chr(34))})')
-        T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
+        if etapa == 's8' and n in (19, 20, 22):
+            T(s.count('class="quiz-item"') == (9 if bid == 'ap2pb22' else 8) and s.count('class="flashcard"') == 8 and '-teoria"' in s, f'{bid}: teoría de la diapositiva + preguntas + 8 tarjetas')
+        else:
+            T('quiz-item' not in s and 'class="flashcard"' not in s, f'{bid}: sin preguntas ni tarjetas inventadas (faltan materiales teóricos)')
         T('Qué falta de los próximos materiales' in s, f'{bid}: registra lo que falta de José')
         T(all(k in s for k in ('<b>Órgano</b>', '<b>Proceso</b>', '<b>Diagnóstico</b>', '<b>Descripción oficial</b>')), f'{bid}: cada lámina con órgano, proceso, descripción y diagnóstico')
     T('.ap2p-ficha td{overflow-wrap:anywhere}' in cur, 'CSS de la ficha oficial presente')
