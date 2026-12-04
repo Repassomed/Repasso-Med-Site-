@@ -61,10 +61,10 @@ IDs: las preguntas de Semiología II no tienen id; se identifica por bloque y or
 | 30 | B5.3 Explique bronquitis aguda × crónica | diferencia | 01 p.17 | **Nueva** (EXPLIQUE, basada) | b02 + banco |
 
 ## Cantidades
-- Items: 14 nuevos (12 basadas · 2 complementarias), 5 relabel (sin cambio de texto), 11 cubiertos por duplicata (con pregunta que ya cubría), 0 pendientes bloqueantes (pendiente de confirmación docente: desencadenantes EPOC; ubicación vs territorio de V2).
+- Items: 14 nuevos (12 basadas · 2 complementarias), 5 relabel (sin cambio de texto), 10 cubiertos por duplicata (con la pregunta que ya cubría) + 1 referencia cruzada (B2.2 = A10), 0 pendientes bloqueantes (pendiente de confirmación docente: desencadenantes EPOC; ubicación vs territorio de V2).
 - Conteo: bloques 127 → **141** = banco 141 (b02 9→11 · b03 28→33 · b04 12→15 · b05 16→17 · b09 12→13 · b10 6→8; b01, b06, b07, b08 sin cambio). Flashcards 366 sin cambio. Declarado en el banco: «141 preguntas» y selos por bloque.
-- Enseñanza: antes de preguntar, todo estaba en el resumo salvo la ventana de 7 días del egreso (agregada). Destaque silencioso: 19 líneas nuevas en las listas «Ideas centrales» de b02, b03, b04, b05, b07, b09, b10 (divs sin efecto en índices de trazo).
-- Rótulos: «Basada en preguntas de examen» (reconstrucción; nunca «oficial»); V6… intactos. Letras de las MCQ nuevas: b, c, a (sin racha).
+- Enseñanza: antes de preguntar, todo estaba en el resumo salvo la ventana de 7 días del egreso (agregada). Destaque silencioso: 16 líneas nuevas en las listas «Ideas centrales» de b02, b03, b04, b05, b07, b09, b10 (divs sin efecto en índices de trazo).
+- Rótulos: «Basada en preguntas de examen» (reconstrucción; nunca «oficial»). Letras de las MCQ nuevas: b, c, a (sin racha).
 
 ## Marcas de alumnos (Supabase solo lectura, agregados)
 - Grifos: b02 14, b03 4, banco 17, resto de bloques tocados 0. Consulta agregada: **0** grifos contienen textos de las 5 preguntas relabeladas ni las frases cambiadas; 2 del banco contienen la etiqueta genérica fuera de esas preguntas (no cambió). Trazos: solo `s2-b01` (no tocado) y `s2-b03>1` (índice 1, anterior a cualquier cambio). Notas 0 (registro de #647).
