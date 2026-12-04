@@ -1,41 +1,43 @@
-# Ponte mínima Repasso Med — proposta inativa
+# Ponte mínima — piloto público, ainda inativo
 
-**José autorizou apenas a abertura da PR pública; não autorizou merge, ativação, publicação ou mudança de visibilidade.** O fluxo permanece bloqueado em repositório público. A #805 consultada é da Nova Era, já mesclada; nenhuma ponte ou workflow anterior foi modificado.
+O repositório continuará público por decisão de José. PR em rascunho; nenhuma autorização de merge, ativação ou publicação. Nenhum workflow anterior, Guard ou Nova Era foi alterado.
 
-## Depois da aprovação, uma única configuração
+## Uma vez, somente após aprovação da PR
 
-1. [Settings → General](https://github.com/Repassomed/Repasso-Med-Site-/settings): decidir visibilidade antes de ativar. O MVP exige repositório privado; não mudar sem avaliar impacto no site/Netlify e autorização específica. Manter ruleset da main sem bypass e sem auto-merge; revisar proteção contra merge por atores automatizados. O workflow precisa estar na main para aparecer no botão Run workflow.
-2. [Environments](https://github.com/Repassomed/Repasso-Med-Site-/settings/environments): criar ambiente `rm-ponte-claude`, permitir somente main; exigir aprovação de José se disponível. Preferir OAuth da assinatura Claude se elegível: gerar via `claude setup-token` em ambiente confiável, guardar somente como secret `RM_PONTE_CLAUDE_OAUTH`. Alternativa: secret `RM_PONTE_ANTHROPIC_KEY` de workspace dedicado, limite de gastos e recarga automática desligada. Não enviar segredo no chat. Não há fallback automático. Não comprar créditos. A Action oficial base foi fixada ao commit da tag v1 e seu contrato de entradas/saídas foi consultado. A elegibilidade da conta não foi comprovada.
-3. [Actions General](https://github.com/Repassomed/Repasso-Med-Site-/settings/actions): conferir permissão do GITHUB_TOKEN para criar PRs. [Variables](https://github.com/Repassomed/Repasso-Med-Site-/settings/variables/actions): definir RM_PONTE_AUTH=oauth ou api; RM_PONTE_MINIMA_ENABLED=true **só após autorização**. Não alterar flags antigas. A ponte recusa execução enquanto REPASSO_COORDINATOR_ENABLED, REPASSO_WORKER_BRIDGE_ENABLED ou REPASSO_RUNNER_ENABLED forem true. Limites: uma invocação da Action, 12 turnos, 20 min, max-budget-usd 2 (limite CLI não é garantia de faturamento); conferir limites do workspace/assinatura.
+1. José decide o merge da infraestrutura. O workflow manual precisa estar na `main`. Não alterar a visibilidade nem as flags antigas. Manter proteção da main e auto-merge desligado.
+2. [Settings → Environments](https://github.com/Repassomed/Repasso-Med-Site-/settings/environments): criar `rm-ponte-claude`, restringir a branch de deployment a `main`, exigir aprovação de José se disponível e impedir bypass quando possível. Criar **somente nesse ambiente** a variável `RM_PONTE_ENV_READY=true` após conferir proteção e um único secret: `RM_PONTE_CLAUDE_OAUTH` (preferência, assinatura elegível; gerar via `claude setup-token` em ambiente confiável) ou `RM_PONTE_ANTHROPIC_KEY` (API de workspace dedicado, teto de gastos e recarga automática desligada). Nunca colar segredo no chat/issue/log; não usar secret de repositório com esses nomes. Elegibilidade OAuth não verificada. Não comprar créditos nem instalar app agora.
+3. [Actions Settings](https://github.com/Repassomed/Repasso-Med-Site-/settings/actions): conferir autorização do GITHUB_TOKEN para criar PRs. [Variables](https://github.com/Repassomed/Repasso-Med-Site-/settings/variables/actions): `RM_PONTE_AUTH=oauth` ou `api`; `RM_PONTE_PUBLIC_ACK=true` (repositório público, conteúdo estritamente público) e `RM_PONTE_MINIMA_ENABLED=true` **somente após autorização específica**. Sem fallback automático; 1 invocação, 3 turnos, 20 min, limite CLI de US$2 não garante teto de faturamento. Flags antigas devem permanecer desligadas.
+4. Dot lê CLAUDE.md, G0, manutenção/8-A, atualização contínua e central #67, verifica reservas/conflitos e segurança das anotações. Não criar a tarefa se houver fonte privada ou dúvida sobre grifos. José aprova o despacho.
 
-## Cada tarefa
+## Escopo explícito do único piloto
 
-Dot verifica conflitos e registra RESERVA na [central #67](https://github.com/Repassomed/Repasso-Med-Site-/issues/67). Nova tarefa: issue própria; correção: comentário na PR existente. Autor deve ser Repassomed, tipo User. Registro começa exatamente pelo marcador abaixo. Exemplo é molde, não tarefa.
+- Arquivo de matéria permitido: `Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html` (o nome da pasta não torna privado o blob de um repositório público).
+- Aba `tab-semio2`, seção `s2-b07` (Insuficiencia Cardíaca), nó `p.s2-cap`, exatamente um trecho literal único. Fonte: a própria legenda pública existente. Sem slides privados, Drive, dados de alunos ou material externo. Uma proposta de melhoria redacional, sem mudança clínica. Não se aplica a outras matérias ou blocos. Para ampliar o piloto, nova revisão de escopo pelo proprietário.
+- Dot registra a tarefa abaixo **somente após aprovação e reserva na #67**. ID numérico único; todos os outros valores são fixos para este piloto. O Claude decide se a substituição pré-delimitada é aceitável; não recebe checkout do site, ferramenta de leitura/escrita/rede, token GitHub com escrita nem prompt livre. O código determinístico aplica o trecho aprovado. Se faltar evidência de annotation-safety, não despachar. Nenhum texto livre gerado pelo modelo é publicado; relatórios têm campos fixos. A própria issue é pública: o proprietário/Dot deve evitar inserir qualquer dado privado desde a criação (a ponte não consegue desfazer exposição já ocorrida).
 
-```
-<!-- RM-PONTE-TAREFA -->
+```json
 {
-  "id": "RM-IDENTIFICADOR-UNICO",
+  "id": "RM-PUBLICO-1",
   "materia": "semiologia-ii",
-  "objetivo": "Correção delimitada, motivo, confirmação da reserva na central #67",
-  "arquivos": ["Repasso-Med-Site--main/Atual - Copia/index.html"],
-  "fontes": [{"arquivo": "caminho existente no checkout", "referencia": "edição/página ou slide"}],
-  "preservar": "IDs, âncoras, HTML, banco, notas, grifos, traços e conteúdo correto",
-  "aceite": "Critério objetivo de correção e preservação",
-  "trecho_antes": "Trecho textual exato, único, sem tags ou entidades"
+  "bloco": "s2-b07",
+  "arquivos": ["Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html"],
+  "objetivo": "Revisão de clareza textual sem mudança de conceito clínico.",
+  "fontes": [{"arquivo": "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/semiologia-ii.html", "referencia": "s2-b07; legenda pública existente"}],
+  "preservar": "HTML, IDs, âncoras, conteúdo clínico, banco, grifos, notas e traços.",
+  "aceite": "Uma substituição textual única; sem alterar estrutura ou conceito.",
+  "trecho_antes": "El corazón no bombea lo suficiente para las demandas del cuerpo.",
+  "trecho_depois": "El corazón no bombea lo suficiente para satisfacer las demandas del cuerpo.",
+  "publico": true,
+  "reserva_central_67": true
 }
 ```
 
-[Actions](https://github.com/Repassomed/Repasso-Med-Site-/actions) → Repasso Med - Ponte minima (Claude) → Run workflow → main → número da issue/PR → Run workflow. Somente Repassomed. O conector retornou login Repassomed, mas não comprovou o tipo de token de comentário nem o disparo por issue_comment. Por isso comentários registram tarefa, não disparam; não usar menções ao Claude.
+Colar na issue própria (tarefa nova) ou em comentário de PR existente de escopo compatível (correção), precedido exatamente por `<!-- RM-PONTE-TAREFA -->` e quebra de linha, **sem cercas Markdown**. Autor `Repassomed` (ID 309948376, User). Não é despacho; nenhum comentário aciona a ponte. José: [Actions](https://github.com/Repassomed/Repasso-Med-Site-/actions) → Repasso Med - Ponte minima (Claude) → Run workflow → main → número da issue/PR → Run workflow. O conector do Dot identifica Repassomed mas o disparo por comentário não está comprovado.
 
-O ID é reservado atomicamente em tag rm-ponte-claim/ID antes da IA. Um único executor; não há retry automático e re-run é bloqueado. Falha, timeout, cancelamento ou entrega incerta não liberam a tag. Não apagar tag nem mudar ID para repetir cegamente: Dot reconcilia run, ref, branch e PR. Se houver branch sem PR, recuperar a PR correspondente manualmente. A reserva global desta ponte não impede conflitos com outros executores; Dot confere central antes de despachar.
+## Entrega e limites
 
-## Entrega
+Claim atômico `rm-ponte-claim/ID` após preparação positiva; não liberar/repetir em falha, cancelamento ou resultado incerto. O Dot reconcilia run/ref/PR e preserva uma única entrega. Preparação consulta somente o HTML permitido, checa blob, aba, bloco, nó e unicidade. A entrega revalida, constrói commit por API Git em branch nova ou continua a PR compatível sem force-push. O token de escrita é separado do job de IA (escopo do token GitHub não é granular por arquivo; a lista de permissão é imposta pelo código). Nenhuma escrita na main, merge, deploy, SQL, alteração de pagamento ou ativação.
 
-MVP conservador: uma correção textual literal em aba do 6º semestre, somente index.html. O Claude lê fontes no checkout e leis confiáveis e retorna substituição e relatório estruturados; não recebe credencial GitHub de escrita e não usa ferramentas de shell/edição. Etapa determinística separada valida trecho único, aba, escopo, git diff --check; cria branch + PR draft para issue ou avança exclusivamente branch da PR existente, sem force-push. Bloqueia se faltar fonte ou se não couber no escopo. Não tem acesso automático ao Drive. Não executa merge, deploy, SQL, pagamento, ativação ou mudança de Guard/Nova Era. A segurança semântica e annotation-safety ainda dependem da auditoria.
+Dot acompanha PR nova ou comentário `RM-PONTE-ENTREGA`, valida SHA, diff, fontes, Guard, annotation-safety, G0/8-A e parecer. Se não houver evento, consulta diretamente a PR/run; GitHub pode suprimir eventos de GITHUB_TOKEN. [Guard manual](https://github.com/Repassomed/Repasso-Med-Site-/actions/workflows/guard.yml) somente se necessário após autorização. Inscrição automática do Dot não configurada; comentário é handoff, não comprovação de recepção. Só José faz merge/publicação.
 
-Dot acompanha PR criada ou comentário RM-PONTE-ENTREGA na PR existente (pull_request opened/synchronize ou issue_comment created), confirma origem, SHA, diff, fontes, Guard, testes e Cartão de Merge. GITHUB_TOKEN pode suprimir eventos de Actions ou exigir aprovação de checks; fallback é consultar PR/run diretamente. Se Guard não rodar, usar [Guard manual](https://github.com/Repassomed/Repasso-Med-Site-/actions/workflows/guard.yml) com o número da PR, sem modificar o workflow. Dot também reconcilia falhas sem PR. **Inscrição automática do Dot não configurada.** Parecer: MESCLAR/CORRIGIR/AGUARDAR; só José mescla/publica.
-
-## Validação e limites
-
-Proposta de infraestrutura em draft, sem chamada a modelos nem disparo manual. Revisão estática, sem prova ponta a ponta. O parser e slugs precisam ser conferidos no trecho real antes da primeira execução, que será pequena e real do 6º semestre com fonte acessível. Não incluir fontes privadas ou credenciais em registro público. Não usar APIs OpenAI nem sessões antigas. Referências oficiais: https://github.com/anthropics/claude-code-action/tree/55f40d5a5f8e26ab89392273c9ba4aa91db07a19/base-action e https://github.com/anthropics/claude-code-action/blob/main/docs/setup.md.
+Validação local sem IA: `cd tools/ponte-minima && python3 -m unittest -v test_ponte`. 12 testes com API simulada e recorte fiel do HTML. Arquivo completo de main inspecionado separadamente: aba, bloco, ocorrência única do trecho, ausência do candidato. Não se alegam teste de Actions, proteção de ambiente, elegibilidade OAuth ou auditoria semântica ponta a ponta. O piloto não alterou HTML. A inscrição do Dot e a primeira execução real continuam pendentes.

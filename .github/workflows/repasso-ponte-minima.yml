@@ -1,27 +1,31 @@
 name: Repasso Med - Ponte minima (Claude)
-
 on:
   workflow_dispatch:
     inputs:
       numero:
-        description: Numero da issue (nova tarefa) ou PR (correcao)
+        description: Numero da issue ou PR
         required: true
         type: string
-
 permissions: {}
 concurrency:
   group: rm-ponte-minima-executor
   cancel-in-progress: false
-
+env:
+  PUBLIC_ACK: ${{ vars.RM_PONTE_PUBLIC_ACK }}
+  BRIDGE_ENABLED: ${{ vars.RM_PONTE_MINIMA_ENABLED }}
+  OLD_COORD: ${{ vars.REPASSO_COORDINATOR_ENABLED }}
+  OLD_BRIDGE: ${{ vars.REPASSO_WORKER_BRIDGE_ENABLED }}
+  OLD_RUNNER: ${{ vars.REPASSO_RUNNER_ENABLED }}
 jobs:
   preparar:
     if: >-
       github.repository == 'Repassomed/Repasso-Med-Site-' &&
-      github.event.repository.private == true &&
+      github.event.repository.private == false &&
       github.ref == 'refs/heads/main' &&
       github.actor == 'Repassomed' &&
       github.triggering_actor == 'Repassomed' &&
       github.run_attempt == 1 &&
+      vars.RM_PONTE_PUBLIC_ACK == 'true' &&
       vars.RM_PONTE_MINIMA_ENABLED == 'true' &&
       (vars.RM_PONTE_AUTH == 'oauth' || vars.RM_PONTE_AUTH == 'api') &&
       vars.REPASSO_COORDINATOR_ENABLED != 'true' &&
@@ -34,75 +38,72 @@ jobs:
       issues: read
       pull-requests: read
     outputs:
-      task: ${{ steps.plan.outputs.task }}
-      head: ${{ steps.plan.outputs.head }}
+      plan: ${{ steps.plan.outputs.plan }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: tools/ponte-minima
-      - id: plan
+          sparse-checkout: tools/ponte-minima/
+          sparse-checkout-cone-mode: false
+      - name: Validar preparação e reservar ID
+        id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           NUMERO: ${{ inputs.numero }}
         run: python3 tools/ponte-minima/ponte.py plan
-
   executar:
     needs: preparar
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: read
+    permissions: {}
     environment: rm-ponte-claude
     outputs:
       result: ${{ steps.claude.outputs.structured_output }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.preparar.outputs.head }}
-          persist-credentials: false
-          path: trabalho
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          path: confiavel
-          sparse-checkout: |
-            tools/ponte-minima
-            CLAUDE.md
-            LEI-G0-ALMA-REPASSO-MED.md
-            MANUTENCAO-DIDATICA-REPASSO-MED.md
-            LEI-ATUALIZACAO-CONTINUA-REPASSO-MED.md
-          sparse-checkout-cone-mode: false
-      - name: Preparar prompt e conferir fontes
+      - name: Confirmar ambiente e credencial selecionada (sem imprimir)
         env:
-          TASK: ${{ needs.preparar.outputs.task }}
-        run: python3 confiavel/tools/ponte-minima/ponte.py prompt
-      # Variante oficial base, fixada ao commit da tag v1 consultada.
-      # Sem token de escrita, sem Bash, sem ferramentas de edição.
-      - name: Claude Code (uma execucao)
+          READY: ${{ vars.RM_PONTE_ENV_READY }}
+          AUTH: ${{ vars.RM_PONTE_AUTH }}
+          OAUTH: ${{ vars.RM_PONTE_AUTH == 'oauth' && secrets.RM_PONTE_CLAUDE_OAUTH || '' }}
+          API: ${{ vars.RM_PONTE_AUTH == 'api' && secrets.RM_PONTE_ANTHROPIC_KEY || '' }}
+        run: |
+          set -eu
+          test "$READY" = true
+          case "$AUTH" in
+            oauth) test -n "$OAUTH" && test -z "$API" ;;
+            api) test -n "$API" && test -z "$OAUTH" ;;
+            *) exit 1 ;;
+          esac
+      - name: Preparar contexto público mínimo (sem checkout)
+        run: |
+          mkdir -p "$RUNNER_TEMP/rm-ponte-empty"
+          cat > "$RUNNER_TEMP/rm-ponte-prompt.txt" <<'EOF'
+          Você é o executor do piloto Repasso Med. Semiología II, insuficiência cardíaca, bloco s2-b07. Revisão de clareza, exclusivamente editorial. Fonte pública: legenda existente do bloco. Não use ferramentas, rede, fontes privadas ou dados de alunos. Aplique G0 (voz natural, ciência e profundidade), Lei 8-A (não alterar questões), atualização contínua e annotation-safety: preserve conteúdo clínico, HTML, IDs, banco, notas, grifos e traços. Dot lê as leis integrais e audita a entrega. A única substituição candidata é:
+          Antes: El corazón no bombea lo suficiente para las demandas del cuerpo.
+          Depois: El corazón no bombea lo suficiente para satisfacer las demandas del cuerpo.
+          Decida se a mudança de redação preserva o conceito e melhora a clareza. Se sim, status entrega. Se houver dúvida, status bloqueado. Não devolva texto livre, justificativa ou qualquer dado adicional. Não faça nenhuma outra ação. A aplicação e a entrega são feitas por código determinístico; nenhum merge ou publicação.
+          EOF
+      - name: Claude Code (uma invocação, sem ferramentas)
         id: claude
         uses: anthropics/claude-code-action/base-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19
         env:
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
-          CLAUDE_WORKING_DIR: ${{ runner.temp }}
+          CLAUDE_WORKING_DIR: ${{ runner.temp }}/rm-ponte-empty
         with:
           prompt_file: ${{ runner.temp }}/rm-ponte-prompt.txt
           claude_code_oauth_token: ${{ vars.RM_PONTE_AUTH == 'oauth' && secrets.RM_PONTE_CLAUDE_OAUTH || '' }}
           anthropic_api_key: ${{ vars.RM_PONTE_AUTH == 'api' && secrets.RM_PONTE_ANTHROPIC_KEY || '' }}
           show_full_output: 'false'
-          settings: '{"disableAllHooks":true,"permissions":{"deny":["Bash","Edit","Write","WebFetch","WebSearch","NotebookEdit","Agent","Task"]}}'
+          settings: '{"disableAllHooks":true}'
           claude_args: >-
-            --tools Read,Glob,Grep --allowedTools Read,Glob,Grep
-            --setting-sources user --strict-mcp-config --max-turns 12
-            --max-budget-usd 2
-            --json-schema '{"type":"object","additionalProperties":false,"required":["status","substituicao","relatorio"],"properties":{"status":{"type":"string","enum":["entrega","bloqueado"]},"substituicao":{"type":"string"},"relatorio":{"type":"string"}}}'
-      - name: Exigir conclusao
+            --tools "" --setting-sources user --strict-mcp-config
+            --max-turns 3 --max-budget-usd 2
+            --json-schema '{"type":"object","additionalProperties":false,"required":["status"],"properties":{"status":{"type":"string","enum":["entrega","bloqueado"]}}}'
+      - name: Exigir conclusão
         env:
           CONCLUSION: ${{ steps.claude.outputs.conclusion }}
         run: test "$CONCLUSION" = success
-
   entregar:
     needs: [preparar, executar]
     runs-on: ubuntu-latest
@@ -115,20 +116,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          path: confiavel
           persist-credentials: false
-          sparse-checkout: tools/ponte-minima
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.preparar.outputs.head }}
-          path: trabalho
-          persist-credentials: true
-          sparse-checkout: Repasso-Med-Site--main/Atual - Copia/index.html
+          sparse-checkout: tools/ponte-minima/
           sparse-checkout-cone-mode: false
-      - name: Validar e entregar na PR (sem IA)
+      - name: Validar resultado e entregar na PR (sem IA)
         env:
           GH_TOKEN: ${{ github.token }}
-          TASK: ${{ needs.preparar.outputs.task }}
-          HEAD: ${{ needs.preparar.outputs.head }}
+          PLAN: ${{ needs.preparar.outputs.plan }}
           RESULT: ${{ needs.executar.outputs.result }}
-        run: python3 confiavel/tools/ponte-minima/ponte.py deliver
+        run: python3 tools/ponte-minima/ponte.py deliver
