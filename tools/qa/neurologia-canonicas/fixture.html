@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neurología · fixture de canónicas (sintética)</title>
+<!-- ESTADO PERSISTIDO SINTÉTICO (#fx-estado): lo que en producción estaría en el banco de datos del alumno (grifos/notas/trazos/respuestas); aquí es inventado y explícito.
+     FIXTURE SINTÉTICA: todo el contenido es inventado (sin contenido médico real, sin datos de alumnos). Los ids reproducen los de la #797 solo como nombres.
+     Se abre localmente (file://); no hace pedidos de red. Carga el app-core.js real en modo lectura y el prototipo canonicas.js. -->
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:12px}.quiz-item{border:1px solid #ccd;margin:8px 0;padding:8px;display:block}.answer{display:none}.answer.show{display:block}.options li{cursor:pointer}.options li.correct{background:#cfc}.options li.wrong{background:#fcc}.tf-btn.correct{background:#cfc}.tf-btn.wrong{background:#fcc}.tab-content{display:none}.tab-content.active{display:block}.rm-hl{background:#ff0}section{margin-bottom:24px}</style>
+</head><body>
+<div id="materias-container"><div class="tab-content active" id="tab-neu-fixture">
+<section class="container" id="fxb03">
+<h2>Bloque 03 (fixture)</h2>
+<p>Texto de la sección Bloque 03 (fixture) (fixture inventada).</p>
+<div class="quiz-item" id="q-neu148">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag define">DEFINE</span> Citá <b>cuatro rasgos</b> del <b>objeto de prueba GAMMA</b>.</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>Rasgo 1, rasgo 2, rasgo 3 y rasgo 4.</strong></p><p>Versión completa de la respuesta de prueba (texto inventado), con una explicación más larga para cada rasgo.</p></div></div>
+<div class="quiz-item" id="q-neu289">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag define">DEFINE</span> Citá <b>cuatro rasgos</b> del <b>objeto de prueba GAMMA</b>.</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>Estas son las principales.</strong></p><p>Versión reconstruida de la respuesta de prueba (texto inventado), más corta.</p></div></div>
+<div class="quiz-item" id="q-neu-sim1">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba ALFA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo D del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Rasgo A del objeto de prueba ALFA.</strong></p><p>Explicación inventada sim1.</p></div></div>
+<div class="quiz-item" id="q-neu-sim2">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba ALFA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo E del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Rasgo A del objeto de prueba ALFA.</strong></p><p>Explicación inventada sim2 (una alternativa distinta).</p></div></div>
+<div class="quiz-item" id="q-neu-key1">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba DELTA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo D del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>b) Rasgo B del objeto de prueba ALFA.</strong></p><p>Explicación inventada key1.</p></div></div>
+<div class="quiz-item" id="q-neu-key2">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba DELTA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo D del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>c) Rasgo C del objeto de prueba ALFA.</strong></p><p>Explicación inventada key2 (otra clave).</p></div></div>
+<div class="quiz-item" id="q-neu-vf1">
+<p class="quiz-question"><span class="quiz-tag oficial vf">Verdadero o falso · basada en examen</span> El objeto de prueba EPSILON existe solo en la fixture.</p>
+<div class="tf-buttons"><button class="tf-btn" data-tf="V" onclick="checkTF(this, true)">VERDADERO</button><button class="tf-btn" data-tf="F" onclick="checkTF(this, true)">FALSO</button></div>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>VERDADERO.</strong> Verdadero por construcción.</p></div></div>
+<div class="quiz-item" id="q-neu-uni">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> Pregunta única inventada ZETA:</p>
+<ul class="options"><li>a) Opción uno.</li><li>b) Opción dos.</li><li>c) Opción tres.</li><li>d) Opción cuatro.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>d) Opción cuatro.</strong></p><p>Explicación inventada uni.</p></div></div>
+</section>
+<section class="container" id="fxb05">
+<h2>Bloque 05 (fixture)</h2>
+<p>Texto de la sección Bloque 05 (fixture) (fixture inventada).</p>
+<div class="quiz-item" id="q-neu-2509-05">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba BETA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Propiedad p1 de BETA.</li><li>b) Propiedad p2 de BETA.</li><li>c) Propiedad p3 de BETA.</li><li>d) Propiedad p4 de BETA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Propiedad p1 de BETA.</strong></p><p>Versión con análisis detallado de cada distractor (texto inventado): b) …, c) …, d) ….</p></div></div>
+</section>
+<section class="container" id="fxb09">
+<h2>Bloque 09 (fixture)</h2>
+<p>Texto de la sección Bloque 09 (fixture) (fixture inventada).</p>
+<div class="quiz-item" id="q-neu234">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba BETA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Propiedad p1 de BETA.</li><li>b) Propiedad p2 de BETA.</li><li>c) Propiedad p3 de BETA.</li><li>d) Propiedad p4 de BETA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Propiedad p1 de BETA.</strong></p><p>Versión con mecanismo adicional (texto inventado) y distractores más breves.</p></div></div>
+</section>
+<section class="container" id="fxbanco">
+<h2>Banco (fixture)</h2>
+<p>Texto introductorio del banco (fixture inventada).</p>
+<div class="quiz-item" id="bq-neu148">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag define">DEFINE</span> Citá <b>cuatro rasgos</b> del <b>objeto de prueba GAMMA</b>.</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>Rasgo 1, rasgo 2, rasgo 3 y rasgo 4.</strong></p><p>Versión completa de la respuesta de prueba (texto inventado), con una explicación más larga para cada rasgo.</p></div></div>
+<div class="quiz-item" id="bq-neu289">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag define">DEFINE</span> Citá <b>cuatro rasgos</b> del <b>objeto de prueba GAMMA</b>.</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>Estas son las principales.</strong></p><p>Versión reconstruida de la respuesta de prueba (texto inventado), más corta.</p></div></div>
+<div class="quiz-item" id="bq-neu-sim1">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba ALFA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo D del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Rasgo A del objeto de prueba ALFA.</strong></p><p>Explicación inventada sim1.</p></div></div>
+<div class="quiz-item" id="bq-neu-sim2">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba ALFA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo E del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Rasgo A del objeto de prueba ALFA.</strong></p><p>Explicación inventada sim2 (una alternativa distinta).</p></div></div>
+<div class="quiz-item" id="bq-neu-key1">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba DELTA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo D del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>b) Rasgo B del objeto de prueba ALFA.</strong></p><p>Explicación inventada key1.</p></div></div>
+<div class="quiz-item" id="bq-neu-key2">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba DELTA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Rasgo A del objeto de prueba ALFA.</li><li>b) Rasgo B del objeto de prueba ALFA.</li><li>c) Rasgo C del objeto de prueba ALFA.</li><li>d) Rasgo D del objeto de prueba ALFA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>c) Rasgo C del objeto de prueba ALFA.</strong></p><p>Explicación inventada key2 (otra clave).</p></div></div>
+<div class="quiz-item" id="bq-neu-vf1">
+<p class="quiz-question"><span class="quiz-tag oficial vf">Verdadero o falso · basada en examen</span> El objeto de prueba EPSILON existe solo en la fixture.</p>
+<div class="tf-buttons"><button class="tf-btn" data-tf="V" onclick="checkTF(this, true)">VERDADERO</button><button class="tf-btn" data-tf="F" onclick="checkTF(this, true)">FALSO</button></div>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>VERDADERO.</strong> Verdadero por construcción.</p></div></div>
+<div class="quiz-item" id="bq-neu-uni">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> Pregunta única inventada ZETA:</p>
+<ul class="options"><li>a) Opción uno.</li><li>b) Opción dos.</li><li>c) Opción tres.</li><li>d) Opción cuatro.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>d) Opción cuatro.</strong></p><p>Explicación inventada uni.</p></div></div>
+<div class="quiz-item" id="bq-neu-2509-05" tabindex="0">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba BETA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Propiedad p1 de BETA.</li><li>b) Propiedad p2 de BETA.</li><li>c) Propiedad p3 de BETA.</li><li>d) Propiedad p4 de BETA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Propiedad p1 de BETA.</strong></p><p>Versión con análisis detallado de cada distractor (texto inventado): b) …, c) …, d) ….</p></div></div>
+<div class="quiz-item" id="bq-neu234" aria-hidden="false" style="margin-top:3px">
+<p class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span><span class="quiz-tag mcq">MCQ</span> El <b>objeto de prueba BETA</b> se caracteriza por:</p>
+<ul class="options"><li>a) Propiedad p1 de BETA.</li><li>b) Propiedad p2 de BETA.</li><li>c) Propiedad p3 de BETA.</li><li>d) Propiedad p4 de BETA.</li></ul>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+<div class="answer"><p><strong>a) Propiedad p1 de BETA.</strong></p><p>Versión con mecanismo adicional (texto inventado) y distractores más breves.</p></div></div>
+</section>
+</div></div>
+<script type="application/json" id="fx-estado">{"origem":"sintetico-explicito","itens":{"bq-neu148":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu289":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-sim1":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-sim2":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-key1":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-key2":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-vf1":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-uni":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu-2509-05":{"grifos":0,"notas":0,"tracos":0,"respondido":false},"bq-neu234":{"grifos":0,"notas":0,"tracos":0,"respondido":false}}}</script>
+<div id="fx-fora"></div>
+<script src="../../../Repasso-Med-Site--main/Atual%20-%20Copia/assets/app-core.js"></script>
+<script src="canonicas.js"></script>
+</body></html>
