@@ -5397,6 +5397,31 @@
       "summary": "Anthropic falhou no evento pr:835.",
       "task_id": "pr:835",
       "worker_id": null
+    },
+    {
+      "category": "guard",
+      "commit_sha": "c641aef238256af12123634dd85c113dbc19bb69",
+      "component": "guard",
+      "error_id": "ERR-46EBB0D861",
+      "error_type": "hard-fail",
+      "fingerprint": "46ebb0d8610168d4c8b5",
+      "first_seen": "2026-12-04T18:35:50.720769+00:00",
+      "issue_number": null,
+      "issue_sync_status": "PENDING",
+      "issue_sync_token": "b578dba00df34b06a188f3ddd3d587f0",
+      "issue_sync_updated_at": "2026-12-04T18:35:50.720769+00:00",
+      "last_evidence_hash": "25789d4b8f9f20781922",
+      "last_seen": "2026-12-04T18:35:50.720769+00:00",
+      "occurrence_count": 1,
+      "pr_number": 835,
+      "resolution": null,
+      "root_cause": null,
+      "run_id": "47399175750",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Repasso Guard HARD FAIL em pr:835.",
+      "task_id": "#834 \u2014 Semiolog\u00eda II P0: 30 itens recebidos (Fonte A 10 recorda\u00e7\u00f5es + Fonte B 20 estruturados)",
+      "worker_id": null
     }
   ]
 }
