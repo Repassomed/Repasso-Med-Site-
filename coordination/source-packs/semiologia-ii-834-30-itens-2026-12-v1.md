@@ -38,14 +38,14 @@ Criterio: Ley de la pregunta canónica más completa (8-A.1-B). La **forma real 
 | 7 | A7 Complete intervalo PR | 08 | Duplicata exacta en el mismo formato (COMPLETE basada: «a cuál intervalo…» + valor normal) → se mantiene | b09 (3 preguntas existentes) |
 | 8 | A8 Complete V2 | 08 p.16 | **Nueva** COMPLETE complementaria (§8-A.5-A; objetivo ubicación, septo en la explicación) | b09 + banco |
 | 9 | A9 Complete úlcera de mayor frecuencia | 09 | **Nueva** COMPLETE (duodenal; hasta 2 cm del píloro; Johnson 1 para las gástricas) | b10 + banco |
-| 10 | A10 Complete pletismografía | 02 p.28 | Existente COMPLETE **reformulada** al enunciado B2.2 (misma posición) + basada | b03 + banco |
+| 10 | A10 Complete pletismografía | 02 p.28 | **Nueva** COMPLETE con el enunciado B2.2 (la existente, genérica, se conserva sin cambios: forma distinta, caso clínico) | b03 + banco |
 | 11 | B1.1 asma × EPOC (variabilidad) | 02 | **Nueva** MCQ con el enunciado recibido; clave b | b03 + banco |
 | 12 | B1.2 enfisema NO corresponde | 02 p.21 | **Nueva** MCQ; clave c | b03 + banco |
 | 13 | B1.3 condensación | 03 | **Nueva** MCQ; clave a | b04 + banco |
 | 14 | B1.4 escala con los datos disponibles | 03 | **Nueva** MCQ; clave d (CRB-65) | b04 + banco |
 | 15 | B1.5 borramiento del borde cardíaco | 03 | **Nueva** MCQ; clave c (signo de la silueta) | b04 + banco |
 | 16 | B2.1 disnea posicional de pie | b01 | **Nueva** COMPLETE → platipnea | b01 + banco |
-| 17 | B2.2 volumen residual | 02 p.28 | = fila 10 | b03 + banco |
+| 17 | B2.2 volumen residual | 02 p.28 | = fila 10 (mismo ítem, dos orígenes) | b03 + banco |
 | 18 | B2.3 SatO₂ 89 % → gasometría | 02 p.28 | **Nueva** COMPLETE basada con el enunciado completo de la Issue → gasometría arterial | b03 + banco |
 | 19 | B2.4 síndrome de condensación | 03 | **Nueva** COMPLETE → síndrome de condensación | b04 + banco |
 | 20 | B2.5 VEF₁/CVF <0,70 | 02 | **Nueva** COMPLETE → patrón obstructivo (pos-BD en EPOC) | b03 + banco |
@@ -61,16 +61,16 @@ Criterio: Ley de la pregunta canónica más completa (8-A.1-B). La **forma real 
 | 30 | B5.3 Explique bronquitis aguda × crónica | 01 p.17 | **Nueva** EXPLIQUE | b02 + banco |
 
 ## Cantidades (v2)
-- **23 nuevas** (22 basadas · 1 complementaria (A8)), **1 reformulada** (pletismografía, misma posición), **4 relabel**, **1 duplicata exacta mantenida** (A7), 1 referencia cruzada (B2.2 = A10). 0 pendientes bloqueantes; pendientes de confirmación docente: desencadenantes EPOC vs exacerbación (B4.1) y V2 ubicación vs territorio (A8).
-- Conteo: bloques 127 → **150** = banco 150 (b01 17→19 · b02 9→11 · b03 28→38 · b04 12→17 · b05 16→17 · b09 12→13 · b10 6→8; b06, b07, b08 sin cambio). Flashcards 366 sin cambio. Sin límite artificial de cantidad.
+- **24 nuevas** (23 basadas · 1 complementaria (A8)), 0 reformuladas, **4 relabel**, **1 duplicata exacta mantenida** (A7), 1 referencia cruzada (B2.2 = A10). 0 pendientes bloqueantes; pendientes de confirmación docente: desencadenantes EPOC vs exacerbación (B4.1) y V2 ubicación vs territorio (A8).
+- Conteo: bloques 127 → **151** = banco 151 (b01 17→19 · b02 9→11 · b03 28→39 · b04 12→17 · b05 16→17 · b09 12→13 · b10 6→8; b06, b07, b08 sin cambio). Flashcards 366 sin cambio. Sin límite artificial de cantidad.
 - Enseñanza previa: todo estaba en el resumen salvo la ventana de 7 días del egreso (agregada y marcada «criterio de la cátedra» en b04 y tablas). Destaque silencioso: líneas nuevas en «Ideas centrales» de b02–b05, b07, b09, b10 (sin efecto en índices de trazo).
 - Rótulos: «Basada en preguntas de examen» (enunciados B tal como llegaron; los fragmentos A reconstruidos se identifican aquí); solo A8 es «Pregunta complementaria». Claves de las MCQ nuevas: b, c, a, d, c repartidas en bloques distintos, sin racha.
-- Inventario compartido: solo la entrada `semiologia-ii` regenerada (254 → 300 preguntas = 150 + 150).
+- Inventario compartido: solo la entrada `semiologia-ii` regenerada (254 → 302 preguntas = 151 + 151).
 
 ## Marcas de alumnos (Supabase solo lectura, agregados)
 - Grifos: b01 93 (solo inserciones al final), b02 14, b03 4, banco 17, resto de bloques tocados 0. Consulta agregada: **0** grifos contienen textos de las 5 preguntas relabeladas ni las frases cambiadas; 2 del banco contienen la etiqueta genérica fuera de esas preguntas (no cambió). Trazos (consulta agregada de anclas): `s2-b01` ×24 (anclaje a la sección entera), `s2-b01>19` ×1 y `s2-b03>1` ×1; las inserciones desplazan solo índices ≥222 en b01 y ≥176 en b03, así que ninguno cambia. Notas: 0 (consultado de nuevo). Notas 0 (registro de #647).
 - Herramienta #825: marca INCOMPATIBLE estructural en b02–b05, b09, b10, banco porque las inserciones al final de la lista desplazan índices posteriores; ninguno tiene trazos ni notas (anclaje por índice solo importa a trazos). Veredicto del humano: aceptable; no hay marcas afectadas.
 
 ## Pruebas
-semio2-647 24/24 (actualizado a 150; b06/b07/b08/guía/flashcards idénticos; b01–b05, b09, b10, banco y tablas solo inserciones y cambios declarados) · semio2-647-browser 24/24 (tradicional y nav, 4 anchos) · nao-ativacao sin fallas (✓ en todas las líneas; sin línea de total).
-Inventario compartido: regenerada **solo** la entrada `semiologia-ii` (254 → 300 = 150 + 150) con `inventario.cjs`.
+semio2-647 24/24 (actualizado a 151; b06/b07/b08/guía/flashcards idénticos; b01–b05, b09, b10, banco y tablas solo inserciones y cambios declarados) · semio2-647-browser 24/24 (tradicional y nav, 4 anchos) · nao-ativacao sin fallas (✓ en todas las líneas; sin línea de total).
+Inventario compartido: regenerada **solo** la entrada `semiologia-ii` (254 → 302 = 151 + 151) con `inventario.cjs`.
