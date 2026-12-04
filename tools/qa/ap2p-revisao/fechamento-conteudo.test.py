@@ -128,5 +128,12 @@ T('gradúa la displasia' in t22 and 'cambio citopático típico del vph' in t22 
 T('<b>grande y con citoplasma rosado y granular</b> (rico en mitocondrias)' not in cur and 'rosado y granular</b> (rico en mitocondrias)' in cur and 'y granular</b> (rico' in cur and 'redondas, en capas, violetas' not in cur and 'cuerpos redondos, en capas' not in cur and 'una o varias capas de células cúbicas' not in cur, 'detalles sin respaldo en la diapositiva retirados (mitocondrias, forma/color de psamomas, capas de células cúbicas)')
 a, b = C.seccion(cur, 'ap2pb18'); s18 = txt(cur[a:b])
 T(all(k in s18 for k in ('creatinina 5,8 mg/dl', 'bun 68 mg/dl', 'tfge 11 ml/min/1,73 m²', '1,8 g/24 h', 'etapa terminal')) and 'no se pudieron confirmar' not in s18, 'pielonefritis (slide 16): laboratorio completo del slide incorporado')
+# CORRECCIÓN 04/12: displasia/VPH sin absolutos, carcinoma in situ ≠ invasor, sospecha ≠ diagnóstico, pareja = evaluación clínica
+a, b = C.seccion(cur, 'ap2pb22'); n22 = txt(cur[a:b][cur[a:b].index('id="ap2pb22-condiloma-teoria"'):])
+T('sobre todo' in n22 and 'no es absoluta' in n22 and 'carcinoma in situ ya es maligno' in n22 and 'lesiones intraepiteliales' in n22, 'condiloma: displasia/in situ asociados «sobre todo» a alto riesgo (no absoluto) y el in situ se declara maligno no invasor')
+T('lo que separa lo benigno de lo maligno' not in n22 and 'no suelen estar en el condiloma' not in n22 and 'no suelen estar' not in n22, 'condiloma: ya no se enseña que la invasión separa benigno de maligno ni que alto riesgo «no suele estar»')
+T('evaluación clínica de la pareja' in n22 and 'sin examinarlos' in n22 and 'tratamiento de todas las parejas' not in n22, 'condiloma: pareja = evaluación clínica, no tratamiento indiscriminado')
+a, b = C.seccion(cur, 'ap2pb01'); n01 = txt(cur[a:b][cur[a:b].index('id="ap2pb01-leuco-eritro-teoria"'):])
+T('sospecha no es diagnóstico' in n01 and 'malignas hasta demostrar' not in n01 and 'sospechosas de malignidad' in n01, 'leucoplasia: sospecha de malignidad ≠ diagnóstico confirmado')
 print(f'\nap2p fechamento-conteudo: {ok}/{ok + bad} OK' + (f' — {bad} FALHAS' if bad else ''))
 sys.exit(1 if bad else 0)

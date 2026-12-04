@@ -382,13 +382,13 @@ ENS22 = ('<div class="rmc-postit" id="ap2pb22-condiloma-teoria"><h4><span>📚</
  '<p><b>Qué es.</b> Una <b>lesión verrugosa benigna</b> del epitelio escamoso del tracto <b>anogenital</b>, causada por el <b>virus del papiloma humano (VPH)</b>, sobre todo los tipos <b>6 y 11</b>, de <b>bajo riesgo</b> oncogénico. '
  'Se transmite por <b>contacto sexual</b> y es más frecuente en adultos jóvenes sexualmente activos. Aparece en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>; puede ser única o múltiple y, a veces, las lesiones confluyen en grandes masas verrugosas.</p>\n'
  '<p><b>Por qué es benigna.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b> del epitelio. Los tipos 6 y 11 (la diapositiva los llama de <b>bajo potencial oncogénico</b>) <b>habitualmente no se integran</b> al ADN de la célula. La lesión crece, pero la <b>membrana basal queda intacta</b>: es <b>no invasiva</b>. '
- 'Los tipos de <b>alto riesgo</b> (16, 18, 31, 33) pueden causar displasia o carcinoma in situ, pero no suelen estar en el condiloma. Por eso <b>no progresa a cáncer</b>, salvo coinfección con tipos de alto riesgo; sí puede <b>recurrir</b> después del tratamiento, porque el VPH persiste.</p>\n</div>\n'
+ 'La displasia y el carcinoma in situ se asocian <b>sobre todo</b> a los tipos de <b>alto riesgo</b> (16, 18, 31, 33), que <b>no son los típicos</b> del condiloma (la asociación no es absoluta). Por eso el condiloma <b>rara vez progresa a cáncer</b> (la diapositiva lo limita a la coinfección con tipos de alto riesgo); sí puede <b>recurrir</b> después del tratamiento, porque el VPH persiste.</p>\n</div>\n'
  + _tab('🔬 Condiloma en la pieza y en la lámina', [
     ('Macroscopía', 'Lesiones <b>exofíticas</b>, blandas, <b>verrugosas o papilomatosas</b>, rosadas, blanquecinas o grises; superficie <b>húmeda o queratinizada</b> según el sitio; de milímetros a varios centímetros.'),
     ('Microscopía', '① <b>Hiperplasia del epitelio escamoso</b> (epitelio engrosado). ② <b>Acantosis</b>. ③ <b>Papilomatosis</b>: prolongaciones del epitelio en forma de dedo. ④ <b>Hiperqueratosis</b> (puede haber paraqueratosis). ⑤ <b>Coilocitos</b>: células superficiales con núcleo <b>agrandado, irregular y oscuro</b> y un <b>halo claro alrededor</b>, el efecto citopático típico del VPH. ⑥ <b>Membrana basal intacta</b>: lesión benigna, no invasiva.'),
     ('Ficha de la diapositiva', 'Órgano <b>piel</b> · Proceso <b>neoplasia benigna</b> · hiperplasia del epitelio escamoso, acantosis, papilomatosis, hiperqueratosis, coilocitos y membrana basal intacta · Dx <b>condiloma acuminado</b>. La diapositiva ubica la lesión en la piel y mucosas <b>anogenitales</b>: así se entienden el «piel» del documento y el «vulva» del laminario Final.'),
-    ('Tratamiento y prevención', 'Escisión, crioterapia, electrocoagulación o tópicos; control y tratamiento de la pareja; <b>vacuna contra el VPH</b>.'),
-    ('Coilocito, displasia e invasión', 'Tres ideas que no se deben mezclar. ① <b>Coilocito</b>: la diapositiva lo define como el <b>cambio citopático típico del VPH</b> (célula superficial con núcleo agrandado e irregular y halo perinuclear claro); lo presenta como parte de una lesión benigna, no como displasia. ② <b>Displasia y carcinoma in situ</b>: la diapositiva los asocia a los tipos de <b>alto riesgo</b> (16, 18, 31, 33), que <b>no suelen estar</b> en el condiloma. ③ <b>Invasión</b>: es lo que separa lo benigno de lo maligno; en el condiloma la <b>membrana basal está intacta</b>.'),
+    ('Tratamiento y prevención', 'Escisión, crioterapia, electrocoagulación o tópicos; <b>evaluación clínica de la pareja</b> (la diapositiva dice «control y tratamiento de la pareja»: se trata a quien tiene lesiones, no a todos los contactos sin examinarlos; el detalle de la conducta queda por confirmar con la cátedra); <b>vacuna contra el VPH</b>.'),
+    ('Coilocito, displasia e invasión', 'Tres ideas que no se deben mezclar (coilocitosis, lesión intraepitelial e invasión). ① <b>Coilocito</b>: la diapositiva lo define como el <b>cambio citopático típico del VPH</b> (célula superficial con núcleo agrandado e irregular y halo perinuclear claro); lo presenta como parte de una lesión benigna, no como displasia. ② <b>Displasia y carcinoma in situ</b>: son lesiones <b>intraepiteliales</b> (no atraviesan la membrana basal); el <b>carcinoma in situ ya es maligno</b> aunque todavía no invada. La diapositiva los asocia sobre todo a los tipos de <b>alto riesgo</b> (16, 18, 31, 33), que no son los típicos del condiloma; la asociación no es absoluta y la diapositiva <b>no gradúa</b> la displasia. ③ <b>Invasión</b>: el carcinoma <b>invasor</b> atraviesa la membrana basal; en el condiloma la <b>membrana basal está intacta</b> y no hay invasión.'),
     ('Cómo no confundirlo', 'El <b>carcinoma escamoso de piel</b> tiene <b>queratinocitos atípicos en nidos</b> con <b>perlas de queratina</b> que <b>invaden</b> la dermis. El condiloma también es escamoso y queratinizado, pero conserva la <b>membrana basal intacta</b> (no invade).'),
  ])
  + '<div class="ap2p-nc"><b>⚠️ Fuente:</b> el texto de la diapositiva «Condiloma acuminado» trae la línea «acantosis: engrosamiento de la <b>dermis</b>», pero su propia descripción de la lámina dice «hiperplasia del epitelio escamoso demostrando el <b>engrosamiento epitelial</b>, acantosis». Aquí se enseña lo segundo (engrosamiento del <b>epitelio</b>); la línea con «dermis» queda <b>pendiente de confirmar</b> con la cátedra.</div>\n'
@@ -407,14 +407,14 @@ Q22 = [
  _mc('¿Qué tipos de VPH causan principalmente el condiloma acuminado?',
      ['6 y 11, de bajo riesgo oncogénico', '16 y 18, de alto riesgo oncogénico', '31 y 33, de alto riesgo oncogénico', '16 y 31, de alto riesgo oncogénico'], 'a',
      'El condiloma se debe sobre todo a los tipos <b>6 y 11</b>, de <b>bajo riesgo</b>, que habitualmente <b>no se integran</b> al ADN de la célula.',
-     'b), c) y d) son tipos de <b>alto riesgo</b>: pueden dar displasia o carcinoma in situ, pero no suelen estar en el condiloma.'),
+     'b), c) y d) son tipos de <b>alto riesgo</b>: se asocian sobre todo a displasia y carcinoma in situ, no al condiloma típico.'),
  _mc('Un paciente tratado por condilomas anogenitales vuelve meses después con lesiones nuevas en la misma zona. ¿Qué explicación da la diapositiva?',
      ['La lesión se transformó en un carcinoma invasor', 'El tratamiento dejó una cicatriz que imita la lesión', 'Una reacción alérgica al tratamiento tópico', 'La persistencia del VPH en el epitelio'], 'd',
-     'El condiloma <b>puede recurrir</b> después del tratamiento porque el <b>VPH persiste</b>; por eso también se controla y trata a la pareja.',
-     'a) el condiloma no progresa a cáncer salvo coinfección por tipos de alto riesgo, y una recurrencia no lo indica. b) y c) no explican lesiones verrugosas nuevas.', caso=True),
+     'El condiloma <b>puede recurrir</b> después del tratamiento porque el <b>VPH persiste</b>; por eso también se evalúa clínicamente a la pareja.',
+     'a) el condiloma rara vez progresa a cáncer (la diapositiva lo limita a la coinfección por tipos de alto riesgo), y una recurrencia no lo indica. b) y c) no explican lesiones verrugosas nuevas.', caso=True),
  _mc('En las fichas del bloque, ¿qué separa al condiloma acuminado del carcinoma escamoso de piel?',
      ['El carcinoma invade la dermis; el condiloma respeta la membrana basal', 'Solo el condiloma produce queratina; el carcinoma no la forma', 'Solo el carcinoma muestra coilocitos en las capas superficiales', 'El condiloma invade la dermis y el carcinoma respeta la membrana basal'], 'a',
-     'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>invasión</b>: el carcinoma forma nidos atípicos que atraviesan la membrana basal; el condiloma la conserva <b>intacta</b>.',
+     'Los dos son <b>escamosos</b> y producen queratina; la diferencia está en la <b>invasión</b>: el carcinoma escamoso <b>invasor</b> forma nidos atípicos que atraviesan la membrana basal; el condiloma la conserva <b>intacta</b>.',
      'b) los dos producen queratina. c) los coilocitos son la huella del VPH, típicos del condiloma: no son exclusivos del carcinoma. d) es al revés: el carcinoma invade y el condiloma respeta la membrana basal.'),
  _vf('En el condiloma acuminado, el VPH infecta directamente las células superficiales del epitelio, sin necesidad de microlesiones.', False,
     '<b>Falso.</b> El VPH entra por <b>microlesiones</b> e infecta las <b>células basales</b>; los <b>coilocitos</b> se ven después en las capas <b>superficiales</b>, donde el efecto citopático ya es visible.'),
@@ -425,18 +425,18 @@ Q22 = [
  _vf('El condiloma acuminado puede aparecer en el cuello uterino, además de la vulva, el periné y la región perianal.', True,
      '<b>Verdadero.</b> La diapositiva lo ubica en <b>vulva, periné, región perianal, pene, uretra distal y cuello uterino</b>.'),
  _mc('Además de tratar la lesión (escisión, crioterapia, electrocoagulación o tópicos), ¿qué otras medidas menciona la diapositiva para el condiloma acuminado?',
-     ['Antibióticos orales prolongados y reposo', 'Radioterapia local y quimioterapia sistémica', 'Control y tratamiento de la pareja y vacuna contra el VPH', 'Vacuna contra el virus de la hepatitis B y control de la pareja'], 'c',
-     'La diapositiva incluye el <b>control y tratamiento de la pareja</b> y la <b>vacuna contra el VPH</b>, porque el virus persiste y se transmite por contacto sexual.',
-     'a) es una infección viral: los antibióticos no la tratan. b) son tratamientos de cáncer; el condiloma es benigno. d) la vacuna que se menciona es la del VPH, no la de la hepatitis B.'),
+     ['Antibióticos orales prolongados y reposo', 'Radioterapia local y quimioterapia sistémica', 'Evaluación clínica de la pareja y vacuna contra el VPH', 'Vacuna contra la hepatitis B y tratamiento de todos los contactos sin examinarlos'], 'c',
+     'La diapositiva incluye el <b>control y tratamiento de la pareja</b> y la <b>vacuna contra el VPH</b>; el control se entiende como <b>evaluación clínica</b> (se trata a quien tiene lesiones), porque el virus persiste y se transmite por contacto sexual.',
+     'a) es una infección viral: los antibióticos no la tratan. b) son tratamientos de cáncer; el condiloma es benigno. d) la vacuna que se menciona es la del VPH, no la de la hepatitis B, y no se trata a todos los contactos sin evaluarlos.'),
 ]
 F22 = [
  _fc('¿Qué diagnóstico describe la ficha de este campo?', 'Epitelio escamoso <b>engrosado en papilas</b> con queratina y membrana basal intacta: <b>condiloma acuminado</b>.', ('lam-final-condiloma-2.webp', 'Papilas de epitelio escamoso grueso con queratina')),
  _fc('Condiloma · qué es', 'Lesión <b>verrugosa benigna</b> del epitelio escamoso <b>anogenital</b> por <b>VPH 6 y 11</b> (bajo riesgo); transmisión sexual.'),
  _fc('Dónde aparece', 'Vulva, periné, región perianal, pene, uretra distal, <b>cuello uterino</b>; único o múltiple.'),
  _fc('Microscopía', 'Hiperplasia escamosa · <b>acantosis</b> · <b>papilomatosis</b> · <b>hiperqueratosis</b> · <b>coilocitos</b> · <b>membrana basal intacta</b>.'),
- _fc('Coilocito', 'Célula escamosa superficial con núcleo <b>agrandado e irregular</b> y <b>halo perinuclear claro</b>: <b>cambio citopático típico del VPH</b>. Displasia o carcinoma in situ: tipos de alto riesgo, que no suelen estar en el condiloma.'),
- _fc('Bajo vs. alto riesgo', '<b>6 y 11</b>: condiloma, no suelen integrarse al ADN · <b>16, 18, 31, 33</b>: displasia y carcinoma in situ.'),
- _fc('Pronóstico y prevención', 'Benigno, <b>recurre</b> por persistencia del VPH; no progresa a cáncer salvo coinfección de alto riesgo · <b>vacuna</b> contra el VPH.'),
+ _fc('Coilocito', 'Célula escamosa superficial con núcleo <b>agrandado e irregular</b> y <b>halo perinuclear claro</b>: <b>cambio citopático típico del VPH</b>. Displasia o carcinoma in situ (lesiones intraepiteliales): se asocian sobre todo a tipos de alto riesgo, no al condiloma típico.'),
+ _fc('Bajo vs. alto riesgo', '<b>6 y 11</b>: condiloma, no suelen integrarse al ADN · <b>16, 18, 31, 33</b>: se asocian sobre todo a displasia y carcinoma in situ (no es absoluto).'),
+ _fc('Pronóstico y prevención', 'Benigno, <b>recurre</b> por persistencia del VPH; rara vez progresa a cáncer (coinfección de alto riesgo) · <b>vacuna</b> contra el VPH.'),
  _fc('⚠️ Error frecuente · Bloque 22', 'Queratina <b>no</b> es cáncer: el condiloma la tiene, pero con la membrana basal <b>intacta</b> (lo benigno no invade); los coilocitos son el cambio típico del VPH.'),
 ]
 
@@ -453,7 +453,7 @@ ENS_R01 = ('<div class="rmc-postit" id="ap2pb01-leuco-eritro-teoria"><h4><span>�
  '<p>Son las dos <b>lesiones precancerosas</b> de la cavidad oral (Clase 1 · «Patologías de la cavidad oral»). Se ven sobre todo en <b>hombres adultos</b> (40–70 años) y el <b>tabaquismo</b> es el factor de riesgo más frecuente. '
  'La pregunta que las separa es una sola: <b>¿qué tan probable es que haya displasia?</b></p>\n</div>\n'
  + _tab('⚪🔴 Leucoplasia vs. eritroplasia', [
-    ('Leucoplasia', 'Placa o zona parcheada <b>blanquecina</b> que <b>no se desprende por raspado</b> y no se puede clasificar como ninguna otra enfermedad. Solo entre el <b>5 y el 25 %</b> son <b>displásicas</b> y tienen riesgo de progresar a carcinoma epidermoide; aun así se consideran <b>malignas hasta demostrar lo contrario</b>. En la biopsia va desde hiperqueratosis con acantosis ordenada hasta displasia grave con focos de carcinoma in situ.'),
+    ('Leucoplasia', 'Placa o zona parcheada <b>blanquecina</b> que <b>no se desprende por raspado</b> y no se puede clasificar como ninguna otra enfermedad. Solo entre el <b>5 y el 25 %</b> son <b>displásicas</b> y tienen riesgo de progresar a carcinoma epidermoide; por eso se tratan como <b>sospechosas de malignidad hasta que la biopsia lo descarte o lo confirme</b>: <b>sospecha no es diagnóstico</b>, la leucoplasia en sí es un hallazgo clínico y no un cáncer. En la biopsia va desde hiperqueratosis con acantosis ordenada hasta displasia grave con focos de carcinoma in situ.'),
     ('Eritroplasia', 'Lesión <b>roja, aterciopelada</b>, a veces erosionada, plana o algo deprimida respecto de la mucosa vecina. Tiene un riesgo <b>mayor</b> de transformación maligna: alrededor del <b>90 %</b> muestra <b>displasia grave, carcinoma in situ o carcinoma mínimamente invasivo</b>.'),
     ('Cómo se comparan', 'En la <b>blanca</b>, la mayoría no tiene displasia, pero no se sabe cuál sí sin biopsia; en la <b>roja</b>, casi todas tienen displasia grave o algo peor. Por eso la lesión roja es una bandera roja: obliga a biopsiar.'),
     ('Con el carcinoma', 'El carcinoma epidermoide puede aparecer <b>superpuesto</b> a una leucoplasia o a una eritroplasia y nace de lesiones <b>displásicas</b> precursoras.'),
@@ -461,7 +461,7 @@ ENS_R01 = ('<div class="rmc-postit" id="ap2pb01-leuco-eritro-teoria"><h4><span>�
 Q_R01 = [
  _mc('Una placa blanca de la mucosa oral no se desprende al raspado y no corresponde a ninguna otra enfermedad definida. ¿Qué proporción es displásica y puede progresar a carcinoma epidermoide, según la diapositiva?',
      ['Casi todas (alrededor del 90 %)', 'Menos del 1 %: es una lesión reactiva sin riesgo', 'Entre el 5 y el 25 %', 'Todas, por definición, son carcinoma in situ'], 'c',
-     'En la leucoplasia, solo entre el <b>5 y el 25 %</b> son <b>displásicas</b>; como no se sabe cuál lo es sin biopsia, se consideran <b>malignas hasta demostrar lo contrario</b>.',
+     'En la leucoplasia, solo entre el <b>5 y el 25 %</b> son <b>displásicas</b>; como no se sabe cuál lo es sin biopsia, se tratan como <b>sospechosas de malignidad</b> hasta que la biopsia lo descarte o lo confirme (sospecha no es diagnóstico).',
      'a) ese 90 % es el de la <b>eritroplasia</b>. b) no es una lesión sin riesgo: una parte es displásica. d) la leucoplasia es un término clínico; la biopsia puede mostrar desde hiperqueratosis simple hasta displasia grave.'),
  _mc('Un fumador de 58 años tiene en el suelo de la boca una lesión roja, aterciopelada y algo deprimida respecto de la mucosa vecina. ¿Qué es más probable que muestre la biopsia?',
      ['Hiperqueratosis simple con epitelio ordenado', 'Displasia grave, carcinoma in situ o carcinoma mínimamente invasivo', 'Una pseudomembrana de Candida que se desprende con facilidad', 'Vesículas con inclusiones virales intranucleares'], 'b',
@@ -469,7 +469,7 @@ Q_R01 = [
      'a) es lo que se espera en una leucoplasia sin displasia, no en una lesión roja. c) el muguet es una placa cremosa que se desprende y deja una base eritematosa. d) las inclusiones virales intranucleares son del herpes simple.', caso=True),
 ]
 F_R01 = [
- _fc('Leucoplasia', 'Placa <b>blanca</b> que <b>no se raspa</b> y no es otra enfermedad. <b>5–25 %</b> son displásicas; se consideran malignas hasta demostrar lo contrario.'),
+ _fc('Leucoplasia', 'Placa <b>blanca</b> que <b>no se raspa</b> y no es otra enfermedad. <b>5–25 %</b> son displásicas; sospechosa de malignidad hasta la biopsia (sospecha ≠ diagnóstico).'),
  _fc('Eritroplasia', 'Lesión <b>roja aterciopelada</b>, algo deprimida. <b>~90 %</b>: displasia grave, carcinoma in situ o carcinoma mínimamente invasivo. Riesgo <b>mayor</b> que la leucoplasia.'),
 ]
 
