@@ -24,52 +24,53 @@ Literatura-base no consultada (no hay texto utilizable); no se cita página de l
 - **Signo de la silueta × retracción:** distractor de atelectasia (retracción mediastínica) incluido.
 - **VEF₁/CVF:** ya cubierto (pos-BD <0,70 en EPOC; ver preguntas existentes de espirometría).
 
-## Relatório de 30 linhas (origen → concepto → fuente → decisión → destino)
-IDs: las preguntas de Semiología II no tienen id; se identifica por bloque y orden. «Nueva» = al final de la lista del bloque y del grupo del banco.
+## Relatório de 30 linhas (revisión v2 tras la corrección de la coordinación)
+Criterio: Ley de la pregunta canónica más completa (8-A.1-B). La **forma real de cobranza** cuenta como diferencia evaluativa (producir ≠ reconocer): una pregunta abierta no se descarta por existir una MCQ del mismo concepto. Los enunciados de la Fuente B se conservan **tal como se recibieron** (sin prueba original anexada: etiqueta «Basada en preguntas de examen», nunca «oficial»). Las preguntas no tienen id; destino = bloque + orden (nuevas al final del bloque y del grupo del banco).
 
-| # | Origen | Concepto | Fuente | Decisión | Destino final |
-|---|---|---|---|---|---|
-| 1 | A1 CITA factor de riesgo EPOC | factores de riesgo EPOC | 02 p.15 | Duplicata semántica; canónica existente (basada) | b03 «Cite factor de riesgo del enfisema» (+banco), sin cambio |
-| 2 | A2 CITA hallazgo examen físico enfisema | examen físico enfisema | 02 p.21 | **Nueva** (CITE, basada) | b03 + banco |
-| 3 | A3 CITA Framingham (menor) | criterios menores | pack P2; resumen b07 | Existente idéntica en formato → **relabel basada** | b07 «Cite criterios MENORES» + banco |
-| 4 | A4 CITA causa de gastritis | causas | 09 p.3–7 | **Nueva** (CITE, basada) | b10 + banco |
-| 5 | A5 COMPLETA sangre por la boca (hemoptisis) | hemoptisis | 01; b01 | Duplicata semántica (DIFERENCIE hemoptisis/hematemesis + caso) | b01 sin cambio |
-| 6 | A6 COMPLETA tabla asma 52 % | gravedad por VEF₁ | 02 p.12 | Duplicata semántica (VEF₁ 45 % → moderado + trampa GOLD) | b03 sin cambio |
-| 7 | A7 COMPLETA intervalo PR | PR | 08; resumen b09 | Duplicata exacta (definición, valor normal) | b09 sin cambio |
-| 8 | A8 COMPLETA V2 | ubicación V2 | 08 p.16 | **Nueva** (COMPLETE, complementaria §8-A.5-A: enunciado no recuperable) | b09 + banco |
-| 9 | A9 COMPLETA úlcera de mayor frecuencia | úlcera duodenal | 09 | **Nueva** (COMPLETE, basada) | b10 + banco |
-| 10 | A10 COMPLETA pletismografía | pletismografía | 02 p.28 | Existente COMPLETE → **relabel basada** (confirmada por A10 y B2.2) | b03 + banco |
-| 11 | B1.1 asma vs EPOC (variabilidad) | curso de los síntomas | 02; tablas | **Nueva** (MCQ, basada; clave c) | b03 + banco |
-| 12 | B1.2 enfisema NO corresponde | hallazgos físicos | 02 p.21 | Duplicata semántica; cubierta por nueva #2 + V/F existente | b03 |
-| 13 | B1.3 condensación (↑VV + matidez) | síndrome de condensación | 03 | Duplicata exacta | b04 (MCQ VV aumentadas; caso 7 días) |
-| 14 | B1.4 CRB-65 (caso) | CRB-65 | 03 | **Nueva** (MCQ caso, basada; clave c) | b04 + banco |
-| 15 | B1.5 signo de la silueta | silueta | 03 | **Nueva** (MCQ, basada; clave a) | b04 + banco |
-| 16 | B2.1 platipnea | platipnea | resumen b01 | Duplicata semántica (MCQ platipnea) | b01 sin cambio |
-| 17 | B2.2 pletismografía | = A10 | 02 | ver #10 | b03 |
-| 18 | B2.3 gasometría arterial («a verificar») | gasometría si SatO₂ <92 % | 02 p.28 | **Nueva** complementaria (COMPLETE); enunciado no recuperable | b03 + banco |
-| 19 | B2.4 síndrome de condensación | condensación | 03 | Duplicata semántica | b04 |
-| 20 | B2.5 patrón obstructivo VEF₁/CVF<0,70 | espirometría | 02 | Duplicata semántica (casos de espirometría existentes) | b03 |
-| 21 | B3.1 V/F nosocomial >48 h … 7 días | definición temporal | 03 p.4 | **Nueva** (V/F verdadero, basada) + enseñanza corregida | b04 + banco; b04/tablas |
-| 22 | B3.2 V/F enfisema ↑VV ↑elasticidad (falso) | examen físico | 02 | Duplicata semántica (V/F existente) | b03 |
-| 23 | B3.3 V/F peak flow sustituye pletismografía (falso) | PFE × pletismografía | 02 | **Nueva** (V/F falso con justificación, basada) | b03 + banco |
-| 24 | B4.1 Cite desencadenantes EPOC | desencadenantes | resumen b03 | Existente → **relabel basada** | b03 + banco |
-| 25 | B4.2 Cite cuadro clínico bronquitis aguda | cuadro clínico | 01 p.17 | **Nueva** (CITE, basada) | b02 + banco |
-| 26 | B4.3 Cite parámetros de control del asma | control | 02 p.14 | **Nueva** (CITE, basada) | b03 + banco |
-| 27 | B4.4 Cite ejemplos de neumotórax secundario | enfermedades de base | resumen b05 | Existente → **relabel basada** | b05 + banco |
-| 28 | B5.1 Explique signos radiológicos PA del enfisema | Rx | resumen b03 | Existente → **relabel basada** (formato producción) | b03 + banco |
-| 29 | B5.2 Explique examen físico del neumotórax | percusión y auscultación | 05 p.6 | **Nueva** (EXPLIQUE, basada) | b05 + banco |
-| 30 | B5.3 Explique bronquitis aguda × crónica | diferencia | 01 p.17 | **Nueva** (EXPLIQUE, basada) | b02 + banco |
+| # | Origen | Fuente | Decisión | Destino |
+|---|---|---|---|---|
+| 1 | A1 Cite factor de riesgo EPOC | 02 p.15 | **Nueva** CITE «Factores de riesgo de la EPOC» (no sustituye la de enfisema #39) | b03 + banco |
+| 2 | A2 Cite hallazgo examen físico enfisema | 02 p.21 | **Nueva** CITE | b03 + banco |
+| 3 | A3 Cite criterios menores Framingham | resumen b07 | Existente idéntica en formato → **relabel basada** | b07 + banco |
+| 4 | A4 Cite causa de gastritis | 09 p.3–7 | **Nueva** CITE | b10 + banco |
+| 5 | A5 Complete sangre por la boca (hemoptisis) | 01; b01 | **Nueva** COMPLETE (formato; existen DIFERENCIE y caso) | b01 + banco |
+| 6 | A6 Complete tabla asma 52 % | 02 p.12 | **Nueva** COMPLETE: variable = VEF₁ % del previsto → moderada; la tabla EPOC (GOLD) se contrasta | b03 + banco |
+| 7 | A7 Complete intervalo PR | 08 | Duplicata exacta en el mismo formato (COMPLETE basada: «a cuál intervalo…» + valor normal) → se mantiene | b09 (3 preguntas existentes) |
+| 8 | A8 Complete V2 | 08 p.16 | **Nueva** COMPLETE complementaria (§8-A.5-A; objetivo ubicación, septo en la explicación) | b09 + banco |
+| 9 | A9 Complete úlcera de mayor frecuencia | 09 | **Nueva** COMPLETE (duodenal; hasta 2 cm del píloro; Johnson 1 para las gástricas) | b10 + banco |
+| 10 | A10 Complete pletismografía | 02 p.28 | Existente COMPLETE **reformulada** al enunciado B2.2 (misma posición) + basada | b03 + banco |
+| 11 | B1.1 asma × EPOC (variabilidad) | 02 | **Nueva** MCQ con el enunciado recibido; clave b | b03 + banco |
+| 12 | B1.2 enfisema NO corresponde | 02 p.21 | **Nueva** MCQ; clave c | b03 + banco |
+| 13 | B1.3 condensación | 03 | **Nueva** MCQ; clave a | b04 + banco |
+| 14 | B1.4 escala con los datos disponibles | 03 | **Nueva** MCQ; clave d (CRB-65) | b04 + banco |
+| 15 | B1.5 borramiento del borde cardíaco | 03 | **Nueva** MCQ; clave c (signo de la silueta) | b04 + banco |
+| 16 | B2.1 disnea posicional de pie | b01 | **Nueva** COMPLETE → platipnea | b01 + banco |
+| 17 | B2.2 volumen residual | 02 p.28 | = fila 10 | b03 + banco |
+| 18 | B2.3 SatO₂ 89 % → gasometría | 02 p.28 | **Nueva** COMPLETE basada con el enunciado completo de la Issue → gasometría arterial | b03 + banco |
+| 19 | B2.4 síndrome de condensación | 03 | **Nueva** COMPLETE → síndrome de condensación | b04 + banco |
+| 20 | B2.5 VEF₁/CVF <0,70 | 02 | **Nueva** COMPLETE → patrón obstructivo (pos-BD en EPOC) | b03 + banco |
+| 21 | B3.1 V/F neumonía intrahospitalaria | 03 p.4 | **Nueva** V/F verdadero; presentado como criterio de la cátedra (no generalización clínica); enseñanza b04/tablas ajustada | b04 + banco |
+| 22 | B3.2 V/F enfisema ↑VV ↑elasticidad | 02 | **Nueva** V/F falso con justificación | b03 + banco |
+| 23 | B3.3 V/F Peak Flow sustituye pletismografía | 02 | **Nueva** V/F falso con justificación | b03 + banco |
+| 24 | B4.1 Cite desencadenantes EPOC | b03 | Existente (EPOC y enfisema) → **relabel basada** | b03 + banco |
+| 25 | B4.2 Cite cuadro clínico bronquitis aguda | 01 p.17 | **Nueva** CITE | b02 + banco |
+| 26 | B4.3 Cite parámetros de control del asma | 02 p.14 | **Nueva** CITE | b03 + banco |
+| 27 | B4.4 Cite ejemplos neumotórax secundario | b05 | Existente → **relabel basada** | b05 + banco |
+| 28 | B5.1 Explique signos Rx PA del enfisema | b03 | Existente (misma producción) → **relabel basada** | b03 + banco |
+| 29 | B5.2 Explique examen físico del neumotórax | 05 p.6 | **Nueva** EXPLIQUE | b05 + banco |
+| 30 | B5.3 Explique bronquitis aguda × crónica | 01 p.17 | **Nueva** EXPLIQUE | b02 + banco |
 
-## Cantidades
-- Items: 14 nuevos (12 basadas · 2 complementarias), 5 relabel (sin cambio de texto), 10 cubiertos por duplicata (con la pregunta que ya cubría) + 1 referencia cruzada (B2.2 = A10), 0 pendientes bloqueantes (pendiente de confirmación docente: desencadenantes EPOC; ubicación vs territorio de V2).
-- Conteo: bloques 127 → **141** = banco 141 (b02 9→11 · b03 28→33 · b04 12→15 · b05 16→17 · b09 12→13 · b10 6→8; b01, b06, b07, b08 sin cambio). Flashcards 366 sin cambio. Declarado en el banco: «141 preguntas» y selos por bloque.
-- Enseñanza: antes de preguntar, todo estaba en el resumo salvo la ventana de 7 días del egreso (agregada). Destaque silencioso: 16 líneas nuevas en las listas «Ideas centrales» de b02, b03, b04, b05, b07, b09, b10 (divs sin efecto en índices de trazo).
-- Rótulos: «Basada en preguntas de examen» (reconstrucción; nunca «oficial»). Letras de las MCQ nuevas: b, c, a (sin racha).
+## Cantidades (v2)
+- **23 nuevas** (22 basadas · 1 complementaria (A8)), **1 reformulada** (pletismografía, misma posición), **4 relabel**, **1 duplicata exacta mantenida** (A7), 1 referencia cruzada (B2.2 = A10). 0 pendientes bloqueantes; pendientes de confirmación docente: desencadenantes EPOC vs exacerbación (B4.1) y V2 ubicación vs territorio (A8).
+- Conteo: bloques 127 → **150** = banco 150 (b01 17→19 · b02 9→11 · b03 28→38 · b04 12→17 · b05 16→17 · b09 12→13 · b10 6→8; b06, b07, b08 sin cambio). Flashcards 366 sin cambio. Sin límite artificial de cantidad.
+- Enseñanza previa: todo estaba en el resumen salvo la ventana de 7 días del egreso (agregada y marcada «criterio de la cátedra» en b04 y tablas). Destaque silencioso: líneas nuevas en «Ideas centrales» de b02–b05, b07, b09, b10 (sin efecto en índices de trazo).
+- Rótulos: «Basada en preguntas de examen» (enunciados B tal como llegaron; los fragmentos A reconstruidos se identifican aquí); solo A8 es «Pregunta complementaria». Claves de las MCQ nuevas: b, c, a, d, c repartidas en bloques distintos, sin racha.
+- Inventario compartido: solo la entrada `semiologia-ii` regenerada (254 → 300 preguntas = 150 + 150).
 
 ## Marcas de alumnos (Supabase solo lectura, agregados)
-- Grifos: b02 14, b03 4, banco 17, resto de bloques tocados 0. Consulta agregada: **0** grifos contienen textos de las 5 preguntas relabeladas ni las frases cambiadas; 2 del banco contienen la etiqueta genérica fuera de esas preguntas (no cambió). Trazos: solo `s2-b01` (no tocado) y `s2-b03>1` (índice 1, anterior a cualquier cambio). Notas 0 (registro de #647).
+- Grifos: b01 93 (solo inserciones al final), b02 14, b03 4, banco 17, resto de bloques tocados 0. Consulta agregada: **0** grifos contienen textos de las 5 preguntas relabeladas ni las frases cambiadas; 2 del banco contienen la etiqueta genérica fuera de esas preguntas (no cambió). Trazos (consulta agregada de anclas): `s2-b01` ×24 (anclaje a la sección entera), `s2-b01>19` ×1 y `s2-b03>1` ×1; las inserciones desplazan solo índices ≥222 en b01 y ≥176 en b03, así que ninguno cambia. Notas: 0 (consultado de nuevo). Notas 0 (registro de #647).
 - Herramienta #825: marca INCOMPATIBLE estructural en b02–b05, b09, b10, banco porque las inserciones al final de la lista desplazan índices posteriores; ninguno tiene trazos ni notas (anclaje por índice solo importa a trazos). Veredicto del humano: aceptable; no hay marcas afectadas.
 
 ## Pruebas
-semio2-647 24/24 (actualizado a 141; b01/b06/b07/b08/guía/flashcards idénticos) · semio2-647-browser 24/24 · nao-ativacao (ver PR).
-No se tocó `docs/layout-ensaio/inventario.json` (ventana exclusiva): la línea de `semiologia-ii` pasa de 254 a 282 preguntas y debe regenerarse en esa ventana.
+semio2-647 24/24 (actualizado a 150; b06/b07/b08/guía/flashcards idénticos; b01–b05, b09, b10, banco y tablas solo inserciones y cambios declarados) · semio2-647-browser 24/24 (tradicional y nav, 4 anchos) · nao-ativacao sin fallas (✓ en todas las líneas; sin línea de total).
+Inventario compartido: regenerada **solo** la entrada `semiologia-ii` (254 → 300 = 150 + 150) con `inventario.cjs`.
