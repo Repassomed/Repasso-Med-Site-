@@ -12,8 +12,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 | Papel | Quem | O que faz |
 |---|---|---|
-| Diretor | José | Passa pedidos (sem filtro), decide, dá merge e publica. Único que mescla e publica. |
-| Gerente e executor | Claude 1 | Organiza pedidos, prioriza, procura lacunas, propõe melhorias, executa, audita entregas e **recomenda ao José: mesclar, corrigir ou aguardar**. |
+| Diretor | José | Passa pedidos (sem filtro), decide e **publica** (publicação manual, só ele). |
+| Gerente e executor | Claude 1 | Organiza pedidos, prioriza, procura lacunas, propõe melhorias, executa, audita entregas e **mescla** o que passou na auditoria (autorização de José em 07/12, ver CLAUDE.md 9-0), avisando o que mesclou. |
 | Executor | Claude 4 | Executa tarefas atribuídas neste plano, sem sobreposição. |
 | Auditor independente | Codex (ChatGPT) | Revisa **automaticamente** cada PR aberta, seguindo `AGENTS.md`. ChatGPT pode dar segunda opinião estratégica quando José pedir. |
 
@@ -82,9 +82,17 @@ Mescladas hoje pelo Claude 1 (autorização de José): #876 (Semiología II B4.1
 - Dermatología: fica como está (ordem e blocos sem slide mantidos; lacuna de candidiasis só registrada em #829).
 - #724: semipreparada, sem criar a matéria.
 
+## 5-B. Decisões de José em 07/12/2026 (tarde)
+
+- **Dermatología:** seguir a **ordem da cátedra** → issue #882.
+- **Semiología II Bloque 1:** a reformulação editorial deve valer **para todos os alunos da matéria, em qualquer layout** (não só como prévia) → issue #883. Regra geral: toda alteração editorial de José muda o site como um todo.
+- **#539 fechada** (leitura do Supabase já é feita pelo conector do Claude).
+- **Codex** deve revisar **e corrigir/executar** (depende de José criar o ambiente do Codex).
+- **Layout novo (V2): ativação PAUSADA por José.** As matérias já foram preparadas para ele; **não ativar nem avançar a ativação** até José retomar. Trabalho de conteúdo continua valendo para os dois layouts.
+- **Infográficos:** José poderá gerar imagens no ChatGPT, salvar no Drive (pasta da matéria) e pedir ao Claude para aplicar no site; cada imagem é conferida (texto em castelhano, rótulos médicos corretos, peso do arquivo) antes de entrar.
+
 ## 6. Pendências que dependem do José
 
 - **Publicar** (tudo do 7º semestre + o que foi mesclado hoje).
 - Criar o **ambiente do Codex** (sem ele o Codex revisa, mas não corrige).
 - Liberar ou não o slug `semiologia-ii-b01-revision` para quem deve ver a prévia (linha em `subjects`/liberação; SQL só José).
-- #539.
