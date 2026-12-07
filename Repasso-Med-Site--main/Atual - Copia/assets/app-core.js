@@ -464,6 +464,25 @@ var RepassoMed = (function(){
     return out;
   }
 
+  /* Aula dividida em várias <section> (Anestesiología, e depois Neurología
+     e Dermatología, #829): só a 1ª parte tem <h2> e vira item do índice;
+     as seguintes declaram `data-rm-parte="<id do bloco>"` e não têm <h2>.
+     Os subtítulos dessas partes entram no MESMO item do índice, na ordem
+     do documento. Opt-in explícito: seção sem o atributo segue como antes
+     (portadas e outras seções sem <h2> não são afetadas). Os ids dos h3
+     das partes usam o id da própria parte — nada de id repetido, e as
+     âncoras de grifos/notas (`idDaSeção>índice`) não mudam. */
+  function subtitulosDoBloco(bloco){
+    var out = subtitulos(bloco);
+    var tab = bloco.parentNode;
+    if (!tab || !bloco.id) return out;
+    Array.prototype.forEach.call(tab.querySelectorAll(':scope > section[data-rm-parte]'), function(p){
+      if (p.getAttribute('data-rm-parte') !== bloco.id || p.querySelector('h2')) return;
+      out = out.concat(subtitulos(p));
+    });
+    return out;
+  }
+
   /* Número de cada seção — o MESMO no selo do bloco e no índice:
      1) o que o próprio bloco declara no marcador («BLOQUE 07», «TEMA 03»);
      2) seção especial (portada, banco, flashcards…) → o ícone dela;
@@ -497,7 +516,7 @@ var RepassoMed = (function(){
       var ico   = chips[i].ico;
       var chip  = chips[i].chip;
       var sub   = kickerFromBlock(b).replace(RE_EMOJI, '').trim();
-      var subs  = subtitulos(b);
+      var subs  = subtitulosDoBloco(b);
 
       var linha =
         '<a href="#' + b.id + '" data-target="' + b.id + '"' +
