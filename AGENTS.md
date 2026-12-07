@@ -13,7 +13,7 @@ Revise cada PR como auditor independente do José (dono do site). Aponte só pro
 - Cada questão nova precisa cobrar algo que o resumo da mesma matéria **já ensina antes** (resumo ensina → questão cobra → explicação reforça).
 - Questão com mais de uma alternativa defensável, gabarito errado ou alternativa que entrega a resposta é problema grave.
 - Questão nova que repete o raciocínio de outra já existente na matéria (duplicata semântica) deve ser apontada.
-- Rótulo «Pregunta oficial» sem comprovação é erro; o rótulo correto é «Basada en preguntas de examen».
+- Questão de prova só pode levar o rótulo «Basada en preguntas de examen»; rotular como oficial sem comprovação é erro (lei 8-A.4 de `MANUTENCAO-DIDATICA-REPASSO-MED.md`).
 - Contagens declaradas no texto (número de questões, flashcards, banco geral) devem bater com o conteúdo.
 - Conteúdo existente não deve desaparecer sem justificativa na descrição da PR.
 
