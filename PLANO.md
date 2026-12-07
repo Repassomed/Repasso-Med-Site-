@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 16:20 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 17:15 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -42,8 +42,8 @@ Já mescladas hoje: #871 (Layout V2 piloto: capa conta as partes `data-rm-parte`
 |---|---|---|
 | #724 | Primeros Auxilios (matéria nova, inerte) | AGUARDAR: precisa de revisão médica completa contra AHA 2025 + slides (engasgo, cânula orofaríngea). |
 | #847 | Semiología II · Bloque 1 como entrada separada (rascunho) | AGUARDAR José; antes, corrigir ID duplicado `s2-b01` (Codex P2). |
-| #821 | Ferramenta: âncoras estrita | CORRIGIR 2 pontos P2 do Codex (fila do Claude 1, baixa prioridade). |
-| #823 | Ferramenta: questões canônicas Neurología | CORRIGIR 1 ponto P2 do Codex (fila do Claude 1, baixa prioridade). |
+| #821 | Ferramenta: âncoras estrita | Claude 1 corrigiu os 2 P2 (16:07) e o 3º P2 do Codex (seção que muda de aba, 17:10; testes 90/90). AGUARDAR nova revisão do Codex; sem problema grave → mesclar. |
+| #823 | Ferramenta: questões canônicas Neurología | Claude 1 corrigiu o P2 do Codex (desfazer com dois aliases → mesma canônica, 17:12; testes 118/118). AGUARDAR nova revisão do Codex; sem problema grave → mesclar. |
 | #539 | Conexão MCP Supabase somente leitura | Decisão do José. |
 
 ---
