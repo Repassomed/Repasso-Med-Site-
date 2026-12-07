@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 19:30 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 19:15 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -36,12 +36,11 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ## 3. PRs abertas e recomendação (07/12/2026, 19:30 UTC)
 
-Mescladas hoje pelo Claude 1 (autorização de José): #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas hoje pelo Claude 1 (autorização de José): #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #876 | Semiología II · B4.1 (EPOC: desencadeantes × exacerbação) | Claude 1. AGUARDAR Codex; sem problema grave → mesclar. Depois fechar #834. |
-| #877 | AP II · gabaritos da professora (C12, E12, E13, E17, F15, F17) · #666 | Claude 1 (via ajudante). Claude 4 auditou: 1 P1 (âncoras de traço) + 2 P2, **corrigidos**; Supabase só leitura: 0 traços, grifos preservados. AGUARDAR nova revisão do Codex. |
+| #878 | Claude 4 · testes antigos de AP II (só `tools/qa/`) | Em andamento (Claude 4). Claude 1 audita quando abrir a PR. |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; não criar a matéria agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
