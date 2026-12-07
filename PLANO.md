@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 19:15 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 20:30 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -34,13 +34,12 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ---
 
-## 3. PRs abertas e recomendação (07/12/2026, 19:30 UTC)
+## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas hoje pelo Claude 1 (autorização de José): #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas hoje pelo Claude 1 (autorização de José): #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #878 | Claude 4 · testes antigos de AP II (só `tools/qa/`) | Em andamento (Claude 4). Claude 1 audita quando abrir a PR. |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; não criar a matéria agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
@@ -68,14 +67,15 @@ Mescladas hoje pelo Claude 1 (autorização de José): #876 (Semiología II B4.1
      - #666 AP II P2: 5 gabaritos (E17, F17, C12, E13, F15) dependem de **José confirmar quem escreveu as fotos de gabarito** (comentário do Claude 4 de 07/12).
      - #686 conferência geral de provas: Neurología tem itens sem fonte e conflitos que pedem a cátedra (q-neu286 Cheyne-Stokes, q-neu233/234, temas sem ensino). Próxima tarefa de conteúdo livre.
      - #647 reconstrução do 6º semestre pelos slides atuais: guarda-chuva vivo (Semiología II Bloque 1 = #847).
-5. Issues do sistema automático antigo (Worker Bridge, Coordinator, runner: #82–#172, #256–#281) estão obsoletas: propor fechamento.
+5. **Fechadas em 07/12 20:30 UTC (Claude 1, trabalho já na main):** #841 (aria-label da ilustração de congestão já aplicado), #93 (post-its tapados: correção #464 mesclada; testes de regressão rodados hoje na main, 36/36 e 43/43 OK), #102 (Toxicología: #832/#844 mescladas, auditoria dos PDFs antigos sem questão nova ausente). Continua aberta **#101** (Fisiopatología II: questões entraram em #846; falta alinhar o resumo ao padrão de cobrança, tarefa de conteúdo com fontes do Drive → Claude 1).
+6. Issues do sistema automático antigo (Worker Bridge, Coordinator, runner: #82–#172, #256–#281) estão obsoletas: propor fechamento.
 
 ---
 
 ## 5. Decisões de José em 07/12/2026 (aplicadas)
 
 - 13 issues antigas **fechadas** (#646, #642, #638, #637, #628, #667, #651, #579, #471, #543, #455, #366, #457).
-- **Claude 4 ativo** (secret criado; 1ª tarefa: auditoria da #877 em 56 s). Tarefa atual do Claude 4: **#878** (testes antigos de AP II; só `tools/qa/ap2-retro-1127/**` e `tools/qa/ap2t-p1-1202/**`). Observação: o runner do Claude 4 não tem Google Drive nem Supabase; tarefas que exigem fontes do Drive ficam com o Claude 1.
+- **Claude 4 ativo** (secret criado; 1ª tarefa: auditoria da #877 em 56 s). Claude 4: **#878 concluída (#881 mesclada)**; sem tarefa ativa no momento (não criar trabalho artificial). Observação: o runner do Claude 4 não tem Google Drive nem Supabase; tarefas que exigem fontes do Drive ficam com o Claude 1.
 - #666: os gabaritos manuscritos das Turmas E/G são **da professora** (chave oficial) → PR #877.
 - Semiología II (#834): seguir a literatura → B4.1 = #876; A8 sem mudança.
 - Neurología (#686): q-neu286 (Cheyne-Stokes) e q-neu090 corretas pela literatura, sem mudança; q-neu233/234 ficam (8-A.9) até aplicar a ferramenta #823 numa PR própria.
