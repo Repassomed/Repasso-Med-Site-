@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 10:15 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 11:40 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -34,12 +34,14 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ---
 
-## 3. PRs abertas e recomendação (07/12/2026, 10:15 UTC)
+## 3. PRs abertas e recomendação (07/12/2026, 11:40 UTC)
 
 Já mescladas hoje: #856 (motor do índice: partes de uma aula num só item), #853 (Oftalmología, títulos = aulas), #851 (Toxicología, títulos = aulas), #846 (Fisiopatología II), #832 (Toxicología cierre), #725 (Interculturalidad, inerte), #849/#850 (gestão). Fechadas como substituídas: #818, #772.
 
 | PR | Assunto | Situação |
 |---|---|---|
+| #858 | Anestesiología: 20 seções → 7 blocos = 7 aulas (IDs `aneb01–20` preservados) · Claude 1 | AGUARDAR revisão do Codex (pedida). Âncoras verificadas: mesma contagem `SUB_SEL` nas 23 seções. |
+| #859 | `rm-tools.js`: «Continuar donde paraste» com título certo nas partes de aula · Claude 1 | AGUARDAR revisão do Codex (pedida). Toca só o `?v=` do `index.html`. |
 | #724 | Primeros Auxilios (matéria nova, inerte) | AGUARDAR: precisa de revisão médica completa contra AHA 2025 + slides (engasgo, cânula orofaríngea). |
 | #847 | Semiología II · Bloque 1 como entrada separada (rascunho) | AGUARDAR José; antes, corrigir ID duplicado `s2-b01` (Codex P2). |
 | #821 | Ferramenta: âncoras estrita | CORRIGIR 2 pontos P2 do Codex (fila do Claude 1, baixa prioridade). |
@@ -50,7 +52,7 @@ Já mescladas hoje: #856 (motor do índice: partes de uma aula num só item), #8
 
 ## 4. Prioridades
 
-1. **#829 · 7º semestre** — Toxicología (#851) e Oftalmología (#853) mescladas. **Anestesiología (Claude 1):** 20 blocos para 7 aulas ⇒ precisa unificar; inventário das fontes e solução técnica publicados em #829 (comentário de 07/12). Ordem: 1ª PR = ajuste mínimo em `app-core.js` (**#856 mesclada**), 2ª PR = só `anestesiologia.html` (depois do merge da #856). A mesma solução serve para Neurología e Dermatología; Neurología/Dermatología/Ortopedia esperam o Claude 4 (ou o Claude 1 depois). (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
+1. **#829 · 7º semestre** — Toxicología (#851) e Oftalmología (#853) mescladas. **Anestesiología (Claude 1):** 20 blocos para 7 aulas ⇒ precisa unificar; inventário das fontes e solução técnica publicados em #829 (comentário de 07/12). Ordem: 1ª PR = ajuste mínimo em `app-core.js` (**#856 mesclada**), 2ª PR = só `anestesiologia.html` (**#858 aberta**), + #859 (rótulo do «Continuar»). A mesma solução serve para Neurología e Dermatología; Neurología/Dermatología/Ortopedia esperam o Claude 4 (ou o Claude 1 depois). (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
 2. **#834 · Semiología II**: questões da prova de 03/12 (PR #835 já mesclada; conferir o que falta).
 3. Fechar as PRs de Toxicología pendentes (#832/#818) antes de mexer de novo em Toxicología.
 4. Revisar a fila antiga de issues de tarefa (#686, #666, #667, #651, #647, #646, #642, #638, #637, #628, #579, #543, #471, #457, #455, #366) e dizer ao José quais fechar, atualizar ou executar.
