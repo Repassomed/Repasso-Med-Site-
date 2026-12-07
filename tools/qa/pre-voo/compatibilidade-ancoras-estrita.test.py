@@ -53,6 +53,16 @@ check('secao removida → 1', r['codigo'] == 1 and r['secoes_removidas'] == ['b'
 r = cae.compara('<section id="a"><p>X</p></section>', '<section id="a"><p>X</p></section><section id="c"><p>Z</p></section>')
 check('secao adicionada → 0', r['codigo'] == 0 and r['secoes_adicionadas'] == ['c'], r)
 
+# ---------- revisão Codex #821 (P2) ----------
+r, s = uma(sec('<table><tr><td>A</td><td>B</td></tr></table>'), sec('<table><tr><td>AB</td><td></td></tr></table>'))
+check('texto movido entre celulas (concatenado igual) → 1', r['codigo'] == 1 and s['editados_no_lugar'], s)
+r, s = uma(sec('<p>A <b>B</b></p>'), sec('<p>A <b>B</b></p>'))
+check('mesmo texto na mesma posicao → 0', r['codigo'] == 0, s)
+r = cae.compara('<section id="s"><p>A</p></section>', '<div id="s"><p>Wrong</p></div><section id="s"><p>A</p></section>')
+check('div com id de secao (sombreia querySelector) → 1', r['codigo'] == 1 and r['ids_duplicados_head'] == ['s'], r)
+r = cae.compara('<section id="s"><p>A</p><div id="x"><p>B</p></div></section>', '<section id="s"><p>A</p><div id="x"><p>B</p></div></section>')
+check('id de div distinto das secoes → 0', r['codigo'] == 0, r)
+
 # ---------- ambiguidade / cópia idêntica ----------
 r, s = uma(sec(p('Igual')), sec(p('Igual', 'Igual')))
 check('copia identica inserida no fim → 1 AMBIGUO', r['codigo'] == 1 and s['ambiguos'] and not s['preservados'], s)

@@ -5,11 +5,13 @@ O QUE REPRODUZ (motor real: Repasso-Med-Site--main/Atual - Copia/assets/rm-tools
   · ANCHOR_SEL = 'section[id]'  ·  SUB_SEL = 'p,li,h2,h3,h4,h5,table,figure,blockquote'
   · o traço guarda «secId>i»; i = posição, EM ORDEM DE DOCUMENTO, em `section.querySelectorAll(SUB_SEL)` (inclui aninhados e elementos de seções aninhadas).
   · identidade de um elemento = tag + texto normalizado + atributos semânticos (todos, exceto class/style) do elemento e de seus descendentes
+    + POSIÇÃO de cada nó de texto na subárvore (texto que muda de célula/descendente conta como edição)
     (id, src, alt, href, data-*, aria-*, title… — ex.: trocar o src de uma <figure> é outro elemento).
 
 ESTADOS / EXIT (fail-closed; só 0 é verde):
   0  COMPATIVEL — todo índice antigo aponta para o mesmo elemento, sem ambiguidade, sem mudança de data-rm-content-rev, sem texto novo fora do seletor
-  1  INCOMPATIVEL — índice movido/ambíguo/editado/substituído/removido; seção removida; id de seção duplicado (base OU head);
+  1  INCOMPATIVEL — índice movido/ambíguo/editado/substituído/removido; seção removida; id de seção duplicado (base OU head), inclusive
+     quando OUTRO elemento (div, p…) usa o mesmo id de uma seção (elDeAnchor faz querySelector('#id') sem exigir <section>);
      data-rm-content-rev adicionado/alterado/removido (INCOMPATIBILIDADE POTENCIAL: o motor orfana traços anteriores à data; nunca é aceito como preservação)
   2  INDETERMINADO / SEM EVIDÊNCIA — ref inexistente (base e head validadas separadamente), erro de git, arquivo ilegível (UTF-8 estrito), base sem <section id>,
      caminho inexistente nas duas refs, ou marcação cujo DOM HTML5 não sabemos reproduzir (fechamento de </p> sem <p>, elemento não fechado, aninhamento torto,
@@ -172,6 +174,18 @@ def estrutura(no):
     rec(no); return out
 
 
+def serial(no):
+    """Subárvore serializada COM a posição de cada nó de texto: [tag, atributos semânticos, filhos], filho de texto = ['#t', texto normalizado].
+    Assim, mover texto entre descendentes (ex.: <td>A</td><td>B</td> → <td>AB</td><td></td>) muda a impressão digital, mesmo com o texto concatenado igual."""
+    filhos = []
+    for f in no.filhos:
+        if isinstance(f, str):
+            t = norm(f)
+            if t: filhos.append(['#t', t])
+        elif f.tag not in ('script', 'style', 'template'): filhos.append(serial(f))
+    return [no.tag, sorted((k, norm(v)) for k, v in no.attrs if k not in SEM_SEMANTICA), filhos]
+
+
 def analisa(html):
     """→ {'secoes': {id: {...}}, 'duplicados': [ids], 'ordem': [ids], 'indeterminado': [motivos]}"""
     p = Arvore()
@@ -179,7 +193,7 @@ def analisa(html):
         p.feed(html); p.close()
     except Exception as e:  # parser não deve falhar; se falhar, não há evidência
         p._ind('erro do analisador HTML: %s' % type(e).__name__)
-    secoes, dup, ordem = {}, [], []
+    secoes, dup, ordem, outros_ids = {}, [], [], set()
     def rec(n, pilha_sec, em_sub, em_raw):
         for f in n.filhos:
             if isinstance(f, str):
@@ -188,6 +202,7 @@ def analisa(html):
                 continue
             if f.inerte or f.tag in INERTES: continue
             nova = pilha_sec
+            if f.tag != 'section' and f.attr('id') is not None: outros_ids.add(f.attr('id'))
             if f.tag == 'section' and f.attr('id') is not None:
                 sid = f.attr('id')
                 if sid in secoes: dup.append(sid)       # querySelector escolheria a primeira: não empilha a duplicada
@@ -197,10 +212,12 @@ def analisa(html):
             sub = f.tag in SUB
             if sub:
                 tx = texto(f)
-                fp = hashlib.sha1(json.dumps([f.tag, tx, estrutura(f)], ensure_ascii=False).encode()).hexdigest()[:12]
+                fp = hashlib.sha1(json.dumps([f.tag, tx, estrutura(f), serial(f)], ensure_ascii=False).encode()).hexdigest()[:12]
                 for sid in set(nova): secoes[sid]['lista'].append((f.tag, tx, fp))
             rec(f, nova, em_sub or sub, em_raw or f.tag in RAW_NOTEXT)
     rec(p.raiz, [], False, False)
+    # elDeAnchor usa tab.querySelector('#'+id) sem exigir <section>: outro elemento com o mesmo id pode «sombrear» a seção → tratado como id duplicado (fail-closed)
+    dup += [sid for sid in ordem if sid in outros_ids]
     return {'secoes': secoes, 'duplicados': sorted(set(dup)), 'ordem': ordem, 'indeterminado': p.indet}
 
 

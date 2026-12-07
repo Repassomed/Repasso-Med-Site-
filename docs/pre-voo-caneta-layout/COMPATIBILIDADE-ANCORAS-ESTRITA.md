@@ -7,7 +7,7 @@ Local, somente leitura (`git rev-parse / ls-tree / cat-file / diff`), sem rede, 
 Um traço da caneta é salvo como `secId>i`, onde `i` é a posição do elemento em
 `section.querySelectorAll('p,li,h2,h3,h4,h5,table,figure,blockquote')` (ordem de documento; inclui aninhados, ex. `p` dentro de `li`, e os elementos de seções aninhadas — `assets/rm-tools-v2.js`, `anchorDe`/`elDeAnchor`). Se um desses elementos é inserido/removido **antes** de um índice já desenhado, o motor não avisa: o traço passa a apontar para o vizinho (ou, se o índice sumiu, para a seção inteira).
 
-`deslocamento-de-indice.py` compara só tag + 48 caracteres e lê um snapshot histórico. Este verificador é **estrito**: identidade = tag + texto normalizado completo + atributos semânticos (todos, menos `class`/`style`) do elemento **e de todos os descendentes** (`src`, `alt`, `href`, `id`, `data-*`, `aria-*`…); e **não usa nenhum dado vivo**.
+`deslocamento-de-indice.py` compara só tag + 48 caracteres e lê um snapshot histórico. Este verificador é **estrito**: identidade = tag + texto normalizado completo + atributos semânticos (todos, menos `class`/`style`) do elemento **e de todos os descendentes** (`src`, `alt`, `href`, `id`, `data-*`, `aria-*`…) **+ a posição de cada trecho de texto na subárvore** (texto que muda de célula conta como edição); e **não usa nenhum dado vivo**.
 
 ## 2. Uso
 ```
@@ -21,7 +21,7 @@ Sem `--path`, usa os `*.html` alterados entre as refs (`git diff --name-only --n
 | Exit | Estado | Quando |
 |---|---|---|
 | 0 | `COMPATIVEL` / `ARQUIVO_NOVO` | todo índice antigo aponta para o mesmo elemento; sem ambiguidade; sem mudança de `data-rm-content-rev`; sem texto novo fora do seletor. `ARQUIVO_NOVO` só se a ausência na base foi **comprovada** (`ls-tree` ok e vazio) e o head é analisável e sem ids duplicados |
-| 1 | `INCOMPATIVEL` | índice MOVIDO / AMBÍGUO / EDITADO NO LUGAR (texto **ou** atributos/figuras) / SUBSTITUÍDO / REMOVIDO; seção removida; arquivo removido no head; **id de seção duplicado na base OU no head**; `data-rm-content-rev` adicionado/alterado/removido (incompatibilidade **potencial**: o motor orfana traços anteriores à data; nunca aceito como preservação) |
+| 1 | `INCOMPATIVEL` | índice MOVIDO / AMBÍGUO / EDITADO NO LUGAR (texto **ou** atributos/figuras) / SUBSTITUÍDO / REMOVIDO; seção removida; arquivo removido no head; **id de seção duplicado na base OU no head** (inclusive outro elemento — `div`, `p`… — com o mesmo `id` de uma seção, porque `elDeAnchor` usa `querySelector('#id')` sem exigir `<section>`); `data-rm-content-rev` adicionado/alterado/removido (incompatibilidade **potencial**: o motor orfana traços anteriores à data; nunca aceito como preservação) |
 | 2 | `INDETERMINADO` / `SEM_EVIDENCIA` | ref/commit inexistente (base e head separadas), erro de git (`ls-tree`/`cat-file`), caminho que não é arquivo, **não UTF-8 (decodificação estrita)**, base sem `<section id>`, caminho ausente nas duas refs, nenhum `.html` alterado, ou marcação cujo DOM HTML5 não sabemos reproduzir (ver §4) |
 | 3 | `NAO_APROVADO_PARA_INTEGRACAO` | índices intactos, mas há **texto novo fora do seletor** (div/span soltos): não recebe traço próprio; exige decisão humana. Não é «verde» |
 
