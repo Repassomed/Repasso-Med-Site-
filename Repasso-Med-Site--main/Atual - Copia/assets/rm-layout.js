@@ -114,6 +114,18 @@
     return !!(sec && sec.hasAttribute && sec.hasAttribute('hidden') && !(sec.textContent || '').trim() && !sec.querySelector('img,svg,table,figure,video,audio,iframe,.quiz-item,.flashcard'));
   }
 
+  /* Aula dividida em várias <section> (#829/#856): só a 1ª parte tem <h2> e vira item do índice; as seguintes declaram
+     `data-rm-parte="<id do bloco>"` e não têm <h2> (mesma regra de subtitulosDoBloco no app-core). Os recursos dessas partes
+     (figuras, preguntas, flashcards…) pertencem ao MESMO bloco: entram no cartão do bloco e na contagem da capa. Só leitura. */
+  function partesDe(tab, sec) {
+    var out = [];
+    if (!tab || !sec || !sec.id) return out;
+    Array.prototype.forEach.call(tab.querySelectorAll(':scope > section[data-rm-parte]'), function (p) {
+      if (p.getAttribute('data-rm-parte') === sec.id && !p.querySelector('h2') && !ehPlaceholder(p)) out.push(p);
+    });
+    return out;
+  }
+
   function blocos(tab) {
     var out = [], itens = tab.querySelectorAll('.rm-menu .rm-menu-item');
     Array.prototype.forEach.call(itens, function (it, i) {
@@ -128,15 +140,17 @@
         var sid = s.getAttribute('data-target');
         if (sid) subs.push({ id: sid, txt: (s.textContent || '').replace(/\s+/g, ' ').trim() });
       });
+      var secs = [sec].concat(partesDe(tab, sec));
       out.push({ id: id, n: i + 1, label: b ? b.textContent.trim() : id, small: sm ? sm.textContent.trim() : '',
-                 subs: subs, sec: sec, recursos: recursosDe(sec) });
+                 subs: subs, sec: sec, secs: secs, recursos: recursosDe(secs) });
     });
     if (out.length) return out;
     /* plano B: sem `.rm-menu` (nunca deveria), usa os <h2> dos blocos */
     Array.prototype.forEach.call(tab.querySelectorAll(':scope > section[id]'), function (sec, i) {
       if (ehPlaceholder(sec)) return;
       var h = sec.querySelector('h2'); if (!h) return;
-      out.push({ id: sec.id, n: i + 1, label: h.textContent.replace(/\s+/g, ' ').trim(), small: '', subs: [], sec: sec, recursos: recursosDe(sec) });
+      var secs = [sec].concat(partesDe(tab, sec));
+      out.push({ id: sec.id, n: i + 1, label: h.textContent.replace(/\s+/g, ' ').trim(), small: '', subs: [], sec: sec, secs: secs, recursos: recursosDe(secs) });
     });
     return out;
   }
@@ -155,10 +169,11 @@
     { k: 'aud',  label: 'Ausculta',   sel: 'audio', up: '.audio-player, audio' },
     { k: 'vid',  label: 'Videos',     sel: 'details.video-collapsible', up: 'details.video-collapsible' }
   ];
-  function recursosDe(sec) {
+  function recursosDe(secs) {                     // secs = o bloco + as suas partes (data-rm-parte), na ordem do documento
     var r = [];
     TIPOS.forEach(function (t) {
-      var n = t.achar ? t.achar(sec) : sec.querySelector(t.sel);
+      var n = null;
+      for (var j = 0; j < secs.length && !n; j++) n = t.achar ? t.achar(secs[j]) : secs[j].querySelector(t.sel);
       if (n) r.push({ k: t.k, label: t.label, alvo: t.achar ? n : (t.k === 'fc' ? lancadorFc(n) : ((n.closest && n.closest(t.up)) || n)) });
     });
     return r;
@@ -488,8 +503,8 @@
   function distintosDaMateria(bl, sel, cab, alts) {
     var vistos = {}, n = 0;
     var nz = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
-    bl.forEach(function (b) {
-      Array.prototype.forEach.call(b.sec.querySelectorAll(sel), function (x) {
+    bl.forEach(function (b) { (b.secs || [b.sec]).forEach(function (sc) {
+      Array.prototype.forEach.call(sc.querySelectorAll(sel), function (x) {
         var h = x.querySelector(cab), k = nz((h || x).textContent);
         if (h) { var am = h.querySelector('[aria-label], img[src]'); if (am) k += '|' + nz(am.getAttribute('aria-label') || am.getAttribute('src')); }   /* frente só com imagem (láminas): o texto da frente é igual em todas; o aria-label ou o src da imagem as distingue */
         if (alts) {
@@ -499,11 +514,11 @@
         }
         if (!vistos[k]) { vistos[k] = 1; n++; }
       });
-    });
+    }); });
     return n;
   }
   function recursosDaMateria(tab, bl) {
-    var secs = bl.filter(function (b) { return !RES_REUNE.test(b.id); }).map(function (b) { return b.sec; });
+    var secs = []; bl.filter(function (b) { return !RES_REUNE.test(b.id); }).forEach(function (b) { secs = secs.concat(b.secs || [b.sec]); });
     var todos = function (sel) { var o = []; secs.forEach(function (sc) { Array.prototype.forEach.call(sc.querySelectorAll(sel), function (n) { o.push(n); }); }); return o; };
     var out = [];
     if (bl[0]) out.push({ k: 'res', icon: 'index', t: 'Resumen', sub: 'Contenido completo', alvo: bl[0].sec });
