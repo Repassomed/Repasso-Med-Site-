@@ -1,0 +1,1067 @@
+<div class="tab-content rm-cuaderno" id="tab-semio2rev">
+<!-- ===================================================================
+     REPASSO MED · Semiología Médica II · 6.º Sem.
+     U1 Aparato Respiratorio · U2 Cardiovascular · U3 Digestivo
+     + Bloque final: Tablas comparativas · Banco general · Flashcards generales
+     Aditivo · mismo motor (app-core.js) · castellano
+     =================================================================== -->
+<style id="tab-semio2rev-postit-style">
+#tab-semio2rev .rm-postit{position:relative;display:block;margin:18px 0;padding:16px 18px 15px;
+  background:linear-gradient(178deg,#fff8d8,#fff3c0);border:1px solid #f0dfa0;border-radius:3px;
+  box-shadow:0 8px 20px rgba(19,49,79,.13);transform:rotate(-.5deg);}
+#tab-semio2rev .rm-postit::before{content:'';position:absolute;top:-9px;left:50%;margin-left:-31px;
+  width:62px;height:19px;background:rgba(216,163,42,.42);box-shadow:0 1px 3px rgba(0,0,0,.10);}
+#tab-semio2rev .rm-postit:nth-of-type(even){transform:rotate(.6deg);}
+#tab-semio2rev .rm-postit h4{margin:0 0 7px;font-size:1rem;color:#8a6d16;letter-spacing:.2px;}
+#tab-semio2rev .rm-postit h4 span{font-size:1.05rem;margin-right:5px;}
+#tab-semio2rev .rm-postit p{margin:0 0 7px;font-size:.94rem;line-height:1.6;color:#3d4d5e;}
+#tab-semio2rev .rm-postit p:last-child{margin-bottom:0;}
+#tab-semio2rev .rm-postit ul{margin:6px 0 0;padding-left:20px;}
+#tab-semio2rev .rm-postit li{font-size:.92rem;line-height:1.55;color:#3d4d5e;margin-bottom:3px;}
+#tab-semio2rev .rm-postit .rm-src{display:block;margin-top:9px;font-size:.8rem;color:#8a7a52;font-style:italic;}
+#tab-semio2rev .rm-biblio{margin:22px 0 6px;padding:18px 20px;background:#f7f4ea;
+  border-left:5px solid #d8a32a;border-radius:0 10px 10px 0;}
+#tab-semio2rev .rm-biblio h4{margin:0 0 9px;font-size:1rem;color:#13314f;}
+#tab-semio2rev .rm-biblio ul{margin:0;padding-left:19px;}
+#tab-semio2rev .rm-biblio li{font-size:.9rem;line-height:1.62;color:#41505f;margin-bottom:5px;}
+</style>
+<style id="rev-s2-fixes">
+/* --- «Repaso rápido»: la etiqueta global del panel no debe anunciar frecuencia de examen --- */
+#tab-semio2rev .s2-exam::before,html.rm-sis #materias-container #tab-semio2rev section.container .s2-exam::before{content:"◎  REPASO RÁPIDO" !important;}
+/* --- hero: las pills tienen fondo claro; no deben heredar color:#fff --- */
+#tab-semio2rev .s2-hero .s2-pill{color:#10243D;}
+#tab-semio2rev .s2-hero .s2-pill b{
+  display:block;color:#10243D;font-family:'JetBrains Mono',monospace;
+  font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.18rem;
+}
+#tab-semio2rev .s2-hero .s2-flow{margin-top:1.3rem;position:relative;}
+/* --- figuras: mismo patron que Anatopatologia II --- */
+#tab-semio2rev .s2-photo{
+  width:100%;aspect-ratio:3/2;background-size:cover;background-position:center;
+  background-repeat:no-repeat;background-color:#F3EDDD;
+  border-radius:14px;border:1.5px solid #DFD3B8;display:block;
+}
+</style>
+<style id="rev-s2-imgreg">
+#tab-semio2rev .s2-i1{background-image:url(/assets/img/semio2/01-tos-expectoracion-mecanismo-detallado.webp)}
+#tab-semio2rev .s2-i2{background-image:url(/assets/img/semio2/02-disnea-posicion-mmrc-mapa-clinico.webp)}
+#tab-semio2rev .s2-i3{background-image:url(/assets/img/semio2/03-hemoptisis-pleura-cianosis-diferenciales.webp)}
+#tab-semio2rev .s2-i4{background-image:url(/assets/img/semio2/04-bronquitis-aguda-mecanismo-detallado.webp)}
+#tab-semio2rev .s2-i5{background-image:url(/assets/img/semio2/05-bronquitis-aguda-cronica-neumonia-diferencias.webp)}
+#tab-semio2rev .s2-i6{background-image:url(/assets/img/semio2/06-tos-infecciosa-ruta-clinica.webp)}
+#tab-semio2rev .s2-i7{background-image:url(/assets/img/semio2/07-asma-epoc-mecanismos-obstructivos.webp)}
+#tab-semio2rev .s2-i8{background-image:url(/assets/img/semio2/09-obstruccion-confirmacion-gravedad.webp)}
+#tab-semio2rev .s2-i9{background-image:url(/assets/img/semio2/08-asma-versus-epoc-diferencias-clave.webp)}
+#tab-semio2rev .s2-i10{background-image:url(/assets/img/semio2/rx-enfisema-silueta-diafragma.webp)}
+#tab-semio2rev .s2-i11{background-image:url(/assets/img/semio2/rx-hiperinsuflacion-enfisema.webp)}
+#tab-semio2rev .s2-i12{background-image:url(/assets/img/semio2/10-condensacion-alveolar-mecanismo-v2.webp)}
+#tab-semio2rev .s2-i13{background-image:url(/assets/img/semio2/11-neumonia-contexto-adquisicion-v2.webp)}
+#tab-semio2rev .s2-i14{background-image:url(/assets/img/semio2/rx-signo-silueta-broncograma.webp)}
+#tab-semio2rev .s2-i15{background-image:url(/assets/img/semio2/rx-broncograma-aereo.webp)}
+#tab-semio2rev .s2-i16{background-image:url(/assets/img/semio2/rx-patron-reticular-micronodulos.webp)}
+#tab-semio2rev .s2-i17{background-image:url(/assets/img/semio2/12-neumonia-ippa-radiografia-curb65-v2.webp)}
+#tab-semio2rev .s2-i18{background-image:url(/assets/img/semio2/13-pleura-liquido-aire-colapso-v2.webp)}
+#tab-semio2rev .s2-i19{background-image:url(/assets/img/semio2/14-ippa-condensacion-derrame-neumotorax-v2.webp)}
+#tab-semio2rev .s2-i20{background-image:url(/assets/img/semio2/rx-derrame-curva-damoiseau.webp)}
+#tab-semio2rev .s2-i21{background-image:url(/assets/img/semio2/15-light-neumotorax-tension-v2.webp)}
+#tab-semio2rev .s2-i22{background-image:url(/assets/img/semio2/rx-neumotorax.webp)}
+#tab-semio2rev .s2-i23{background-image:url(/assets/img/semio2/16-dolor-toracico-cuatro-mecanismos-v3.webp)}
+#tab-semio2rev .s2-i24{background-image:url(/assets/img/semio2/17-sincope-reflejo-ortostatico-cardiaco-v3.webp)}
+#tab-semio2rev .s2-i25{background-image:url(/assets/img/semio2/18-yugular-pulso-edema-godet-v3.webp)}
+#tab-semio2rev .s2-i26{background-image:url(/assets/img/semio2/rx-indice-cardiotoracico.webp)}
+#tab-semio2rev .s2-i27{background-image:url(/assets/img/semio2/19-ic-circuitos-congestion-bajo-gasto-v3.webp)}
+#tab-semio2rev .s2-i28{background-image:url(/assets/img/semio2/20-ic-estadios-nyha-fraccion-eyeccion-v3.webp)}
+#tab-semio2rev .s2-i29{background-image:url(/assets/img/semio2/ic-examenes-complementarios.webp)}
+#tab-semio2rev .s2-i30{background-image:url(/assets/img/semio2/21-ic-framingham-eco-bnp-v3.webp)}
+#tab-semio2rev .s2-i31{background-image:url(/assets/img/semio2/22-hta-hemodinamica-organos-blanco-v4.webp)}
+#tab-semio2rev .s2-i32{background-image:url(/assets/img/semio2/24-hta-primaria-secundaria-emergencia-v4.webp)}
+#tab-semio2rev .s2-i33{background-image:url(/assets/img/semio2/23-pa-tecnica-korotkoff-fenotipos-v4.webp)}
+#tab-semio2rev .s2-i34{background-image:url(/assets/img/semio2/25-ecg-conduccion-ondas-intervalos-v4.webp)}
+#tab-semio2rev .s2-i35{background-image:url(/assets/img/semio2/27-ecg-lectura-sistematica-calculos-v4.webp)}
+#tab-semio2rev .s2-i36{background-image:url(/assets/img/semio2/ecg-derivaciones-esquema.webp)}
+#tab-semio2rev .s2-i37{background-image:url(/assets/img/semio2/26-ecg-derivaciones-paredes-posicion-v4.webp)}
+#tab-semio2rev .s2-i38{background-image:url(/assets/img/semio2/28-mucosa-gastrica-defensa-agresion-v5.webp)}
+#tab-semio2rev .s2-i39{background-image:url(/assets/img/semio2/29-gastritis-tipos-ulcera-gastrica-duodenal-v5.webp)}
+#tab-semio2rev .s2-i40{background-image:url(/assets/img/semio2/30-dispepsia-hpylori-alarmas-pruebas-v5.webp)}
+#tab-semio2rev .s2-i41{background-image:url(/assets/img/semio2/01-cinco-cuadros-tres-sindromes.webp)}
+#tab-semio2rev .s2-i42{background-image:url(/assets/img/semio2/02-perfil-clinico-diagnostico.webp)}
+#tab-semio2rev .s2-i43{background-image:url(/assets/img/semio2/03-ippa-auscultacion.webp)}
+#tab-semio2rev .s2-i44{background-image:url(/assets/img/semio2/04-examen-confirma-apoya.webp)}
+</style>
+
+<style id="rev-semio2-glosario-style">
+/* =====================================================================
+   TÉRMINO GLOSARIO · palabra resaltada que abre un post-it al tocarla
+   Uso:  span.s2-gl  >  texto + b (indicador) + i (post-it)
+   Paleta propia de Semiología II (teal) sobre resaltador dorado.
+   ===================================================================== */
+#tab-semio2rev .s2-gl{
+  position:relative; display:inline; cursor:pointer; font-weight:600; color:#0a5b63;
+  background:linear-gradient(180deg, transparent 58%, rgba(216,163,42,.42) 58%, rgba(216,163,42,.42) 94%, transparent 94%);
+  border-radius:3px; padding:0 .12em; transition:background .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#tab-semio2rev .s2-gl:hover{ background:linear-gradient(180deg, transparent 12%, rgba(216,163,42,.55) 12%, rgba(216,163,42,.55) 96%, transparent 96%); }
+#tab-semio2rev .s2-gl.on{ background:linear-gradient(180deg, transparent 12%, rgba(14,124,134,.30) 12%, rgba(14,124,134,.30) 96%, transparent 96%); }
+
+#tab-semio2rev .s2-gl > b{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:1.05em; height:1.05em; margin-left:.24em; vertical-align:.08em;
+  border-radius:50%; background:#b3851a; color:#fff;
+  font-family:var(--font-mono); font-size:.62em; font-weight:800; line-height:1;
+  box-shadow:0 1px 3px rgba(19,49,79,.28); transition:transform .18s ease, background .18s ease;
+}
+#tab-semio2rev .s2-gl:hover > b{ transform:scale(1.14); }
+#tab-semio2rev .s2-gl.on > b{ background:#0e7c86; transform:rotate(45deg) scale(1.14); }
+
+#tab-semio2rev .s2-gl > i{
+  display:none; position:absolute; z-index:60; left:50%; top:calc(100% + 14px);
+  transform:translateX(-50%);
+  width:min(330px, 76vw); font-style:normal; font-weight:400; text-align:left;
+  background:linear-gradient(175deg,#fff8d8,#fff3c0); color:#3d4d5e;
+  border:1px solid #f0dfa0; border-radius:3px 3px 12px 12px;
+  padding:.85rem 1rem .8rem; font-size:.86rem; line-height:1.55;
+  box-shadow:0 10px 28px rgba(19,49,79,.24); cursor:default;
+  animation:s2glIn .16s ease-out;
+}
+#tab-semio2rev .s2-gl.on > i{ display:block; }
+#tab-semio2rev .s2-gl > i::before{
+  content:""; position:absolute; top:-8px; left:50%; transform:translateX(-50%) rotate(-1.5deg);
+  width:70px; height:16px; background:rgba(216,163,42,.42); box-shadow:0 1px 3px rgba(0,0,0,.10);
+}
+#tab-semio2rev .s2-gl > i::after{
+  content:""; position:absolute; top:-7px; left:50%; margin-left:-42px;
+  border:7px solid transparent; border-bottom-color:#fff6cc; border-top:0;
+}
+#tab-semio2rev .s2-gl > i b{ display:block; font-family:var(--font-display); font-size:.97rem;
+  font-weight:800; color:#8a6d16; margin:.25rem 0 .35rem; }
+#tab-semio2rev .s2-gl > i em{ font-style:italic; color:#7a6420; }
+#tab-semio2rev .s2-gl > i .s2-gl-close{
+  display:block; margin-top:.55rem; font-family:var(--font-mono); font-size:.6rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#8a7a52; text-align:right;
+}
+@keyframes s2glIn{ from{opacity:0; transform:translateX(-50%) translateY(-6px);} to{opacity:1;} }
+
+/* en pantallas chicas el post-it se ancla abajo: nunca desborda a lo ancho */
+@media (max-width:700px){
+  #tab-semio2rev .s2-gl > i{
+    position:fixed; left:50%; right:auto; top:auto; bottom:14px;
+    transform:translateX(-50%); width:min(430px, calc(100vw - 26px));
+    font-size:.87rem; animation:s2glUp .18s ease-out;
+  }
+  #tab-semio2rev .s2-gl > i::after{ display:none; }
+}
+@keyframes s2glUp{ from{opacity:0; transform:translateX(-50%) translateY(14px);} to{opacity:1;} }
+
+/* aviso de que los términos son interactivos */
+#tab-semio2rev .s2-glhint{
+  display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+  background:var(--bg-soft); border:1px dashed #b3851a; border-radius:var(--radius-sm);
+  padding:.75rem 1.05rem; margin:1.3rem 0; font-size:.88rem; color:var(--ink-soft);
+}
+#tab-semio2rev .s2-glhint b.tag{ font-family:var(--font-mono); font-size:.64rem; letter-spacing:.1em;
+  text-transform:uppercase; background:#0e7c86; color:#fff; padding:.24rem .62rem; border-radius:99px; }
+
+/* ---- leyenda de figura con más peso didáctico ---- */
+#tab-semio2rev .illustration-caption{ text-align:left; font-size:.87rem; line-height:1.6;
+  color:var(--ink-soft); font-style:normal; border-top:1px dashed var(--rule); padding-top:.8rem; }
+#tab-semio2rev .illustration-caption b{ color:#0a5b63; }
+
+/* ---- caja "cómo leer la figura" ---- */
+#tab-semio2rev .s2-howto{
+  background:linear-gradient(180deg, rgba(14,124,134,.08), rgba(14,124,134,.02));
+  border:1px solid rgba(14,124,134,.28); border-left:5px solid #0e7c86;
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  padding:1.1rem 1.3rem 1rem; margin:1.3rem 0; position:relative;
+}
+#tab-semio2rev .s2-howto::before{
+  content:"🔎 CÓMO LEER LA FIGURA"; position:absolute; top:-11px; left:16px;
+  background:#0e7c86; color:#fff; padding:.2rem .75rem; border-radius:12px;
+  font-family:var(--font-mono); font-size:.65rem; font-weight:800; letter-spacing:.06em;
+}
+#tab-semio2rev .s2-howto p:last-child{ margin-bottom:0; }
+#tab-semio2rev .s2-howto ul{ margin:.5rem 0 0; padding-left:1.2rem; }
+#tab-semio2rev .s2-howto li{ font-size:.9rem; line-height:1.6; margin:.3rem 0; }
+</style>
+<style id="rev-semio2-style">
+#tab-semio2rev{--accent:#0e7c86;--accent-dark:#0a5b63;--accent-soft:#7cc4ca;}
+#tab-semio2rev .rm-detalle{background:linear-gradient(180deg,rgba(14,124,134,.06),rgba(14,124,134,.01));border:1px solid var(--rule);border-left:4px solid #0e7c86;border-radius:12px;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+#tab-semio2rev .rm-detalle>h3{margin-top:.2rem;color:#0a5b63;}
+#tab-semio2rev .rm-detalle .analysis-card{margin:1rem 0;}
+#tab-semio2rev .s2-flow{display:flex;align-items:stretch;gap:.5rem;flex-wrap:wrap;justify-content:center;background:linear-gradient(120deg,#0a5b63,#0e7c86);border-radius:14px;padding:1rem .8rem;margin:1.1rem 0;}
+#tab-semio2rev .s2-pill{flex:1 1 120px;min-width:104px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:11px;padding:.6rem .5rem;text-align:center;color:#eafafa;}
+#tab-semio2rev .s2-pill .e{font-size:1.7rem;display:block;animation:s2Float 3s ease-in-out infinite;}
+#tab-semio2rev .s2-pill:nth-child(2) .e{animation-delay:.25s}#tab-semio2rev .s2-pill:nth-child(3) .e{animation-delay:.5s}#tab-semio2rev .s2-pill:nth-child(4) .e{animation-delay:.75s}#tab-semio2rev .s2-pill:nth-child(5) .e{animation-delay:1s}#tab-semio2rev .s2-pill:nth-child(6) .e{animation-delay:1.25s}
+#tab-semio2rev .s2-pill b{display:block;font-family:var(--font-display);font-size:.95rem;color:#fff;margin-top:.2rem;}
+#tab-semio2rev .s2-pill small{display:block;font-size:.68rem;color:#cdeef0;margin-top:.1rem;line-height:1.3;}
+@keyframes s2Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#tab-semio2rev .s2-cap{text-align:center;font-family:var(--font-mono);font-size:.76rem;color:var(--ink-muted);margin:.1rem 0 1.2rem;}
+#tab-semio2rev .quiz-tag.basada{background:#0e7c86;color:#fff;}
+#s2rev-b01 .quiz-tag.variante.pw-m,#s2rev-b01 .quiz-tag.variante.pw-vf{box-sizing:border-box;height:20.55px;}
+#s2rev-b01 .quiz-tag.variante.pw-m{min-width:213.58px;}
+#s2rev-b01 .quiz-tag.variante.pw-vf{min-width:260.88px;}
+@media (max-width:600px){#s2rev-b01 .quiz-tag.variante.pw-m,#s2rev-b01 .quiz-tag.variante.pw-vf{min-width:208.06px;height:33.44px;padding-top:calc(.55rem + 6.92px);}}
+#tab-semio2rev .anim-cough{transform-origin:center;animation:s2cough 2.4s ease-in-out infinite;}
+@keyframes s2cough{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.1)}90%{transform:scale(.97)}}
+#tab-semio2rev .anim-breathe{transform-origin:center;animation:s2breathe 3.4s ease-in-out infinite;}
+@keyframes s2breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* --- Cards retráctiles de preguntas (azul/dorado) --- */
+#tab-semio2rev .s2-quiz-card{margin:1.4rem 0;border-radius:14px;border:2px solid #d4af37;background:linear-gradient(135deg,#0d2b4e,#143a66);box-shadow:0 6px 20px rgba(13,43,78,.28);overflow:hidden;}
+#tab-semio2rev .s2-quiz-card>summary{list-style:none;cursor:pointer;padding:1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;color:#fff;font-family:var(--font-display);font-size:1.18rem;font-weight:700;background:linear-gradient(135deg,#0d2b4e,#1b4a82);border-bottom:2px solid #d4af37;}
+#tab-semio2rev .s2-quiz-card>summary::-webkit-details-marker{display:none;}
+#tab-semio2rev .s2-quiz-card>summary .s2-qbadge{font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:#0d2b4e;background:#f1c84b;border-radius:999px;padding:.18rem .6rem;white-space:nowrap;}
+#tab-semio2rev .s2-quiz-card>summary .s2-chev{color:#f1c84b;font-size:1.1rem;transition:transform .25s ease;}
+#tab-semio2rev .s2-quiz-card[open]>summary .s2-chev{transform:rotate(90deg);}
+#tab-semio2rev .s2-quiz-card>summary:hover{filter:brightness(1.12);}
+#tab-semio2rev .s2-quiz-card .s2-quiz-body{padding:.6rem 1.1rem 1rem;background:#fbfaf6;}
+#tab-semio2rev .s2-quiz-card .quiz-section{margin:.5rem 0 0;}
+#tab-semio2rev .s2-quiz-card .quiz-section>h3{font-size:1.02rem;color:#0d2b4e;border-bottom:1px solid #e3d9b8;padding-bottom:.3rem;}
+/* --- Títulos de bloque más grandes y más separación entre secciones --- */
+#tab-semio2rev section.container{margin-top:3.4rem;margin-bottom:1.2rem;padding-top:1.6rem;border-top:2px solid rgba(14,124,134,.18);}
+#tab-semio2rev section.container>h2{font-size:2.15rem;line-height:1.15;}
+#tab-semio2rev .section-marker-num{font-size:.9rem;letter-spacing:.04em;}
+</style>
+
+<style id="rev-s2-didactica-v2">
+/* =====================================================================
+   CAPA DIDÁCTICA v2 · Semiología II
+   Componentes del raciocinio clínico. Todos los selectores llevan el
+   prefijo #tab-semio2rev .s2- para no tocar nada global.
+   ===================================================================== */
+
+/* --- 1 · «ANTES DE EMPEZAR» · el prerequisito mínimo --- */
+#tab-semio2rev .s2-antes{
+  background:linear-gradient(180deg, rgba(216,163,42,.13), rgba(216,163,42,.03));
+  border:2px dashed #b3851a; border-radius:14px;
+  padding:1.5rem 1.5rem 1.2rem; margin:1.5rem 0; position:relative;
+}
+#tab-semio2rev .s2-antes::before{
+  content:"📎 ANTES DE EMPEZAR"; position:absolute; top:-12px; left:18px;
+  background:#b3851a; color:#fff; padding:.24rem .9rem; border-radius:14px;
+  font-family:var(--font-mono); font-size:.66rem; font-weight:800; letter-spacing:.07em;
+}
+#tab-semio2rev .s2-antes h4{ margin:.4rem 0 .6rem; color:#8a6d16; }
+#tab-semio2rev .s2-antes p, #tab-semio2rev .s2-antes li{ font-size:.93rem; line-height:1.6; color:#4a3c10; }
+#tab-semio2rev .s2-antes ul{ margin:.4rem 0 0; padding-left:1.15rem; }
+
+/* --- 2 · MAPA DEL BLOQUE · «usted está aquí» --- */
+#tab-semio2rev .s2-mapa{
+  background:linear-gradient(180deg, rgba(14,124,134,.09), rgba(14,124,134,.02));
+  border:2px dashed #7cc4ca; border-radius:14px;
+  padding:1.55rem 1.6rem 1.25rem; margin:1.6rem 0; position:relative;
+}
+#tab-semio2rev .s2-mapa::before{
+  content:"🗺️ USTED ESTÁ AQUÍ"; position:absolute; top:-12px; left:18px;
+  background:#0e7c86; color:#fff; padding:.24rem .9rem; border-radius:14px;
+  font-family:var(--font-mono); font-size:.66rem; font-weight:800; letter-spacing:.07em;
+}
+#tab-semio2rev .s2-mapa h4{ margin:.45rem 0 .8rem; color:#0a5b63; }
+#tab-semio2rev .s2-mapa .s2-rama{ display:grid; grid-template-columns:190px 1fr; gap:.7rem;
+  padding:.55rem 0; border-top:1px solid rgba(14,124,134,.18); align-items:start; }
+#tab-semio2rev .s2-mapa .s2-rama:first-of-type{ border-top:none; }
+#tab-semio2rev .s2-mapa .s2-rama > b:first-child{ font-family:var(--font-display); color:#0a5b63; font-size:.95rem; }
+#tab-semio2rev .s2-mapa .s2-rama span b{ font-family:inherit; font-size:inherit; color:var(--ink); font-weight:700; }
+#tab-semio2rev .s2-mapa .s2-rama span{ font-size:.89rem; line-height:1.55; color:var(--ink-soft); }
+#tab-semio2rev .s2-mapa .s2-rama span i{ font-style:normal; background:var(--paper);
+  border:1px solid var(--rule); border-radius:99px; padding:.12rem .55rem;
+  margin:.12rem .18rem .12rem 0; display:inline-block; font-size:.83rem; color:#0a5b63; }
+@media(max-width:620px){ #tab-semio2rev .s2-mapa .s2-rama{ grid-template-columns:1fr; gap:.15rem; } }
+
+/* --- 3 · LA TÉCNICA DEL EXAMEN · IPPA en cuatro pasos --- */
+#tab-semio2rev .s2-ippa{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+  gap:.7rem; margin:1.5rem 0; }
+#tab-semio2rev .s2-ippa > div{ background:var(--paper); border:1px solid var(--rule);
+  border-top:5px solid #0e7c86; border-radius:12px; padding:.85rem 1rem; box-shadow:var(--shadow); }
+#tab-semio2rev .s2-ippa > div > b:first-child{ display:block; font-family:var(--font-mono); font-size:.63rem;
+  letter-spacing:.09em; text-transform:uppercase; color:#0a5b63; margin-bottom:.35rem; }
+#tab-semio2rev .s2-ippa > div p b, #tab-semio2rev .s2-ippa > div span b{ display:inline;
+  font-family:inherit; font-size:inherit; letter-spacing:normal; text-transform:none;
+  color:inherit; font-weight:700; margin:0; }
+#tab-semio2rev .s2-ippa > div h5{ margin:0 0 .35rem; font-family:var(--font-display); font-size:1rem; color:var(--ink); }
+#tab-semio2rev .s2-ippa > div p{ margin:.15rem 0; font-size:.88rem; line-height:1.55; color:var(--ink-soft); }
+#tab-semio2rev .s2-ippa .s2-norm{ display:block; margin-top:.45rem; padding:.42rem .6rem; border-radius:8px;
+  background:rgba(47,125,79,.10); border-left:3px solid #2f7d4f; font-size:.85rem; color:#1f5938; }
+#tab-semio2rev .s2-ippa .s2-anor{ display:block; margin-top:.35rem; padding:.42rem .6rem; border-radius:8px;
+  background:rgba(192,57,43,.09); border-left:3px solid #c0392b; font-size:.85rem; color:#8e2a1f; }
+
+/* --- 4 · CADENA CAUSAL · «por qué aparece este hallazgo» --- */
+#tab-semio2rev .s2-chain{ display:flex; flex-wrap:wrap; align-items:stretch; gap:.5rem; margin:1.4rem 0; }
+#tab-semio2rev .s2-chain > div{ flex:1 1 180px; background:var(--paper); border:1px solid var(--rule);
+  border-top:4px solid #7cc4ca; border-radius:12px; padding:.72rem .9rem; box-shadow:var(--shadow); }
+#tab-semio2rev .s2-chain > div > b:first-child{ display:block; font-family:var(--font-mono); font-size:.6rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:.28rem; }
+#tab-semio2rev .s2-chain > div span b{ display:inline; font-family:inherit; font-size:inherit;
+  letter-spacing:normal; text-transform:none; color:var(--ink); font-weight:700; margin:0; }
+#tab-semio2rev .s2-chain > div span{ display:block; font-size:.89rem; line-height:1.5; color:var(--ink-soft); }
+#tab-semio2rev .s2-chain > div:first-child{ border-top-color:#0e7c86; }
+#tab-semio2rev .s2-chain > div:last-child{ border-top-color:#c0392b; }
+#tab-semio2rev .s2-chain-l{ font-family:var(--font-mono); font-size:.63rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-muted); margin:1.3rem 0 -.8rem; }
+
+/* --- 5 · PATRÓN DE RECONOCIMIENTO · hallazgo + hallazgo = síndrome --- */
+#tab-semio2rev .s2-patron{
+  background:linear-gradient(180deg, rgba(107,62,138,.10), rgba(107,62,138,.02));
+  border:2px solid #6b3e8a; border-radius:14px; padding:1.6rem 1.6rem 1.25rem;
+  margin:1.7rem 0; position:relative;
+}
+#tab-semio2rev .s2-patron::before{
+  content:"🧩 PATRÓN DE RECONOCIMIENTO"; position:absolute; top:-12px; left:18px;
+  background:#6b3e8a; color:#fff; padding:.24rem .9rem; border-radius:14px;
+  font-family:var(--font-mono); font-size:.66rem; font-weight:800; letter-spacing:.07em;
+}
+#tab-semio2rev .s2-patron h4{ margin:.45rem 0 .8rem; color:#4e2d66; }
+#tab-semio2rev .s2-eq{ display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.7rem 0 .4rem; }
+#tab-semio2rev .s2-eq span{ background:var(--paper); border:1.5px solid #b79ad0; border-radius:10px;
+  padding:.5rem .8rem; font-size:.9rem; line-height:1.35; color:#3d2a52; flex:0 1 auto; }
+#tab-semio2rev .s2-eq i{ font-style:normal; font-family:var(--font-display); font-weight:800;
+  color:#6b3e8a; font-size:1.1rem; padding:0 .1rem; }
+#tab-semio2rev .s2-eq .s2-res{ background:#6b3e8a; border-color:#4e2d66; color:#fff; font-weight:700; }
+#tab-semio2rev .s2-patron p{ font-size:.92rem; line-height:1.6; }
+#tab-semio2rev .s2-patron p:last-child{ margin-bottom:0; }
+
+/* --- 6 · CÓMO RAZONAR ANTE EL PACIENTE --- */
+#tab-semio2rev .s2-razonar{
+  background:linear-gradient(180deg, rgba(14,124,134,.12), rgba(14,124,134,.03));
+  border:2px solid #0e7c86; border-radius:14px; padding:1.65rem 1.6rem 1.3rem;
+  margin:1.9rem 0; position:relative;
+}
+#tab-semio2rev .s2-razonar::before{
+  content:"🩺 CÓMO RAZONAR ANTE EL PACIENTE"; position:absolute; top:-12px; left:18px;
+  background:#0a5b63; color:#fff; padding:.24rem .9rem; border-radius:14px;
+  font-family:var(--font-mono); font-size:.66rem; font-weight:800; letter-spacing:.07em;
+}
+#tab-semio2rev .s2-razonar h4{ margin:.5rem 0 .75rem; color:#0a5b63; }
+#tab-semio2rev .s2-razonar ol{ padding-left:1.3rem; margin:0; }
+#tab-semio2rev .s2-razonar li{ margin:.45rem 0; font-size:.94rem; line-height:1.58; color:var(--ink-soft); }
+#tab-semio2rev .s2-razonar li b{ color:#0a5b63; }
+
+/* --- 7 · CIERRE DEL BLOQUE · «5 cosas» --- */
+#tab-semio2rev .s2-cierre{
+  background:linear-gradient(180deg, rgba(47,125,79,.12), rgba(47,125,79,.03));
+  border:2px solid #2f7d4f; border-radius:14px; padding:1.6rem 1.6rem 1.25rem;
+  margin:1.9rem 0; position:relative;
+}
+#tab-semio2rev .s2-cierre::before{
+  content:"✅ SI SE ACUERDA DE 5 COSAS"; position:absolute; top:-12px; left:18px;
+  background:#1f5938; color:#fff; padding:.24rem .9rem; border-radius:14px;
+  font-family:var(--font-mono); font-size:.66rem; font-weight:800; letter-spacing:.07em;
+}
+#tab-semio2rev .s2-cierre h4{ margin:.5rem 0 .75rem; color:#1f5938; }
+#tab-semio2rev .s2-cierre ol{ padding-left:1.3rem; margin:0; }
+#tab-semio2rev .s2-cierre li{ margin:.45rem 0; font-size:.94rem; line-height:1.58; color:var(--ink-soft); }
+#tab-semio2rev .s2-cierre li b{ color:#1f5938; }
+
+/* --- 8 · COMPARACIÓN CARA A CARA --- */
+#tab-semio2rev .s2-vs{ display:grid; grid-template-columns:1fr auto 1fr; gap:.7rem; align-items:stretch; margin:1.6rem 0; }
+#tab-semio2rev .s2-vs > div{ background:var(--paper); border:1px solid var(--rule); border-radius:12px;
+  padding:.9rem 1.05rem; box-shadow:var(--shadow); }
+#tab-semio2rev .s2-vs > div h5{ margin:0 0 .45rem; font-family:var(--font-display); font-size:1rem; color:#0a5b63; }
+#tab-semio2rev .s2-vs > div ul{ margin:0; padding-left:1.05rem; }
+#tab-semio2rev .s2-vs > div li{ font-size:.88rem; line-height:1.5; margin:.22rem 0; color:var(--ink-soft); }
+#tab-semio2rev .s2-vs .s2-vs-mid{ display:flex; align-items:center; justify-content:center;
+  background:none; border:none; box-shadow:none; padding:0;
+  font-family:var(--font-display); font-weight:800; color:var(--ink-muted); font-size:1.05rem; }
+@media(max-width:640px){ #tab-semio2rev .s2-vs{ grid-template-columns:1fr; } #tab-semio2rev .s2-vs .s2-vs-mid{ padding:.2rem 0; } }
+
+/* --- 9 · TRANSICIÓN ENTRE BLOQUES --- */
+#tab-semio2rev .s2-puente{ border-left:3px solid #b3851a; background:var(--bg-soft);
+  padding:.7rem 1rem; margin:1.5rem 0; border-radius:0 10px 10px 0;
+  font-size:.93rem; line-height:1.58; color:var(--ink-soft); font-style:italic; }
+#tab-semio2rev .s2-puente b{ font-style:normal; color:#0a5b63; }
+
+/* --- 10 · los componentes nuevos nunca se ubican al lado del post-it lateral --- */
+#tab-semio2rev .s2-mapa, #tab-semio2rev .s2-antes, #tab-semio2rev .s2-ippa,
+#tab-semio2rev .s2-chain, #tab-semio2rev .s2-chain-l, #tab-semio2rev .s2-patron,
+#tab-semio2rev .s2-razonar, #tab-semio2rev .s2-cierre, #tab-semio2rev .s2-vs,
+#tab-semio2rev .s2-puente{ clear:both; }
+</style>
+
+<!-- ===================== PUNTO DE PARTIDA · LA FÍSICA DEL EXAMEN ===================== -->
+<section class="container" id="s2rev-b01">
+  <div class="section-marker"><span class="section-marker-num">— BLOQUE 01 · UNIDAD I</span></div>
+  <h2>Motivo de consulta respiratorio</h2>
+  <div class="s2-mapa">
+    <h4>Bloque 01 de 10 · Unidad I · Aparato respiratorio</h4>
+    <div class="s2-rama"><b>Qué se aprende acá</b><span><i>Tos</i><i>Expectoración</i><i>Disnea</i><i>Hemoptisis</i><i>Dolor torácico</i><i>Cianosis</i></span></div>
+  </div>
+
+  <div class="s2-antes">
+    <h4>Fisiología respiratoria en dos minutos</h4>
+    <p>Al inspirar, el aire pasa por la <b>tráquea → bronquios → bronquiolos → alvéolos</b>. Cada tramo cumple una función distinta:</p>
+    <table><thead><tr><th scope="col">Zona</th><th scope="col">Función</th></tr></thead><tbody>
+    <tr><td><b>Conducción</b> · tráquea, bronquios y bronquiolos terminales</td><td>Transporta, filtra, calienta y humedece el aire. No intercambia gases.</td></tr>
+    <tr><td><b>Respiratoria</b> · bronquiolos respiratorios y alvéolos del parénquima</td><td>El oxígeno pasa a la sangre y el dióxido de carbono pasa al aire para ser eliminado.</td></tr>
+    </tbody></table>
+    <p><b>Ruido y origen:</b> los roncus son graves y suelen venir de secreciones en vías grandes; las sibilancias son agudas y sugieren estrechamiento. Los crepitantes finos se oyen como chasquidos al abrirse pequeñas vías periféricas. El tono orienta, no localiza por sí solo.</p>
+    <p><b>Pleura parietal:</b> capa que recubre por dentro la pared del tórax y el diafragma. Es sensible al dolor; por eso su irritación puede doler al inspirar o toser.</p>
+  </div>
+  <div class="s2-flow">
+    <div class="s2-pill"><span class="e">💨</span><b>Tos</b><small>reflejo defensivo</small></div>
+    <div class="s2-pill"><span class="e">🤧</span><b>Expectoración</b><small>esputo anormal</small></div>
+    <div class="s2-pill"><span class="e">🌬️</span><b>Disnea</b><small>falta de aire</small></div>
+    <div class="s2-pill"><span class="e">🩸</span><b>Hemoptisis</b><small>sangre con la tos</small></div>
+    <div class="s2-pill"><span class="e">⚡</span><b>Dolor torácico</b><small>pleurítico</small></div>
+    <div class="s2-pill"><span class="e">💙</span><b>Cianosis</b><small>piel azulada</small></div>
+  </div>
+  <p class="s2-cap">Los 6 síntomas/signos cardinales del aparato respiratorio.</p>
+
+  <div class="rm-detalle">
+    <h3>📚 Resumen explicado (desde cero)</h3>
+<div class="analysis-card">
+      <h4 style="margin-top:0">🧩 Desde cero — qué es cada uno en una frase</h4>
+      <ul>
+      <li><b>Tos:</b> reflejo que limpia y protege la vía aérea.</li>
+      <li><b>Expectoración:</b> expulsión de esputo por la boca, habitualmente al toser.</li>
+      <li><b>Disnea:</b> sensación desagradable de dificultad para respirar.</li>
+      <li><b>Hemoptisis:</b> expulsión con la tos de sangre procedente de la vía respiratoria inferior.</li>
+      <li><b>Dolor torácico:</b> dolor en el pecho; si aumenta al inspirar o toser, tiene carácter pleurítico.</li>
+      <li><b>Cianosis:</b> coloración azulada de la piel o las mucosas.</li>
+    </ul>
+    </div>
+  </div>
+
+  <h3>1) Tos 💨</h3>
+  <ol>
+    <li><b>Inspiratoria:</b> entra aire con una inspiración profunda.</li>
+    <li><b>Compresiva:</b> se cierra la glotis y se contraen los músculos espiratorios; sube la presión intratorácica.</li>
+    <li><b>Expulsiva (espiratoria forzada):</b> se abre la glotis y el aire sale rápido, arrastrando secreciones o partículas.</li>
+  </ol>
+<figure class="s2-fig">
+  <div class="s2-photo s2-i1" role="img" aria-label="Fases de la tos, arco reflejo tusígeno y tipos de esputo"></div>
+  <figcaption><b>Reflejo de la tos.</b> La figura muestra el trayecto desde el estímulo hasta la expulsión del aire.</figcaption>
+</figure>
+
+
+  <p class="s2-chain-l">Del estímulo al sonido</p>
+  <ol>
+    <li><b>Estímulo:</b> moco, humo o un cuerpo extraño irritan la mucosa de laringe, tráquea o bronquios.</li>
+    <li><b>Señal:</b> el nervio vago lleva el aviso al bulbo. Una lesión exclusivamente alveolar puede no provocar tos.</li>
+    <li><b>Sonido:</b> al abrirse la glotis, el aire comprimido sale de golpe.</li>
+  </ol>
+
+  <div class="s2-detalle">
+    <h4>Función y complicaciones de la tos</h4>
+  <p><b>Función:</b> proteger la vía aérea. Si el esfuerzo se repite, los picos de presión intratorácica se transmiten a estructuras vecinas. <b>Ejemplos de complicaciones:</b></p>
+    <ul>
+      <li><strong>Vómitos</strong> — la llamada <em>tos emetizante</em>; el reflejo tusígeno
+      arrastra al del vómito, sobre todo en niños.</li>
+      <li><strong>Síncope tusígeno</strong> — la presión intratorácica alta reduce el retorno
+      venoso, cae el gasto cardíaco y el paciente pierde el conocimiento durante el acceso.</li>
+      <li><strong>Neumotórax</strong> — el pico de presión rompe una bulla o un alvéolo
+      subpleural y el aire escapa al espacio pleural.</li>
+      <li><strong>Incontinencia de orina</strong> — la misma presión se transmite al abdomen
+      durante el esfuerzo.</li>
+      <li><strong>Desgarros musculares y fracturas costales</strong> — la contracción violenta
+      y repetida sobre una parrilla costal frágil.</li>
+    </ul>
+  </div>
+
+  <div class="mapa-mental">
+    <div class="mapa-head">Semiología de la tos</div>
+    <div class="mapa-flow"><span class="mapa-node">Características</span><span class="mapa-arrow">→</span><span class="mapa-node fam">Seca o productiva · tipo · intensidad</span></div>
+    <div class="mapa-flow"><span class="mapa-node">Evolución</span><span class="mapa-arrow">→</span><span class="mapa-node fam">Inicio · duración · frecuencia</span></div>
+    <div class="mapa-flow"><span class="mapa-node">Contexto</span><span class="mapa-arrow">→</span><span class="mapa-node fam">Desencadenantes · síntomas asociados</span></div>
+  </div>
+<div class="illustration">
+    <svg role="img" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" aria-label="Las 3 fases del reflejo de la tos, en orden: inspiratoria (inhalación profunda), compresiva (cierre de la glotis y aumento de la presión) y espiratoria forzada (expulsión del aire con el sonido de la tos)">
+      <text x="360" y="22" text-anchor="middle" font-family="Fraunces, serif" font-size="17" font-weight="700" fill="#1a1410">El reflejo de la tos en 3 fases</text>
+      <g font-family="Spectral, serif" font-size="12">
+        <rect x="30" y="55" width="190" height="92" rx="10" fill="#dff3f4" stroke="#0e7c86" stroke-width="2"/>
+        <text x="125" y="80" text-anchor="middle" font-weight="700" fill="#0a5b63">1 · INSPIRATORIA</text>
+        <text x="125" y="105" text-anchor="middle">Inhalación profunda</text>
+        <text x="125" y="124" text-anchor="middle">del aire/alérgeno</text>
+        <rect x="265" y="55" width="190" height="92" rx="10" fill="#cfeef0" stroke="#0e7c86" stroke-width="2"/>
+        <text x="360" y="80" text-anchor="middle" font-weight="700" fill="#0a5b63">2 · COMPRESIVA</text>
+        <text x="360" y="105" text-anchor="middle">Cierre de la glotis;</text>
+        <text x="360" y="124" text-anchor="middle">sube la presión</text>
+        <rect x="500" y="55" width="190" height="92" rx="10" fill="#b6e4e7" stroke="#0e7c86" stroke-width="2" class="anim-cough"/>
+        <text x="595" y="80" text-anchor="middle" font-weight="700" fill="#0a5b63">3 · ESPIRATORIA</text>
+        <text x="595" y="105" text-anchor="middle">Expulsión forzada →</text>
+        <text x="595" y="124" text-anchor="middle">sonido de la tos</text>
+        <text x="242" y="105" text-anchor="middle" font-size="22" fill="#0a5b63">→</text>
+        <text x="477" y="105" text-anchor="middle" font-size="22" fill="#0a5b63">→</text>
+      </g>
+    </svg>
+  </div>
+<div class="illustration">
+    <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de los ruidos respiratorios normales y agregados, con su origen y significado">
+      <style>
+        .s2rT{font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:800;fill:#15202e}
+        .s2rS{font-family:'Plus Jakarta Sans',sans-serif;font-size:10.8px;fill:#41506a}
+        .s2rW{font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:800;fill:#fff}
+        .s2rM{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:#7e8aa0;letter-spacing:.04em}
+      </style>
+
+      <!-- árbol bronquial esquemático -->
+      <text x="14" y="20" class="s2rT" style="fill:#0a5b63">🫁 Dónde nace cada ruido</text>
+      <path d="M96,36 L96,96" stroke="#7e8aa0" stroke-width="12" stroke-linecap="round"/>
+      <path d="M96,96 L58,140 M96,96 L134,140" stroke="#7e8aa0" stroke-width="9" stroke-linecap="round"/>
+      <path d="M58,140 L38,178 M58,140 L76,178 M134,140 L116,178 M134,140 L154,178"
+            stroke="#7e8aa0" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="38" cy="192" r="11" fill="#eaf6f7" stroke="#0e7c86" stroke-width="1.6"/>
+      <circle cx="76" cy="192" r="11" fill="#eaf6f7" stroke="#0e7c86" stroke-width="1.6"/>
+      <circle cx="116" cy="192" r="11" fill="#eaf6f7" stroke="#0e7c86" stroke-width="1.6"/>
+      <circle cx="154" cy="192" r="11" fill="#eaf6f7" stroke="#0e7c86" stroke-width="1.6"/>
+      <text x="96" y="222" text-anchor="middle" class="s2rM">alvéolos</text>
+      <text x="96" y="30" text-anchor="middle" class="s2rM">tráquea</text>
+      <line x1="114" y1="70" x2="176" y2="70" stroke="#b3851a" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="140" y1="150" x2="188" y2="128" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="160" y1="196" x2="196" y2="212" stroke="#6b3e8a" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <!-- pleura -->
+      <path d="M18,44 q84,-14 160,0 l6,180 q-88,18 -172,0 Z" fill="none" stroke="#0e7c86" stroke-width="1.6" stroke-dasharray="7 4"/>
+      <line x1="184" y1="250" x2="212" y2="286" stroke="#0e7c86" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="96" y="248" text-anchor="middle" class="s2rM" style="fill:#0e7c86">pleura</text>
+
+      <!-- fichas de ruidos -->
+      <rect x="196" y="36" width="248" height="72" rx="11" fill="rgba(216,163,42,.12)" stroke="#b3851a" stroke-width="1.8"/>
+      <rect x="196" y="36" width="248" height="24" rx="11" fill="#b3851a"/>
+      <text x="210" y="53" class="s2rW">🎵 SIBILANCIAS</text>
+      <text x="210" y="76" class="s2rS">Silbido <tspan font-weight="800">agudo y musical</tspan>, sobre todo espiratorio</text>
+      <text x="210" y="92" class="s2rS">Origen: <tspan font-weight="800">bronquio ESTRECHO</tspan> (broncoespasmo, edema)</text>
+      <text x="210" y="104" class="s2rS" font-weight="800" style="fill:#8a6d16">→ Asma · EPOC (Bloque 03)</text>
+
+      <rect x="196" y="118" width="248" height="72" rx="11" fill="rgba(192,57,43,.10)" stroke="#c0392b" stroke-width="1.8"/>
+      <rect x="196" y="118" width="248" height="24" rx="11" fill="#c0392b"/>
+      <text x="210" y="135" class="s2rW">🌊 RONCUS</text>
+      <text x="210" y="158" class="s2rS">Ronquido <tspan font-weight="800">grave</tspan>; <tspan font-weight="800">cambia o desaparece con la tos</tspan></text>
+      <text x="210" y="174" class="s2rS">Origen: <tspan font-weight="800">secreción</tspan> en bronquios gruesos</text>
+      <text x="210" y="186" class="s2rS" font-weight="800" style="fill:#8e2a1f">→ Bronquitis (Bloque 02)</text>
+
+      <rect x="196" y="200" width="248" height="72" rx="11" fill="rgba(107,62,138,.10)" stroke="#6b3e8a" stroke-width="1.8"/>
+      <rect x="196" y="200" width="248" height="24" rx="11" fill="#6b3e8a"/>
+      <text x="210" y="217" class="s2rW">🔊 CREPITANTES (estertores)</text>
+      <text x="210" y="240" class="s2rS">Chasquidos finos <tspan font-weight="800">al final de la inspiración</tspan></text>
+      <text x="210" y="256" class="s2rS">Origen: <tspan font-weight="800">alvéolos que se despegan</tspan> al abrirse</text>
+      <text x="210" y="268" class="s2rS" font-weight="800" style="fill:#4e2d66">→ Neumonía (B04) · edema pulmonar (B07)</text>
+
+      <rect x="196" y="282" width="248" height="72" rx="11" fill="rgba(14,124,134,.10)" stroke="#0e7c86" stroke-width="1.8"/>
+      <rect x="196" y="282" width="248" height="24" rx="11" fill="#0e7c86"/>
+      <text x="210" y="299" class="s2rW">🪵 FROTE PLEURAL</text>
+      <text x="210" y="322" class="s2rS">Como <tspan font-weight="800">cuero que cruje</tspan>; en inspiración Y espiración</text>
+      <text x="210" y="338" class="s2rS">Origen: <tspan font-weight="800">pleuras inflamadas</tspan> que rozan entre sí</text>
+      <text x="210" y="350" class="s2rS" font-weight="800" style="fill:#0a5b63">→ Pleuritis (Bloque 05) · duele al respirar</text>
+
+      <!-- columna derecha: normal vs patológico -->
+      <rect x="460" y="36" width="246" height="140" rx="12" fill="#f7fbfc" stroke="#0e7c86" stroke-width="1.8"/>
+      <text x="583" y="58" text-anchor="middle" class="s2rT" style="fill:#0a5b63">✅ Lo NORMAL</text>
+      <text x="474" y="80" class="s2rS"><tspan font-weight="800">Murmullo vesicular</tspan></text>
+      <text x="474" y="96" class="s2rS">Suave, como una brisa. Se oye en</text>
+      <text x="474" y="112" class="s2rS">casi toda la inspiración y solo al</text>
+      <text x="474" y="128" class="s2rS">principio de la espiración.</text>
+      <text x="474" y="152" class="s2rS"><tspan font-weight="800">Soplo laringotraqueal</tspan>: más rudo,</text>
+      <text x="474" y="168" class="s2rS">normal <em>solo</em> sobre tráquea y esternón.</text>
+
+      <rect x="460" y="188" width="246" height="166" rx="12" fill="rgba(192,57,43,.07)" stroke="#c0392b" stroke-width="1.8"/>
+      <text x="583" y="210" text-anchor="middle" class="s2rT" style="fill:#8e2a1f">🗣️ Cuando la VOZ delata</text>
+      <text x="474" y="232" class="s2rS"><tspan font-weight="800">Broncofonía</tspan> — la voz se oye más fuerte</text>
+      <text x="474" y="248" class="s2rS">y clara de lo habitual</text>
+      <text x="474" y="270" class="s2rS"><tspan font-weight="800">Pectoriloquia áfona</tspan> — se entiende lo</text>
+      <text x="474" y="286" class="s2rS">que el paciente <em>susurra</em></text>
+      <text x="474" y="308" class="s2rS"><tspan font-weight="800">Egofonía</tspan> — voz nasal, «de cabra»</text>
+      <text x="474" y="336" class="s2rS" font-weight="800" style="fill:#8e2a1f">Las tres aparecen sobre una</text>
+      <text x="474" y="350" class="s2rS" font-weight="800" style="fill:#8e2a1f">CONDENSACIÓN (Bloque 04)</text>
+    </svg>
+    <p class="illustration-caption"><b>Ruidos respiratorios:</b> dónde se generan, cómo suenan y cómo cambia la transmisión de la voz si hay condensación.</p>
+  </div>
+
+
+  <p class="s2-chain-l"><b>Examen físico del tórax</b></p>
+  <p><b>Inspección:</b> mirar · <b>Palpación:</b> explorar con las manos · <b>Percusión:</b> comparar el sonido al golpear · <b>Auscultación:</b> escuchar con el estetoscopio.</p>
+  <div class="s2-ippa">
+    <div>
+      <b>Paso 1 · Inspección</b>
+      <h5>Qué observar</h5><ul><li>Forma, simetría y expansión del tórax.</li><li>Frecuencia respiratoria, tiraje, músculos accesorios y color de piel y mucosas.</li></ul>
+      <span class="s2-norm"><b>Normal:</b> tórax simétrico, ambos lados suben igual, 12–20 respiraciones por minuto, sin tiraje y sin cianosis.</span>
+      <span class="s2-anor"><b>Anormal:</b> un lado que se queda atrás, tórax en tonel, tiraje, aleteo nasal, labios azules.</span>
+    </div>
+    <div>
+      <b>Paso 2 · Palpación</b>
+      <h5>Expansión y vibraciones vocales</h5><ul><li>Compare ambos lados a la misma altura.</li><li><b>Vibraciones vocales:</b> vibraciones que transmite la voz a la pared del tórax. Palpe mientras el paciente dice «treinta y tres».</li></ul>
+      <span class="s2-norm"><b>Normal:</b> se sienten iguales de los dos lados, suaves.</span>
+      <span class="s2-anor"><b>Anormal:</b> <b>aumentadas</b> si el pulmón está lleno de líquido pero el bronquio abierto (condensación); <b>disminuidas o ausentes</b> si hay aire o líquido en la pleura separando el pulmón de la mano.</span>
+    </div>
+    <div>
+      <b>Paso 3 · Percusión</b>
+      <h5>Sonoridad</h5><ul><li>Percuta espacios intercostales y compare ambos lados a la misma altura.</li><li>El sonido orienta sobre cuánto aire hay debajo.</li></ul>
+      <span class="s2-norm"><b>Normal:</b> <b>sonoridad</b> pulmonar en todo el campo — el sonido del pulmón lleno de aire.</span>
+      <span class="s2-anor"><b>Anormal:</b> <b>matidez</b> cuando el aire fue reemplazado por líquido o por tejido macizo; <b>hipersonoridad o timpanismo</b> cuando hay aire de más (neumotórax, enfisema).</span>
+    </div>
+    <div>
+      <b>Paso 4 · Auscultación</b>
+      <h5>Ruido de base y ruidos agregados</h5><ul><li>Compare campos simétricos con el estetoscopio.</li><li>Primero escuche el ruido de base; después, los ruidos agregados.</li></ul>
+      <span class="s2-norm"><b>Normal:</b> <b>murmullo vesicular</b> — una brisa suave, casi toda la inspiración y apenas el comienzo de la espiración. Sin ruidos agregados.</span>
+      <span class="s2-anor"><b>Anormal:</b> murmullo <b>disminuido o abolido</b>, o ruidos agregados: crepitantes, subcrepitantes, sibilancias, roncus, estridor, frote pleural, soplo tubario.</span>
+    </div>
+  </div>
+  <p class="s2-cap">El mismo orden —I·P·P·A— se repite en todos los bloques de la Unidad I. Lo único que cambia de un síndrome a otro es <b>qué se encuentra en cada paso</b>.</p>
+  <div class="s2-detalle">
+    <h4>Ruidos respiratorios: escuche y compare</h4><p>Ubique dónde predomina cada ruido y en qué fase del ciclo se oye.</p>
+  </div>
+
+  <div class="audio-player">
+    <div class="audio-player-info">
+      <div class="audio-player-label">&#128266; MURMULLO VESICULAR NORMAL</div>
+      <div class="audio-player-hint">Lo normal · brisa suave · LOOP &#8734;</div>
+    </div>
+    <audio controls loop preload="none">
+      <source src="/assets/audio/semio2/murmullo-vesicular-normal.mp3" type="audio/mpeg">
+      Su navegador no reproduce audio. Descargue el archivo para escucharlo.
+    </audio>
+  </div>
+  <p class="s2-cap"><b>Murmullo vesicular:</b> sonido suave normal de los campos pulmonares periféricos; predomina en la inspiración.</p>
+
+  <div class="audio-player">
+    <div class="audio-player-info">
+      <div class="audio-player-label">&#128266; CREPITANTES</div>
+      <div class="audio-player-hint">Finos · alveolares · LOOP &#8734;</div>
+    </div>
+    <audio controls loop preload="none">
+      <source src="/assets/audio/semio2/crepitantes.mp3" type="audio/mpeg">
+      Su navegador no reproduce audio. Descargue el archivo para escucharlo.
+    </audio>
+  </div>
+  <p class="s2-cap"><b>Crepitantes finos:</b> chasquidos breves al final de la inspiración, frecuentes en las bases. Se asocian con edema pulmonar y otros procesos del parénquima.</p>
+
+  <div class="audio-player">
+    <div class="audio-player-info">
+      <div class="audio-player-label">&#128266; SUBCREPITANTES</div>
+      <div class="audio-player-hint">Gruesos · bronquiales · LOOP &#8734;</div>
+    </div>
+    <audio controls loop preload="none">
+      <source src="/assets/audio/semio2/subcrepitantes.mp3" type="audio/mpeg">
+      Su navegador no reproduce audio. Descargue el archivo para escucharlo.
+    </audio>
+  </div>
+  <p class="s2-cap"><b>Subcrepitantes o crepitantes gruesos:</b> burbujeos discontinuos, más graves. Pueden oírse sobre zonas con secreciones, por ejemplo en bronquiectasias.</p>
+
+  <div class="audio-player">
+    <div class="audio-player-info">
+      <div class="audio-player-label">&#128266; SIBILANCIAS</div>
+      <div class="audio-player-hint">Agudas · silbido · LOOP &#8734;</div>
+    </div>
+    <audio controls loop preload="none">
+      <source src="/assets/audio/semio2/sibilancias.mp3" type="audio/mpeg">
+      Su navegador no reproduce audio. Descargue el archivo para escucharlo.
+    </audio>
+  </div>
+  <p class="s2-cap"><b>Sibilancias:</b> silbidos musicales, sobre todo espiratorios. Pueden oírse en varios campos si hay estrechamiento bronquial, como en el asma.</p>
+
+  <div class="audio-player">
+    <div class="audio-player-info">
+      <div class="audio-player-label">&#128266; RONCUS</div>
+      <div class="audio-player-hint">Graves · ronquido · LOOP &#8734;</div>
+    </div>
+    <audio controls loop preload="none">
+      <source src="/assets/audio/semio2/roncus.mp3" type="audio/mpeg">
+      Su navegador no reproduce audio. Descargue el archivo para escucharlo.
+    </audio>
+  </div>
+  <p class="s2-cap"><b>Roncus:</b> sonido grave de vías centrales, asociado a secreciones en bronquios grandes. Puede cambiar tras toser, como en la bronquitis.</p>
+
+  <div class="audio-player">
+    <div class="audio-player-info">
+      <div class="audio-player-label">&#128266; ESTRIDOR</div>
+      <div class="audio-player-hint">Inspiratorio · agudo · LOOP &#8734;</div>
+    </div>
+    <audio controls loop preload="none">
+      <source src="/assets/audio/semio2/estridor.mp3" type="audio/mpeg">
+      Su navegador no reproduce audio. Descargue el archivo para escucharlo.
+    </audio>
+  </div>
+  <p class="s2-cap"><b>Estridor:</b> ruido áspero y agudo, habitualmente inspiratorio. Predomina en el cuello y orienta a obstrucción de la vía aérea superior.</p>
+
+
+  
+  <h4>Clasificación según el tiempo de duración</h4>
+  <table>
+    <thead><tr><th>Tipo</th><th>Duración</th><th>Causas típicas</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aguda</strong></td><td>Hasta 3 semanas</td><td>Infecciones de vías aéreas superiores e inferiores</td></tr>
+      <tr><td><strong>Subaguda</strong></td><td>Entre 3 y 8 semanas</td><td>Tos posinfecciosa (persiste tras la infección)</td></tr>
+      <tr><td><strong>Crónica</strong></td><td>Superior a 8 semanas</td><td>Factor de riesgo: tabaquismo. Causas: goteo posnasal, asma, reflujo gastroesofágico, EPOC, TBC</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Clasificación según sus características</h4>
+  <table>
+    <thead><tr><th>Tipo de tos</th><th>Cómo es</th><th>Causa / asociación</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Quintosa / ferina (coqueluche)</strong></td><td>Accesos de tos paroxística (convulsiva) que terminan con expulsión de mucosidad escasa y pegajosa; emetizante; predomina de noche</td><td>Enfermedades inflamatorias infecciosas (<em>Bordetella pertussis</em>)</td></tr>
+      <tr><td><strong>Ronca / perruna</strong></td><td>Seca, intensa, en accesos nocturnos</td><td>Laringitis glótica o subglótica</td></tr>
+      <tr><td><strong>Emetizante</strong></td><td>Provoca el vómito</td><td>Habitual en niños</td></tr>
+      <tr><td><strong>Bitonal</strong></td><td>De dos tonos por vibración diferente de las cuerdas vocales</td><td>Parálisis de una cuerda vocal por <strong>tumores mediastínicos</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h4>Tos seca vs. tos húmeda (productiva)</h4>
+  <table>
+    <thead><tr><th>Tos SECA (no productiva)</th><th>Tos HÚMEDA (productiva)</th></tr></thead>
+    <tbody>
+      <tr><td>Procesos <strong>irritativos</strong> desde la laringe hasta la pleura</td><td>Proceso <strong>infeccioso o inflamatorio</strong> del árbol bronquial y del parénquima</td></tr>
+      <tr><td>No expulsa secreción (no llega a la boca)</td><td>Implica secreción bronquial abundante → <strong>expectoración</strong> (catarro)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="key-box danger"><b>Tos emetizante:</b> la tos desencadena vómito. Si la sangre sale <b>con el vómito</b>, se llama <b>hematemesis</b>; si se expulsa con la tos y viene de la vía respiratoria inferior, es <b>hemoptisis</b>.</div>
+
+  <h3>2) Expectoración 🤧</h3>
+  <p>Las vías respiratorias producen alrededor de <b>100 mL de secreción al día</b>; en condiciones normales se deglute sin notarla. No equivale a expectorar 100 mL.</p>
+  <h4>Tipos de esputo</h4>
+  <table>
+    <thead><tr><th>Tipo de esputo</th><th>Aspecto</th><th>Orienta a</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Seroso</strong></td><td>Líquido claro, espumoso, amarillo claro (puede ser rosado)</td><td>Edema agudo de pulmón</td></tr>
+      <tr><td><strong>Mucoso</strong></td><td>Incoloro, transparente, de distinta viscosidad</td><td>Procesos crónicos/irritativos (asma, bronquitis)</td></tr>
+      <tr><td><strong>Mucopurulento / purulento</strong></td><td>Fluido, opaco, amarillo o verdoso; puede ser fétido</td><td>Infección bacteriana (fétido → anaerobios/absceso)</td></tr>
+      <tr><td><strong>Sanguinolento (hemoptoico)</strong></td><td>Estrías o gotas de sangre en el esputo</td><td>TBC, neoplasia, bronquiectasias</td></tr>
+    </tbody>
+  </table>
+
+  <div class="s2-detalle">
+    <h4>Vómica</h4>
+    <ul>
+      <li><b>Qué es:</b> salida brusca de pus o líquido de una colección que se vacía a la vía aérea.</li>
+      <li><b>Referencia del slide:</b> más de <b>300 mL</b> de pus o líquido. No es un umbral para la hemoptisis.</li>
+      <li><b>Aspecto y olor:</b> fétido orienta a anaerobios; herrumbroso describe el color de óxido.</li>
+    </ul>
+  </div>
+
+  <div class="key-box exam">
+    <strong>Semiología de la expectoración.</strong>
+    <ul><li><b>Inicio, tipo y cantidad.</b></li><li><b>Color, olor, consistencia, forma y sabor.</b></li><li><b>Síntomas acompañantes.</b></li></ul>
+  </div>
+
+  
+
+
+  <h3>3) Disnea 🌬️</h3>
+  <p>La <strong>disnea</strong> es la <strong>sensación consciente y desagradable de dificultad para respirar</strong> ("falta de aire"). Es un <em>síntoma</em> (subjetivo). El material la organiza en tres grandes formas de clasificación.</p>
+<figure class="s2-fig">
+  <div class="s2-photo s2-i2" role="img" aria-label="Ortopnea, DPN, platipnea, trepopnea, bendopnea y escala mMRC de 0 a 4"></div>
+  <figcaption><b>Disnea:</b> qué posición la empeora y cuánto limita la actividad. <b>mMRC</b> significa escala modificada del Medical Research Council; no mide la saturación de oxígeno.</figcaption>
+</figure>
+
+<h4>Formas de clasificación de la disnea</h4>
+  <ul>
+    <li><b>A. Mecanismo:</b> aumenta la demanda de ventilación, o el aparato respiratorio no puede mover el volumen de aire necesario.</li>
+    <li><b>B. Causa:</b> respiratoria, cardíaca u otra.</li>
+    <li><b>C. Forma clínica:</b> cuándo aparece y qué posición la cambia.</li>
+  </ul>
+  <p><b>Glosario:</b> IC = insuficiencia cardíaca · DPN = disnea paroxística nocturna · SpO₂ = estimación de saturación de oxígeno por pulsioxímetro.</p>
+  <table>
+    <thead><tr><th>Categoría clínica</th><th>Definición (según el material)</th><th>Asociación</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Disnea de esfuerzo</strong></td><td>Aparece con la ejecución de cualquier tipo de ejercicio muscular</td><td>IC, EPOC</td></tr>
+      <tr><td><strong>Disnea de reposo o permanente</strong></td><td>Se presenta aun cuando el enfermo se encuentra en decúbito dorsal</td><td>Enfermedad avanzada</td></tr>
+      <tr><td><strong>Disnea paroxística (crisis de disnea)</strong></td><td>Inicia y cesa, en general, en forma abrupta</td><td>IC izquierda (DPN), asma</td></tr>
+      <tr><td><strong>Ortopnea</strong></td><td>Disnea en decúbito dorsal; mejora en posición sentado</td><td>IC izquierda</td></tr>
+      <tr><td><strong>Platipnea</strong></td><td>La disnea empeora en posición erecta y mejora en decúbito</td><td>Shunt / síndrome hepatopulmonar</td></tr>
+      <tr><td><strong>Trepopnea</strong></td><td>Disnea que se produce en decúbito lateral (un lado)</td><td>Derrame pleural unilateral</td></tr>
+      <tr><td><strong>Bendopnea</strong></td><td>Disnea que se produce al <strong>inclinarse hacia adelante</strong></td><td>IC avanzada / congestión</td></tr>
+    </tbody>
+  </table>
+  <div class="key-box exam"><strong>Clave de examen:</strong> la ortopnea empeora al acostarse y mejora al sentarse. La DPN despierta al paciente tras un tiempo dormido. Ambas pueden orientar a <b>insuficiencia cardíaca izquierda</b>, pero no la diagnostican por sí solas.</div>
+
+  <h4>Disnea respiratoria: escala mMRC (0–4)</h4>
+  <table>
+    <thead><tr><th>Grado</th><th>Descripción (según el material)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Grado 0</strong></td><td>Falta de aire solo al realizar ejercicio intenso</td></tr>
+      <tr><td><strong>Grado 1</strong></td><td>Falta de aire al acelerar el paso en llano o al subir una cuesta/escaleras</td></tr>
+      <tr><td><strong>Grado 2</strong></td><td>Necesita parar algunas veces al caminar a su propio paso, o camina más despacio que personas de su edad</td></tr>
+      <tr><td><strong>Grado 3</strong></td><td>Necesita parar muchas veces por falta de aire al caminar cerca de 100 metros o a los pocos minutos de caminar en llano</td></tr>
+      <tr><td><strong>Grado 4</strong></td><td>Falta de aire por la que no sale de casa, o aparece al vestirse/bañarse</td></tr>
+    </tbody>
+  </table>
+
+
+  <p><b>No confunda las escalas:</b> la <b>mMRC (0–4)</b> gradúa cuánto limita la disnea. La <b>NYHA (I–IV)</b>, que se retoma en Cardiovascular, clasifica la limitación funcional por síntomas en la insuficiencia cardíaca. No se convierten una en otra.</p>
+  <table><caption>Referencia rápida: clases funcionales NYHA</caption><thead><tr><th scope="col">Clase</th><th scope="col">Cuándo aparecen los síntomas</th></tr></thead>
+  <tbody>
+    <tr><td><b>I</b></td><td>La actividad habitual no produce síntomas.</td></tr>
+    <tr><td><b>II</b></td><td>La actividad habitual produce síntomas; en reposo, no.</td></tr>
+    <tr><td><b>III</b></td><td>Una actividad menor que la habitual ya produce síntomas; en reposo, no.</td></tr>
+    <tr><td><b>IV</b></td><td>Puede haber síntomas incluso en reposo; cualquier actividad los agrava.</td></tr>
+  </tbody></table>
+  <p class="s2-chain-l">Por qué sentimos falta de aire</p>
+  <ol>
+    <li><b>Demanda y capacidad:</b> el cuerpo necesita ventilar más o le cuesta mover aire.</li>
+    <li><b>Señal:</b> el esfuerzo respiratorio aumenta; el cerebro recibe información del pulmón, la pared torácica y los músculos.</li>
+    <li><b>Percepción:</b> el paciente siente falta de aire. La intensidad del síntoma no indica por sí sola cuánto oxígeno hay en la sangre.</li>
+  </ol>
+
+  <aside class="s2-margin">
+    <b class="t">Cómo no confundirlas</b>
+    <p><em>Ortopnea</em>: acostarse empeora, sentarse alivia.</p>
+    <p><em>Platipnea</em>: exactamente al revés — de pie empeora.</p>
+    <p><em>Trepopnea</em>: depende del lado sobre el que se acuesta.</p>
+    <p><em>Bendopnea</em>: al inclinarse hacia adelante, por ejemplo para atarse los zapatos.</p>
+  </aside>
+
+
+  <h3>4) Hemoptisis 🩸</h3>
+  <p>La <strong>hemoptisis</strong> es la <strong>expulsión de sangre por la boca proveniente del aparato respiratorio</strong> (por debajo de la glotis), con la tos. La clave es diferenciarla de la <strong>hematemesis</strong> (sangre del tubo digestivo, con el vómito).</p>
+  <table>
+    <thead><tr><th>HEMOPTISIS (respiratoria)</th><th>HEMATEMESIS (digestiva)</th></tr></thead>
+    <tbody>
+      <tr><td>Sale con la <strong>tos</strong></td><td>Sale con el <strong>vómito</strong></td></tr>
+      <tr><td>Sangre <strong>roja, rutilante, espumosa</strong> (aireada)</td><td>Sangre <strong>oscura, "en borra de café"</strong>, con restos de comida</td></tr>
+      <tr><td>pH <strong>alcalino</strong></td><td>pH <strong>ácido</strong></td></tr>
+      <tr><td>Antecedente respiratorio (TBC, cáncer, bronquiectasias)</td><td>Antecedente digestivo (úlcera, várices)</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="s2-margin">
+    <b class="t">¿Qué ocurrió antes?</b>
+    <p>Cosquilleo en la garganta seguido de tos orienta a hemoptisis; náusea seguida de vómito orienta a hematemesis. Son pistas, no reglas absolutas.</p>
+  </aside>
+
+  <h3>5) Dolor torácico ⚡</h3>
+  <p><b>Dolor pleurítico:</b> dolor punzante que empeora al inspirar hondo o toser, típico de irritación de la pleura parietal. La pleura visceral y el parénquima no producen ese dolor.</p>
+  <ul><li><b>Punzante:</b> como una puntada; pregunte si varía al respirar.</li><li><b>Pulsátil:</b> sensación de latido; describirla no identifica la causa.</li><li><b>Urente u opresivo:</b> ardor o presión; registre cuándo aparece, cuánto dura y qué lo modifica.</li></ul>
+<figure class="s2-fig">
+  <div class="s2-photo s2-i3" role="img" aria-label="Hemoptisis frente a hematemesis, inervación pleural y cianosis central frente a periférica"></div>
+  <figcaption><b>Tres comparaciones:</b> sangre con tos o vómito; pleura parietal o visceral; cianosis central o periférica.</figcaption>
+</figure>
+
+<h4>Clasificación del dolor torácico (según el material)</h4>
+  <table><thead><tr><th scope="col">Tipo</th><th scope="col">Característica</th><th scope="col">Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Visceral</b></td><td>Mal localizado; puede sentirse detrás del esternón.</td><td>Ardor retroesternal con tos irritativa en la traqueítis.</td></tr>
+    <tr><td><b>Referido</b></td><td>Se percibe lejos del sitio que lo origina.</td><td>Irritación diafragmática percibida en el hombro.</td></tr>
+    <tr><td><b>Irradiado</b></td><td>Parte de un sitio y se extiende a otro.</td><td>Dolor radicular que sigue el recorrido intercostal.</td></tr>
+    <tr><td><b>Migrado</b></td><td>Cambia el sitio donde se localiza.</td><td>Dolor que comienza alrededor del ombligo y luego se localiza en la fosa ilíaca derecha.</td></tr>
+  </tbody></table>
+
+  <p class="s2-chain-l">ALICIA · las seis preguntas que caracterizan cualquier dolor</p>
+  <div class="s2-flow">
+    <div class="s2-pill"><span class="e">A</span><b>Aparición</b><small>cuándo y cómo empezó</small></div>
+    <div class="s2-pill"><span class="e">L</span><b>Localización</b><small>dónde exactamente</small></div>
+    <div class="s2-pill"><span class="e">I</span><b>Irradiación</b><small>hacia dónde viaja</small></div>
+    <div class="s2-pill"><span class="e">C</span><b>Carácter</b><small>punzante, urente, opresivo</small></div>
+    <div class="s2-pill"><span class="e">I</span><b>Intensidad</b><small>del 1 al 10</small></div>
+    <div class="s2-pill"><span class="e">A</span><b>Atenuantes</b><small>qué lo calma y qué lo agrava</small></div>
+  </div>
+  <p class="s2-cap">ALICIA ordena el interrogatorio de cualquier dolor; en el tórax es la que decide a qué aparato pertenece.</p>
+
+  <aside class="s2-margin"><b class="t">Qué lo modifica</b><p>Si empeora al inspirar o toser, describa su carácter pleurítico. Si aparece con el esfuerzo y cede con el reposo, considere un origen cardíaco.</p></aside>
+
+  <h3>6) Cianosis 💙</h3>
+  <p>Coloración azulada de piel y mucosas por aumento de hemoglobina desoxigenada. El slide usa <b>≥ 5 g/dL de hemoglobina reducida capilar</b> como referencia.</p>
+  <table>
+    <thead><tr><th>CENTRAL</th><th>PERIFÉRICA</th></tr></thead>
+    <tbody>
+      <tr><td>Por <strong>baja saturación arterial</strong> (problema pulmonar o cardíaco)</td><td>Por <strong>circulación lenta</strong> y mayor extracción de O₂ en los tejidos</td></tr>
+      <tr><td>Afecta piel <strong>y mucosas</strong> (lengua, labios); zona caliente</td><td>Afecta zonas <strong>acras/frías</strong> (manos, pies); mucosas respetadas</td></tr>
+      <tr><td>No mejora al calentar la zona</td><td>Mejora al calentar / con masaje</td></tr>
+      <tr><td>Ej.: neumopatías, cardiopatías con shunt</td><td>Ej.: IC derecha, frío, shock</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>Curiosidad:</b> la piel se ve azulada cuando aumenta la hemoglobina sin oxígeno. La anemia puede hacer menos visible ese cambio; que no se vea cianosis no descarta hipoxemia.</p>
+  <aside class="s2-margin">
+    <b class="t">Cómo se describe una cianosis</b>
+    <p><em>Momento</em> de aparición · <em>distribución</em> (localizada o generalizada) · <em>duración</em>.</p>
+    <p><em>Intensidad</em>, <em>tonalidad</em> y <b>temperatura</b> de la zona · síntomas acompañantes.</p>
+    <p>La temperatura es el dato que más se olvida y el que más define: <b>caliente = central</b>, <b>fría = periférica</b>.</p>
+  </aside>
+  <div class="key-box danger"><strong>Error frecuente (V/F):</strong> "la cianosis periférica es <strong>fría</strong>, por menor y más lenta circulación cutánea, y es característica de la <strong>IC derecha</strong>". La <strong>central</strong> compromete mucosas; la <strong>periférica</strong> las respeta y afecta zonas frías.</div>
+
+  <div class="mapa-mental">
+    <div class="mapa-head">🧠 Mapa de repaso</div>
+    <div class="mapa-flow"><span class="mapa-node">Tos</span><span class="mapa-arrow">→</span><span class="mapa-node fam">Aguda, subaguda o crónica · seca o productiva · quintosa, perruna o emetizante</span></div>
+    <div class="mapa-flow"><span class="mapa-node">Expectoración</span><span class="mapa-arrow">→</span><span class="mapa-node fam">Tipo, cantidad, color y olor</span></div>
+    <div class="mapa-flow"><span class="mapa-node">Disnea</span><span class="mapa-arrow">→</span><span class="mapa-node fam">Esfuerzo, reposo o crisis · ortopnea, platipnea, trepopnea o bendopnea</span></div>
+    <div class="mapa-flow"><span class="mapa-node">Sangre con tos</span><span class="mapa-arrow">→</span><span class="mapa-node fam">Orienta a hemoptisis, no a hematemesis</span></div>
+    <div class="mapa-flow"><span class="mapa-node">Dolor y cianosis</span><span class="mapa-arrow">→</span><span class="mapa-node fam">ALICIA · mucosas y extremidades</span></div>
+  </div>
+
+  <figure class="s2-fig">
+    <div class="s2-photo s2-i41" role="img" aria-label="Cuadro comparativo de bronquitis aguda, asma, EPOC, enfisema y neumonía agrupados en síndrome infeccioso bronquial, obstructivo y parenquimatoso, con el hallazgo auscultatorio de cada grupo"></div>
+    <figcaption><b>De los síntomas a los síndromes:</b> compare el patrón bronquial, el obstructivo y el parenquimatoso.</figcaption>
+  </figure>
+
+  <div class="s2-cierre">
+    <h4>Lo esencial</h4>
+    <ul>
+      <li><b>Tos:</b> inspiración → compresión → expulsión.</li>
+      <li><b>Expectoración:</b> describa tipo y cantidad; vómica = salida brusca y abundante.</li>
+      <li><b>Disnea:</b> pregunte por el esfuerzo y la posición; registre la escala adecuada.</li>
+      <li><b>Sangre:</b> distinga tos con sangre de vómito con sangre.</li>
+      <li><b>Cianosis:</b> examine mucosas y extremidades.</li>
+    </ul>
+  </div>
+  <div class="key-box exam"><strong>El truco de una línea:</strong> <strong>orto</strong>pnea y
+  <strong>plati</strong>pnea son <strong>opuestas</strong> —una empeora acostado, la otra parada—;
+  la <strong>trepo</strong>pnea no está en ese eje, está en el <strong>lateral</strong>. Cuando el síntoma depende de un <em>lado</em>, es trepopnea, sin importar lo demás.</div>
+  
+
+  <details class="s2-quiz-card" open>
+    <summary>📝 Preguntas — Motivo de consulta respiratorio <span class="s2-qbadge">tocar para ver</span><span class="s2-chev">▸</span></summary>
+    <div class="s2-quiz-body">
+  <div class="quiz-section"><h3>📝 Preguntas basadas en evaluaciones — Motivo de consulta respiratorio</h3>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag basada">Basada en preguntas de examen</span><span class="quiz-tag mcq">V/F</span>La expectoración es un síntoma; entre sus tipos, el esputo seroso es un líquido de color amarillo claro (o ligeramente rosado), claro y espumoso.</p>
+    <div class="tf-buttons"><button class="tf-btn" data-tf="V" onclick="checkTF(this, true)">VERDADERO</button><button class="tf-btn" data-tf="F" onclick="checkTF(this, true)">FALSO</button></div>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>VERDADERO.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> El esputo seroso es claro, espumoso y amarillo claro; cuando es rosado, orienta a edema agudo de pulmón. Toda expulsión de secreción por la boca (expectoración) es anormal.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante pw-m">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>La cianosis que se observa como coloración azulada en labios y mejillas (mucosas) corresponde a:</p>
+    <ul class="options"><li>a) Cianosis periférica</li><li>b) Acrocianosis</li><li>c) Cianosis central</li><li>d) Livedo reticularis</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>c) Cianosis central.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> La central compromete piel <strong>y mucosas</strong> (labios, lengua, mejillas) por baja saturación arterial. La periférica respeta las mucosas.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante pw-m">Pregunta complementaria</span><span class="quiz-tag define">EXPLIQUE</span>Explique la ortopnea.</p>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> Disnea que aparece en <strong>decúbito dorsal</strong> y <strong>mejora al sentarse/incorporarse</strong>. Es característica de la insuficiencia cardíaca izquierda.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante pw-m">Pregunta complementaria</span><span class="quiz-tag cita">CITE</span>Cite tipos de tos patológicas según su clasificación clínica.</p>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> Tos <strong>quintosa/ferina</strong> (coqueluche), <strong>ronca/perruna</strong>, <strong>emetizante</strong> y <strong>bitonal</strong>. (También se clasifica en seca y húmeda/productiva.)</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante pw-m">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>Según la escala mMRC, el grado de disnea en que el paciente "tiene falta de aire al acelerar el paso en llano o al subir una cuesta" es:</p>
+    <ul class="options"><li>a) Grado 0</li><li>b) Grado 2</li><li>c) Grado 3</li><li>d) Grado 1</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>d) Grado 1.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> Grado 0 = solo con ejercicio intenso; Grado 1 = al apurar el paso o subir cuestas; Grado 2 = se detiene a su propio ritmo.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante pw-m">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>¿En cuál de las siguientes estructuras NO existen receptores de la tos?</p>
+    <ul class="options"><li>a) Parénquima pulmonar</li><li>b) Laringe y cuerdas vocales</li><li>c) Tráquea y carina</li><li>d) Bronquios de gran calibre</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>a) Parénquima pulmonar.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> Los receptores tapizan toda la vía aérea (faringe, laringe, tráquea, bronquios), pero el parénquima (alvéolos) carece de ellos.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante pw-vf">Pregunta complementaria</span><span class="quiz-tag mcq">V/F</span>La cianosis periférica compromete las mucosas (lengua y labios) y no mejora al calentar la zona.</p>
+    <div class="tf-buttons"><button class="tf-btn" data-tf="V" onclick="checkTF(this, false)">VERDADERO</button><button class="tf-btn" data-tf="F" onclick="checkTF(this, false)">FALSO</button></div>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>FALSO.</strong></p><p><span class="answer-tag expl">📝 Por qué</span> Eso describe a la cianosis <strong>central</strong>. La <strong>periférica</strong> respeta mucosas, afecta zonas frías y sí mejora al calentar.</p></div>
+  </div>
+  </div>
+
+<div class="quiz-section"><h3>Preguntas complementarias</h3>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>Paciente con dolor <strong>retroesternal</strong> de carácter <strong>urente</strong>, acompañado de tos seca e irritativa persistente. Según la clasificación del dolor torácico, corresponde a un dolor:</p>
+    <ul class="options"><li>a) Referido, de origen extratorácico</li><li>b) Irradiado, por compresión de una raíz nerviosa</li><li>c) Visceral, por afección traqueobronquial</li><li>d) Migrado, como el de la apendicitis</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>c) Visceral, por afección traqueobronquial.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> La tráquea y los bronquios son vísceras: cuando se inflaman duelen <b>detrás del esternón</b> y con carácter <b>urente</b> (quemazón), no punzante. La tos seca que lo acompaña delata el origen.</p><p>a) el referido viene de una causa <b>extratorácica</b> y se percibe lejos de donde nace. b) el irradiado nace de la <b>compresión de una raíz nerviosa</b> y sigue el trayecto del nervio, con hormigueo. d) el migrado <b>empieza en un sitio y termina en otro</b>, como el de la apendicitis.</p><p class="s2-trap">&#9888; <b>Error frecuente:</b> Urente y retroesternal hace pensar en corazón. Pero el dolor coronario es <b>opresivo</b> y se relaciona con el <b>esfuerzo</b>, no con la tos.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag caso">CASO</span>Un paciente refiere que, antes de expulsar la sangre, sintió <strong>cosquilleo faringolaríngeo</strong> y una sensación de <strong>burbujeo caliente retroesternal</strong>; después vino la tos con sangre roja y espumosa. El cuadro es:</p>
+    <ul class="options"><li>a) Hematemesis</li><li>b) Hemoptisis</li><li>c) Epistaxis posterior deglutida</li><li>d) Sangrado gingival</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>b) Hemoptisis.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> El <b>pródromo</b> es tan característico como la sangre: cosquilleo en la garganta o burbujeo caliente detrás del esternón, y luego la <b>tos</b>. La sangre sale roja, rutilante y aireada porque viene de la vía aérea.</p><p>a) la hematemesis avisa con <b>náusea</b> y sale con el <b>vómito</b>, oscura y con restos alimentarios. c) y d) son sangrados de vía aérea alta o boca: salen sin tos y sin ese pródromo torácico.</p><p class="s2-trap">&#9888; <b>Error frecuente:</b> Preguntar «¿qué sintió justo antes?» separa hemoptisis de hematemesis <b>antes</b> de discutir el color.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag mcq">V/F</span>En la mnemotecnia <strong>ALICIA</strong>, el dato clave en el tórax es la <strong>A</strong> final —atenuantes y agravantes—: si el dolor empeora con la inspiración profunda y con la tos, es pleurítico.</p>
+    <div class="tf-buttons"><button class="tf-btn" data-tf="V" onclick="checkTF(this, true)">VERDADERO</button><button class="tf-btn" data-tf="F" onclick="checkTF(this, true)">FALSO</button></div>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>VERDADERO.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> ALICIA ordena seis datos: <b>A</b>parición, <b>L</b>ocalización, <b>I</b>rradiación, <b>C</b>arácter, <b>I</b>ntensidad y <b>A</b>tenuantes/agravantes. En el tórax, la última es la que decide el aparato: agravado por respirar y toser = <b>pleura</b>; agravado por el esfuerzo y aliviado por el reposo = <b>corazón</b>.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>Las fases del reflejo de la tos, en orden, son:</p>
+    <ul class="options"><li>a) Compresiva → inspiratoria → espiratoria forzada</li><li>b) Espiratoria forzada → compresiva → inspiratoria</li><li>c) Inspiratoria → espiratoria forzada → compresiva</li><li>d) Inspiratoria → compresiva → espiratoria forzada</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>d) Inspiratoria → compresiva → espiratoria forzada.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> Entra el aire → se cierra la glotis y sube la presión → se abre de golpe y sale el aire con el sonido.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>Una tos <strong>bitonal</strong> debe hacer sospechar:</p>
+    <ul class="options"><li>a) Asma bronquial con hiperreactividad de las vías aéreas</li><li>b) Parálisis de una cuerda vocal por tumor mediastínico</li><li>c) Reflujo gastroesofágico con microaspiraciones crónicas</li><li>d) Coqueluche con accesos paroxísticos y emetizantes</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>b) Parálisis de una cuerda vocal por tumor mediastínico.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> "Bitonal" = dos tonos. Un tumor del mediastino comprime el nervio recurrente, paraliza una cuerda y la tos suena con dos tonos.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>Paciente que se despierta de madrugada con ahogo que cede al sentarse. El síntoma y su causa son:</p>
+    <ul class="options"><li>a) Disnea paroxística nocturna — IC izquierda</li><li>b) Platipnea — síndrome hepatopulmonar</li><li>c) Trepopnea — derrame pleural unilateral</li><li>d) Ortopnea — EPOC con hipersecreción bronquial</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>a) Disnea paroxística nocturna — IC izquierda.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> Acostado, el líquido de las piernas vuelve a la circulación y congestiona el pulmón; sentarse lo redistribuye y alivia.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag define">DIFERENCIE</span>Diferencie hemoptisis de hematemesis (al menos 2 puntos).</p>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>Hemoptisis</strong>: con la tos, roja/espumosa, pH alcalino, origen respiratorio. <strong>Hematemesis</strong>: con el vómito, oscura "en borra de café", pH ácido, con restos de comida, origen digestivo.</p></div>
+  </div>
+    <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag mcq">MCQ</span>Paciente con cirrosis hepática que refiere ahogo cuando está de pie y alivio al acostarse; la oximetría baja al incorporarse. El término que describe esa disnea es:</p>
+    <ul class="options"><li>a) Ortopnea</li><li>b) Trepopnea</li><li>c) Platipnea</li><li>d) Bendopnea</li></ul>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>c) Platipnea.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> La <strong>platipnea</strong> es la disnea que empeora <strong>de pie</strong> y mejora en decúbito: es la imagen en espejo de la ortopnea. De pie, la sangre se redistribuye hacia las bases, que es donde está el cortocircuito derecha-izquierda, y pasa más sangre sin oxigenarse; por eso la saturación además <em>cae</em> al incorporarse. En el contexto de una hepatopatía, orienta al <strong>síndrome hepatopulmonar</strong>. <strong>a)</strong> La ortopnea es lo contrario: empeora acostado y alivia sentado (insuficiencia cardíaca izquierda). <strong>b)</strong> La trepopnea depende del <em>costado</em> sobre el que se acuesta (derrame unilateral). <strong>d)</strong> La bendopnea aparece al <em>inclinarse hacia adelante</em> (insuficiencia cardíaca avanzada).</p><p class="s2-trap">&#9888; <b>Cuidado:</b> «Mejora acostado» suena raro y por eso se descarta rápido. Es justamente el dato que define la platipnea.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag lacuna">COMPLETE</span>Toda eliminación de secreción por la boca proveniente del aparato respiratorio es anormal y se denomina ____________.</p>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>Expectoración</strong> (el material expulsado es el <em>esputo</em>).</p><p><span class="answer-tag zero">📚 Desde cero</span> Normalmente producimos ~100 mL/día de moco que deglutimos; si sale por la boca, ya es patológico.</p></div>
+  </div>
+    <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span><span class="quiz-tag lacuna">COMPLETE</span>La disnea que aparece cuando el paciente se acuesta sobre un costado determinado, y que lo obliga a buscar el decúbito lateral opuesto para poder respirar, se denomina ____________.</p>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>Trepopnea</strong>.</p><p><span class="answer-tag zero">📚 Desde cero</span> Es la disnea que aparece o empeora en uno de los decúbitos laterales y mejora al cambiar de lado. Orienta a <strong>derrame pleural unilateral</strong> u otra patología pulmonar de un solo lado; qué lado concreto la desencadena depende del caso — no hay una dirección fija sin conocer la causa.</p><p class="s2-trap">&#9888; <b>Cuidado:</b> Cuando el síntoma depende de <em>un lado</em>, es trepopnea — no ortopnea. La ortopnea empeora acostado boca arriba, sin importar el costado.</p></div>
+  </div>
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag basada">Basada en preguntas de examen</span><span class="quiz-tag lacuna">COMPLETE</span>La eliminación por la boca de sangre procedente de las vías aéreas inferiores se denomina ____________.</p>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>Hemoptisis.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> Lo que la define es el origen: la sangre viene del árbol respiratorio por debajo de la laringe y sale con la tos, roja y espumosa. Si viniera del estómago, con el vómito y oscura «en borra de café», sería hematemesis; si viniera de la nariz o de la encía y se deglutiera, sería una epistaxis posterior o un sangrado gingival, no una hemoptisis.</p><p class="s2-trap">&#9888; <b>Error frecuente:</b> «sangre por la boca» no es sinónimo de hemoptisis: primero se averigua el origen (respiratorio, digestivo u otorrinolaringológico).</p></div>
+  </div>
+  
+  <div class="quiz-item">
+    <p class="quiz-question"><span class="quiz-tag basada">Basada en preguntas de examen</span><span class="quiz-tag lacuna">COMPLETE</span>Paciente presenta dificultad respiratoria que aumenta al permanecer de pie y mejora al acostarse. Este tipo de disnea posicional se denomina ____________.</p>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+    <div class="answer"><p><span class="answer-tag">✓ Respuesta</span> <strong>Platipnea.</strong></p><p><span class="answer-tag zero">📚 Desde cero</span> Es la imagen en espejo de la ortopnea: empeora de pie y mejora en decúbito. De pie la sangre se redistribuye hacia las bases, donde puede haber un cortocircuito derecha-izquierda, y pasa más sangre sin oxigenarse; por eso se asocia al síndrome hepatopulmonar y a otros shunts.</p><p class="s2-trap">&#9888; <b>Error frecuente:</b> la ortopnea es lo contrario (empeora acostado, mejora sentado), y la trepopnea depende del costado sobre el que se acuesta el paciente.</p></div>
+  </div>
+
+</div>
+
+      </div>
+  </details>
+
+  <h3>🎴 Flashcards del bloque — Motivo de consulta respiratorio</h3>
+  <div class="fc-grid">
+    <div class="flashcard"><div class="fc-front"><b>ALICIA</b></div><div class="fc-back"><b>A</b>parición · <b>L</b>ocalización · <b>I</b>rradiación · <b>C</b>arácter · <b>I</b>ntensidad · <b>A</b>tenuantes/agravantes.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Dolor visceral traqueobronquial</b></div><div class="fc-back"><b>Retroesternal</b> + carácter <b>urente</b> + tos seca irritativa.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>El aviso previo de la hemoptisis</b></div><div class="fc-back">Cosquilleo faringolaríngeo o <b>burbujeo caliente retroesternal</b>, y después la tos. La hematemesis avisa con <b>náusea</b>.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Definición de tos</b></div><div class="fc-back">Espiración violenta contra la glotis entrecerrada que expulsa aire, secreciones y cuerpos extraños. Mecanismo de defensa.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>3 fases de la tos</b></div><div class="fc-back">Inspiratoria → Compresiva (glotis cerrada) → Espiratoria forzada (sonido).</div></div>
+    <div class="flashcard"><div class="fc-front"><b>¿Dónde NO hay receptores de tos?</b></div><div class="fc-back">En el parénquima pulmonar. Sí los hay en toda la vía aérea.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Tos aguda / subaguda / crónica</b></div><div class="fc-back">≤3 semanas / 3–8 semanas / &gt;8 semanas. Crónica: tabaco, asma, RGE, goteo posnasal, EPOC, TBC.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Tos bitonal</b></div><div class="fc-back">Dos tonos por parálisis de una cuerda vocal → tumor mediastínico.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Tos perruna / ronca</b></div><div class="fc-back">Seca, intensa, nocturna; laringitis glótica o subglótica.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Tos quintosa (ferina)</b></div><div class="fc-back">Accesos paroxísticos emetizantes nocturnos; Bordetella pertussis (coqueluche).</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Expectoración</b></div><div class="fc-back">Toda secreción respiratoria expulsada por la boca = anormal. El material = esputo.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Esputo seroso rosado</b></div><div class="fc-back">Edema agudo de pulmón.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Esputo hemoptoico</b></div><div class="fc-back">Esputo con estrías/gotas de sangre (TBC, neoplasia, bronquiectasias).</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Ortopnea</b></div><div class="fc-back">Disnea acostado que mejora al sentarse → IC izquierda.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Disnea paroxística nocturna</b></div><div class="fc-back">Crisis de ahogo que despierta de noche → IC izquierda.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Trepopnea vs platipnea</b></div><div class="fc-back">Trepopnea: disnea en un decúbito lateral (derrame). Platipnea: disnea de pie que mejora acostado (shunt).</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Hemoptisis vs hematemesis</b></div><div class="fc-back">Hemoptisis: tos, roja/espumosa, alcalina. Hematemesis: vómito, oscura, ácida.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Dolor pleurítico</b></div><div class="fc-back">Punzante, empeora con la inspiración profunda y la tos (pleura parietal). El pulmón no duele.</div></div>
+    <div class="flashcard"><div class="fc-front"><b>Cianosis central vs periférica</b></div><div class="fc-back">Central: baja SatO₂, compromete mucosas, caliente. Periférica: circulación lenta, zonas frías, respeta mucosas.</div></div>
+  </div>
+
+  <div class="rm-detalle">
+    
+
+  <div class="s2-exam">
+    <h4>Puntos a dominar — Motivo de consulta respiratorio</h4>
+    <p>Los temas centrales de este bloque.</p>
+    <div class="s2-freq"><b>Las 3 fases del reflejo de la tos, en orden</b><span class="s2-bar" style="visibility:hidden"><i style="width:100%"></i></span></div>
+    <div class="s2-freq"><b>Escala mMRC: qué significa cada grado</b><span class="s2-bar" style="visibility:hidden"><i style="width:92%"></i></span></div>
+    <div class="s2-freq"><b>Cianosis central × periférica</b><span class="s2-bar" style="visibility:hidden"><i style="width:80%"></i></span></div>
+    <div class="s2-freq"><b>Hemoptisis × hematemesis</b><span class="s2-bar" style="visibility:hidden"><i style="width:72%"></i></span></div>
+    <div class="s2-freq"><b>Dónde NO hay receptores de la tos</b><span class="s2-bar" style="visibility:hidden"><i style="width:64%"></i></span></div>
+    <div class="s2-freq"><b>Tipos de esputo y a qué orientan</b><span class="s2-bar" style="visibility:hidden"><i style="width:52%"></i></span></div>
+  </div>
+<h3>🎯 Organización — cómo se ordena el bloque</h3>
+    <div class="pattern-grid">
+      <div class="pattern-card"><h5>Definiciones literales</h5><p>Definición de tos y sus <strong>3 fases en orden</strong>. Orden: "inspiratoria → compresiva → espiratoria forzada".</p></div>
+      <div class="pattern-card blue"><h5>Clasificaciones</h5><p>Tiempos (aguda/subaguda/crónica + semanas) y tipos (bitonal→mediastino, perruna→laringe, quintosa→Bordetella).</p></div>
+      <div class="pattern-card green"><h5>Diferenciales clave</h5><p>La <strong>cianosis</strong> (central vs periférica) y hemoptisis vs hematemesis: fijate quién compromete mucosas.</p></div>
+      <div class="pattern-card gold"><h5>Disnea + clínica</h5><p>Asocia formas de disnea (ortopnea, DPN) con <strong>IC izquierda</strong>; reaparece en los casos cardiovasculares (Unidad II).</p></div>
+    </div>
+  </div>
+
+  <div class="s2-puente">
+    Hasta acá se aprendieron los <b>síntomas sueltos</b> y la <b>técnica</b> para buscarlos. De acá en adelante empiezan a aparecer <b>de a varios y siempre juntos</b>: eso es un síndrome. El primero es el más frecuente de todos —el que llega tosiendo con fiebre— y también el más simple, porque el pulmón todavía está sano por dentro. <b>Bloque 02 · Síndrome infeccioso.</b>
+  </div>
+
+</section>
+</div><!-- /#tab-semio2rev -->

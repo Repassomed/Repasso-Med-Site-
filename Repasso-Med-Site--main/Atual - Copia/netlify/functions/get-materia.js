@@ -49,6 +49,7 @@ const FILES = {
   'farmacologia':                 'farmacologia.html',
   'medicina-familiar':            'medicina-familiar.html',
   'semiologia-ii':                'semiologia-ii.html',
+  'semiologia-ii-b01-revision':   'semiologia-ii-b01-revision.html',
   'farmacologia-ii':              'farmacologia-ii.html',
   'embriologia':                  'embriologia.html',
   'histologia-i':                 'histologia-i.html',
