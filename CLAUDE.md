@@ -275,8 +275,10 @@ Esta seção prevalece sobre o que 9-A e 9-B dizem a respeito de **quem** coorde
 - **Gerente:** Claude 1. Organiza pedidos, prioriza, procura lacunas, distribui tarefas sem sobreposição, audita entregas e **recomenda ao José: mesclar, corrigir ou aguardar**.
 - **Auditor independente:** Codex (ChatGPT), revisando automaticamente cada PR segundo `AGENTS.md`. ChatGPT dá segunda opinião estratégica quando José pedir.
 - **PR do próprio Claude 1:** só recebe recomendação de merge depois da revisão do Codex sem problema grave aberto.
-- **José:** passa pedidos, decide, mescla e publica. Continua sendo o único que mescla e publica.
-- Onde 9-A e 9-B dizem «coordenador ChatGPT», ler «Claude 1 (gerente)», com o Codex como auditoria independente.
+- **Merge (autorização de José em 07/12/2026):** o Claude 1 **pode mesclar** uma PR quando a auditoria estiver concluída, sem correção pendente, Guard verde e sem conflito, e avisa José do que foi mesclado. Para PR de conteúdo feita pelo próprio Claude 1, exige-se também a revisão do Codex sem problema grave. Na dúvida, não mescla e pergunta.
+- **Publicação:** é **manual e só do José**. Mesclar não publica.
+- **José:** passa pedidos, decide e publica.
+- Onde 9-A e 9-B dizem «coordenador ChatGPT», ler «Claude 1 (gerente)», com o Codex como auditoria independente. Onde dizem que só José mescla, vale a autorização de merge acima.
 - O antigo Coordinator automático por API está desativado desde 07/12/2026; não religar sem decisão de José.
 
 ## 9-A. AUDITORIA DE CADA ENTREGA (DECISÃO DE JOSÉ)

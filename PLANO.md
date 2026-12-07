@@ -12,12 +12,12 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 | Papel | Quem | O que faz |
 |---|---|---|
-| Diretor | José | Passa pedidos (sem filtro), decide, dá merge e publica. Único que mescla e publica. |
-| Gerente e executor | Claude 1 | Organiza pedidos, prioriza, procura lacunas, propõe melhorias, executa, audita entregas e **recomenda ao José: mesclar, corrigir ou aguardar**. |
+| Diretor | José | Passa pedidos (sem filtro), decide e **publica** (publicação manual, só ele). |
+| Gerente e executor | Claude 1 | Organiza pedidos, prioriza, procura lacunas, propõe melhorias, executa, audita entregas e **mescla** o que passou na auditoria (autorização de José em 07/12), avisando o que mesclou. |
 | Executor | Claude 4 | Executa tarefas atribuídas neste plano, sem sobreposição. |
 | Auditor independente | Codex (ChatGPT) | Revisa **automaticamente** cada PR aberta, seguindo `AGENTS.md`. ChatGPT pode dar segunda opinião estratégica quando José pedir. |
 
-**Regra de recomendação de merge:**
+**Regra de merge (Claude 1 mescla, José publica):**
 - PR de outro agente (ex. Claude 4): Claude 1 audita e recomenda.
 - PR feita pelo próprio Claude 1: só recomenda merge depois da revisão do Codex **sem problema grave aberto** (P0/P1), para ninguém aprovar o próprio trabalho sozinho.
 - Nenhuma recomendação substitui as leis do projeto (`CLAUDE.md`, G0, 8-A).
