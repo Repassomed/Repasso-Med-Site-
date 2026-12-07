@@ -8,6 +8,19 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ---
 
+## 0. FILA PRIORITÁRIA (pedido de José, 07/12/2026 18:40 — vale acima da seção 4)
+
+Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
+
+1. **#893 CRÍTICO · «Olvidé mi contraseña» com erro.** Diagnóstico feito (Site URL do Supabase = `localhost:3000`; scanners de e-mail consumindo o token). Passo 1 é do José no painel do Supabase; depois o Claude 1 ajusta o modelo de e-mail/código e testa ponta a ponta.
+2. **#890 Anestesiología · slides novos 3 e 9** (Claude 1, Drive). Sem mudar a ordem dos blocos; seguir número e título da cátedra.
+3. **#891 Farmacología II · questões de prova novas** (Claude 1, Drive; lei 8-A; pode ir em lotes).
+4. **#892 Todas as matérias · baseadas em prova antes das complementares** (Claude 4; só reordenar; uma PR por matéria).
+5. **#894 Investigador de qualidade** (relatório por matéria: refazer / melhorar / olhar do José). Sem editar conteúdo.
+**Uso dos trabalhadores (José, 07/12):** usar **muito mais o Claude 4** para poupar o limite do Claude 1. Regra: toda tarefa que **não precisa do Drive** vai para o Claude 4 (`@claude` na issue/PR); o Claude 1 fica com o que exige Drive (#890, #891), auditoria, merge e coordenação. O Codex revisa todas as PRs; se um dia passar a executar (`@codex`), entra também como executor/corretor.
+
+6. Depois: #883 (Semiología II B1 para todos), #882 (Dermatología na ordem da cátedra), #724 (Primeros Auxilios, revisão médica), #686.
+
 ## 1. Como trabalhamos (modelo vigente desde 07/12/2026)
 
 | Papel | Quem | O que faz |
