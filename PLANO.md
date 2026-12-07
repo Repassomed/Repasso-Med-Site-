@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 22:10 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 23:00 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -19,7 +19,7 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 5. **#894 Investigador de qualidade** (relatório por matéria: refazer / melhorar / olhar do José). Sem editar conteúdo.
 **Uso dos trabalhadores (José, 07/12):** usar **muito mais o Claude 4** para poupar o limite do Claude 1. Regra: toda tarefa que **não precisa do Drive** vai para o Claude 4 (`@claude` na issue/PR); o Claude 1 fica com o que exige Drive (#890, #891), auditoria, merge e coordenação. O Codex revisa todas as PRs; se um dia passar a executar (`@codex`), entra também como executor/corretor.
 
-**Estado 22:10 UTC:** #890 inventário e plano publicados na issue (Clase 3 → nova `aneb21`, Clase 9 → nova `aneb22`; numeração exibida = arquivos da cátedra); próxima PR do Claude 1 = Clase 3. Claude 4: #892 etapa 1 → #896 mesclada (as 14 matérias seguem depois, uma PR por matéria); agora com **#894** (varredura de qualidade, só relatório). #893 aguarda o passo 1 do José no Supabase.
+**Estado 23:00 UTC:** #890 → **PR #898 aberta** (Clase 3 = `aneb21`, exibido como Bloque 03; rótulos seguintes 04–08; +12 questões, +12 flashcards; aguardando Codex). Depois: PR 2 = Clase 9 (`aneb22`). #894 → relatório do Claude 4 **mesclado (#897)**: `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (🔴 refazer «Desde cero»: anatomia-patologica-practica e imagenologia; 6 decisões para José no §4). Claude 4 agora com **#892 etapa 2 = Embriología** (uma matéria por PR). #893 aguarda o teste completo de José (pedir link → salvar senha nova → entrar).
 
 6. Depois: #883 (→ PR #887, José decide), #724 (Primeros Auxilios, revisão médica), #686.
 
@@ -51,11 +51,11 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 ## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas hoje pelo Claude 1 (autorização de José): #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas hoje: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #887 | Semiología II: retira a prévia separada do Bloque 1 (#883) · Claude 1 | Texto revisado **já está** em `semiologia-ii.html`. Só tira a entrada do catálogo. Guard verde, Codex sem problemas. **José decide** (catálogo). |
+| #898 | Anestesiología clase 3 (#890 PR 1/2) · Claude 1 | Aguardando revisão do Codex; depois auditoria e merge. |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; não criar a matéria agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
@@ -111,4 +111,6 @@ Mescladas hoje pelo Claude 1 (autorização de José): #896 (#892 etapa 1: ferra
 
 - **Publicar** (tudo do 7º semestre + o que foi mesclado hoje).
 - Criar o **ambiente do Codex** (sem ele o Codex revisa, mas não corrige).
-- Liberar ou não o slug `semiologia-ii-b01-revision` para quem deve ver a prévia (linha em `subjects`/liberação; SQL só José).
+- ~~Slug `semiologia-ii-b01-revision`~~: resolvido com #887 (prévia separada retirada; texto já em `semiologia-ii.html`).
+- **#893:** fazer um teste completo de «Olvidé mi contraseña» (pedir link → abrir → salvar senha nova → entrar com ela).
+- **Mapa de qualidade (#897, §4):** decidir voseo, citações de «la cátedra/el parcial» no texto do aluno, formato antigo × novo, «Anotación al margen» repetida, «el material dice…», e os arquivos duplicados `anatomiapatologica-ii*`.
