@@ -271,12 +271,15 @@
   function desfazer(raiz) {
     var est = ehEl(raiz) ? estados.get(raiz) : null; if (!est) return false;
     function restaura(el, nome, valor) { if (valor === null || valor === undefined) el.removeAttribute(nome); else el.setAttribute(nome, valor); }
+    // vários aliases → mesma canônica: cada um guardou um instantâneo intermediário; vale só o PRIMEIRO (o original), restaurado uma vez
+    var origCanon = new Map();
+    Object.keys(est.itens).forEach(function (id) { var it = est.itens[id]; if (!origCanon.has(it.canon)) origCanon.set(it.canon, it.orig.canonAliases); });
     Object.keys(est.itens).forEach(function (id) {
       var it = est.itens[id];
       it.alias.removeAttribute(ATTR_DUP); it.alias.removeAttribute(ATTR_ABERTO); restaura(it.alias, 'aria-hidden', it.orig.ariaHidden);
-      restaura(it.canon, ATTR_ALIAS, it.orig.canonAliases);
       if (it.toggle && it.toggle.parentNode) it.toggle.parentNode.removeChild(it.toggle);
     });
+    origCanon.forEach(function (valor, el) { restaura(el, ATTR_ALIAS, valor); });
     est.canon.forEach(function (_, el) { if (el.hasAttribute(ATTR_TMP)) { el.removeAttribute(ATTR_TMP); el.removeAttribute('tabindex'); } });
     if (est.styleCriado) { var st = raiz.ownerDocument.getElementById(STYLE_ID); if (st && st.parentNode) st.parentNode.removeChild(st); }
     estados.delete(raiz); return true;

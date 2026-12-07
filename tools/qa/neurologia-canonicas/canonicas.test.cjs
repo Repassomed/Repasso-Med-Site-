@@ -206,6 +206,24 @@ const MAPA_MCQ = { 'bq-neu234': 'bq-neu-2509-05' }, MAPA_DEF = { 'bq-neu289': 'b
     await fim(p);
   }
 
+  H('C2-B · desfazer com mapa MUITOS-PARA-UM (dois aliases → mesma canônica)');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(() => {
+      const bank = document.getElementById('fxbanco'); const est = EST();
+      for (const id of ['bq-vf-a', 'bq-vf-b']) { const c = document.getElementById('bq-neu-vf1').cloneNode(true); c.id = id; bank.appendChild(c); est.itens[id] = { grifos: 0, notas: 0, tracos: 0, respondido: false }; }
+      const canon = document.getElementById('bq-neu-vf1'); const attrAntes = canon.getAttribute('data-rm-aliases');
+      const antes = DUMP(RAIZ);
+      const rel = RMCanonicas.aplicar(RAIZ, { 'bq-vf-a': 'bq-neu-vf1', 'bq-vf-b': 'bq-neu-vf1' }, { secoes: ['fxbanco'], estado: est });
+      const durante = canon.getAttribute('data-rm-aliases');
+      const desf = RMCanonicas.desfazer(RAIZ);
+      return { ap: rel.aplicados.length, durante, attrAntes, attrDepois: canon.getAttribute('data-rm-aliases'), desf, igual: antes === DUMP(RAIZ) };
+    });
+    T(r.ap === 2 && r.durante === 'bq-vf-a bq-vf-b', 'durante: a canônica lista os DOIS aliases', r);
+    T(r.desf === true && r.attrDepois === r.attrAntes && r.igual, 'desfazer(): data-rm-aliases da canônica volta ao ORIGINAL (sem alias velho) e o DUMP fica idêntico', r);
+    await fim(p);
+  }
+
   H('C3 · navegação por hash · hash malformado · instalação repetida · teardown');
   {
     const p = await fixture(); await p.evaluate(PRE);
