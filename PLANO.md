@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 18:20 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 19:30 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -34,25 +34,23 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ---
 
-## 3. PRs abertas e recomendação (07/12/2026, 14:40 UTC)
+## 3. PRs abertas e recomendação (07/12/2026, 19:30 UTC)
 
-Já mescladas hoje: #821 (ferramenta de âncoras estrita; Codex sem problema grave; só `tools/` + docs), #871 (Layout V2 piloto: capa conta as partes `data-rm-parte`), #868 (Ortopedia: 17 seções → 16 blocos = 16 unidades; Unidad II = otb02 + otb03; IDs/âncoras preservados), #865 (Dermatología: 13 seções → 9 blocos = aulas; IDs/âncoras preservados), #862 (Neurología: 27 seções → 15 blocos = 16 aulas; IDs/âncoras preservados), #858 (Anestesiología: 20 seções → 7 blocos = 7 aulas), #859 (rótulo do «Continuar» nas partes), #856 (motor do índice: partes de uma aula num só item), #853 (Oftalmología, títulos = aulas), #851 (Toxicología, títulos = aulas), #846 (Fisiopatología II), #832 (Toxicología cierre), #725 (Interculturalidad, inerte), #849/#850 (gestão). Fechadas como substituídas: #818, #772.
+Mescladas hoje pelo Claude 1 (autorização de José): #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #724 | Primeros Auxilios (matéria nova, inerte) | AGUARDAR: precisa de revisão médica completa contra AHA 2025 + slides (engasgo, cânula orofaríngea). |
-| #847 | Semiología II · Bloque 1 como entrada separada (rascunho) | AGUARDAR José; antes, corrigir ID duplicado `s2-b01` (Codex P2). |
-| #823 | Ferramenta: questões canônicas Neurología | Codex achou novo P2 (ciclo/cadeia entre chamadas de `aplicar`). Claude 1 corrigiu em 18:15 (`be27f3c`, testes 121/121) e pediu `@codex review`. AGUARDAR Codex; sem problema grave → mesclar. |
-| #539 | Conexão MCP Supabase somente leitura | Decisão do José. |
-
----
+| #876 | Semiología II · B4.1 (EPOC: desencadeantes × exacerbação) | Claude 1. AGUARDAR Codex; sem problema grave → mesclar. Depois fechar #834. |
+| #877 | AP II · gabaritos da professora (C12, E12, E13, E17, F15, F17) · #666 | Claude 1 (via ajudante). Claude 4 auditou: 1 P1 (âncoras de traço) + 2 P2, **corrigidos**; Supabase só leitura: 0 traços, grifos preservados. AGUARDAR nova revisão do Codex. |
+| #724 | Primeros Auxilios (inerte) | José: fica semipreparada; não criar a matéria agora. |
+| #539 | MCP Supabase somente leitura | Decisão do José. |
 
 ## 4. Prioridades
 
 1. **#829 · 7º semestre** — Toxicología (#851) e Oftalmología (#853) mescladas. **Anestesiología (Claude 1):** 20 blocos para 7 aulas ⇒ precisa unificar; inventário das fontes e solução técnica publicados em #829 (comentário de 07/12). Ordem: 1ª PR = ajuste mínimo em `app-core.js` (**#856 mesclada**), 2ª PR = só `anestesiologia.html` (**#858 mesclada**), + #859 mesclada. **Anestesiología concluída** (falta publicação do José). **Neurología concluída (#862 mesclada; falta publicação do José).** **Dermatología concluída (#865 mesclada; falta publicação do José; José decide se reordena virales/dermatitis antes de candidiasis e o que fazer com micosis/acné sem slide).** **Ortopedia concluída (#868 mesclada; falta publicação do José). Com isso o #829 fica completo nas 6 matérias (falta só publicar).** Capa do layout V2 (`rm-layout.js`, só piloto) contar recursos das partes `data-rm-parte`: **concluída (#871 mesclada)** (antes Derm/Neuro/Anest/Orto mostravam menos infografias/perguntas/flashcards na capa do piloto). Próximo do Claude 1: #834 Semiología II. Escopo do #829 (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
 2. **#834 · Semiología II — concluída** (conferido em 07/12 16:10 UTC): PR #835 mesclada processou os 30 itens (24 novas, 4 relabel, 1 reformulada no lugar, 1 duplicata exata registrada); banco 151 = blocos 151; teste `semio2-647` 24/24 na main. Só falta **José confirmar com a cátedra 2 pontos**: B4.1 (desencadeantes da EPOC × fatores de exacerbação) e A8 (V2: localização × território). Recomendação: fechar a issue depois dessa confirmação.
 3. Toxicología: **resolvido** (#832 mesclada; #818 e #772 fechadas como substituídas).
-4. **Fila antiga de issues — triagem feita em 07/12 16:15 UTC (Claude 1).** Conferi cada issue contra as PRs mescladas. Nenhuma foi fechada ainda; José decide.
+4. **Fila antiga de issues — triagem feita em 07/12 16:15 UTC (Claude 1).** Conferi cada issue contra as PRs mescladas. As 13 da lista «Pode fechar» foram fechadas em 07/12 (decisão de José).
    - **Pode fechar (trabalho já entrou na main):**
      - #646 AP II bloco 07 pela Clase 7 → #648 mesclada.
      - #642 Fisiopatología II slides 07–13 → #643, #650, #707 mescladas.
@@ -75,12 +73,19 @@ Já mescladas hoje: #821 (ferramenta de âncoras estrita; Codex sem problema gra
 
 ---
 
-## 5. Pendências que dependem do José
+## 5. Decisões de José em 07/12/2026 (aplicadas)
 
-- Ativar a revisão automática do Codex no repositório e **criar o ambiente do Codex** (sem ele o Codex revisa, mas não corrige).
-- **Claude 4 não funciona ainda:** falta o secret `CLAUDE_CODE_OAUTH_TOKEN` (Settings → Secrets and variables → Actions). Teste de 07/12 falhou por isso.
-- Decidir #847, #724 e #539.
-- Dizer se posso **fechar as 13 issues antigas já concluídas** (lista na seção 4, item 4).
-- #666: confirmar quem escreveu as fotos de gabarito manuscrito (Turmas E e G).
-- #834: confirmar com a cátedra B4.1 (desencadeantes × exacerbação da EPOC) e A8 (V2).
-- Liberação de matérias para alunos e qualquer SQL de escrita continuam só com José.
+- 13 issues antigas **fechadas** (#646, #642, #638, #637, #628, #667, #651, #579, #471, #543, #455, #366, #457).
+- **Claude 4 ativo** (secret criado; 1ª tarefa: auditoria da #877 em 56 s). Tarefa atual do Claude 4: **#878** (testes antigos de AP II; só `tools/qa/ap2-retro-1127/**` e `tools/qa/ap2t-p1-1202/**`). Observação: o runner do Claude 4 não tem Google Drive nem Supabase; tarefas que exigem fontes do Drive ficam com o Claude 1.
+- #666: os gabaritos manuscritos das Turmas E/G são **da professora** (chave oficial) → PR #877.
+- Semiología II (#834): seguir a literatura → B4.1 = #876; A8 sem mudança.
+- Neurología (#686): q-neu286 (Cheyne-Stokes) e q-neu090 corretas pela literatura, sem mudança; q-neu233/234 ficam (8-A.9) até aplicar a ferramenta #823 numa PR própria.
+- Dermatología: fica como está (ordem e blocos sem slide mantidos; lacuna de candidiasis só registrada em #829).
+- #724: semipreparada, sem criar a matéria.
+
+## 6. Pendências que dependem do José
+
+- **Publicar** (tudo do 7º semestre + o que foi mesclado hoje).
+- Criar o **ambiente do Codex** (sem ele o Codex revisa, mas não corrige).
+- Liberar ou não o slug `semiologia-ii-b01-revision` para quem deve ver a prévia (linha em `subjects`/liberação; SQL só José).
+- #539.
