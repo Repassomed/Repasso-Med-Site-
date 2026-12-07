@@ -125,8 +125,9 @@ console.log('\n▸ 5 · el resumen ya enseña lo que cada pregunta cobra (Lei 8-
 }
 console.log('\n▸ 7 · lo que garantizó la #732 sigue en el archivo ACTUAL (la main avanzó a propósito: se exige presencia, no igualdad)');
 {
-  const cur = cur0.replace(BRIDGE, ''), qsC = new Set([...cur.matchAll(ITEM)].map(m => m[0]));
-  const hq = [...raw.replace(BRIDGE, '').matchAll(ITEM)].map(m => m[0]); const lost = hq.filter(x => !qsC.has(x));
+  const cur = cur0.replace(BRIDGE, ''), cnt = (a) => a.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
+  const qsC = cnt([...cur.matchAll(ITEM)].map(m => m[0]));
+  const hq = [...raw.replace(BRIDGE, '').matchAll(ITEM)].map(m => m[0]); const lost = []; for (const [x, k] of cnt(hq)) if ((qsC.get(x) || 0) < k) lost.push(x); /* multiset: cada copia (bloque y banco) cuenta */
   ok(!lost.length, `las ${hq.length} copias de preguntas de la #732 (bloque + banco; antiguas, nuevas y sustituidas, sin los puentes ya retirados) siguen byte a byte en el archivo actual`, lost.map(x => x.slice(0, 80)));
   const idsH = [...raw.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]), idsC = new Set([...cur0.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])); ok(idsH.every(i => idsC.has(i)) && idsC.size === [...cur0.matchAll(/\bid="([^"]+)"/g)].length, 'ningún id de la #732 se perdió y no hay ids duplicados en el actual');
   ok(!/Pregunta oficial/.test(cur0), 'el actual no usa «Pregunta oficial»');

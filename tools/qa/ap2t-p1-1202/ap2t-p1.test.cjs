@@ -132,7 +132,8 @@ console.log('\n▸ 5 · el resumen ya enseña lo que cada pregunta cobra (Lei 8-
 }
 console.log('\n▸ 7 · lo que garantizó esta PR sigue en el archivo ACTUAL (la main avanzó a propósito: se exige presencia, no igualdad)');
 {
-  const qsC = new Set([...cur0.matchAll(ITEM)].map(m => m[0])), hq = [...raw.matchAll(ITEM)].map(m => m[0]), lost = hq.filter(x => !qsC.has(x));
+  const cnt = (a) => a.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map()), qsC = cnt([...cur0.matchAll(ITEM)].map(m => m[0])), hq = [...raw.matchAll(ITEM)].map(m => m[0]), lost = []; /* multiset: cada copia (bloque y banco) cuenta */
+  for (const [x, k] of cnt(hq)) if ((qsC.get(x) || 0) < k) lost.push(x);
   ok(!lost.length, `las ${hq.length} copias de preguntas de esta PR (bloque + banco) siguen byte a byte en el archivo actual`, lost.map(x => x.slice(0, 80)));
   const idsH = [...raw.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]), idsA = [...cur0.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   ok(idsH.every(i => idsA.includes(i)) && new Set(idsA).size === idsA.length, 'ningún id de esta PR se perdió y no hay ids duplicados en el actual');
