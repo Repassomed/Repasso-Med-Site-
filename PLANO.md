@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 07:15 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 08:10 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -34,13 +34,13 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ---
 
-## 3. PRs abertas e recomendação (07/12/2026, 07:15 UTC)
+## 3. PRs abertas e recomendação (07/12/2026, 08:10 UTC)
 
-Já mescladas hoje: #846 (Fisiopatología II), #832 (Toxicología cierre), #725 (Interculturalidad, inerte), #849/#850 (gestão). Fechadas como substituídas: #818, #772.
+Já mescladas hoje: #851 (Toxicología, títulos = aulas), #846 (Fisiopatología II), #832 (Toxicología cierre), #725 (Interculturalidad, inerte), #849/#850 (gestão). Fechadas como substituídas: #818, #772.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #851 | Toxicología · títulos dos 16 blocos = títulos das aulas (#829) | Claude 1. Aguardando revisão do Codex; Guard verde. |
+| #853 | Oftalmología · títulos dos 16 blocos = títulos das aulas (#829) | Claude 1. Aguardando Guard e revisão do Codex. |
 | #724 | Primeros Auxilios (matéria nova, inerte) | AGUARDAR: precisa de revisão médica completa contra AHA 2025 + slides (engasgo, cânula orofaríngea). |
 | #847 | Semiología II · Bloque 1 como entrada separada (rascunho) | AGUARDAR José; antes, corrigir ID duplicado `s2-b01` (Codex P2). |
 | #821 | Ferramenta: âncoras estrita | CORRIGIR 2 pontos P2 do Codex (fila do Claude 1, baixa prioridade). |
@@ -51,7 +51,7 @@ Já mescladas hoje: #846 (Fisiopatología II), #832 (Toxicología cierre), #725 
 
 ## 4. Prioridades
 
-1. **#829 · 7º semestre** — Toxicología em PR (#851); próximas do Claude 1: Oftalmología → Anestesiología; Neurología/Dermatología/Ortopedia esperam o Claude 4 (ou o Claude 1 depois). (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
+1. **#829 · 7º semestre** — Toxicología mesclada (#851); Oftalmología em PR (#853); próxima do Claude 1: Anestesiología; Neurología/Dermatología/Ortopedia esperam o Claude 4 (ou o Claude 1 depois). (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
 2. **#834 · Semiología II**: questões da prova de 03/12 (PR #835 já mesclada; conferir o que falta).
 3. Fechar as PRs de Toxicología pendentes (#832/#818) antes de mexer de novo em Toxicología.
 4. Revisar a fila antiga de issues de tarefa (#686, #666, #667, #651, #647, #646, #642, #638, #637, #628, #579, #543, #471, #457, #455, #366) e dizer ao José quais fechar, atualizar ou executar.
