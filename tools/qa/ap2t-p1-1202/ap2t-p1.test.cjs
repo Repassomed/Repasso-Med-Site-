@@ -5,16 +5,22 @@
    (4) gabarito sin patrón previsible sobre TODAS las MCQ de la materia (8-A.7);
    (5) el resumen ya enseña lo que cada pregunta cobra (8-A.2);
    (6) navegador: «Ver respuesta» real en las 16 copias.
-   Uso: NODE_PATH=$(npm root -g) node tools/qa/ap2t-p1-1202/ap2t-p1.test.cjs [--main origin/main] */
+   Uso: NODE_PATH=$(npm root -g) node tools/qa/ap2t-p1-1202/ap2t-p1.test.cjs [--main aa7b3ad0] [--head 2329c945|WORKTREE] */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const arg = (k, d) => (process.argv.indexOf(k) > 0 ? process.argv[process.argv.indexOf(k) + 1] : d);
 const REPO = path.resolve(__dirname, '../../..'), REL = 'Repasso-Med-Site--main/Atual - Copia/';
 const F = REL + 'netlify/functions/materias-privadas/anatomia-patologica-ii.html';
-const raw = fs.readFileSync(path.join(REPO, F), 'utf8');
+/* Base y cabeza FIJAS (la main avanza: otras PRs acrecientan el banco y comparar con el archivo actual rompe este test).
+   --main <ref> = main antes de esta PR (aa7b3ad0).  --head <ref> = último commit de la PR que este test cubre (2329c945); «WORKTREE» = archivo del árbol de trabajo.
+   La sección 7 comprueba que lo que garantizó esta PR sigue presente en el archivo actual. */
+const git = ref => cp.execFileSync('git', ['show', ref + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
+const HEAD_REF = arg('--head', '2329c945');
+const cur0 = fs.readFileSync(path.join(REPO, F), 'utf8');
+const raw = HEAD_REF === 'WORKTREE' ? cur0 : git(HEAD_REF);
 const BRIDGE = / data-guard-previous-stem-sha1="[0-9a-f]{40}"/g; /* los 8 puentes de renombre de la #732 (4 sustituidas × bloque y banco) ya cumplieron su función: esta PR los retira (pendiente 4 de la #732) */
 /* Base FIJA = main antes de esta PR (padre de 227867ff: aa7b3ad0). Antes era «origin/main», que tras el merge es el propio archivo y hacía fallar la comparación. */
-const mainRaw0 = cp.execFileSync('git', ['show', arg('--main', 'aa7b3ad0') + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
+const mainRaw0 = git(arg('--main', 'aa7b3ad0'));
 const mainRaw = mainRaw0.replace(BRIDGE, '');
 let n = 0, ko = 0; const ok = (c, m, d) => { n++; if (c) console.log('  ✓ ' + m); else { ko++; console.log('  ✗ FALLA: ' + m + (d !== undefined ? ' → ' + JSON.stringify(d).slice(0, 500) : '')); } };
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
@@ -123,6 +129,14 @@ console.log('\n▸ 5 · el resumen ya enseña lo que cada pregunta cobra (Lei 8-
   ok(/lenguetas de mucosa roja aterciopelada/.test(t) && /union gastroesofagica/.test(t), 'N3: Barrett → lengüetas de mucosa roja aterciopelada desde la unión gastroesofágica');
   ok(/hipoclorhidria o aclorhidria/.test(t) && /celulas g/.test(t) && /pepsinogeno i/.test(t), 'N4: gastritis autoinmunitaria → hipoclorhidria con gastrina alta (células G del antro conservado)');
   ok(/bordes sobreelevados sugieren cancer/.test(t) && /toda ulcera gastrica se biopsia/.test(t) && /regla que enuncia la catedra/.test(t) && /se individualizan/.test(t), 'N6 (regla docente, no absoluto de práctica): toda úlcera gástrica se biopsia; los bordes sobreelevados sugieren cáncer (criterio de la Turma D 16 en la explicación)');
+}
+console.log('\n▸ 7 · lo que garantizó esta PR sigue en el archivo ACTUAL (la main avanzó a propósito: se exige presencia, no igualdad)');
+{
+  const qsC = new Set([...cur0.matchAll(ITEM)].map(m => m[0])), hq = [...raw.matchAll(ITEM)].map(m => m[0]), lost = hq.filter(x => !qsC.has(x));
+  ok(!lost.length, `las ${hq.length} copias de preguntas de esta PR (bloque + banco) siguen byte a byte en el archivo actual`, lost.map(x => x.slice(0, 80)));
+  const idsH = [...raw.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]), idsA = [...cur0.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  ok(idsH.every(i => idsA.includes(i)) && new Set(idsA).size === idsA.length, 'ningún id de esta PR se perdió y no hay ids duplicados en el actual');
+  ok(!/Pregunta oficial/.test(cur0), 'el actual no usa «Pregunta oficial»');
 }
 console.log('\n▸ 6 · navegador: «Ver respuesta» real en las copias nuevas');
 (async () => {
