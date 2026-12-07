@@ -62,6 +62,13 @@ r = cae.compara('<section id="s"><p>A</p></section>', '<div id="s"><p>Wrong</p><
 check('div com id de secao (sombreia querySelector) → 1', r['codigo'] == 1 and r['ids_duplicados_head'] == ['s'], r)
 r = cae.compara('<section id="s"><p>A</p><div id="x"><p>B</p></div></section>', '<section id="s"><p>A</p><div id="x"><p>B</p></div></section>')
 check('id de div distinto das secoes → 0', r['codigo'] == 0, r)
+T = '<div class="tab-content" id="tab-toxico">%s</div>'
+r, s = uma(T % '<section id="s"><p>A</p></section>', (T % '') + '<section id="s"><p>A</p></section>', 's')
+check('secao saiu da aba (elDeAnchor busca so na aba ativa) → 1', r['codigo'] == 1 and s['status'] == 'INCOMPATIVEL' and s['aba_base'] == 'tab-toxico' and s['aba_head'] is None, s)
+r, s = uma(T % '<section id="s"><p>A</p></section>', '<div class="tab-content" id="tab-outra"><section id="s"><p>A</p></section></div>', 's')
+check('secao mudou para outra aba → 1', r['codigo'] == 1 and s['aba_head'] == 'tab-outra', s)
+r, s = uma(T % '<section id="s"><p>A</p></section>', T % '<div class="wrap"><section id="s"><p>A</p></section></div>', 's')
+check('secao continua na mesma aba (envolvida em div) → 0', r['codigo'] == 0, s)
 
 # ---------- ambiguidade / cópia idêntica ----------
 r, s = uma(sec(p('Igual')), sec(p('Igual', 'Igual')))

@@ -194,28 +194,29 @@ def analisa(html):
     except Exception as e:  # parser não deve falhar; se falhar, não há evidência
         p._ind('erro do analisador HTML: %s' % type(e).__name__)
     secoes, dup, ordem, outros_ids = {}, [], [], set()
-    def rec(n, pilha_sec, em_sub, em_raw):
+    def rec(n, pilha_sec, em_sub, em_raw, aba):
         for f in n.filhos:
             if isinstance(f, str):
                 t = norm(f)
                 if t and pilha_sec and not em_sub and not em_raw and not n.inerte: secoes[pilha_sec[-1]]['nao_anotavel'].append(t)
                 continue
             if f.inerte or f.tag in INERTES: continue
-            nova = pilha_sec
+            nova, aba_f = pilha_sec, aba
+            if f.tag != 'section' and (f.attr('id') or '').startswith('tab-') and 'tab-content' in (f.attr('class') or '').split(): aba_f = f.attr('id')
             if f.tag != 'section' and f.attr('id') is not None: outros_ids.add(f.attr('id'))
             if f.tag == 'section' and f.attr('id') is not None:
                 sid = f.attr('id')
                 if sid in secoes: dup.append(sid)       # querySelector escolheria a primeira: não empilha a duplicada
                 else:
-                    secoes[sid] = {'lista': [], 'nao_anotavel': [], 'rev': f.attr('data-rm-content-rev')}; ordem.append(sid)
+                    secoes[sid] = {'lista': [], 'nao_anotavel': [], 'rev': f.attr('data-rm-content-rev'), 'aba': aba_f}; ordem.append(sid)
                     nova = pilha_sec + [sid]
             sub = f.tag in SUB
             if sub:
                 tx = texto(f)
                 fp = hashlib.sha1(json.dumps([f.tag, tx, estrutura(f), serial(f)], ensure_ascii=False).encode()).hexdigest()[:12]
                 for sid in set(nova): secoes[sid]['lista'].append((f.tag, tx, fp))
-            rec(f, nova, em_sub or sub, em_raw or f.tag in RAW_NOTEXT)
-    rec(p.raiz, [], False, False)
+            rec(f, nova, em_sub or sub, em_raw or f.tag in RAW_NOTEXT, aba_f)
+    rec(p.raiz, [], False, False, None)
     # elDeAnchor usa tab.querySelector('#'+id) sem exigir <section>: outro elemento com o mesmo id pode «sombrear» a seção → tratado como id duplicado (fail-closed)
     dup += [sid for sid in ordem if sid in outros_ids]
     return {'secoes': secoes, 'duplicados': sorted(set(dup)), 'ordem': ordem, 'indeterminado': p.indet}
@@ -228,7 +229,7 @@ def compara_secao(sid, a, b):
     for f in fl: cL[f] = cL.get(f, 0) + 1
     for f in fm: cM[f] = cM.get(f, 0) + 1
     r = {'id': sid, 'antigos': len(L), 'novos': len(M), 'preservados': [], 'movidos': [], 'ambiguos': [], 'editados_no_lugar': [], 'substituidos': [], 'removidos': [], 'inseridos': [],
-         'insercao': 'nenhuma', 'texto_novo_nao_anotavel': [], 'rev_base': a['rev'], 'rev_head': b['rev'], 'rev_mudanca': None, 'avisos': []}
+         'insercao': 'nenhuma', 'texto_novo_nao_anotavel': [], 'rev_base': a['rev'], 'rev_head': b['rev'], 'rev_mudanca': None, 'aba_base': a.get('aba'), 'aba_head': b.get('aba'), 'avisos': []}
     grupos = {}
     def amb(f, i, motivo):
         g = grupos.setdefault((f, motivo), {'tag': L[i][0], 'texto': L[i][1][:60], 'motivo': motivo, 'indices_antigos': [], 'copias_antigas': cL[f], 'copias_novas': cM.get(f, 0),
@@ -265,7 +266,10 @@ def compara_secao(sid, a, b):
     if ra != rb:
         r['rev_mudanca'] = 'adicionado' if ra is None else ('removido' if rb is None else 'alterado')
         r['avisos'].append('data-rm-content-rev %s (%r → %r): INCOMPATIBILIDADE POTENCIAL — o motor orfana traços criados antes da data; nunca aceito como preservação' % (r['rev_mudanca'], ra, rb))
-    if not ok or r['rev_mudanca']: r['status'] = 'INCOMPATIVEL'
+    # elDeAnchor procura a seção só dentro de abaAtiva() (.tab-content[id^="tab-"]): mudar a seção de aba (ou tirá-la da aba) orfana as âncoras
+    aba_mudou = a.get('aba') != b.get('aba')
+    if aba_mudou: r['avisos'].append('seção mudou de aba (%r → %r): elDeAnchor busca só dentro da aba ativa; âncoras antigas deixam de resolver' % (a.get('aba'), b.get('aba')))
+    if not ok or r['rev_mudanca'] or aba_mudou: r['status'] = 'INCOMPATIVEL'
     elif r['texto_novo_nao_anotavel']: r['status'] = 'NAO_APROVADO_TEXTO_FORA_DO_SELETOR'
     else: r['status'] = 'COMPATIVEL'
     return r
