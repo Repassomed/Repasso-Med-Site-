@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 07:15 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -34,24 +34,24 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ---
 
-## 3. PRs abertas e recomendação (07/12/2026)
+## 3. PRs abertas e recomendação (07/12/2026, 07:15 UTC)
 
-| PR | Assunto | Recomendação |
+Já mescladas hoje: #846 (Fisiopatología II), #832 (Toxicología cierre), #725 (Interculturalidad, inerte), #849/#850 (gestão). Fechadas como substituídas: #818, #772.
+
+| PR | Assunto | Situação |
 |---|---|---|
-| #846 | Fisiopatología II · 2 questões abertas de relato de prova | **Pode mesclar** (auditada por Claude 1 em 07/12: ciência correta, conteúdo ensinado no resumo, contagens coerentes, Guard verde, sem conflito). |
-| #832 | Toxicología · cierre definitivo | Aguardar auditoria do Claude 1 (próximo passo). |
-| #818 | Toxicología · lacunas (anterior à #832) | Provavelmente substituída pela #832 + #827; confirmar junto com a #832. |
-| #772 | AP II Práctica · p06 correções científicas | Conferir se as correções ainda faltam depois da #830; se não, fechar. |
-| #847 | Semiología II · Bloque 1 como entrada separada (rascunho) | Aguardar decisão do José (exige liberar o slug para aparecer). |
-| #724, #725 | Primeros Auxilios e Interculturalidad (matérias novas, inertes) | Decisão do José: publicar ou não. Auditar antes. |
-| #821, #823 | Ferramentas de teste (âncoras, Neurología) | Baixa prioridade. |
+| #851 | Toxicología · títulos dos 16 blocos = títulos das aulas (#829) | Claude 1. Aguardando revisão do Codex; Guard verde. |
+| #724 | Primeros Auxilios (matéria nova, inerte) | AGUARDAR: precisa de revisão médica completa contra AHA 2025 + slides (engasgo, cânula orofaríngea). |
+| #847 | Semiología II · Bloque 1 como entrada separada (rascunho) | AGUARDAR José; antes, corrigir ID duplicado `s2-b01` (Codex P2). |
+| #821 | Ferramenta: âncoras estrita | CORRIGIR 2 pontos P2 do Codex (fila do Claude 1, baixa prioridade). |
+| #823 | Ferramenta: questões canônicas Neurología | CORRIGIR 1 ponto P2 do Codex (fila do Claude 1, baixa prioridade). |
 | #539 | Conexão MCP Supabase somente leitura | Decisão do José. |
 
 ---
 
 ## 4. Prioridades
 
-1. **#829 · 7º semestre** (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
+1. **#829 · 7º semestre** — Toxicología em PR (#851); próximas do Claude 1: Oftalmología → Anestesiología; Neurología/Dermatología/Ortopedia esperam o Claude 4 (ou o Claude 1 depois). (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
 2. **#834 · Semiología II**: questões da prova de 03/12 (PR #835 já mesclada; conferir o que falta).
 3. Fechar as PRs de Toxicología pendentes (#832/#818) antes de mexer de novo em Toxicología.
 4. Revisar a fila antiga de issues de tarefa (#686, #666, #667, #651, #647, #646, #642, #638, #637, #628, #579, #543, #471, #457, #455, #366) e dizer ao José quais fechar, atualizar ou executar.
@@ -61,6 +61,7 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ## 5. Pendências que dependem do José
 
-- Ativar a revisão automática do Codex no repositório (passo a passo enviado no chat).
+- Ativar a revisão automática do Codex no repositório e **criar o ambiente do Codex** (sem ele o Codex revisa, mas não corrige).
+- **Claude 4 não funciona ainda:** falta o secret `CLAUDE_CODE_OAUTH_TOKEN` (Settings → Secrets and variables → Actions). Teste de 07/12 falhou por isso.
 - Decidir #847, #724/#725 e #539.
 - Liberação de matérias para alunos e qualquer SQL de escrita continuam só com José.
