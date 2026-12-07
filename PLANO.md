@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 17:15 UTC · Claude 1 (gerente)
+**Atualizado:** 07/12/2026 18:20 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -36,14 +36,13 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ## 3. PRs abertas e recomendação (07/12/2026, 14:40 UTC)
 
-Já mescladas hoje: #871 (Layout V2 piloto: capa conta as partes `data-rm-parte`), #868 (Ortopedia: 17 seções → 16 blocos = 16 unidades; Unidad II = otb02 + otb03; IDs/âncoras preservados), #865 (Dermatología: 13 seções → 9 blocos = aulas; IDs/âncoras preservados), #862 (Neurología: 27 seções → 15 blocos = 16 aulas; IDs/âncoras preservados), #858 (Anestesiología: 20 seções → 7 blocos = 7 aulas), #859 (rótulo do «Continuar» nas partes), #856 (motor do índice: partes de uma aula num só item), #853 (Oftalmología, títulos = aulas), #851 (Toxicología, títulos = aulas), #846 (Fisiopatología II), #832 (Toxicología cierre), #725 (Interculturalidad, inerte), #849/#850 (gestão). Fechadas como substituídas: #818, #772.
+Já mescladas hoje: #821 (ferramenta de âncoras estrita; Codex sem problema grave; só `tools/` + docs), #871 (Layout V2 piloto: capa conta as partes `data-rm-parte`), #868 (Ortopedia: 17 seções → 16 blocos = 16 unidades; Unidad II = otb02 + otb03; IDs/âncoras preservados), #865 (Dermatología: 13 seções → 9 blocos = aulas; IDs/âncoras preservados), #862 (Neurología: 27 seções → 15 blocos = 16 aulas; IDs/âncoras preservados), #858 (Anestesiología: 20 seções → 7 blocos = 7 aulas), #859 (rótulo do «Continuar» nas partes), #856 (motor do índice: partes de uma aula num só item), #853 (Oftalmología, títulos = aulas), #851 (Toxicología, títulos = aulas), #846 (Fisiopatología II), #832 (Toxicología cierre), #725 (Interculturalidad, inerte), #849/#850 (gestão). Fechadas como substituídas: #818, #772.
 
 | PR | Assunto | Situação |
 |---|---|---|
 | #724 | Primeros Auxilios (matéria nova, inerte) | AGUARDAR: precisa de revisão médica completa contra AHA 2025 + slides (engasgo, cânula orofaríngea). |
 | #847 | Semiología II · Bloque 1 como entrada separada (rascunho) | AGUARDAR José; antes, corrigir ID duplicado `s2-b01` (Codex P2). |
-| #821 | Ferramenta: âncoras estrita | Claude 1 corrigiu os 2 P2 (16:07) e o 3º P2 do Codex (seção que muda de aba, 17:10; testes 90/90). AGUARDAR nova revisão do Codex; sem problema grave → mesclar. |
-| #823 | Ferramenta: questões canônicas Neurología | Claude 1 corrigiu o P2 do Codex (desfazer com dois aliases → mesma canônica, 17:12; testes 118/118). AGUARDAR nova revisão do Codex; sem problema grave → mesclar. |
+| #823 | Ferramenta: questões canônicas Neurología | Codex achou novo P2 (ciclo/cadeia entre chamadas de `aplicar`). Claude 1 corrigiu em 18:15 (`be27f3c`, testes 121/121) e pediu `@codex review`. AGUARDAR Codex; sem problema grave → mesclar. |
 | #539 | Conexão MCP Supabase somente leitura | Decisão do José. |
 
 ---
