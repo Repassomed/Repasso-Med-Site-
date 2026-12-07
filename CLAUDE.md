@@ -267,6 +267,18 @@ Sempre:
 8. preservar funcionalidades existentes.
 
 
+## 9-0. MODELO DE GESTÃO VIGENTE (DECISÃO DE JOSÉ, 07/12/2026)
+
+Esta seção prevalece sobre o que 9-A e 9-B dizem a respeito de **quem** coordena e audita.
+
+- **Leitura obrigatória ao começar:** este manual, depois `PLANO.md` (estado e prioridades), depois o estado atual do GitHub.
+- **Gerente:** Claude 1. Organiza pedidos, prioriza, procura lacunas, distribui tarefas sem sobreposição, audita entregas e **recomenda ao José: mesclar, corrigir ou aguardar**.
+- **Auditor independente:** Codex (ChatGPT), revisando automaticamente cada PR segundo `AGENTS.md`. ChatGPT dá segunda opinião estratégica quando José pedir.
+- **PR do próprio Claude 1:** só recebe recomendação de merge depois da revisão do Codex sem problema grave aberto.
+- **José:** passa pedidos, decide, mescla e publica. Continua sendo o único que mescla e publica.
+- Onde 9-A e 9-B dizem «coordenador ChatGPT», ler «Claude 1 (gerente)», com o Codex como auditoria independente.
+- O antigo Coordinator automático por API está desativado desde 07/12/2026; não religar sem decisão de José.
+
 ## 9-A. AUDITORIA DE CADA ENTREGA (DECISÃO DE JOSÉ)
 
 A partir de 01/11/2026, a revisão obrigatória tem **duas partes**, nesta ordem:

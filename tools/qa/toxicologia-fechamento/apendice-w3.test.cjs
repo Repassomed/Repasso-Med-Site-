@@ -24,7 +24,9 @@ const BASE = process.argv[2] || '614ea267dc5a8cfe0efcf6bee0aacc99c9708da0';
 let ok = 0, fail = 0;
 const check = (n, c, d) => { if (c) ok++; else { fail++; console.log('FALHA', n, d === undefined ? '' : JSON.stringify(d)); } };
 
-const head = fs.readFileSync(path.join(REPO, REL), 'utf8');
+// Parte 1 = oráculo de ETAPA: cabeza fijada = main tras la #827 (a60dc569). El árbol vivo posterior (cierre definitivo) se prueba en cierre-definitivo.test.cjs; la parte 2 (UI real) sí corre contra el árbol vivo.
+const HEAD_PIN = 'a60dc569c71919d93e18f810fa5e8223052b48cb';
+const head = cp.execFileSync('git', ['show', HEAD_PIN + ':' + REL], { cwd: REPO, maxBuffer: 1 << 28 }).toString('utf8');
 const base = cp.execFileSync('git', ['show', BASE + ':' + REL], { cwd: REPO, maxBuffer: 1 << 28 }).toString('utf8');
 const src = fs.readFileSync(TOOLS, 'utf8');
 const mAnc = /var ANCHOR_SEL = '([^']+)';/.exec(src), mSub = /var SUB_SEL = '([^']+)';/.exec(src);

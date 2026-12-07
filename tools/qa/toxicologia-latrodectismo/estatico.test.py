@@ -6,16 +6,15 @@ cuentas declaradas 356 / 321 + 35 V/F; bloque 08 = 28; bloque del resumen presen
 import re, subprocess, sys
 from collections import Counter
 P = "Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/toxicologia.html"
-BASE = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "aa7b3ad06b91d368619347e1565435f3b2e46b0b"  # base de la etapa: main antes de la PR 6 (#792), merge de la #731
 ok = fail = 0
 def check(n, c, d=""):
     global ok, fail
     if c: ok += 1
     else: fail += 1; print("FALHA", n, d)
 new = open(P, encoding="utf-8").read(); old = subprocess.check_output(["git", "show", f"{BASE}:{P}"]).decode()
-# ORÁCULO HISTÓRICO FIJADO (tarea 7381865119): las comprobaciones de etapa de este test evalúan el blob de la base `main` 614ea267 (estado anterior a la PR #827),
-# NO el árbol vivo. Sus fallas ya existían en esa base (se documentan en el pack §11.5) y NO se relajaron ni se ocultaron. El árbol vivo se evalúa en el bloque
-# «REGRESIÓN VIVA» del final (preservación + contadores actuales).
+# ORÁCULO DE ETAPA FIJADO (cierre definitivo de Toxicología): las comprobaciones de etapa evalúan el blob 614ea267 (main tras la #792; base aa7b3ad0), NO el árbol vivo.
+# El árbol vivo se evalúa en el bloque «REGRESIÓN VIVA» del final contra el blob 614ea267 (estado previo a la #827): preservación + contadores actuales.
 PIN = "614ea267dc5a8cfe0efcf6bee0aacc99c9708da0"
 live = new
 new = subprocess.check_output(["git", "show", f"{PIN}:{P}"]).decode()
@@ -48,8 +47,10 @@ def _it(t):
     for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
         a = m.start(); d[m.group(1)] = t[a:t.index('</div></div>', a)]
     return d
-LV, PV = _it(live), _it(new)
-check("VIVO: los 712 ítems del blob fijado siguen presentes e idénticos (salvo la justificación de q-b04q25, que es nueva)", all(LV.get(k) == v for k, v in PV.items()))
+LV, PV = _it(live), _it(subprocess.check_output(["git", "show", "614ea267dc5a8cfe0efcf6bee0aacc99c9708da0:" + P]).decode())
+_ED = {"q-b10q02", "q-b10q04", "q-b10q11"}; _ED |= {k + "-bk" for k in _ED}  # cierre definitivo: explicaciones (q-b10q04/q-b10q11) y la alternativa b (distractor) de q-b10q02
+_op = lambda x: re.findall(r"<li[^>]*>.*?</li>", x, re.S); _ky = lambda x: (re.search(r"<strong>([a-d])\)", x) or [None, None])[1]
+check("VIVO: los 712 ítems del blob fijado siguen presentes e idénticos, salvo q-b10q02/q-b10q04/q-b10q11 (+ espejos); claves idénticas y alternativas idénticas salvo la b de q-b10q02", all(k in LV for k in PV) and {k for k, v in PV.items() if LV[k] != v} == _ED and all(_ky(LV[k]) == _ky(PV[k]) for k in _ED) and all((_op(LV[k])[:1] + _op(LV[k])[2:] == _op(PV[k])[:1] + _op(PV[k])[2:]) if k.startswith("q-b10q02") else _op(LV[k]) == _op(PV[k]) for k in _ED))
 check("VIVO: sólo se añaden q-b04q25 y q-b04q25-bk", set(LV) - set(PV) == {"q-b04q25", "q-b04q25-bk"} and not (set(PV) - set(LV)))
 _c = [k for k in LV if not k.endswith("-bk")]; _m = [k for k in _c if "tf-buttons" not in LV[k]]
 check("VIVO: 357 preguntas · 714 ítems · 322 MC + 35 V/F", len(_c) == 357 and len(LV) == 714 and len(_m) == 322 and len(_c) - len(_m) == 35, (len(_c), len(LV), len(_m)))
