@@ -1393,7 +1393,13 @@ body.rm-lb-ready .hp-zoom > input:checked ~ .hp-lb{ display:none !important; }
       if (sec.id === prog.blockId) return;
       prog.blockId = sec.id;
       var h2 = sec.querySelector('h2');
-      prog.label = h2 ? normalizar(h2.textContent).slice(0, 160) : sec.id;
+      /* Parte de uma aula dividida (`data-rm-parte`, #829): sem <h2> próprio;
+         o rótulo vem do bloco-mãe + o <h3> da parte, nunca o id cru. */
+      var mae = !h2 && sec.getAttribute('data-rm-parte') ? tabEl.querySelector(':scope > section#' + sec.getAttribute('data-rm-parte')) : null;
+      var h2m = mae && mae.querySelector('h2'), h3p = mae && sec.querySelector('h3');
+      prog.label = h2 ? normalizar(h2.textContent).slice(0, 160)
+                 : h2m ? normalizar(h2m.textContent + (h3p ? ' · ' + h3p.textContent : '')).slice(0, 160)
+                 : sec.id;
       prog.ratio = total > 1 ? (ordem[sec.id] / (total - 1)) : 0;
       prog.sujo = true;
       salvarProgresso();               // debounce de 4 s: scroll não grava
