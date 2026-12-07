@@ -103,7 +103,7 @@ console.log('\n▸ 5 · el resumen ya enseña lo que cada pregunta cobra (Lei 8-
     const falta = f.ens.map(t => norm(t)).filter(t => !T.includes(t)); ok(!falta.length, `${f.id} (${f.src}) en ${f.blk}: ${f.ens.length} términos clave presentes en la enseñanza (fuera de las preguntas)`, falta);
   }
   const R = [...raw.matchAll(/<!-- ap2-666:begin resumen -->([\s\S]*?)<!-- ap2-666:end -->/g)].map(m => m[1]);
-  ok(R.length === 5 && R.every(x => /^<p><b>Complemento/.test(x) && !/profesor|docente|gabarito|examen/i.test(x)), '5 complementos de resumen rotulados «Complemento», sin mencionar docente, gabarito ni examen');
+  ok(R.length === 5 && R.every(x => /^<div class="ap2-compl"[^>]*><b>Complemento/.test(x) && !/profesor|docente|gabarito|examen/i.test(x)), '5 complementos de resumen rotulados «Complemento», sin mencionar docente, gabarito ni examen');
   ok(R.every(r => raw.indexOf(r) < bankAt), 'los complementos están en los bloques (no en el banco)');
 }
 console.log('\n▸ 6 · C12 y E17 NO entran (duplicata semántica de 07.31 y 05.30)');
