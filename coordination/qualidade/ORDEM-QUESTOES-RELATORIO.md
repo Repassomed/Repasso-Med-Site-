@@ -22,7 +22,7 @@ Critério: dentro de cada `quiz-section` (bloco ou grupo do banco geral), um ite
 | medicina-familiar.html | 10 | 72 | 0 | 0 | 0 | 0 |
 | semiologia.html | 12 | 0 | 0 | 0 | 0 | 0 |
 | semiologia-ii-b01-revision.html | 2 | 19 | 3 | 1 | 0 | 1 |
-| embriologia.html | 29 | 191 | 34 | 2 | 0 | 2 |
+| embriologia.html | 29 | 191 | 34 | 0 | 0 | 0 |
 | anatomia-patologica-ii.html | 8 | 205 | 145 | 0 | 7 | 7 |
 | anatomiapatologica-ii-practica.html | 9 | 224 | 118 | 7 | 0 | 7 |
 | dermatologia.html | 13 | 120 | 28 | 7 | 0 | 7 |
@@ -36,13 +36,14 @@ Critério: dentro de cada `quiz-section` (bloco ou grupo do banco geral), um ite
 | semiologia-ii.html | 30 | 295 | 123 | 22 | 0 | 22 |
 | neurologia.html | 54 | 634 | 488 | 13 | 13 | 26 |
 | ortopedia.html | 34 | 903 | 356 | 15 | 14 | 29 |
-| **TOTAL** | 825 | 11567 | 3295 | 119 | 76 | 195 |
+| **TOTAL** | 825 | 11567 | 3295 | 117 | 76 | 193 |
 
 ## Notas e limites
 
 - Grupo = `<div class="quiz-section">` (bloco ou grupo do banco geral, este dentro de `section#banco…`). A coluna «banco» conta grupos dentro dessas seções.
 - «Baseada em prova» = rótulo com classe `oficial`/`basada` ou texto «Basada en…». Todo o resto conta como complementar.
 - **Limite:** matérias com contagem 0 de «baseadas em prova» (ex.: anatomia-i, biologia, anestesiologia) não têm esse rótulo, portanto nada a reordenar. `semiologia.html` (0 questões) e `farmacologia.html` (4) usam outra marcação de quiz e **não foram analisadas por este critério**; conferir manualmente na PR da matéria.
-- Estado após o piloto: `semiologia-ii-b01-revision.html` corrigida (1 → 0). Total restante: 194 grupos em 14 matérias com ordem a corrigir.
+- Estado após o piloto: `semiologia-ii-b01-revision.html` corrigida (1 → 0). Total restante: 194 grupos em 14 matérias (após Embriología: 192 em 13 matérias) com ordem a corrigir.
 - Reordenação estável: baseadas em prova primeiro, complementares depois, mantendo a ordem relativa original em cada grupo; ocupam os mesmos «slots» do grupo, sem tocar em mais nada.
 - Teste: `tools/qa/ordem-questoes/teste.sh MATERIA.html` (compara com `origin/main`).
+- **Embriología (etapa 2) — reordenada (2 → 0).** Os 2 grupos estavam em `section#emb14`. Traços conferidos no banco (`user_ink_strokes`, só leitura, 07/12/2026 23:10 UTC): 0 traços por índice em `embriologia`; só Ortopedia (8) e Semiología II (2) têm. `teste.sh embriologia.html`: tudo OK, 191 itens antes/depois com HTML idêntico, 29 `quiz-section`, 0 grupos fora de ordem. Diff: 55 linhas removidas / 55 inseridas, só movimentação de `quiz-item`.
