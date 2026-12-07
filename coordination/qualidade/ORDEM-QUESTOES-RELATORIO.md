@@ -22,21 +22,21 @@ Critério: dentro de cada `quiz-section` (bloco ou grupo do banco geral), um ite
 | medicina-familiar.html | 10 | 72 | 0 | 0 | 0 | 0 |
 | semiologia.html | 12 | 0 | 0 | 0 | 0 | 0 |
 | semiologia-ii-b01-revision.html | 2 | 19 | 3 | 1 | 0 | 1 |
-| embriologia.html | 29 | 191 | 34 | 2 | 0 | 2 |
-| anatomia-patologica-ii.html | 8 | 205 | 145 | 0 | 7 | 7 |
-| anatomiapatologica-ii-practica.html | 9 | 224 | 118 | 7 | 0 | 7 |
-| dermatologia.html | 13 | 120 | 28 | 7 | 0 | 7 |
-| anatomiapatologica-ii.html | 13 | 730 | 722 | 0 | 8 | 8 |
-| medicina-legal.html | 19 | 273 | 146 | 0 | 9 | 9 |
+| embriologia.html | 29 | 191 | 34 | 0 | 0 | 0 |
+| anatomia-patologica-ii.html | 8 | 205 | 145 | 0 | 0 | 0 |
+| anatomiapatologica-ii-practica.html | 9 | 224 | 118 | 0 | 0 | 0 |
+| dermatologia.html | 13 | 120 | 28 | 0 | 0 | 0 |
+| anatomiapatologica-ii.html | 13 | 730 | 722 | 0 | 0 | 0 |
+| medicina-legal.html | 19 | 273 | 146 | 0 | 0 | 0 |
 | farmacologia-ii.html | 40 | 506 | 302 | 10 | 0 | 10 |
-| guarani.html | 28 | 418 | 264 | 11 | 0 | 11 |
+| guarani.html | 28 | 418 | 264 | 0 | 0 | 0 |
 | fisiopatologia-ii.html | 39 | 761 | 50 | 10 | 4 | 14 |
 | toxicologia.html | 34 | 718 | 200 | 10 | 10 | 20 |
 | oftalmologia.html | 31 | 450 | 62 | 11 | 11 | 22 |
 | semiologia-ii.html | 30 | 295 | 123 | 22 | 0 | 22 |
 | neurologia.html | 54 | 634 | 488 | 13 | 13 | 26 |
 | ortopedia.html | 34 | 903 | 356 | 15 | 14 | 29 |
-| **TOTAL** | 825 | 11567 | 3295 | 119 | 76 | 195 |
+| **TOTAL** | 825 | 11567 | 3295 | 91 | 52 | 143 |
 
 ## Notas e limites
 
@@ -46,3 +46,4 @@ Critério: dentro de cada `quiz-section` (bloco ou grupo do banco geral), um ite
 - Estado após o piloto: `semiologia-ii-b01-revision.html` corrigida (1 → 0). Total restante: 194 grupos em 14 matérias com ordem a corrigir.
 - Reordenação estável: baseadas em prova primeiro, complementares depois, mantendo a ordem relativa original em cada grupo; ocupam os mesmos «slots» do grupo, sem tocar em mais nada.
 - Teste: `tools/qa/ordem-questoes/teste.sh MATERIA.html` (compara com `origin/main`).
+- Lote #892 (etapa 3): embriologia, dermatologia, anatomia-patologica-ii, anatomiapatologica-ii-practica, anatomiapatologica-ii, medicina-legal e guarani corrigidas (52 grupos reordenados; 195 → 143 restantes). Traços por índice no banco: só Ortopedia e Semiología II (confirmado por José/Claude 1). `teste.sh` OK em todas (itens: 191, 120, 205, 224, 730, 273, 418, HTML idêntico).
