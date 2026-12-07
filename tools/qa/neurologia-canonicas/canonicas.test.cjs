@@ -224,6 +224,33 @@ const MAPA_MCQ = { 'bq-neu234': 'bq-neu-2509-05' }, MAPA_DEF = { 'bq-neu289': 'b
     await fim(p);
   }
 
+  H('C2-C · cadeias e ciclos ENTRE CHAMADAS (aplicação incremental)');
+  {
+    const p = await fixture(); await p.evaluate(PRE);
+    const r = await p.evaluate(() => {
+      const bank = document.getElementById('fxbanco'); const est = EST();
+      for (const id of ['bq-inc-a', 'bq-inc-b', 'bq-inc-c']) { const c = document.getElementById('bq-neu-vf1').cloneNode(true); c.id = id; bank.appendChild(c); est.itens[id] = { grifos: 0, notas: 0, tracos: 0, respondido: false }; }
+      const o = { secoes: ['fxbanco'], estado: est };
+      const r1 = RMCanonicas.aplicar(RAIZ, { 'bq-inc-a': 'bq-inc-b' }, o);
+      const antes = DUMP(RAIZ);
+      const ciclo = RMCanonicas.aplicar(RAIZ, { 'bq-inc-b': 'bq-inc-a' }, o);          // A→B ativo; B→A fecharia ciclo
+      const depoisCiclo = DUMP(RAIZ);
+      const cadeia = RMCanonicas.aplicar(RAIZ, { 'bq-inc-b': 'bq-inc-c' }, o);         // A→B ativo; B→C faria cadeia A→B→C
+      const cadeiaInv = RMCanonicas.aplicar(RAIZ, { 'bq-inc-c': 'bq-inc-a' }, o);      // C→A com A já alias (canônica oculta)
+      const depois = DUMP(RAIZ);
+      const legit = RMCanonicas.aplicar(RAIZ, { 'bq-inc-c': 'bq-inc-b' }, o);          // C→B: mesma canônica visível, permitido
+      const resA = RMCanonicas.resolver(RAIZ, 'bq-inc-a'), resC = RMCanonicas.resolver(RAIZ, 'bq-inc-c');
+      const bVisivel = !document.getElementById('bq-inc-b').hasAttribute('data-rm-dup');
+      const desf = RMCanonicas.desfazer(RAIZ);
+      return { r1: r1.aplicados.length, ciclo: ciclo.erro, cicloAp: ciclo.aplicados.length, cadeia: cadeia.erro, cadeiaInv: cadeiaInv.erro,
+        intacto: antes === depoisCiclo && antes === depois, legit: legit.aplicados.length, resA: resA.destino, resC: resC.destino, bVisivel, desf };
+    });
+    T(r.r1 === 1 && r.ciclo === 'mapa-com-cadeia-ou-ciclo' && r.cicloAp === 0, 'A→B ativo e depois B→A → recusado como ciclo, nada aplicado', r);
+    T(r.cadeia === 'mapa-com-cadeia-ou-ciclo' && r.cadeiaInv === 'mapa-com-cadeia-ou-ciclo' && r.intacto, 'cadeia distribuída entre chamadas (B→C ou C→A) → recusada e o DOM fica intacto', r);
+    T(r.legit === 1 && r.resA === 'bq-inc-b' && r.resC === 'bq-inc-b' && r.bVisivel && r.desf === true, 'C→B (mesma canônica visível) continua permitido; A e C resolvem para B visível', r);
+    await fim(p);
+  }
+
   H('C3 · navegação por hash · hash malformado · instalação repetida · teardown');
   {
     const p = await fixture(); await p.evaluate(PRE);

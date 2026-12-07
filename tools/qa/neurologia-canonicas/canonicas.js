@@ -19,7 +19,7 @@
   else global.RMCanonicas = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VERSAO = '0.2.0-prototipo';
+  var VERSAO = '0.2.1-prototipo';
   var ATTR_DUP = 'data-rm-dup';            // no alias: id da canônica
   var ATTR_ABERTO = 'data-rm-abierto';     // no alias reaberto pelo aluno
   var ATTR_ALIAS = 'data-rm-aliases';      // na canônica: ids dos aliases
@@ -167,6 +167,11 @@
     if (chaves.some(function (k) { return typeof mapa[k] !== 'string' || !mapa[k] || !k; })) return tudo('mapa-invalido');
     // cadeias e ciclos: nenhum valor pode ser também chave (cobre A→B→C, A→B→A e A→A); recusa o mapa INTEIRO
     if (chaves.some(function (k) { return Object.prototype.hasOwnProperty.call(mapa, mapa[k]); })) return tudo('mapa-com-cadeia-ou-ciclo');
+    // cadeias e ciclos ENTRE CHAMADAS: valida o mapa novo combinado com os vínculos já ativos nesta raiz (ex.: {A:B} e depois {B:A})
+    var ativo = estados.get(raiz), combinado = Object.create(null);
+    if (ativo) Object.keys(ativo.itens).forEach(function (k) { combinado[k] = ativo.itens[k].canonId; });
+    chaves.forEach(function (k) { if (!(k in combinado)) combinado[k] = mapa[k]; });   // alias já ativo é recusado adiante como 'ja-aplicado'
+    if (Object.keys(combinado).some(function (k) { return combinado[combinado[k]] !== undefined; })) return tudo('mapa-com-cadeia-ou-ciclo');
     var doc = raiz.ownerDocument;
     var secoes = Array.isArray(opts.secoes) ? opts.secoes : [];
     if (!secoes.length) return tudo('secoes-nao-declaradas');

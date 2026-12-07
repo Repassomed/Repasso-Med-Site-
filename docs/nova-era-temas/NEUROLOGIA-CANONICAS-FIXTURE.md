@@ -1,4 +1,4 @@
-# Neurología · apresentação de questões canônicas · protótipo isolado (v0.2.0)
+# Neurología · apresentação de questões canônicas · protótipo isolado (v0.2.1)
 
 Tarefa RM-PONTE-V1 7366818198, **rodada de correção 7367048167** (parecer 7367042736). **Protótipo local, offline, sintético.** Nada aqui é carregado pela matéria, por `index.html` ou por script de produção; nada foi ativado, publicado ou mesclado. **Não é uma garantia de segurança de produção.**
 
@@ -71,3 +71,6 @@ Motor real em leitura (`assets/rm-tools.js`: `indexar`/`resolverAncora`; `SUB_SE
 
 ## 11. Isolamento
 Teste estático: sem `fetch`, `XMLHttpRequest`, storage, cookies, `eval`, WebSocket, `sendBeacon`, `innerHTML`; um único global; remoções de nó só do botão e do `<style>` do próprio módulo. Navegador: 0 pedidos externos, storage/cookie vazios, `neurologia.html` idêntica ao commit (`git hash-object`). Só os 4 arquivos desta PR mudam.
+
+### v0.2.1 · cadeias e ciclos entre chamadas (P2 do Codex, 07/12/2026)
+`aplicar()` agora valida o mapa novo **combinado com os vínculos já ativos** na mesma raiz. Aplicar `{A: B}` e depois `{B: A}` (ciclo) ou `{B: C}` / `{C: A}` (cadeia distribuída) é recusado inteiro com `mapa-com-cadeia-ou-ciclo`, sem tocar no DOM. `{C: B}` (outro alias para a mesma canônica visível) continua permitido. Teste C2-C; bateria 121/121.
