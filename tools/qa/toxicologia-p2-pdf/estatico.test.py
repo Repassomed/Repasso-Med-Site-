@@ -12,7 +12,10 @@ def check(n, c, d=""):
     global ok, fail
     if c: ok += 1
     else: fail += 1; print("FALHA", n, d)
-new_txt = open(P, encoding="utf-8").read(); old = subprocess.check_output(["git", "show", f"{BASE}:{P}"]).decode()
+# ORÁCULO DE ETAPA (cierre definitivo de Toxicología): este test describe el estado de SU etapa; el árbol vivo evolucionó por etapas
+# posteriores autorizadas. Se fijan los dos blobs de la etapa (base y cabeza) y el árbol vivo se evalúa aparte, en el bloque «REGRESIÓN VIVA».
+PIN_BASE = "5488a03596f0fe0de6eeaf4c5c0bc8891cbbe6e0"; PIN_HEAD = "d9515adc7d3de648d731e519aa8871df370de17f"
+new_txt = subprocess.check_output(["git", "show", f"{PIN_HEAD}:{P}"]).decode(); old = subprocess.check_output(["git", "show", f"{PIN_BASE}:{P}"]).decode()
 def items(t):
     d = {}
     for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
@@ -46,4 +49,20 @@ for k, tag in (("q-b08q26", "oficial"), ("q-b08q27", "variante")):
     check(f"{k}: rótulo correcto ({tag}), 4 alternativas, 1 clave, explicación y trampa", f'quiz-tag {tag}' in n[k][:400] and n[k].count("<li>") == 4 and n[k].count("<strong>") == 1 and 'class="rmc-trap"' in n[k])
 c = Counter(re.search(r'<strong>([a-d])\)', n[k]).group(1) for k in corpo if "tf-buttons" not in n[k])
 check("letras a/b/c/d sin viés (≤ 2 de diferencia): a80 b79 c81 d80", dict(c) == {"a": 80, "b": 79, "c": 81, "d": 80} and max(c.values()) - min(c.values()) <= 2, dict(c))
+# ---- REGRESIÓN VIVA: el árbol actual conserva todo lo de la etapa fijada; lo que cambió está declarado y sin tocar clave/alternativas salvo lo registrado ----
+# NOTA: las listas esperadas de abajo son una INSTANTÁNEA del árbol al cierre definitivo (03/12/2026): documentan la evolución autorizada posterior a la etapa; una etapa futura debe actualizarlas de forma explícita.
+_live = open(P, encoding="utf-8").read()
+def _it(t):
+    D = {}
+    for m in re.finditer(r'<div class="quiz-item" id="([^"]+)">', t):
+        a = m.start(); D[m.group(1)] = t[a:t.index('</div></div>', a)]
+    return D
+_L, _S = _it(_live), _it(subprocess.check_output(["git", "show", f"{PIN_HEAD}:{P}"]).decode())
+_op = lambda x: re.findall(r"<li[^>]*>.*?</li>", x, re.S); _ky = lambda x: (re.search(r"<strong>([a-d])\)", x) or [None, None])[1]
+_cambia = sorted(k for k in _S if _L.get(k) != _S[k])
+_claves = sorted(k for k in _cambia if _op(_L[k]) != _op(_S[k]) or _ky(_L[k]) != _ky(_S[k]))
+check("REGRESIÓN VIVA: ningún ítem de la etapa fijada desapareció del árbol vivo", all(k in _L for k in _S), [k for k in _S if k not in _L])
+check("REGRESIÓN VIVA: los ítems que difieren de la etapa son los declarados (evolución autorizada posterior; ver pack §11/§12)", _cambia == ['q-b08q02', 'q-b08q02-bk', 'q-b08q03', 'q-b08q03-bk', 'q-b08q10', 'q-b08q10-bk', 'q-b08q13', 'q-b08q13-bk', 'q-b08q21', 'q-b08q21-bk', 'q-b08q23', 'q-b08q23-bk', 'q-b10q02', 'q-b10q02-bk', 'q-b10q04', 'q-b10q04-bk', 'q-b10q11', 'q-b10q11-bk'], _cambia)
+check("REGRESIÓN VIVA: alternativas/clave sólo difieren en q-b08q03 (etapa #766: opción b ahora = torniquete), q-b08q13 (reformulada en #792) y q-b10q02 (alternativa b, distractor: «reposición de potasio» → «corrección de los electrolitos alterados»; clave a intacta)", _claves == ['q-b08q03', 'q-b08q03-bk', 'q-b08q13', 'q-b08q13-bk', 'q-b10q02', 'q-b10q02-bk'], _claves)
+check("REGRESIÓN VIVA: espejo = cuerpo en el árbol vivo y 357 preguntas · 714 ítems", all(_L[k] == _L[k + "-bk"].replace(k + "-bk", k) for k in _L if not k.endswith("-bk")) and len([k for k in _L if not k.endswith("-bk")]) == 357 and len(_L) == 714)
 print(f"toxicologia-p2-pdf estático: {ok} OK · {fail} FALHA"); sys.exit(1 if fail else 0)
