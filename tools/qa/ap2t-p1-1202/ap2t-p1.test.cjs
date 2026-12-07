@@ -13,7 +13,8 @@ const REPO = path.resolve(__dirname, '../../..'), REL = 'Repasso-Med-Site--main/
 const F = REL + 'netlify/functions/materias-privadas/anatomia-patologica-ii.html';
 const raw = fs.readFileSync(path.join(REPO, F), 'utf8');
 const BRIDGE = / data-guard-previous-stem-sha1="[0-9a-f]{40}"/g; /* los 8 puentes de renombre de la #732 (4 sustituidas × bloque y banco) ya cumplieron su función: esta PR los retira (pendiente 4 de la #732) */
-const mainRaw0 = cp.execFileSync('git', ['show', arg('--main', 'origin/main') + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
+/* Base FIJA = main antes de esta PR (padre de 227867ff: aa7b3ad0). Antes era «origin/main», que tras el merge es el propio archivo y hacía fallar la comparación. */
+const mainRaw0 = cp.execFileSync('git', ['show', arg('--main', 'aa7b3ad0') + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
 const mainRaw = mainRaw0.replace(BRIDGE, '');
 let n = 0, ko = 0; const ok = (c, m, d) => { n++; if (c) console.log('  ✓ ' + m); else { ko++; console.log('  ✗ FALLA: ' + m + (d !== undefined ? ' → ' + JSON.stringify(d).slice(0, 500) : '')); } };
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();

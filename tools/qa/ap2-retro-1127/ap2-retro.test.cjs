@@ -9,9 +9,15 @@ const fs = require('fs'), path = require('path'), cp = require('child_process'),
 const arg = (k, d) => (process.argv.indexOf(k) > 0 ? process.argv[process.argv.indexOf(k) + 1] : d);
 const REPO = path.resolve(__dirname, '../../..'), REL = 'Repasso-Med-Site--main/Atual - Copia/';
 const F = REL + 'netlify/functions/materias-privadas/anatomia-patologica-ii.html';
-const raw = fs.readFileSync(path.join(REPO, F), 'utf8');
+/* Base y cabeza FIJAS (la main avanza: las PRs posteriores #747/ap2t-p1 y otras tocaron este HTML a propósito, por eso comparar contra «origin/main» ya no sirve).
+   --main <ref>  = main ANTES de la #732 (merge de la #728: 6860acb9).  --head <ref> = último commit de la #732 (04982b35); «WORKTREE» = archivo del árbol de trabajo.
+   Además, la sección 7 comprueba que lo que garantizó la #732 sigue presente en el archivo actual. */
+const git = ref => cp.execFileSync('git', ['show', ref + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
+const HEAD_REF = arg('--head', '04982b35');
+const cur0 = fs.readFileSync(path.join(REPO, F), 'utf8');
+const raw = HEAD_REF === 'WORKTREE' ? cur0 : git(HEAD_REF);
 const BRIDGE = / data-guard-previous-stem-sha1="[0-9a-f]{40}"/g; /* los 2 puentes de la #728 ya cumplieron su función; se quitan de la main para comparar */
-const mainRaw0 = cp.execFileSync('git', ['show', arg('--main', 'origin/main') + ':' + F], { cwd: REPO, maxBuffer: 1 << 28 }).toString();
+const mainRaw0 = git(arg('--main', '6860acb9'));
 const mainRaw = mainRaw0.replace(BRIDGE, '');
 let n = 0, ko = 0; const ok = (c, m, d) => { n++; if (c) console.log('  ✓ ' + m); else { ko++; console.log('  ✗ FALLA: ' + m + (d !== undefined ? ' → ' + JSON.stringify(d).slice(0, 500) : '')); } };
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -116,6 +122,14 @@ console.log('\n▸ 5 · el resumen ya enseña lo que cada pregunta cobra (Lei 8-
 {
   const COB = { ap2b03: ['atrofia', 'metaplasia intestinal', 'multifocal'], ap2b04: ['borrmann i ', 'borrmann ii ', 'borrmann iii', 'bordes sobresalientes', 'polipoide o fungoide', 'tumor ulcerado infiltrante', 'linfocito b de la zona marginal', 'lesiones linfoepiteliales', 'h. pylori', 'fusiformes', 'celula intersticial de cajal'], ap2b05: ['megacolon toxico', 'ileon terminal', 'ulcera', 'aftosa', 'abscesos cripticos', 'granuloma', 'colangitis esclerosante primaria', 'estenosis fibrosante'], ap2b06: ['75% velloso', 'sesil', 'adenoma sesil serrado', 'genes mmr', 'braf', 'invasion'], ap2b07: ['anticonceptivos orales', 'esteroides anabolizantes', 'inflamatorio', 'esteatosis hepatica no alcoholica', 'miofibroblasto', 'fibroblastos de los espacios porta', 'hnf1', 'catenina', 'nodulos displasicos', 'vidrio esmerilado', 'hbsag', 'esteatosis macrovesicular', 'reaccion neutrofilica'] };
   for (const [b, ts] of Object.entries(COB)) { const s = sec(raw, b); const T = norm(s.slice(0, s.indexOf('<div class="quiz-section"'))); const falta = ts.filter(t => !T.includes(t)); ok(!falta.length, `${b}: ${ts.length} términos clave presentes en la enseñanza (fuera de las preguntas)`, falta); }
+}
+console.log('\n▸ 7 · lo que garantizó la #732 sigue en el archivo ACTUAL (la main avanzó a propósito: se exige presencia, no igualdad)');
+{
+  const cur = cur0.replace(BRIDGE, ''), qsC = new Set([...cur.matchAll(ITEM)].map(m => m[0]));
+  const hq = [...raw.replace(BRIDGE, '').matchAll(ITEM)].map(m => m[0]); const lost = hq.filter(x => !qsC.has(x));
+  ok(!lost.length, `las ${hq.length} copias de preguntas de la #732 (bloque + banco; antiguas, nuevas y sustituidas, sin los puentes ya retirados) siguen byte a byte en el archivo actual`, lost.map(x => x.slice(0, 80)));
+  const idsH = [...raw.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]), idsC = new Set([...cur0.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])); ok(idsH.every(i => idsC.has(i)) && idsC.size === [...cur0.matchAll(/\bid="([^"]+)"/g)].length, 'ningún id de la #732 se perdió y no hay ids duplicados en el actual');
+  ok(!/Pregunta oficial/.test(cur0), 'el actual no usa «Pregunta oficial»');
 }
 console.log('\n▸ 6 · navegador: «Ver respuesta» real en las copias nuevas y sustituidas');
 (async () => {
