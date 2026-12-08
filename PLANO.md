@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 08:20 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 09:30 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -32,6 +32,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 **Estado 08/12 07:15 UTC:** **mesclada #946** (Farmacología I seções 10–17: fonte neutra; com #941/#944 a Farmacología I fecha no #933). **Claude 1:** #891 **lote 5** (anti-hipertensivos/antianginosos + corticoide) → **PR #947 mesclada** (2 novas: efeito venoso do bloqueio α, verapamilo + β-bloqueante; 9 duplicatas; banco 262 → 264 · 164 de exame; Codex sem problema). Com ele **todo o relato de José está decidido**; pendentes ❓: cascada B, abertas 2/5, caso de insulina. Próximo da #891: PDFs do Drive. **Claude 4:** #933 **Fisiopatología (I)** → **PR #948** (parte 1 feita; parte 2 em andamento na mesma branch).
 
 **Estado 08/12 08:20 UTC:** **#948** Fisiopatología (I) partes 1+2 (parte 2 do Claude 4 trazida para a mesma branch) → auditoria Claude 1 ok, **aguarda Codex**. **Claude 4:** #933 **Medicina Familiar** (atribuída 08:05). **Claude 1:** #891 **lote 6** → **PR #950** (`P1 - Farmaco Belén 6ºA`: 3 novas de exame — nifedipino na angina instável, IECA → ↓ aldosterona → hiperpotasemia, β-bloqueante ↓ MVO₂; resto duplicatas; banco 264 → 267 · 167 de exame), aguarda Codex. Achado: `PROVA FINAL HIPO E HPERTIROIDISMO.pdf` é **simulado gerado por IA**, não prova → não entra como «Basada en preguntas de examen».
+
+**Estado 08/12 09:30 UTC:** **#948 mesclada** (Fisiopatología I partes 1+2; Codex sem problema). **#952** Medicina Familiar: partes 1+2 juntas (parte 2 do Claude 4 trazida por cherry-pick); conteúdo ok; **AGUARDAR** a parte 3 (Claude 4: reescrever 9 cartões «Desde cero» de 1 linha). **Claude 1:** #891 **lote 7** → **PR #953** (`Questões de Provas Anteriores Belén`: 52 itens, 0 novas, 1 relabel IECA prodrogas; banco 266 · 167 de exame · 99 complementares), aguarda Codex. **❓ José:** `FINAL FAR.pdf` (222 itens) parece compilado de estudo, não prova — só entra como «de examen» se José confirmar a origem.
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
@@ -76,7 +78,7 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 ## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas em 08/12 (Claude 1): #949 (painel), #947, #946, #942, #944, #943 (painel), #939, #941, #940 (painel), #929, #931, #935, #936, #937 (AP II temas 04–08), #934 (painel), #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas em 08/12 (Claude 1): #948, #950, #949 (painel), #947, #946, #942, #944, #943 (painel), #939, #941, #940 (painel), #929, #931, #935, #936, #937 (AP II temas 04–08), #934 (painel), #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
