@@ -24,6 +24,15 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 3. **Anestesiología:** 12 fotos de questões de prova do Gabriel (Drive `Anestesiologia › Questões`, 08/12 17:03 UTC) entram com **urgência** como «de examen» → **#994**.
 4. Ilustração quebrada da capnografia (Anestesiología Bloque 01, «ampliación de literatura») → **PR #993**.
 
+**Decisões de José em 08/12 19:51 UTC (resposta às pendências herdadas):**
+5. **Claude 4 autorizado a mesclar** quando a PR passou na auditoria do gerente **e** o Codex aprovou (sem P0/P1); Guard verde. José publica manualmente.
+6. **PDFs escaneados que não abrem** (Farmaco II pp. 9–38; Provas Dermato 59 MB): o Claude 4 divide em partes menores até conseguir ler.
+7. **Dermatología:** tudo o que está na pasta é de prova real → «de examen». **Farmacología II:** idem, inclusive `FINAL FAR.pdf`.
+8. **Divergência prova × literatura (ex.: osteoporose por corticoide):** a **literatura prevalece**, e a explicação cita a versão da prova quando ajudar.
+9. **Bismuto «↑ mucina», pancreatite por glicocorticoide e afins:** a cátedra ensina → as questões entram, e o **resumo ganha a explicação** (8-A.2: resumo ensina → questão cobra).
+10. **Complementares:** pode enxugar nos blocos que já têm muitas questões de prova (mesmo espírito da regra de AP II; complementares continuam no banco).
+11. **AP I (#989):** José moveu um PDF de questões para a pasta de questões de Anatomía Patológica I (5º semestre) → entra como «de examen» pela 8-A.
+
 **Estado 08/12 19:00 UTC (Claude 4):** abertas **#985** (Toxicología #981, aguarda Codex), **#991** (Dermatología #981 parte 1, aguarda Codex), **#993** (capnografia, aguarda Codex), #724 (inerte). Fila: **#994** Anestesiología (urgente) → relabel AP I + AP II Práctica (#989) → #981 resto (Oftalmología; Dermatología Q14–29; PDF 59 MB a dividir) → arquivo novo de AP I (#989, ainda não visível no Drive) → testar Codex como executor → #891 (parada: PDF escaneado a dividir).
 
 ---
