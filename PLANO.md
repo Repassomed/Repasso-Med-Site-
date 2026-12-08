@@ -10,6 +10,9 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ## 0. FILA PRIORITÁRIA (pedido de José, 07/12/2026 18:40 — vale acima da seção 4)
 
+**➡️ PRIORIDADE MÁXIMA (José, 07/12 22:43): #921 Anatomía Patológica II** — garantir as 628 questões de prova do PDF (fonte `coordination/source-packs/ap2-questoes-exame-pdf-2026-12-07.md`), formato original da prova (completar/citar) prevalece sobre múltipla escolha equivalente, e enxugar complementares nos blocos (≥10 de prova → nenhuma complementar; <10 → no máximo 3; complementares ficam no banco geral). Uma PR por tema (01→08), Claude 4 executa, Claude 1 audita.
+
+
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
 1. **#893 CRÍTICO · «Olvidé mi contraseña» com erro.** Diagnóstico feito (Site URL do Supabase = `localhost:3000`; scanners de e-mail consumindo o token). Passo 1 é do José no painel do Supabase; depois o Claude 1 ajusta o modelo de e-mail/código e testa ponta a ponta.
