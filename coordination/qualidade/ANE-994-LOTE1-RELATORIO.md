@@ -67,3 +67,7 @@ José decidiu: quando uma complementar do site cobre o mesmo ponto de uma quest�
 | q-ane239 | Q3 protección neurovegetativa | MCQ | d | «aumento de la motilidad» → «pérdida de la sensibilidad al dolor» |
 
 Nada do ensino foi perdido: o conteúdo das versões antigas (outras listas, classes, «otras pruebas útiles», diferença ASA III × IV) ficou na explicação.
+
+### Correções após revisão do Codex (0e4879d)
+- **V/F q-ane054/057 (+ bq-):** `checkTF` recebe o gabarito da questão nos dois botões (true/false), não «este botão é certo». Corrigido.
+- **q-ane072 (+ bq-):** o enunciado da prova («paciente sano con patologías de base compensada») generaliza demais — compensada ≠ leve (ESRD em diálise e obesidade mórbida são ASA III, ASA 2020). **Ciência prevalece sobre a redação da prova:** enunciado restrito a «enfermedad sistémica leve y bien controlada»; explicação + «Para no confundir» compensada × leve.
