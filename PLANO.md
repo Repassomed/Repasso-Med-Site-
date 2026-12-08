@@ -32,7 +32,10 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
   Não fazer merge nem publicar.
   ```
 - **Divisão sugerida:** Claude 4 = gerência + tudo que precisa de Drive (provas, fotos, PDFs); Work = tarefas sem Drive bem delimitadas (relabel, ordenação, contagens, consistência bloco↔banco, correções apontadas pelo Codex); runner `@claude` = reserva sem Drive. Nunca duas mãos no mesmo arquivo ao mesmo tempo.
-- **Teste do Work:** comando enviado na PR #1008 (issue #1000) às 22:40 UTC — resultado registrado no próximo estado.
+- **Teste do Work: APROVADO** (22:45 UTC): ACK em segundos, PR #1010 no escopo, contagem conferida (30 arquivos · 249.947 linhas); #1010 fechada sem merge.
+- **O Work também tem acesso ao Drive** (José, 22:52 UTC) → pode pegar tarefas de provas/fotos. **Canal de comandos: PR #1008** (fica aberta, NÃO mesclar).
+- **Atribuições em 08/12 23:00 UTC:** **Work → #981 Oftalmología (10 fotos)**. **Claude 4 (rodada horária) → #994 lote 4** (prático de fármacos) → **#989 AP I** `Retroalimentación de AP1` (20 itens). Não mexer em `oftalmologia.html` enquanto o Work estiver nela.
+- **Merge:** as sessões agendadas são bloqueadas pelo controle de permissões ao mesclar; o Claude 4 mescla quando José abre o chat, ou José mescla o que estiver marcado «PODE MESCLAR».
 
 **Decisões de José em 08/12 (18:40–18:53 UTC):**
 1. `anatomia-patologica.html` · «banco de la cátedra (1.º y 2.º parcial)» (~359) = **provas reais** → relabel «Basada en preguntas de examen» (#989).
