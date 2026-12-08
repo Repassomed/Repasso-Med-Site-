@@ -46,3 +46,24 @@ Cobertura 8-A.2: as 5 novas são ensinadas no resumo antes (tabela dos component
 Gabaritos das novas: c, b, a, d, b. Ordem «examen antes de complementarias» aplicada com `tools/qa/ordem-questoes/ordem.py` (10 grupos). Banco = corpo (266 = 266, mesma ordem).
 
 **Contagens:** 261 → **266** preguntas · **17 de exámenes · 249 complementarias** (cabeçalho do banco, chips, nota final, intros dos tramos afetados). Frases «la cátedra no puso a disposición un banco de exámenes» retiradas (deixaram de ser verdade).
+
+## Atualização 08/12 ~20:15 UTC — decisão de José (lei 8-A.1-B)
+
+José decidiu: quando uma complementar do site cobre o mesmo ponto de uma questão de prova, **a canônica é a versão da prova**. Por isso os **12 relabel viraram reformulações no lugar** (mesmo id, bloco + banco): enunciado e formato da prova (MCQ, V/F com justificativa, CITA, DEFINE), gabarito da prova, explicação «Desde cero» reaproveitada e ajustada às novas alternativas.
+
+| id | Questão da prova | Formato | Gabarito | Notas |
+|---|---|---|---|---|
+| q-ane025 | Q4 objetivos fundamentales de la AG | MCQ | c | distratores «mantener hipertenso» e «evitar IV» trocados por equívocos plausíveis (só hipnose, só bloqueante, agente único) |
+| q-ane053 | Q6 objetivo principal de la evaluación | MCQ | c | alternativas da prova, reordenadas |
+| q-ane054 | Q16 V/F miedo/ansiedad | V/F | V | — |
+| q-ane057 | Q15 V/F única prueba de vía aérea | V/F | F (justificada) | — |
+| q-ane060 | Q9 mujer en edad fértil | MCQ | a | «ciclo menstrual» (ambígua: FUM serve para avaliar gravidez) → «edad de la menarca»; «grupo étnico» → «número de hijos previos» |
+| q-ane063 | Q7 objetivos de la evaluación | MCQ | c | a foto tem 3 alternativas; **d reconstruída** («normalizar por completo la enfermedad de base») |
+| q-ane065 | Q11 ASA evalúa | MCQ | d | alternativas da prova, reordenadas |
+| q-ane069 | Q13 enfermedad sistémica con limitación → ASA III | MCQ | b | «ASA I» trocada por «ASA II» (distrator próximo) |
+| q-ane072 | Q12 patología de base compensada → ASA II | MCQ | b | enunciado «paciente sano con patologías» precisado como «con patologías de base compensadas, sin limitación funcional» |
+| q-ane094 | Q19 pruebas complementarias básicas | CITA 5 | — | «otras pruebas útiles» passa para a explicação |
+| q-ane139 | Q20 Mallampati III | DEFINE | — | todas as classes mantidas na explicação |
+| q-ane239 | Q3 protección neurovegetativa | MCQ | d | «aumento de la motilidad» → «pérdida de la sensibilidad al dolor» |
+
+Nada do ensino foi perdido: o conteúdo das versões antigas (outras listas, classes, «otras pruebas útiles», diferença ASA III × IV) ficou na explicação.
