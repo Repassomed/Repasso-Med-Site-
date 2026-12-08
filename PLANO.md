@@ -10,6 +10,9 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 ## 0. FILA PRIORITÁRIA (pedido de José, 07/12/2026 18:40 — vale acima da seção 4)
 
+**➡️ PRIORIDADE MÁXIMA ATUAL (José, 08/12 13:00): #981** — provas novas de Gabriel Monteiro no Drive: **Dermatología** (PDF 59 MB + docx 5–29 sem respostas), **Toxicología** (8 fotos) e **Oftalmología** (10 fotos), como «Basada en preguntas de examen» pela lei 8-A. Claude 1 executa (Drive), uma PR por matéria; **avisar José quantas entraram em cada matéria**. Tarefas do Claude 4 seguem em paralelo.
+
+
 **➡️ PRIORIDADE MÁXIMA (José, 07/12 22:43): #921 Anatomía Patológica II** — garantir as 628 questões de prova do PDF (fonte `coordination/source-packs/ap2-questoes-exame-pdf-2026-12-07.md`), formato original da prova (completar/citar) prevalece sobre múltipla escolha equivalente, e enxugar complementares nos blocos (≥10 de prova → nenhuma complementar; <10 → no máximo 3; complementares ficam no banco geral). Uma PR por tema (01→08), Claude 4 executa, Claude 1 audita.
 
 **Estado #921 (08/12 02:10 UTC):** tema 01 Cavidade oral feito pelo Claude 4 → **PR #923** (70/70 decididas: 7 entram, 9 trocam formato, 30 já existiam, 24 descartadas; banco 264 → 270). Auditoria Claude 1: CORRIGIR 1 frase que expõe padrão de prova no resumo (pedida ao Claude 4) + Codex em andamento. **Guard 🔴 `questoes-removidas` por desenho** (as complementares saem do bloco e ficam no banco): o Claude 1 não mescla com Guard vermelho → **José decide** (mesclar ele mesmo ou autorizar ajuste do Guard para «movida para o banco»). Temas 02–08 esperam a #923 (mesmo arquivo).
