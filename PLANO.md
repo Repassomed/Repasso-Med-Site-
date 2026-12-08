@@ -23,7 +23,7 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 **Estado 08/12 04:40 UTC — #921 CONCLUÍDA no repositório (falta publicação de José):** mescladas #929 (04), #931 (05), #935 (06), #936 (07), #937 (08). **628/628 decididas.** Banco AP II: 348 · 314 de exame · 34 variantes. **7 pendências para José** listadas na #921 (04.041, 04.104, 05.037 + % granuloma Crohn, 07.043, 07.034, 07.116, 07.038). Próximo: #891 Farmaco II lotes seguintes (Claude 1, Drive) e fila da seção 4.
 
 
-**Estado 08/12 05:10 UTC:** sem PR para auditar. **Claude 1:** #891 Farmaco II **lote 3** (respiratório + antiulcerosos: 1 relabel zileutón, 7 duplicatas; banco 258 · 158 de exame · 100 complementares) → **PR #939**, aguardando Codex. **Claude 4:** #933 1ª matéria **Farmacología (I)** (`farmacologia.html`, nota 5 no mapa: «Desde cero» fracos) — tarefa atribuída na #933. Próximos lotes da #891: diabetes/insulina, anti-hipertensivos/antianginosos, corticoide; depois os PDFs do Drive.
+**Estado 08/12 05:10 UTC:** sem PR para auditar. **Claude 1:** #891 Farmaco II **lote 3** (respiratório + antiulcerosos: 1 relabel zileutón, 7 duplicatas; banco 258 · 158 de exame · 100 complementares) → **PR #939**, aguardando Codex. **Claude 4:** #933 1ª matéria **Farmacología (I)** (`farmacologia.html`, nota 5 no mapa: «Desde cero» fracos) → **PR #941** (19 cartões reescritos; STATUS em andamento), aguardando Codex + auditoria. Próximos lotes da #891: diabetes/insulina, anti-hipertensivos/antianginosos, corticoide; depois os PDFs do Drive.
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
