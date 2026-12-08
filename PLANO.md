@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 05:10 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 06:10 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -24,6 +24,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 
 **Estado 08/12 05:10 UTC:** sem PR para auditar. **Claude 1:** #891 Farmaco II **lote 3** (respiratório + antiulcerosos: 1 relabel zileutón, 7 duplicatas; banco 258 · 158 de exame · 100 complementares) → **PR #939**, aguardando Codex. **Claude 4:** #933 1ª matéria **Farmacología (I)** (`farmacologia.html`, nota 5 no mapa: «Desde cero» fracos) → **PR #941** (19 cartões reescritos; STATUS em andamento), aguardando Codex + auditoria. Próximos lotes da #891: diabetes/insulina, anti-hipertensivos/antianginosos, corticoide; depois os PDFs do Drive.
+
+**Estado 08/12 06:10 UTC:** **#939** (Farmaco II lote 3) e **#941** (Farmacología I, 19 «Desde cero») **mescladas**. **Claude 1:** #891 **lote 4 diabetes/insulina** → **PR #942** (4 novas: péptido C, pioglitazona, RAM iSGLT2, lispro; 7 duplicatas; cascada B ❓ pendente; banco 258 → 262 · 162 de exame), aguardando Codex. **Claude 4:** #933 Farmacología I **parte 2** (prosa/repetições) na branch `claude/issue-933-20261208-0603` (2 edições feitas; pedida a faixa 02–09 na mesma branch; o Claude 1 abre a PR depois). Próximos lotes da #891: anti-hipertensivos/antianginosos e corticoide.
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
@@ -68,7 +70,7 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 ## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas em 08/12 (Claude 1): #929, #931, #935, #936, #937 (AP II temas 04–08), #934 (painel), #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas em 08/12 (Claude 1): #939, #941, #940 (painel), #929, #931, #935, #936, #937 (AP II temas 04–08), #934 (painel), #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
