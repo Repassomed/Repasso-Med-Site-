@@ -30,13 +30,13 @@ Critério: dentro de cada `quiz-section` (bloco ou grupo do banco geral), um ite
 | medicina-legal.html | 19 | 273 | 146 | 0 | 0 | 0 |
 | farmacologia-ii.html | 40 | 506 | 302 | 10 | 0 | 10 |
 | guarani.html | 28 | 418 | 264 | 0 | 0 | 0 |
-| fisiopatologia-ii.html | 39 | 761 | 50 | 10 | 4 | 14 |
-| toxicologia.html | 34 | 718 | 200 | 10 | 10 | 20 |
-| oftalmologia.html | 31 | 450 | 62 | 11 | 11 | 22 |
+| fisiopatologia-ii.html | 39 | 761 | 50 | 0 | 0 | 0 |
+| toxicologia.html | 34 | 718 | 200 | 0 | 0 | 0 |
+| oftalmologia.html | 31 | 450 | 62 | 0 | 0 | 0 |
 | semiologia-ii.html | 30 | 295 | 123 | 22 | 0 | 22 |
-| neurologia.html | 54 | 634 | 488 | 13 | 13 | 26 |
+| neurologia.html | 54 | 634 | 488 | 0 | 0 | 0 |
 | ortopedia.html | 34 | 903 | 356 | 15 | 14 | 29 |
-| **TOTAL** | 825 | 11567 | 3295 | 91 | 52 | 143 |
+| **TOTAL** | 825 | 11567 | 3295 | 47 | 14 | 61 |
 
 ## Notas e limites
 
@@ -47,3 +47,4 @@ Critério: dentro de cada `quiz-section` (bloco ou grupo do banco geral), um ite
 - Reordenação estável: baseadas em prova primeiro, complementares depois, mantendo a ordem relativa original em cada grupo; ocupam os mesmos «slots» do grupo, sem tocar em mais nada.
 - Teste: `tools/qa/ordem-questoes/teste.sh MATERIA.html` (compara com `origin/main`).
 - Lote #892 (etapa 3): embriologia, dermatologia, anatomia-patologica-ii, anatomiapatologica-ii-practica, anatomiapatologica-ii, medicina-legal e guarani corrigidas (52 grupos reordenados; 195 → 143 restantes). Traços por índice no banco: só Ortopedia e Semiología II (confirmado por José/Claude 1). `teste.sh` OK em todas (itens: 191, 120, 205, 224, 730, 273, 418, HTML idêntico).
+- Lote #892 (etapa 4): fisiopatologia-ii (14 grupos), toxicologia (20), oftalmologia (22) e neurologia (26) corrigidas (82 grupos reordenados; 143 → 61 restantes: farmacologia-ii 10, semiologia-ii 22, ortopedia 29). `teste.sh` OK em todas (itens: 761, 718, 450, 634, HTML idêntico). Traços por índice: 0 nessas matérias (confirmado no banco por José/Claude 1).
