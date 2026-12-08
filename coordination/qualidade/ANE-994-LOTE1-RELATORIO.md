@@ -1,0 +1,48 @@
+# Anestesiología · #994 · Lote 1 — primer parcial teórico (lei 8-A)
+
+**Executor:** Claude 4 (gerente/executor temporário) · 08/12/2026 · branch `claude/anestesio-provas-994`
+**Arquivo:** `netlify/functions/materias-privadas/anestesiologia.html` (único)
+
+## Inventário das fontes (Drive `Anestesiologia (Dr francisco paiva) › Questões`, Gabriel Monteiro, 08/12 17:03 UTC)
+
+| Foto (id Drive) | Prova | Conteúdo | Destino |
+|---|---|---|---|
+| `4d810b61…` (17ltLzbs…) | 1º parcial teórico (12/09/26) | Q1–11 | **Lote 1 (esta PR)** |
+| `25ea4d9e…` (1A_ZuAsS…) | 1º parcial teórico | Q11(fim)–20 | **Lote 1** |
+| `e2965820…` (1dLafDGQ…) | 1º parcial teórico, **resolvida** («APROBADO») | Q1–20 com respostas marcadas | **Lote 1** (gabarito conferido pela ciência) |
+| `41526265…`, `772bd971…` (borrada, mesma prova) | 2º parcial teórico (02/11/26) | Q1–9 hipertermia maligna, NVPO, anafilaxia | Lote 2 |
+| `775f6406…`, `8c3a3a9e…` | 2º parcial teórico | Q10–18 anafilaxia, NVPO, despertar, hipotermia, dor | Lote 2 |
+| `522de9f2…`, `89cd6654…` | 2º parcial teórico | Q19–20 V/F opioides | Lote 2 |
+| `04bcf006…`, `cdaeaaf7…` | outra versão do 2º parcial (HM, anafilaxia, Apfel, aprepitant, despertar, hipotermia, analgesia multimodal) | Q1–16 (sem respostas) | Lote 2 |
+| `81857fcf…` | 2º parcial **prático** (04/11/2026) | ficha oral de 2 fármacos (lista de 10) | Lote 2 (avaliar como CITA/DEFINE) |
+
+## Lote 1 · 20 itens — decisões
+
+| # prova | Conteúdo | Gabarito | Decisão | Destino |
+|---|---|---|---|---|
+| 1 | Pérdida de conciencia = ? | Hipnosis | **NOVA** `q-ane263` | aneb21 (Bloque 03) + banco |
+| 2 | Pérdida de motilidad voluntaria = ? | Miorrelajación | **NOVA** `q-ane264` | aneb21 + banco |
+| 3 | Protección neurovegetativa = ? | Depresión de la actividad refleja | Duplicata → **relabel** `q-ane239` | aneb21 + banco |
+| 4 | Objetivos fundamentales de la AG | analgesia, hipnosis, estabilidad NV, relajación | Duplicata → **relabel** `q-ane025` | aneb03 + banco |
+| 5 | Anestésico ideal | Inducción y recuperación rápidas | **NOVA** `q-ane265` (distratores refeitos, plausíveis) | aneb21 + banco |
+| 6 | Objetivo principal de la evaluación preanestésica | Detectar factores de riesgo | Duplicata → **relabel** `q-ane053` | aneb06 + banco |
+| 7 | Objetivos: corregir alteraciones reversibles | — | Duplicata → **relabel** `q-ane063` | aneb06 + banco |
+| 8 | NO investigar en anamnesis | Vida sexual | **NOVA** `q-ane266` | aneb06 + banco |
+| 9 | Mujer en edad fértil | Posibilidad de embarazo | Duplicata → **relabel** `q-ane060` | aneb06 + banco |
+| 10 | Antecedente respiratorio relevante | Asma y su tratamiento | **NOVA** `q-ane267` (alternativa «infección resuelta» precisada como «hace varios años» para não ficar ambígua com IVAS recente) | aneb06 + banco |
+| 11 | ASA evalúa | Estado físico | Duplicata → **relabel** `q-ane065` | aneb07 + banco |
+| 12 | Patología de base compensada | ASA II | Duplicata → **relabel** `q-ane072` | aneb07 + banco |
+| 13 | Enf. sistémica con limitación funcional | ASA III | Duplicata → **relabel** `q-ane069` | aneb07 + banco |
+| 14 | V/F ASA incorpora tipo de cirugía | Falso | Duplicata de `q-ane065` (já relabel) | — |
+| 15 | V/F una única prueba identifica todas las IOT difíciles | Falso | Duplicata → **relabel** `q-ane057` | aneb06 + banco |
+| 16 | V/F valoración disminuye miedo/ansiedad | Verdadero | Duplicata → **relabel** `q-ane054` | aneb06 + banco |
+| 17 | V/F analgesia vs hipnosis | Verdadero | Duplicata de `q-ane263` (nova) | — |
+| 18 | Describa ASA III | — | Duplicata de `q-ane069` (já relabel) | — |
+| 19 | Cite pruebas complementarias básicas | hemograma, bioquímica, coagulación, ECG, Rx tórax | Duplicata → **relabel** `q-ane094` | aneb09 + banco |
+| 20 | Mallampati III | paladar blando y base de la úvula | Duplicata → **relabel** `q-ane139` | aneb13 + banco |
+
+**Resultado:** 20 itens · **5 novas** · **12 relabel** «Basada en preguntas de examen» (bloco + banco) · **3 duplicatas** de itens já cobertos nesta mesma prova · 0 pendências.
+Cobertura 8-A.2: as 5 novas são ensinadas no resumo antes (tabela dos componentes e «anestésico ideal» em aneb21; lista da anamnesis em aneb06).
+Gabaritos das novas: c, b, a, d, b. Ordem «examen antes de complementarias» aplicada com `tools/qa/ordem-questoes/ordem.py` (10 grupos). Banco = corpo (266 = 266, mesma ordem).
+
+**Contagens:** 261 → **266** preguntas · **17 de exámenes · 249 complementarias** (cabeçalho do banco, chips, nota final, intros dos tramos afetados). Frases «la cátedra no puso a disposición un banco de exámenes» retiradas (deixaram de ser verdade).
