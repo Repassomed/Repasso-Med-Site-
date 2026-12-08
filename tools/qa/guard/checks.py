@@ -560,6 +560,8 @@ def _check_counts(nome: str, base, head) -> list[Finding]:
     aliases = Counter()
     aliases_ok = []
     aliases_invalidos = []
+    pontes_cumpridas = []
+    base_keys = {q.key for q in base.questions}
     for q in head.questions:
         prev = q.previous_stem_sha1
         if not prev:
@@ -572,6 +574,13 @@ def _check_counts(nome: str, base, head) -> list[Finding]:
         if prev == q.stem_sha1:
             aliases_invalidos.append({"questao": q.qid or q.stem[:60],
                                       "motivo": "fingerprint aponta para o próprio enunciado atual"})
+            continue
+        if not candidatos and q.key in base_keys:
+            # Ponte já cumprida: a troca de enunciado entrou num PR anterior e a
+            # questão já existe na base com este mesmo enunciado. A ponte não
+            # pareia nada agora; só registra o histórico. Não esconde remoção,
+            # porque não gera alias nenhum.
+            pontes_cumpridas.append({"questao": q.qid or q.stem[:60]})
             continue
         if not candidatos:
             aliases_invalidos.append({"questao": q.qid or q.stem[:60],
@@ -599,6 +608,35 @@ def _check_counts(nome: str, base, head) -> list[Finding]:
     for chave, n in base_counts.items():
         disponiveis = restantes.get(chave, 0) + aliases.get(chave, 0)
         perdidas.extend([chave] * max(0, n - disponiveis))
+
+    # Questão que sai só do bloco e continua no banco geral (decisão de José de
+    # 07/12/2026 na #921: complementares saem dos blocos com muitas questões de
+    # prova e ficam só no banco). Só conta como «movida» quando TODAS as cópias
+    # do banco continuam lá e a perda é só de cópias do corpo; qualquer perda no
+    # banco, ou matéria sem banco, continua sendo remoção (HARD_FAIL).
+    movidas = []
+    if perdidas and head.has_bank and base.has_bank:
+        banco_base = Counter(q.key for q in base.bank_questions)
+        banco_head = Counter(q.key for q in head.bank_questions)
+        corpo_base = Counter(q.key for q in base.body_questions)
+        perdas = Counter(perdidas)
+        for chave, n in list(perdas.items()):
+            if (banco_head.get(chave, 0) >= 1
+                    and banco_head.get(chave, 0) >= banco_base.get(chave, 0)
+                    and n <= corpo_base.get(chave, 0)):
+                movidas.extend([chave] * n)
+                del perdas[chave]
+        perdidas = list(perdas.elements())
+    if movidas:
+        out.append(Finding("questoes-movidas-para-banco", WARNING,
+                           f"{nome}: {len(movidas)} questão(ões) saíram do bloco e continuam no banco geral. "
+                           "Conferir se foi intencional (ex.: complementares retiradas de bloco com muitas de prova).",
+                           nome, {"exemplos": movidas[:8]}))
+    if pontes_cumpridas:
+        out.append(Finding("ponte-enunciado-cumprida", INFO,
+                           f"{nome}: {len(pontes_cumpridas)} ponte(s) data-guard-previous-stem-sha1 de PR anterior "
+                           "(a questão já está na base com o enunciado novo); ignoradas.",
+                           nome, {"ocorrencias": pontes_cumpridas[:8]}))
     if perdidas:
         out.append(Finding("questoes-removidas", HARD_FAIL,
                            f"{nome}: {qb} → {qh} questões; {len(perdidas)} sumiram por chave "
