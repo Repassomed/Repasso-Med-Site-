@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 22:35 UTC · Claude 4 (gerente temporário)
+**Atualizado:** 08/12/2026 22:45 UTC · Claude 4 (gerente temporário)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -53,6 +53,11 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 12. **Claude 4 pode mesclar sozinho** o que passou na auditoria da coordenação **e** do Codex (sem P0/P1), inclusive nas rodadas agendadas.
 13. **Anestesiología · parcial prático de fármacos** (ficha oral de 2 fármacos de uma lista de 10) **vira questão** «de examen» (lote 2 da #994).
 14. **Lei 8-A.1-B:** quando uma complementar do site cobre o mesmo ponto de uma questão de prova, **a canônica é a versão da prova** (substituir no lugar, mesmo id; o ensino da versão antiga vai para a explicação). Vale para todas as matérias daqui em diante.
+
+**Decisão de José em 08/12 ~22:35 UTC (mensagem direta ao Claude 4):**
+15. **Claude 4 autorizado a mesclar** sempre que a PR tiver passado por todas as aprovações necessárias (auditoria do gerente + Codex sem P0/P1 + Guard verde). Falar sempre com José em **português**.
+
+**Estado 08/12 22:45 UTC (Claude 4):** **mescladas pelo Claude 4** (decisão 15): **#985** Toxicología · **#996** AP I (359 parciais «de examen») · **#1003** Anestesiología lote 2 · **#1006** Anestesiología lote 3 (retargetada para `main`, Guard 🟢). Anestesiología na main: **284 preguntas · 49 de exámenes · 235 complementarias**. **#994:** as **3 provas teóricas** (1º parcial, 2º parcial versión A e versión B; 11 das 12 fotos) estão **todas no site**; falta só o **parcial prático de fármacos** (foto `81857fcf`, lote 4). **#1001** e **#1004** fechadas (substituídas por esta PR).
 
 **Estado 08/12 22:35 UTC (Claude 4 · rodada horária):** **#994 lote 3** (2º parcial, versión B, 16 itens) → **PR #1006** (empilhada sobre a #1003): **8 novas · 5 reformuladas no lugar (decisão 14) · 3 duplicatas**; resumo do Bloque 05 ganhou mecanismo do dantroleno, vigilância CK/K⁺/rim e triptasa (8-A.2 + decisão 9); banco 276 → 284 · **49 de exámenes** · 235 complementarias; relatório `coordination/qualidade/ANE-994-LOTE3-RELATORIO.md`. **#1003** (lote 2): auditoria do gerente ok (552 = 276 × 2; amostra científica ok); 2 meta-referências «el material» corrigidas (`75ef344`); **aguarda Codex** (pedido). **PODE MESCLAR (José), nesta ordem:** **#985** Toxicología · **#996** AP I (Codex ok 22:00; 718 = 359 × 2 «de examen») · **#1003** Anestesiología lote 2 (Codex ok 22:00) → depois **#1006** lote 3 (Codex ok 22:05; retargetar para `main`) · **#1001**/**#1004** (painel; esta PR contém as duas). Merge pelo Claude 4 **bloqueado pela 3ª vez** pelo controle de permissões da sessão agendada. **Codex:** voltou a revisar às 22:00 UTC; para tarefas responde «crie um ambiente». **#1002** (teste Codex executor): **não mesclar como está** — o relatório subconta (conta só `<p class="quiz-question">`; Farmaco II aparece com 0, tem 560 em `<div>`) e usa revisão anterior à #998. **#1005** (workflow do Codex nas issues, API paga OpenAI): técnico ok (só o autor Repassomed, leitura apenas), **decisão de José** (cadastrar `OPENAI_API_KEY` = custo). Drive: nenhum arquivo novo desde 20:00 UTC. **Próximo:** #994 **lote 4** (parcial prático de fármacos; conferir antes a cobertura de dose/via no Bloque 08) → AP I `Retroalimentación de AP1` (#989).
 
