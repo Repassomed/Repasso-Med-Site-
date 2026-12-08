@@ -8469,6 +8469,47 @@ body[data-tab="farmaco2"] .answer{ background:linear-gradient(180deg, rgba(19,49
         <p>Son los que se usan en la <b>terapia alternante</b>, porque tienen buen efecto antiinflamatorio con poca retención de sodio. La hidrocortisona y la cortisona son de acción corta; la dexametasona y la betametasona, de acción larga.</p>
       </div>
     </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial vf">Verdadero o falso · basada en examen</span>
+      Conforme el slide de la cátedra, dosis superiores a 100 mg/día de cortisol (o equivalentes en esteroides sintéticos) durante más de 2 semanas provocan signos de hipercorticalismo o síndrome de Cushing; es la referencia que usa la cátedra, no un umbral exacto válido para todos los pacientes.</div>
+      <div class="tf-buttons">
+        <button class="tf-btn" data-tf="V" onclick="checkTF(this,true)">Verdadero</button>
+        <button class="tf-btn" data-tf="F" onclick="checkTF(this,true)">Falso</button>
+      </div>
+      <div class="answer">
+        <p><strong>VERDADERO.</strong></p>
+        <p>La frase repite el dato del slide de la cátedra: «dosis superiores a <b>100 mg/día</b> de cortisol o equivalentes en esteroide sintético durante <b>más de 2 semanas</b> provocarán signos de hipercorticalismo o síndrome de Cushing». Y la frase ya aclara el alcance: es la <b>referencia de la cátedra</b>, no un umbral exacto para todos los pacientes.</p>
+        <p>El mismo slide recuerda que los cambios en la hipófisis y en las suprarrenales son <b>proporcionales a la dosis y a la duración</b> del tratamiento; por eso no hay que leer la cifra como una frontera exacta entre «sin efecto» y «con efecto». Lo que sí es regla de la cátedra: si el corticoide se prolonga más de 2 semanas, los cambios atróficos se estabilizan y la retirada debe ser gradual.</p>
+        <p>Y la otra cara del mismo frenado: el corticoide externo apaga la CRH y la ACTH, la corteza suprarrenal sin estímulo se <b>atrofia</b>, y si el tratamiento se corta de golpe aparece una <b>insuficiencia suprarrenal secundaria</b>. Por eso la dosis se baja en escalera.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧂 En la enfermedad de <b>Addison</b> (insuficiencia suprarrenal primaria) es frecuente encontrar:</div>
+      <ul class="options">
+        <li>a) Hiperpotasemia, hipertensión arterial, hipernatremia e hiperglucemia</li>
+        <li>b) Hiperpotasemia, hipotensión arterial, hiponatremia e hipoglucemia</li>
+        <li>c) Hipopotasemia, hipertensión arterial, hipernatremia e hiperglucemia</li>
+        <li>d) Hipopotasemia, hipotensión arterial, hiponatremia e hiperglucemia</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>b) Hiperpotasemia, hipotensión arterial, hiponatremia e hipoglucemia.</strong></p>
+        <p>En el Addison se destruye la corteza y faltan las dos hormonas. Sin <b>aldosterona</b>, el riñón no reabsorbe sodio ni secreta potasio: el sodio baja, el potasio sube y se pierde volumen, de ahí la <b>hipotensión</b>. Sin <b>cortisol</b>, cae la gluconeogénesis y aparece la <b>hipoglucemia</b>; además el vaso responde menos a las catecolaminas, y eso también baja la presión. Por eso el tratamiento sustitutivo repone las dos: hidrocortisona y fludrocortisona.</p>
+        <p><b>Las otras:</b> (c) es el cuadro opuesto, el de <b>exceso</b> de mineralocorticoide y glucocorticoide; (a) y (d) mezclan datos de falta y de exceso.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> estudiar el Addison suelto. Es la imagen en espejo del exceso de corticoides: todo lo que sube en el Cushing o el hiperaldosteronismo, acá baja, y al revés.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen · completar</span>
+      Completá: la enzima que convierte el <b>cortisol en cortisona</b>, reduce su actividad mineralocorticoide y así protege al receptor mineralocorticoide del riñón es la __________.</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><span class="answer-tag expl">Respuesta modelo</span></p>
+        <p><b>11β-hidroxiesteroide deshidrogenasa tipo 2 (11β-HSD2).</b></p>
+        <p>El cortisol y la aldosterona se unen al receptor mineralocorticoide con la misma afinidad, y el cortisol circula en mucha mayor cantidad. Si nada lo frenara, ocuparía ese receptor todo el tiempo. La 11β-HSD2 del riñón lo transforma en <b>cortisona</b>, que no activa el receptor, y lo deja libre para la aldosterona. Cuando la enzima se inhibe o se satura (dosis altas de corticoides), el cortisol ocupa el receptor y aparecen hipertensión e hipopotasemia. La otra isoenzima, la 11β-HSD1, hace el camino inverso, sobre todo en el hígado.</p>
+      </div>
+    </div>
   </div>
 
   <!-- ---------------- VARIANTES ---------------- -->
@@ -8627,19 +8668,6 @@ body[data-tab="farmaco2"] .answer{ background:linear-gradient(180deg, rgba(19,49
         <p><strong>b) Mayor reactividad vascular a las catecolaminas y a la angiotensina II (efecto permisivo).</strong></p>
         <p>Los glucocorticoides <b>favorecen la reactividad de los vasos</b> a las catecolaminas y a la angiotensina II: a esa mayor respuesta se la llama <b>efecto permisivo</b>. Además <b>inhiben la NO sintasa vascular</b>, de modo que bajan los vasodilatadores endógenos. Los dos mecanismos suben la resistencia vascular y se suman a la retención de Na⁺ y agua, que depende de la actividad mineralocorticoide (ver la pregunta sobre qué corticoide retiene más sodio).</p>
         <p><b>Las otras:</b> (a) es lo contrario: los glucocorticoides favorecen la respuesta de los vasos, no la bloquean; (c) inhiben la NO sintasa, no la estimulan; (d) el slide explica esa hipertensión por el efecto permisivo, por la menor producción de vasodilatadores y por la retención de sodio; no menciona una acción sobre la renina.</p>
-      </div>
-    </div>
-    <div class="quiz-item">
-      <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria · verdadero o falso</span>
-      Conforme el slide de la cátedra, dosis superiores a 100 mg/día de cortisol (o equivalentes en esteroides sintéticos) durante más de 2 semanas provocan signos de hipercorticalismo o síndrome de Cushing; es la referencia que usa la cátedra, no un umbral exacto válido para todos los pacientes.</div>
-      <div class="tf-buttons">
-        <button class="tf-btn" data-tf="V" onclick="checkTF(this,true)">Verdadero</button>
-        <button class="tf-btn" data-tf="F" onclick="checkTF(this,true)">Falso</button>
-      </div>
-      <div class="answer">
-        <p><strong>VERDADERO.</strong></p>
-        <p>La frase repite el dato del slide de la cátedra: «dosis superiores a <b>100 mg/día</b> de cortisol o equivalentes en esteroide sintético durante <b>más de 2 semanas</b> provocarán signos de hipercorticalismo o síndrome de Cushing». Y la frase ya aclara el alcance: es la <b>referencia de la cátedra</b>, no un umbral exacto para todos los pacientes.</p>
-        <p>El mismo slide recuerda que los cambios en la hipófisis y en las suprarrenales son <b>proporcionales a la dosis y a la duración</b> del tratamiento; por eso no hay que leer la cifra como una frontera exacta entre «sin efecto» y «con efecto». Lo que sí es regla de la cátedra: si el corticoide se prolonga más de 2 semanas, los cambios atróficos se estabilizan y la retirada debe ser gradual.</p>
       </div>
     </div>
   </div>
@@ -10743,6 +10771,38 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
         <p>Ambos son menos potentes que el corticoide porque actúan solo en la vía de los leucotrienos. Con zafirlukast y montelukast se han descrito casos de síndrome de Churg-Strauss, una vasculitis rara con eosinofilia y asma.</p>
       </div>
     </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🔗 Respecto de los antileucotrienos en el asma, es correcto:</div>
+      <ul class="options">
+        <li>a) Son el tratamiento de primera elección en el asma persistente</li>
+        <li>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</li>
+        <li>c) Aportan más beneficio que agregar un LABA al corticoide inhalado</li>
+        <li>d) Pueden sustituir por completo al corticoide inhalado</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</strong></p>
+        <p><b>Terapia complementaria.</b> Conforme la cátedra, no son de primera elección: añaden control, pero el beneficio adicional es pequeño —equivalente a duplicar la dosis del corticoide inhalado y menor que el de agregar un LABA— y no ayudan a quien no se controla con dosis altas de corticoide inhalado + LABA.</p>
+        <p>No sustituyen al corticoide inhalado, que sigue siendo el pilar antiinflamatorio.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧬 ¿Cuál de estos fármacos es un anticuerpo monoclonal humanizado que se une a la IgE libre y le impide fijarse al mastocito?</div>
+      <ul class="options">
+        <li>a) Zileutón</li>
+        <li>b) Montelukast</li>
+        <li>c) Mepolizumab</li>
+        <li>d) Omalizumab</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>d) Omalizumab</strong></p>
+        <p><b>Omalizumab.</b> Es un anticuerpo <b>anti-IgE</b>: secuestra la IgE antes de que llegue a su receptor en el mastocito, y así el alérgeno ya no encuentra IgE fijada a la que unirse para ordenar la degranulación.</p>
+        <p>El <b>mepolizumab</b> es un biológico, pero actúa contra la <b>IL-5</b> (eosinofilia grave). Zileutón y montelukast son antileucotrienos, no anticuerpos.</p>
+      </div>
+    </div>
   </div>
 
   <!-- ---------------- VARIANTES ---------------- -->
@@ -10849,22 +10909,6 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
 
     <div class="quiz-item">
       <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
-      🧬 ¿Cuál de estos fármacos es un anticuerpo monoclonal humanizado que se une a la IgE libre y le impide fijarse al mastocito?</div>
-      <ul class="options">
-        <li>a) Zileutón</li>
-        <li>b) Montelukast</li>
-        <li>c) Mepolizumab</li>
-        <li>d) Omalizumab</li>
-      </ul>
-      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
-      <div class="answer">
-        <p><strong>d) Omalizumab</strong></p>
-        <p><b>Omalizumab.</b> Es un anticuerpo <b>anti-IgE</b>: secuestra la IgE antes de que llegue a su receptor en el mastocito, y así el alérgeno ya no encuentra IgE fijada a la que unirse para ordenar la degranulación.</p>
-        <p>El <b>mepolizumab</b> es un biológico, pero actúa contra la <b>IL-5</b> (eosinofilia grave). Zileutón y montelukast son antileucotrienos, no anticuerpos.</p>
-      </div>
-    </div>
-    <div class="quiz-item">
-      <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
       ☕ Sobre las xantinas (teofilina), señale la afirmación <b>INCORRECTA</b>:</div>
       <ul class="options">
         <li>a) Disminuyen la contractilidad del diafragma</li>
@@ -10877,22 +10921,6 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
         <p><strong>a) Disminuyen la contractilidad del diafragma</strong></p>
         <p>Es al revés: las xantinas <b>aumentan la contractilidad del diafragma</b>, además de estimular el centro respiratorio. Esa acción sobre el diafragma es parte de su beneficio en la enfermedad pulmonar obstructiva.</p>
         <p>La acción diurética (antagonismo A₁) puede contribuir a reducir el edema pulmonar. Las otras tres afirmaciones son correctas.</p>
-      </div>
-    </div>
-    <div class="quiz-item">
-      <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
-      🔗 Respecto de los antileucotrienos en el asma, es correcto:</div>
-      <ul class="options">
-        <li>a) Son el tratamiento de primera elección en el asma persistente</li>
-        <li>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</li>
-        <li>c) Aportan más beneficio que agregar un LABA al corticoide inhalado</li>
-        <li>d) Pueden sustituir por completo al corticoide inhalado</li>
-      </ul>
-      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
-      <div class="answer">
-        <p><strong>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</strong></p>
-        <p><b>Terapia complementaria.</b> Conforme la cátedra, no son de primera elección: añaden control, pero el beneficio adicional es pequeño —equivalente a duplicar la dosis del corticoide inhalado y menor que el de agregar un LABA— y no ayudan a quien no se controla con dosis altas de corticoide inhalado + LABA.</p>
-        <p>No sustituyen al corticoide inhalado, que sigue siendo el pilar antiinflamatorio.</p>
       </div>
     </div>
     <div class="quiz-item">
@@ -11310,6 +11338,7 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
     <div class="f2-drug-b">
       <div class="f2-row"><span class="k">Fundamento</span><span class="v">La <strong>prostaglandina E₂ y la prostaciclina (PGI₂) son las principales PG sintetizadas por la mucosa gástrica</strong>: mantienen el moco, el bicarbonato y el flujo sanguíneo mucoso. El AINE las suprime; el misoprostol las repone.</span></div>
       <div class="f2-row"><span class="k">Metabolito</span><span class="v">El <strong>ácido de misoprostol</strong> es el principal metabolito activo. Una sola dosis inhibe la producción de ácido.</span></div>
+      <div class="f2-row"><span class="k">Antisecretor</span><span class="v">Se une a receptores de prostaglandina de la <strong>célula parietal</strong> y frena la secreción de ácido. La inhibición de la secreción <strong>basal</strong> depende de la dosis y llega al <strong>85–95 %</strong>. Por eso suma dos efectos: menos ácido y más defensa de la mucosa.</span></div>
       <div class="f2-row"><span class="k">Indicación</span><span class="v"><strong>Prevención de las úlceras inducidas por AINE</strong>.</span></div>
       <div class="f2-row"><span class="k">RAM</span><span class="v">La <strong>diarrea, con o sin dolor abdominal y calambres</strong>, es el efecto adverso más frecuente y la principal causa de abandono.</span></div>
       <div class="f2-row"><span class="k">Contra</span><span class="v"><strong>CONTRAINDICADO EN EL EMBARAZO</strong>: desencadena contracciones uterinas, aborto y pérdida gestacional.</span></div>
@@ -11321,6 +11350,8 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
   <div class="compare">
     <div>
       <h5>🧱 Sucralfato</h5>
+      <p><b>Qué es:</b> un compuesto de <b>octasulfato de sacarosa</b> con <b>hidróxido de aluminio</b>. En
+      medio ácido se polimeriza y se pega a las proteínas expuestas del cráter.</p>
       <p><b>Inhibe la hidrólisis de las proteínas de la mucosa gástrica</b> por la pepsina y forma una
       barrera física adherente sobre el cráter ulceroso.</p>
       <p><b>Beneficios:</b> cicatrización de úlceras, protección local, muy baja absorción sistémica.</p>
@@ -11335,6 +11366,8 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
       <p><b>No neutralizan el ácido estomacal.</b> El <b>subcitrato de bismuto coloidal</b> es
       <b>BACTERICIDA frente a H. pylori</b> y forma una capa protectora sobre la úlcera.</p>
       <p>Por eso integra los esquemas de erradicación <b>cuádruples</b>.</p>
+      <p><b>Ojo con el subsalicilato:</b> en el intestino libera <b>salicilato</b>, del mismo grupo químico
+      que la aspirina. Por eso está <b>contraindicado en el paciente alérgico al ácido acetilsalicílico</b>.</p>
       <p><b>RAM:</b> heces y lengua negras (inofensivo, pero alarma al paciente), náuseas.</p>
     </div>
   </div>
@@ -11730,6 +11763,100 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
         producción de ácido, mientras que el anti-H₂ solo bloquea uno de los tres estímulos.</p>
         <p><b>Dato complementario de (d):</b> la ranitidina interactúa solo un <b>10 %</b> respecto de la
         cimetidina; famotidina y nizatidina son <b>más seguras</b>. <b>Las otras:</b> (b), (c) y (d) son correctas: el anti-H₂ suprime cerca del 70 % del ácido en 24 h (b), antagoniza de forma competitiva el receptor H₂ (c) y la cimetidina inhibe CYP1A2, CYP2C9 y CYP2D6 (d).</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧪 Un paciente tiene indicación de tratamiento con <b>subsalicilato de bismuto</b>. ¿Cuál de estos antecedentes representa una contraindicación?</div>
+      <ul class="options">
+        <li>a) Intolerancia a la lactosa</li>
+        <li>b) Reflujo gastroesofágico</li>
+        <li>c) Alergia al ácido acetilsalicílico</li>
+        <li>d) Hipertensión arterial</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>c) Alergia al ácido acetilsalicílico.</strong></p>
+        <p>La pista está en el nombre: <b>sub<i>salicilato</i></b>. En el tubo digestivo la molécula se separa en bismuto y <b>salicilato</b>, y el salicilato pertenece al mismo grupo químico que la aspirina. Un paciente que ya reaccionó al ácido acetilsalicílico puede reaccionar también al salicilato que libera este fármaco. Por eso, en él, el subsalicilato de bismuto está contraindicado.</p>
+        <p><b>Las otras:</b> (a), (b) y (d) no tienen relación con el mecanismo ni con los riesgos del bismuto; el reflujo, incluso, es un cuadro de la misma esfera digestiva en la que se usan los antiulcerosos.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> fijarse solo en el bismuto y olvidar la segunda mitad de la molécula. Las heces y la lengua negras alarman, pero son inofensivas; la alergia al salicilato, en cambio, sí impide usarlo.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      💊 ¿Cuál de los siguientes fármacos inhibe la secreción <b>basal</b> de ácido en forma directamente relacionada con la dosis, y puede llegar a inhibirla entre un <b>85 y un 95 %</b>?</div>
+      <ul class="options">
+        <li>a) Misoprostol</li>
+        <li>b) Sucralfato</li>
+        <li>c) Subsalicilato de bismuto</li>
+        <li>d) Hidróxido de aluminio</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>a) Misoprostol.</strong></p>
+        <p>El misoprostol es un análogo de la prostaglandina E₁ y hace dos cosas a la vez. Se une a receptores de prostaglandina de la <b>célula parietal</b> y frena la secreción de ácido: cuanto mayor la dosis, mayor la inhibición de la secreción basal, que llega al <b>85–95 %</b>. Además, como prostaglandina, repone el moco, el bicarbonato y el flujo sanguíneo de la mucosa que el AINE había suprimido.</p>
+        <p><b>Las otras:</b> (b) el sucralfato forma una barrera sobre el cráter ulceroso, pero no frena la célula parietal; (c) el bismuto no neutraliza ni inhibe el ácido: es bactericida frente a <i>H. pylori</i> y protege la úlcera; (d) el hidróxido de aluminio <b>neutraliza</b> el ácido que ya se secretó, no inhibe su secreción.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> pensar en el misoprostol solo como «protector». También es antisecretor; lo que lo deja en segundo plano frente al IBP es la diarrea y la contraindicación en el embarazo.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🦠 En el tratamiento de <i>Helicobacter pylori</i>, ¿qué combinación forma el esquema <b>cuádruple con bismuto</b>?</div>
+      <ul class="options">
+        <li>a) IBP + bismuto + sucralfato + metronidazol</li>
+        <li>b) Anti-H₂ + misoprostol + amoxicilina + claritromicina</li>
+        <li>c) IBP + claritromicina + amoxicilina</li>
+        <li>d) IBP + bismuto + tetraciclina + metronidazol</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>d) IBP (omeprazol) + bismuto + tetraciclina + metronidazol.</strong></p>
+        <p>El esquema tiene dos partes. El <b>IBP</b> baja el ácido, y eso ayuda a cicatrizar y hace que los antibióticos funcionen mejor en el estómago. Los otros tres atacan a la bacteria: el <b>bismuto</b> es bactericida y protege la úlcera, y la <b>tetraciclina</b> con el <b>metronidazol</b> son los dos antibióticos. Se usa durante 10–14 días.</p>
+        <p><b>Las otras:</b> (c) es la <b>triple clásica</b> (IBP + claritromicina + amoxicilina), con tres fármacos y sin bismuto; (a) junta dos protectores y un solo antibiótico; (b) cambia el IBP por fármacos más débiles como antisecretores y deja afuera al bismuto.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> mezclar los antibióticos de los dos esquemas. Triple: claritromicina + amoxicilina. Cuádruple con bismuto: tetraciclina + metronidazol.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧊 Paciente de 58 años con pirosis y dolor epigástrico nocturno que recibe <b>famotidina</b>. A los pocos días refiere somnolencia, fatiga y cefalea. ¿Cómo se interpretan estos síntomas?</div>
+      <ul class="options">
+        <li>a) Son signos de toxicidad grave que obligan a suspender de inmediato</li>
+        <li>b) Indican una reacción alérgica al antagonista H₂</li>
+        <li>c) Son reacciones adversas menores descritas para los antagonistas H₂</li>
+        <li>d) Son un efecto rebote del ácido por la supresión de la secreción</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>c) Son reacciones adversas menores descritas para los antagonistas H₂.</strong></p>
+        <p>Los antagonistas H₂ suelen tolerarse bien. Sus reacciones adversas más comunes son <b>menores</b>: diarrea, cefalea, <b>somnolencia</b>, <b>fatiga</b>, dolor muscular y estreñimiento. Lo que sí hay que vigilar son las menos comunes —confusión, delirio, alucinaciones—, que aparecen sobre todo en ancianos y en insuficiencia renal.</p>
+        <p><b>Las otras:</b> (a) estos síntomas no son graves ni por sí solos obligan a suspender; (b) no hay exantema, urticaria ni broncoespasmo que sugieran alergia; (d) el rebote ácido aparece al <b>suspender</b> un antisecretor, no mientras se lo toma.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🔗 El paciente recibe famotidina para disminuir la secreción ácida. ¿Por qué este fármaco tiene <b>menor riesgo de interacciones</b> medicamentosas que la cimetidina?</div>
+      <ul class="options">
+        <li>a) Porque inhibe mucho menos las enzimas del citocromo P450</li>
+        <li>b) Porque no se absorbe y actúa solo en la luz gástrica</li>
+        <li>c) Porque bloquea la bomba de protones en lugar del receptor H₂</li>
+        <li>d) Porque se elimina sin cambios por la bilis</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>a) Porque inhibe mucho menos las enzimas del citocromo P450.</strong></p>
+        <p>Las interacciones de los antagonistas H₂ dependen casi solo de la <b>cimetidina</b>: inhibe los <b>CYP1A2, CYP2C9 y CYP2D6</b> del hígado, y los fármacos que usan esas enzimas se acumulan. La ranitidina lo hace mucho menos (cerca de un 10 % respecto de la cimetidina), y la <b>famotidina</b> y la nizatidina son las más seguras en ese sentido.</p>
+        <p><b>Las otras:</b> (b) la famotidina se absorbe por vía oral y actúa desde la sangre sobre la célula parietal; (c) es un antagonista H₂, igual que la cimetidina: lo que cambia es el efecto sobre el CYP; (d) la vía de eliminación no explica la diferencia.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> pensar que todos los anti-H₂ interactúan igual. La «reina de las interacciones» es la cimetidina, y por eso su uso disminuyó.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen · completar</span>
+      Completá: el compuesto formado por <b>octasulfato de sacarosa e hidróxido de aluminio</b>, que en medio ácido forma una barrera adherente sobre el cráter ulceroso, es el __________.</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><span class="answer-tag expl">Respuesta modelo</span></p>
+        <p><b>Sucralfato.</b></p>
+        <p>El nombre lo cuenta: <b>sucr</b>- por la sacarosa y -<b>alfato</b> por los sulfatos. En el medio ácido del estómago se polimeriza y se pega a las proteínas expuestas del cráter, como una venda. Por eso necesita ácido para activarse (no conviene darlo junto con un IBP o un anti-H₂) y, por el aluminio, puede dar estreñimiento y reducir la absorción de otros fármacos.</p>
       </div>
     </div>
   </div>
@@ -16928,15 +17055,15 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
 
   <div class="f2-bankhead">
     <div class="k">🎯 Modo examen · simulacro completo</div>
-    <h3>Las 266 preguntas de la asignatura, reunidas</h3>
+    <h3>Las 274 preguntas de la asignatura, reunidas</h3>
     <p>Mismo orden de los bloques: primero las preguntas basadas en exámenes de la cátedra y después
     las complementarias, dentro de cada bloque. Tocá «Ver respuesta» para corregir al instante. Si
     fallás, volvé al bloque correspondiente: el número que ves a la izquierda de cada separador es el
     mismo del índice.</p>
     <div class="f2-bankstats">
-      <div><b>266</b><span>Preguntas</span></div>
-      <div><b>167</b><span>Basadas en exámenes</span></div>
-      <div><b>99</b><span>Complementarias</span></div>
+      <div><b>274</b><span>Preguntas</span></div>
+      <div><b>178</b><span>Basadas en exámenes</span></div>
+      <div><b>96</b><span>Complementarias</span></div>
       <div><b>14</b><span>Bloques</span></div>
     </div>
   </div>
@@ -18972,7 +19099,7 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
   </div>
 
   <div class="f2-bankdiv">
-    <b>06</b><span>🧪 Esteroides corticales y antiinflamatorios esteroideos</span><i>13 basadas en exámenes · 9 complementarias</i>
+    <b>06</b><span>🧪 Esteroides corticales y antiinflamatorios esteroideos</span><i>16 basadas en exámenes · 8 complementarias</i>
   </div>
   <div class="quiz-section">
     <div class="quiz-item">
@@ -19181,6 +19308,47 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
       </div>
     </div>
     <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial vf">Verdadero o falso · basada en examen</span>
+      Conforme el slide de la cátedra, dosis superiores a 100 mg/día de cortisol (o equivalentes en esteroides sintéticos) durante más de 2 semanas provocan signos de hipercorticalismo o síndrome de Cushing; es la referencia que usa la cátedra, no un umbral exacto válido para todos los pacientes.</div>
+      <div class="tf-buttons">
+        <button class="tf-btn" data-tf="V" onclick="checkTF(this,true)">Verdadero</button>
+        <button class="tf-btn" data-tf="F" onclick="checkTF(this,true)">Falso</button>
+      </div>
+      <div class="answer">
+        <p><strong>VERDADERO.</strong></p>
+        <p>La frase repite el dato del slide de la cátedra: «dosis superiores a <b>100 mg/día</b> de cortisol o equivalentes en esteroide sintético durante <b>más de 2 semanas</b> provocarán signos de hipercorticalismo o síndrome de Cushing». Y la frase ya aclara el alcance: es la <b>referencia de la cátedra</b>, no un umbral exacto para todos los pacientes.</p>
+        <p>El mismo slide recuerda que los cambios en la hipófisis y en las suprarrenales son <b>proporcionales a la dosis y a la duración</b> del tratamiento; por eso no hay que leer la cifra como una frontera exacta entre «sin efecto» y «con efecto». Lo que sí es regla de la cátedra: si el corticoide se prolonga más de 2 semanas, los cambios atróficos se estabilizan y la retirada debe ser gradual.</p>
+        <p>Y la otra cara del mismo frenado: el corticoide externo apaga la CRH y la ACTH, la corteza suprarrenal sin estímulo se <b>atrofia</b>, y si el tratamiento se corta de golpe aparece una <b>insuficiencia suprarrenal secundaria</b>. Por eso la dosis se baja en escalera.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧂 En la enfermedad de <b>Addison</b> (insuficiencia suprarrenal primaria) es frecuente encontrar:</div>
+      <ul class="options">
+        <li>a) Hiperpotasemia, hipertensión arterial, hipernatremia e hiperglucemia</li>
+        <li>b) Hiperpotasemia, hipotensión arterial, hiponatremia e hipoglucemia</li>
+        <li>c) Hipopotasemia, hipertensión arterial, hipernatremia e hiperglucemia</li>
+        <li>d) Hipopotasemia, hipotensión arterial, hiponatremia e hiperglucemia</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>b) Hiperpotasemia, hipotensión arterial, hiponatremia e hipoglucemia.</strong></p>
+        <p>En el Addison se destruye la corteza y faltan las dos hormonas. Sin <b>aldosterona</b>, el riñón no reabsorbe sodio ni secreta potasio: el sodio baja, el potasio sube y se pierde volumen, de ahí la <b>hipotensión</b>. Sin <b>cortisol</b>, cae la gluconeogénesis y aparece la <b>hipoglucemia</b>; además el vaso responde menos a las catecolaminas, y eso también baja la presión. Por eso el tratamiento sustitutivo repone las dos: hidrocortisona y fludrocortisona.</p>
+        <p><b>Las otras:</b> (c) es el cuadro opuesto, el de <b>exceso</b> de mineralocorticoide y glucocorticoide; (a) y (d) mezclan datos de falta y de exceso.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> estudiar el Addison suelto. Es la imagen en espejo del exceso de corticoides: todo lo que sube en el Cushing o el hiperaldosteronismo, acá baja, y al revés.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen · completar</span>
+      Completá: la enzima que convierte el <b>cortisol en cortisona</b>, reduce su actividad mineralocorticoide y así protege al receptor mineralocorticoide del riñón es la __________.</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><span class="answer-tag expl">Respuesta modelo</span></p>
+        <p><b>11β-hidroxiesteroide deshidrogenasa tipo 2 (11β-HSD2).</b></p>
+        <p>El cortisol y la aldosterona se unen al receptor mineralocorticoide con la misma afinidad, y el cortisol circula en mucha mayor cantidad. Si nada lo frenara, ocuparía ese receptor todo el tiempo. La 11β-HSD2 del riñón lo transforma en <b>cortisona</b>, que no activa el receptor, y lo deja libre para la aldosterona. Cuando la enzima se inhibe o se satura (dosis altas de corticoides), el cortisol ocupa el receptor y aparecen hipertensión e hipopotasemia. La otra isoenzima, la 11β-HSD1, hace el camino inverso, sobre todo en el hígado.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
           <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
           📉 Paciente con artritis reumatoide que recibe prednisona 30 mg/día desde hace 8 meses. Decide
           suspenderla por su cuenta. A las 48 h presenta hipotensión, náuseas, dolor abdominal e hipoglucemia.
@@ -19327,19 +19495,6 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
         <p><strong>b) Mayor reactividad vascular a las catecolaminas y a la angiotensina II (efecto permisivo).</strong></p>
         <p>Los glucocorticoides <b>favorecen la reactividad de los vasos</b> a las catecolaminas y a la angiotensina II: a esa mayor respuesta se la llama <b>efecto permisivo</b>. Además <b>inhiben la NO sintasa vascular</b>, de modo que bajan los vasodilatadores endógenos. Los dos mecanismos suben la resistencia vascular y se suman a la retención de Na⁺ y agua, que depende de la actividad mineralocorticoide (ver la pregunta sobre qué corticoide retiene más sodio).</p>
         <p><b>Las otras:</b> (a) es lo contrario: los glucocorticoides favorecen la respuesta de los vasos, no la bloquean; (c) inhiben la NO sintasa, no la estimulan; (d) el slide explica esa hipertensión por el efecto permisivo, por la menor producción de vasodilatadores y por la retención de sodio; no menciona una acción sobre la renina.</p>
-      </div>
-    </div>
-    <div class="quiz-item">
-      <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria · verdadero o falso</span>
-      Conforme el slide de la cátedra, dosis superiores a 100 mg/día de cortisol (o equivalentes en esteroides sintéticos) durante más de 2 semanas provocan signos de hipercorticalismo o síndrome de Cushing; es la referencia que usa la cátedra, no un umbral exacto válido para todos los pacientes.</div>
-      <div class="tf-buttons">
-        <button class="tf-btn" data-tf="V" onclick="checkTF(this,true)">Verdadero</button>
-        <button class="tf-btn" data-tf="F" onclick="checkTF(this,true)">Falso</button>
-      </div>
-      <div class="answer">
-        <p><strong>VERDADERO.</strong></p>
-        <p>La frase repite el dato del slide de la cátedra: «dosis superiores a <b>100 mg/día</b> de cortisol o equivalentes en esteroide sintético durante <b>más de 2 semanas</b> provocarán signos de hipercorticalismo o síndrome de Cushing». Y la frase ya aclara el alcance: es la <b>referencia de la cátedra</b>, no un umbral exacto para todos los pacientes.</p>
-        <p>El mismo slide recuerda que los cambios en la hipófisis y en las suprarrenales son <b>proporcionales a la dosis y a la duración</b> del tratamiento; por eso no hay que leer la cifra como una frontera exacta entre «sin efecto» y «con efecto». Lo que sí es regla de la cátedra: si el corticoide se prolonga más de 2 semanas, los cambios atróficos se estabilizan y la retirada debe ser gradual.</p>
       </div>
     </div>
   </div>
@@ -19556,7 +19711,7 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
   </div>
 
   <div class="f2-bankdiv">
-    <b>08</b><span>🫁 Farmacología respiratoria · Antiasmáticos</span><i>20 basadas en exámenes · 13 complementarias</i>
+    <b>08</b><span>🫁 Farmacología respiratoria · Antiasmáticos</span><i>22 basadas en exámenes · 11 complementarias</i>
   </div>
   <div class="quiz-section">
     <div class="quiz-item">
@@ -19850,6 +20005,38 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
       </div>
     </div>
     <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🔗 Respecto de los antileucotrienos en el asma, es correcto:</div>
+      <ul class="options">
+        <li>a) Son el tratamiento de primera elección en el asma persistente</li>
+        <li>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</li>
+        <li>c) Aportan más beneficio que agregar un LABA al corticoide inhalado</li>
+        <li>d) Pueden sustituir por completo al corticoide inhalado</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</strong></p>
+        <p><b>Terapia complementaria.</b> Conforme la cátedra, no son de primera elección: añaden control, pero el beneficio adicional es pequeño —equivalente a duplicar la dosis del corticoide inhalado y menor que el de agregar un LABA— y no ayudan a quien no se controla con dosis altas de corticoide inhalado + LABA.</p>
+        <p>No sustituyen al corticoide inhalado, que sigue siendo el pilar antiinflamatorio.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧬 ¿Cuál de estos fármacos es un anticuerpo monoclonal humanizado que se une a la IgE libre y le impide fijarse al mastocito?</div>
+      <ul class="options">
+        <li>a) Zileutón</li>
+        <li>b) Montelukast</li>
+        <li>c) Mepolizumab</li>
+        <li>d) Omalizumab</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>d) Omalizumab</strong></p>
+        <p><b>Omalizumab.</b> Es un anticuerpo <b>anti-IgE</b>: secuestra la IgE antes de que llegue a su receptor en el mastocito, y así el alérgeno ya no encuentra IgE fijada a la que unirse para ordenar la degranulación.</p>
+        <p>El <b>mepolizumab</b> es un biológico, pero actúa contra la <b>IL-5</b> (eosinofilia grave). Zileutón y montelukast son antileucotrienos, no anticuerpos.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
           <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
           🫁 Adolescente con asma persistente moderada que usa salmeterol solo, sin corticoide. Consulta por
           exacerbaciones cada vez más frecuentes. ¿Cuál es el error y la corrección?</div>
@@ -19945,22 +20132,6 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
 
     <div class="quiz-item">
       <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
-      🧬 ¿Cuál de estos fármacos es un anticuerpo monoclonal humanizado que se une a la IgE libre y le impide fijarse al mastocito?</div>
-      <ul class="options">
-        <li>a) Zileutón</li>
-        <li>b) Montelukast</li>
-        <li>c) Mepolizumab</li>
-        <li>d) Omalizumab</li>
-      </ul>
-      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
-      <div class="answer">
-        <p><strong>d) Omalizumab</strong></p>
-        <p><b>Omalizumab.</b> Es un anticuerpo <b>anti-IgE</b>: secuestra la IgE antes de que llegue a su receptor en el mastocito, y así el alérgeno ya no encuentra IgE fijada a la que unirse para ordenar la degranulación.</p>
-        <p>El <b>mepolizumab</b> es un biológico, pero actúa contra la <b>IL-5</b> (eosinofilia grave). Zileutón y montelukast son antileucotrienos, no anticuerpos.</p>
-      </div>
-    </div>
-    <div class="quiz-item">
-      <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
       ☕ Sobre las xantinas (teofilina), señale la afirmación <b>INCORRECTA</b>:</div>
       <ul class="options">
         <li>a) Disminuyen la contractilidad del diafragma</li>
@@ -19973,22 +20144,6 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
         <p><strong>a) Disminuyen la contractilidad del diafragma</strong></p>
         <p>Es al revés: las xantinas <b>aumentan la contractilidad del diafragma</b>, además de estimular el centro respiratorio. Esa acción sobre el diafragma es parte de su beneficio en la enfermedad pulmonar obstructiva.</p>
         <p>La acción diurética (antagonismo A₁) puede contribuir a reducir el edema pulmonar. Las otras tres afirmaciones son correctas.</p>
-      </div>
-    </div>
-    <div class="quiz-item">
-      <div class="quiz-question"><span class="quiz-tag variante">Pregunta complementaria</span>
-      🔗 Respecto de los antileucotrienos en el asma, es correcto:</div>
-      <ul class="options">
-        <li>a) Son el tratamiento de primera elección en el asma persistente</li>
-        <li>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</li>
-        <li>c) Aportan más beneficio que agregar un LABA al corticoide inhalado</li>
-        <li>d) Pueden sustituir por completo al corticoide inhalado</li>
-      </ul>
-      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
-      <div class="answer">
-        <p><strong>b) Se usan como terapia complementaria cuando el paciente no se controla bien con corticoides inhalados</strong></p>
-        <p><b>Terapia complementaria.</b> Conforme la cátedra, no son de primera elección: añaden control, pero el beneficio adicional es pequeño —equivalente a duplicar la dosis del corticoide inhalado y menor que el de agregar un LABA— y no ayudan a quien no se controla con dosis altas de corticoide inhalado + LABA.</p>
-        <p>No sustituyen al corticoide inhalado, que sigue siendo el pilar antiinflamatorio.</p>
       </div>
     </div>
     <div class="quiz-item">
@@ -20074,7 +20229,7 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
   </div>
 
   <div class="f2-bankdiv">
-    <b>09</b><span>🍽️ Antiácidos y antiulcerosos</span><i>6 basadas en exámenes · 11 complementarias</i>
+    <b>09</b><span>🍽️ Antiácidos y antiulcerosos</span><i>12 basadas en exámenes · 11 complementarias</i>
   </div>
   <div class="quiz-section">
     <div class="quiz-item">
@@ -20298,6 +20453,100 @@ GMPc</strong> explica su acción broncodilatadora.</p></div>
         <p><strong>d) IBP + claritromicina + amoxicilina, durante 14 días</strong></p>
         <p><b>IBP + claritromicina + amoxicilina</b> durante <b>14 días</b> (con metronidazol en lugar de amoxicilina si hay alergia a la penicilina). La combinación con bismuto, tetraciclina y metronidazol es el esquema <b>cuádruple</b>.</p>
         <p>El IBP forma parte del esquema por dos razones: los antibióticos son más estables y más activos a pH menos ácido, y el <i>H. pylori</i> se replica mejor a pH neutro.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧪 Un paciente tiene indicación de tratamiento con <b>subsalicilato de bismuto</b>. ¿Cuál de estos antecedentes representa una contraindicación?</div>
+      <ul class="options">
+        <li>a) Intolerancia a la lactosa</li>
+        <li>b) Reflujo gastroesofágico</li>
+        <li>c) Alergia al ácido acetilsalicílico</li>
+        <li>d) Hipertensión arterial</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>c) Alergia al ácido acetilsalicílico.</strong></p>
+        <p>La pista está en el nombre: <b>sub<i>salicilato</i></b>. En el tubo digestivo la molécula se separa en bismuto y <b>salicilato</b>, y el salicilato pertenece al mismo grupo químico que la aspirina. Un paciente que ya reaccionó al ácido acetilsalicílico puede reaccionar también al salicilato que libera este fármaco. Por eso, en él, el subsalicilato de bismuto está contraindicado.</p>
+        <p><b>Las otras:</b> (a), (b) y (d) no tienen relación con el mecanismo ni con los riesgos del bismuto; el reflujo, incluso, es un cuadro de la misma esfera digestiva en la que se usan los antiulcerosos.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> fijarse solo en el bismuto y olvidar la segunda mitad de la molécula. Las heces y la lengua negras alarman, pero son inofensivas; la alergia al salicilato, en cambio, sí impide usarlo.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      💊 ¿Cuál de los siguientes fármacos inhibe la secreción <b>basal</b> de ácido en forma directamente relacionada con la dosis, y puede llegar a inhibirla entre un <b>85 y un 95 %</b>?</div>
+      <ul class="options">
+        <li>a) Misoprostol</li>
+        <li>b) Sucralfato</li>
+        <li>c) Subsalicilato de bismuto</li>
+        <li>d) Hidróxido de aluminio</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>a) Misoprostol.</strong></p>
+        <p>El misoprostol es un análogo de la prostaglandina E₁ y hace dos cosas a la vez. Se une a receptores de prostaglandina de la <b>célula parietal</b> y frena la secreción de ácido: cuanto mayor la dosis, mayor la inhibición de la secreción basal, que llega al <b>85–95 %</b>. Además, como prostaglandina, repone el moco, el bicarbonato y el flujo sanguíneo de la mucosa que el AINE había suprimido.</p>
+        <p><b>Las otras:</b> (b) el sucralfato forma una barrera sobre el cráter ulceroso, pero no frena la célula parietal; (c) el bismuto no neutraliza ni inhibe el ácido: es bactericida frente a <i>H. pylori</i> y protege la úlcera; (d) el hidróxido de aluminio <b>neutraliza</b> el ácido que ya se secretó, no inhibe su secreción.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> pensar en el misoprostol solo como «protector». También es antisecretor; lo que lo deja en segundo plano frente al IBP es la diarrea y la contraindicación en el embarazo.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🦠 En el tratamiento de <i>Helicobacter pylori</i>, ¿qué combinación forma el esquema <b>cuádruple con bismuto</b>?</div>
+      <ul class="options">
+        <li>a) IBP + bismuto + sucralfato + metronidazol</li>
+        <li>b) Anti-H₂ + misoprostol + amoxicilina + claritromicina</li>
+        <li>c) IBP + claritromicina + amoxicilina</li>
+        <li>d) IBP + bismuto + tetraciclina + metronidazol</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>d) IBP (omeprazol) + bismuto + tetraciclina + metronidazol.</strong></p>
+        <p>El esquema tiene dos partes. El <b>IBP</b> baja el ácido, y eso ayuda a cicatrizar y hace que los antibióticos funcionen mejor en el estómago. Los otros tres atacan a la bacteria: el <b>bismuto</b> es bactericida y protege la úlcera, y la <b>tetraciclina</b> con el <b>metronidazol</b> son los dos antibióticos. Se usa durante 10–14 días.</p>
+        <p><b>Las otras:</b> (c) es la <b>triple clásica</b> (IBP + claritromicina + amoxicilina), con tres fármacos y sin bismuto; (a) junta dos protectores y un solo antibiótico; (b) cambia el IBP por fármacos más débiles como antisecretores y deja afuera al bismuto.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> mezclar los antibióticos de los dos esquemas. Triple: claritromicina + amoxicilina. Cuádruple con bismuto: tetraciclina + metronidazol.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🧊 Paciente de 58 años con pirosis y dolor epigástrico nocturno que recibe <b>famotidina</b>. A los pocos días refiere somnolencia, fatiga y cefalea. ¿Cómo se interpretan estos síntomas?</div>
+      <ul class="options">
+        <li>a) Son signos de toxicidad grave que obligan a suspender de inmediato</li>
+        <li>b) Indican una reacción alérgica al antagonista H₂</li>
+        <li>c) Son reacciones adversas menores descritas para los antagonistas H₂</li>
+        <li>d) Son un efecto rebote del ácido por la supresión de la secreción</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>c) Son reacciones adversas menores descritas para los antagonistas H₂.</strong></p>
+        <p>Los antagonistas H₂ suelen tolerarse bien. Sus reacciones adversas más comunes son <b>menores</b>: diarrea, cefalea, <b>somnolencia</b>, <b>fatiga</b>, dolor muscular y estreñimiento. Lo que sí hay que vigilar son las menos comunes —confusión, delirio, alucinaciones—, que aparecen sobre todo en ancianos y en insuficiencia renal.</p>
+        <p><b>Las otras:</b> (a) estos síntomas no son graves ni por sí solos obligan a suspender; (b) no hay exantema, urticaria ni broncoespasmo que sugieran alergia; (d) el rebote ácido aparece al <b>suspender</b> un antisecretor, no mientras se lo toma.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen</span>
+      🔗 El paciente recibe famotidina para disminuir la secreción ácida. ¿Por qué este fármaco tiene <b>menor riesgo de interacciones</b> medicamentosas que la cimetidina?</div>
+      <ul class="options">
+        <li>a) Porque inhibe mucho menos las enzimas del citocromo P450</li>
+        <li>b) Porque no se absorbe y actúa solo en la luz gástrica</li>
+        <li>c) Porque bloquea la bomba de protones en lugar del receptor H₂</li>
+        <li>d) Porque se elimina sin cambios por la bilis</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><strong>a) Porque inhibe mucho menos las enzimas del citocromo P450.</strong></p>
+        <p>Las interacciones de los antagonistas H₂ dependen casi solo de la <b>cimetidina</b>: inhibe los <b>CYP1A2, CYP2C9 y CYP2D6</b> del hígado, y los fármacos que usan esas enzimas se acumulan. La ranitidina lo hace mucho menos (cerca de un 10 % respecto de la cimetidina), y la <b>famotidina</b> y la nizatidina son las más seguras en ese sentido.</p>
+        <p><b>Las otras:</b> (b) la famotidina se absorbe por vía oral y actúa desde la sangre sobre la célula parietal; (c) es un antagonista H₂, igual que la cimetidina: lo que cambia es el efecto sobre el CYP; (d) la vía de eliminación no explica la diferencia.</p>
+        <p class="f2-trap">⚠️ <b>Error frecuente:</b> pensar que todos los anti-H₂ interactúan igual. La «reina de las interacciones» es la cimetidina, y por eso su uso disminuyó.</p>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="quiz-question"><span class="quiz-tag oficial">Basada en preguntas de examen · completar</span>
+      Completá: el compuesto formado por <b>octasulfato de sacarosa e hidróxido de aluminio</b>, que en medio ácido forma una barrera adherente sobre el cráter ulceroso, es el __________.</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+      <div class="answer">
+        <p><span class="answer-tag expl">Respuesta modelo</span></p>
+        <p><b>Sucralfato.</b></p>
+        <p>El nombre lo cuenta: <b>sucr</b>- por la sacarosa y -<b>alfato</b> por los sulfatos. En el medio ácido del estómago se polimeriza y se pega a las proteínas expuestas del cráter, como una venda. Por eso necesita ácido para activarse (no conviene darlo junto con un IBP o un anti-H₂) y, por el aluminio, puede dar estreñimiento y reducir la absorción de otros fármacos.</p>
       </div>
     </div>
     <div class="quiz-item">
