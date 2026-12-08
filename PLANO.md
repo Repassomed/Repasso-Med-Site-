@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 03:55 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 04:40 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -19,6 +19,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 **Estado 08/12 03:30 UTC:** **#926 mesclada** (Farmaco II lote 2 tireoide; Codex sem problema grave). AP II em **pilha** (cada uma sobre a anterior, mesmo arquivo; mesclar só nesta ordem): **#923** tema 01 → **#925** tema 02 (Codex ok; conteúdo PODE MESCLAR) → **#928** tema 03 (corrigido: 2 frases do resumo neutralizadas; Codex pedido) → **#929** tema 04 (Claude 4 em andamento). Todas com Guard 🔴 só por desenho (complementares vão para o banco + pontes do tema anterior). Quando José decidir a #923, o Claude 1 retarga a próxima para `main` e pede ao Claude 4 para tirar as pontes já cumpridas.
 
 **Estado 08/12 03:55 UTC:** **José autorizou o Claude 1 a mesclar** (03:35). A regra do repositório exige Guard verde, então o Guard foi ajustado (**#932 mesclada**, Codex ok): questão que sai só do bloco e continua no banco = 🟡 aviso `questoes-movidas-para-banco`; ponte de enunciado de PR anterior = ⚪ ignorada; remoção real continua 🔴. **Mescladas: #923 (tema 01), #925 (tema 02), #928 (tema 03).** **#929** (tema 04) base = main; **CORRIGIR** achado P1 do Codex (4 possíveis duplicatas: 04.003, 04.004, 04.005, 04.030; pedido ao Claude 4). **#931** (tema 05 DII) concluída pelo Claude 4, aguarda auditoria (depois da #929). Pendências de José no tema 04: **04.041** (conflito no material da cátedra) e **04.104** (recomendado inserir).
+
+**Estado 08/12 04:40 UTC — #921 CONCLUÍDA no repositório (falta publicação de José):** mescladas #929 (04), #931 (05), #935 (06), #936 (07), #937 (08). **628/628 decididas.** Banco AP II: 348 · 314 de exame · 34 variantes. **7 pendências para José** listadas na #921 (04.041, 04.104, 05.037 + % granuloma Crohn, 07.043, 07.034, 07.116, 07.038). Próximo: #891 Farmaco II lotes seguintes (Claude 1, Drive) e fila da seção 4.
 
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
@@ -64,12 +66,10 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 ## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas em 08/12 (Claude 1): #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas em 08/12 (Claude 1): #929, #931, #935, #936, #937 (AP II temas 04–08), #934 (painel), #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #929 | #921 AP II tema 04 Tumores gástricos (Claude 4) | CORRIGIR duplicatas (P1 Codex) — Claude 4. |
-| #931 | #921 AP II tema 05 DII (Claude 4), sobre #929 | Aguarda auditoria do Claude 1. |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; revisão médica do Claude 4 feita (08/12); não mesclar agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
