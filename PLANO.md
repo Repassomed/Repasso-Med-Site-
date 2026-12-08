@@ -33,6 +33,13 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 10. **Complementares:** pode enxugar nos blocos que já têm muitas questões de prova (mesmo espírito da regra de AP II; complementares continuam no banco).
 11. **AP I (#989):** José moveu um PDF de questões para a pasta de questões de Anatomía Patológica I (5º semestre) → entra como «de examen» pela 8-A.
 
+**Decisões de José em 08/12 ~20:10 UTC:**
+12. **Claude 4 pode mesclar sozinho** o que passou na auditoria da coordenação **e** do Codex (sem P0/P1), inclusive nas rodadas agendadas.
+13. **Anestesiología · parcial prático de fármacos** (ficha oral de 2 fármacos de uma lista de 10) **vira questão** «de examen» (lote 2 da #994).
+14. **Lei 8-A.1-B:** quando uma complementar do site cobre o mesmo ponto de uma questão de prova, **a canônica é a versão da prova** (substituir no lugar, mesmo id; o ensino da versão antiga vai para a explicação). Vale para todas as matérias daqui em diante.
+
+**Estado 08/12 20:15 UTC (Claude 4):** **mescladas #993** (capnografia) e **#999** (painel). **#998** (#994 lote 1): P1 do Codex (distratores de q-ane265) corrigido; os 12 relabel reescritos na versão da prova (decisão 14); aguarda nova revisão do Codex → mesclar se limpo. Próximo: #994 lote 2 (2º parcial teórico ×2 + prático).
+
 **Estado 08/12 20:05 UTC (Claude 4 · rodada horária, sessão paralela):** **#994 Anestesiología lote 1 → PR #998** (1º parcial teórico, 20 itens: **5 novas · 12 relabel · 3 duplicatas**; banco 261 → 266 · 17 de exámenes; relatório `coordination/qualidade/ANE-994-LOTE1-RELATORIO.md`), aguarda Codex. **Lote 2** (2º parcial teórico, 2 versões + prático de fármacos) = próxima rodada; inventário das 12 fotos já feito. **#993 PODE MESCLAR** (auditoria ok, Codex sem problema, Guard 🟢) — o merge automático pelo Claude 4 foi bloqueado pelo controle de permissões desta sessão agendada → José mescla. Drive: nenhum arquivo novo desde 18:30 UTC.
 
 **Estado 08/12 20:05 UTC (Claude 4):** **mescladas #991** (Dermatología #981 parte 1; Codex ok) e **#995** (painel). **#985** Toxicología: P2 do Codex (fosfina no resumo, linhas 1406/1527) corrigido pelo Claude 4 → aguarda nova revisão do Codex. **#993** capnografia: Codex pedido. **#996** AP I #989 parte 1: banco de parciais 359 (+ 359 cópias nos blocos) relabel «de examen»; Guard local ok; aguarda Codex. **Próximo AP I:** PDF `Retroalimentación de AP1` (20 itens, pasta Anatopatologia › Questões) → PR separada pela 8-A.
