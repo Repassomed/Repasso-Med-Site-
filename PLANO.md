@@ -18,6 +18,22 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 - **Decisões de José** são pedidas a ele pelo Claude 4 e registradas aqui; a fila continua enquanto ele não responde.
 - **Quando o Claude 1 voltar:** ler esta seção e os blocos «Estado … (Claude 4)»; ele retoma a gerência e o Claude 4 volta a executor. Nada do fluxo anterior foi desligado ou mudado.
 
+**🆕 MODELO DE TRABALHO (José, 08/12/2026 22:34 UTC) — o Claude 1 deve ler ao voltar:**
+- **Codex como executor por menção NÃO ficou ativo** (o robô `chatgpt-codex-connector` responde «create an environment for this repo»). O **Codex continua como revisor** de toda PR.
+- **Novo executor: ChatGPT Work** — mais um «funcionário» para pendências, para ganhar qualidade e velocidade. **Gerido pelo gerente** (hoje Claude 4; Claude 1 quando voltar): o gerente escolhe a tarefa, escreve o comando, audita a entrega, pede a revisão do Codex e mescla pela regra de sempre.
+- **Como acionar:** comentar na aba *Conversation* de uma **PR aberta**, pela conta `Repassomed`, começando exatamente assim:
+  ```
+  WORK EXECUTAR:
+  Issue: #número
+  Objetivo: ...
+  Arquivos permitidos: ...
+  Base: main
+  Pronto quando: ...
+  Não fazer merge nem publicar.
+  ```
+- **Divisão sugerida:** Claude 4 = gerência + tudo que precisa de Drive (provas, fotos, PDFs); Work = tarefas sem Drive bem delimitadas (relabel, ordenação, contagens, consistência bloco↔banco, correções apontadas pelo Codex); runner `@claude` = reserva sem Drive. Nunca duas mãos no mesmo arquivo ao mesmo tempo.
+- **Teste do Work:** comando enviado na PR #1008 (issue #1000) às 22:40 UTC — resultado registrado no próximo estado.
+
 **Decisões de José em 08/12 (18:40–18:53 UTC):**
 1. `anatomia-patologica.html` · «banco de la cátedra (1.º y 2.º parcial)» (~359) = **provas reais** → relabel «Basada en preguntas de examen» (#989).
 2. `anatomia-patologica-ii-practica.html` · «Parcial 2 · preguntas por bloque» (~165) **e** «Final · preguntas por bloque» (~57) = **provas reais** → relabel (#989).
