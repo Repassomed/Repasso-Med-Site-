@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 07/12/2026 23:00 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 00:30 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -19,7 +19,7 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 5. **#894 Investigador de qualidade** (relatório por matéria: refazer / melhorar / olhar do José). Sem editar conteúdo.
 **Uso dos trabalhadores (José, 07/12):** usar **muito mais o Claude 4** para poupar o limite do Claude 1. Regra: toda tarefa que **não precisa do Drive** vai para o Claude 4 (`@claude` na issue/PR); o Claude 1 fica com o que exige Drive (#890, #891), auditoria, merge e coordenação. O Codex revisa todas as PRs; se um dia passar a executar (`@codex`), entra também como executor/corretor.
 
-**Estado 23:00 UTC:** #890 → **PR #898 aberta** (Clase 3 = `aneb21`, exibido como Bloque 03; rótulos seguintes 04–08; +12 questões, +12 flashcards; aguardando Codex). Depois: PR 2 = Clase 9 (`aneb22`). #894 → relatório do Claude 4 **mesclado (#897)**: `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (🔴 refazer «Desde cero»: anatomia-patologica-practica e imagenologia; 6 decisões para José no §4). Claude 4 agora com **#892 etapa 2 = Embriología** (uma matéria por PR). #893 aguarda o teste completo de José (pedir link → salvar senha nova → entrar).
+**Estado 08/12 00:30 UTC:** #890 → PR 1 (#898, Clase 3) **mesclada**; PR 2 = **#907 aberta** (Clase 9 = `aneb22`, Bloque 09; +12 questões, +13 flashcards; aguardando Codex). Com ela o #890 fica completo. #892 → Claude 4 fez a etapa 3 (7 matérias) numa branch só; o Claude 1 separou em **uma PR por matéria: #900–#906** (teste OK nas 7; #906 guarani leva o relatório e entra por último); aguardando Codex. Claude 4 também fez a revisão médica de **#724** (Primeros Auxilios, AHA 2025) → auditoria AGUARDAR (decisão de José: fica inerte). #893 aguarda o teste completo de José. Próximo do Claude 1: #891 Farmacología II (Drive).
 
 6. Depois: #883 (→ PR #887, José decide), #724 (Primeros Auxilios, revisão médica), #686.
 
@@ -55,8 +55,9 @@ Mescladas hoje: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#8
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #898 | Anestesiología clase 3 (#890 PR 1/2) · Claude 1 | Aguardando revisão do Codex; depois auditoria e merge. |
-| #724 | Primeros Auxilios (inerte) | José: fica semipreparada; não criar a matéria agora. |
+| #907 | Anestesiología clase 9 (#890 PR 2/2) · Claude 1 | Aguardando revisão do Codex; depois auditoria e merge. |
+| #900–#906 | Ordem das questões (#892 etapa 3): embriologia, dermatologia, AP II (3 arquivos), medicina-legal, guarani · Claude 4 | Teste OK; aguardando Codex. #906 por último (relatório). |
+| #724 | Primeros Auxilios (inerte) | José: fica semipreparada; revisão médica do Claude 4 feita (08/12); não mesclar agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
 ## 4. Prioridades
