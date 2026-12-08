@@ -20,7 +20,7 @@ Fotos → questões: `284dfd98` (1–2) · `5c2fe7af` (3–7) · `7e9b2802` (8�
 | 12 | Loxoscelismo cutáneo-visceral → 10 ampollas + corticoides | **Nova** (a existente só pede diagnóstico + «suero y hospital»; esta cobra a dose por gravidade) | `q-b08q29` |
 | 13 | Salpicadura ocular: agua 15 min + oftalmo | Duplicata | `q-b02q25` (exame) |
 | 14 | Botrópico → antibotrópico | Duplicata | `q-b07q07` (exame) |
-| 15 | Carbón: contraindicación (perforación/íleo) + complicaciones de dosis repetidas | **Nova** | `q-b03q26` |
+| 15 | Carbón: contraindicación (perforación/íleo) + complicaciones de dosis repetidas | Duplicata semântica (achado P2 do Codex) | `q-b03q21` (contraindicações, exame) + `q-b03q25` (efeitos adversos, exame) |
 | 16 | Caranguejeiras: pelos urticantes | Duplicata | `q-b08q02` (exame) |
 | 17 | Adelfa y digital en niño (bradicardia, BAV) | Duplicata semântica | `q-b10q04` + `q-b10q10` (mantidas, mais completas) |
 | 18 | Cáustico: no lavado ni vómito | Duplicata | `q-b04q21` (exame) |
@@ -32,6 +32,6 @@ Fotos → questões: `284dfd98` (1–2) · `5c2fe7af` (3–7) · `7e9b2802` (8�
 | 24 | Coral → antielapídico | Duplicata | `q-b07q01` (exame) |
 | 25 | Quemadura térmica 25 % SCTQ: complicaciones graves | **Pendência** | O resumo de Toxicología não ensina queimadura térmica (lei 8-A.2: não cobrar o que o resumo não ensinou). José decide se entra (e onde). |
 
-**Total:** 25 itens · **5 novas** · **5 reformuladas no lugar** (mesmo id; rótulo «Basada en preguntas de examen») · **14 duplicatas** · **1 pendência**.
+**Total:** 25 itens · **4 novas** · **5 reformuladas no lugar** (mesmo id; rótulo «Basada en preguntas de examen») · **15 duplicatas** · **1 pendência**.
 
 **Correção estrutural encontrada no caminho:** `q-b08q26`–`q-b08q28` estavam fora da `quiz-section` do Bloque 08 e, no banco, debaixo do título do Bloque 09. Foram movidas para dentro do Bloque 08 (blocos e banco), sem mudança de texto.
