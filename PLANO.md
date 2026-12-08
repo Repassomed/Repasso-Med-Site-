@@ -100,7 +100,7 @@ Mescladas em 08/12 (Claude 1): #966, #967, #968/#969 (painel), #964, #963 (paine
 ## 4. Prioridades
 
 1. **#829 · 7º semestre** — Toxicología (#851) e Oftalmología (#853) mescladas. **Anestesiología (Claude 1):** 20 blocos para 7 aulas ⇒ precisa unificar; inventário das fontes e solução técnica publicados em #829 (comentário de 07/12). Ordem: 1ª PR = ajuste mínimo em `app-core.js` (**#856 mesclada**), 2ª PR = só `anestesiologia.html` (**#858 mesclada**), + #859 mesclada. **Anestesiología concluída** (falta publicação do José). **Neurología concluída (#862 mesclada; falta publicação do José).** **Dermatología concluída (#865 mesclada; falta publicação do José; José decide se reordena virales/dermatitis antes de candidiasis e o que fazer com micosis/acné sem slide).** **Ortopedia concluída (#868 mesclada; falta publicação do José). Com isso o #829 fica completo nas 6 matérias (falta só publicar).** Capa do layout V2 (`rm-layout.js`, só piloto) contar recursos das partes `data-rm-parte`: **concluída (#871 mesclada)** (antes Derm/Neuro/Anest/Orto mostravam menos infografias/perguntas/flashcards na capa do piloto). Próximo do Claude 1: #834 Semiología II. Escopo do #829 (Toxicología, Neurología, Dermatología, Oftalmología, Anestesiología, Ortopedia): títulos iguais aos slides, unificação de blocos divididos artificialmente, índice e loja alinhados. Decisão de José de 04/12 continua valendo (sem pagamentos, sem ativação, uma matéria por PR).
-2. **#834 · Semiología II — concluída** (conferido em 07/12 16:10 UTC): PR #835 mesclada processou os 30 itens (24 novas, 4 relabel, 1 reformulada no lugar, 1 duplicata exata registrada); banco 151 = blocos 151; teste `semio2-647` 24/24 na main. Só falta **José confirmar com a cátedra 2 pontos**: B4.1 (desencadeantes da EPOC × fatores de exacerbação) e A8 (V2: localização × território). Recomendação: fechar a issue depois dessa confirmação.
+2. **#834 · Semiología II — concluída** (conferido em 07/12 16:10 UTC): PR #835 mesclada processou os 30 itens (24 novas, 4 relabel, 1 reformulada no lugar, 1 duplicata exata registrada); banco 151 = blocos 151; teste `semio2-647` 24/24 na main. **Resolvido:** José decidiu seguir a literatura clássica (07/12 e 08/12): B4.1 corrigido na #876; A8 conferido sem mudança. #834 fechada.
 3. Toxicología: **resolvido** (#832 mesclada; #818 e #772 fechadas como substituídas).
 4. **Fila antiga de issues — triagem feita em 07/12 16:15 UTC (Claude 1).** Conferi cada issue contra as PRs mescladas. As 13 da lista «Pode fechar» foram fechadas em 07/12 (decisão de José).
    - **Pode fechar (trabalho já entrou na main):**
@@ -118,7 +118,7 @@ Mescladas em 08/12 (Claude 1): #966, #967, #968/#969 (painel), #964, #963 (paine
      - #366 auditoria fina 27/27 (outubro) → histórico; a auditoria vigente é a do Codex em cada PR.
      - #457 ensaio do layout (outubro) → #489/#495 mescladas; o layout V2 segue matéria por matéria (#871).
    - **Manter aberta (falta algo real):**
-     - #666 AP II P2: 5 gabaritos (E17, F17, C12, E13, F15) dependem de **José confirmar quem escreveu as fotos de gabarito** (comentário do Claude 4 de 07/12).
+     - #666 AP II P2: **resolvido** — as fotos de gabarito são da professora (José, 07/12 e 08/12); #877 mesclada, issue fechada.
      - #686 conferência geral de provas: Neurología tem itens sem fonte e conflitos que pedem a cátedra (q-neu286 Cheyne-Stokes, q-neu233/234, temas sem ensino). Próxima tarefa de conteúdo livre.
      - #647 reconstrução do 6º semestre pelos slides atuais: guarda-chuva vivo (Semiología II Bloque 1 = #847).
 5. **Fechadas em 07/12 20:30 UTC (Claude 1, trabalho já na main):** #841 (aria-label da ilustração de congestão já aplicado), #93 (post-its tapados: correção #464 mesclada; testes de regressão rodados hoje na main, 36/36 e 43/43 OK), #102 (Toxicología: #832/#844 mescladas, auditoria dos PDFs antigos sem questão nova ausente). Continua aberta **#101** (Fisiopatología II: questões entraram em #846; falta alinhar o resumo ao padrão de cobrança, tarefa de conteúdo com fontes do Drive → Claude 1).
@@ -155,5 +155,6 @@ Mescladas em 08/12 (Claude 1): #966, #967, #968/#969 (painel), #964, #963 (paine
 - **Publicar** (tudo do 7º semestre + o que foi mesclado hoje).
 - Criar o **ambiente do Codex** (sem ele o Codex revisa, mas não corrige).
 - ~~Slug `semiologia-ii-b01-revision`~~: resolvido com #887 (prévia separada retirada; texto já em `semiologia-ii.html`).
+- **Semiología II: seguir sempre a literatura clássica** (José, 08/12).
 - **#893:** fazer um teste completo de «Olvidé mi contraseña» (pedir link → abrir → salvar senha nova → entrar com ela).
 - ~~Mapa de qualidade §4~~: decidido em 08/12 (ver 5-C).
