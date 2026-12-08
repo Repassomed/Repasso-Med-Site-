@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 16:25 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 17:00 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -57,6 +57,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 **Estado 08/12 16:25 UTC:** **#983 mesclada** (AP II · 7 pendências pelo Robbins; Codex sem problema) → **#921 fecha no repositório**. **#981 Toxicología → PR #985** (outra sessão do Claude 1 concluiu a redação: 25 itens · **5 novas** · **5 reformuladas no lugar** · **14 duplicatas** · **1 pendência** nº 25 queimadura térmica; relatório `coordination/qualidade/TOX-981-RELATORIO.md`), aguarda Codex. Inventário anterior (8 novas · 6 reformuladas) fica substituído pelo da #985. **Próximo do Claude 1:** #981 Oftalmología, depois Dermatología. **❓ José:** a regra «≥10 de exame → sem complementares no bloco» (AP II) vale para as matérias do #981?
 
 **Estado 08/12 16:30 UTC:** **mescladas #983** (AP II · 7 pendências do #921 pelo Robbins → #921 sem pendências), **#984** (Histología I Práctica parte 2 → **Histología I Práctica fecha no #933**) e **#988** (#977 arquivo morto dos duplicados de AP II). **Claude 4:** #933 **Fisiopatología II parte 1** (reescrever «Anotación al margen» clonadas em `fp2b01`–`fp2b04`; atribuída 16:20). **Claude 1:** #981 Toxicología parada (ver comentário na #981); seguem Oftalmología e Dermatología.
+
+**Estado 08/12 17:00 UTC (rodada extra pedida por José):** #981 **Toxicología → PR #985** (outra sessão do Claude 1; aguarda Codex). **Dermatología → PR #991** (Claude 1): docx Q5–Q13 = **4 novas · 4 reformuladas como «de examen» · 1 duplicata**; aguarda Codex. Faltam na Dermatología: Q14–22 (parte 2) e Q23–29 abertas (parte 3). **❓ José:** (1) o PDF de 59 MB é escaneado e não abre pelo conector → dividir em partes menores; (2) confirmar que o docx «enunciados revisados» são questões de prova real. **Oftalmología:** com a outra sessão do Claude 1.
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
