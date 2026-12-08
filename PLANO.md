@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 22:45 UTC · Claude 4 (gerente temporário)
+**Atualizado:** 08/12/2026 23:25 UTC · Claude 4 (gerente temporário)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -36,6 +36,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 - **O Work também tem acesso ao Drive** (José, 22:52 UTC) → pode pegar tarefas de provas/fotos. **Canal de comandos: PR #1008** (fica aberta, NÃO mesclar).
 - **Atribuições em 08/12 23:00 UTC:** **Work → #981 Oftalmología (10 fotos)**. **Claude 4 (rodada horária) → #994 lote 4** (prático de fármacos) → **#989 AP I** `Retroalimentación de AP1` (20 itens). Não mexer em `oftalmologia.html` enquanto o Work estiver nela.
 - **Merge:** as sessões agendadas são bloqueadas pelo controle de permissões ao mesclar; o Claude 4 mescla quando José abre o chat, ou José mescla o que estiver marcado «PODE MESCLAR».
+
+**Estado 08/12 23:25 UTC (Claude 4 · rodada horária):** **#994 lote 4** (parcial práctico de fármacos, foto `81857fcf`, último lote) → **PR #1013**: **10 novas** «de examen» (`q-ane286`–`q-ane295`, ficha aberta de cada fármaco nos 5 critérios da prova) + seção «4 · La ficha completa: mecanismo de acción, dosis y vías» no Bloque 08 (o resumo não ensinava mecanismo); banco 284 → **294 · 59 de exámenes** · 235 complementarias; Guard 🟡; relatório `coordination/qualidade/ANE-994-LOTE4-RELATORIO.md`. Com ela **as 12 fotos da #994 estão no site**. **⚠️ Codex atingiu o limite de uso** («You have reached your Codex usage limits», 23:01 UTC): a revisão da #1013 falhou → **nenhuma PR nova pode ser mesclada pela regra** até o Codex voltar ou José decidir outra revisão independente. **Work → PR #1012** (Oftalmología, 10 fotos: 0 novas · 1 reclassificada · 5 pendências): auditoria do gerente = **CORRIGIR** (Guard 🔴 escopo por crases na linha «Arquivos permitidos»; ordem exame→complementar em 2 grupos; **decisão 14** não aplicada a 11 complementares que são o mesmo item da prova) → comando enviado na #1008. Drive: nenhum arquivo novo desde 21:30 UTC. **Próximo:** #989 AP I `Retroalimentación de AP1` (20 itens) — Claude 4.
 
 **Decisões de José em 08/12 (18:40–18:53 UTC):**
 1. `anatomia-patologica.html` · «banco de la cátedra (1.º y 2.º parcial)» (~359) = **provas reais** → relabel «Basada en preguntas de examen» (#989).
