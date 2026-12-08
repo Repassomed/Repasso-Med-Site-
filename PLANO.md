@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 00:45 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 01:30 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -20,6 +20,8 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 **Uso dos trabalhadores (José, 07/12):** usar **muito mais o Claude 4** para poupar o limite do Claude 1. Regra: toda tarefa que **não precisa do Drive** vai para o Claude 4 (`@claude` na issue/PR); o Claude 1 fica com o que exige Drive (#890, #891), auditoria, merge e coordenação. O Codex revisa todas as PRs; se um dia passar a executar (`@codex`), entra também como executor/corretor.
 
 **Estado 08/12 00:45 UTC:** **#890 concluída**: Clase 3 (#898) e Clase 9 (**#907**, `aneb22` = Bloque 09; 261 questões, 327 flashcards, 22 bloques) mescladas — falta publicação do José. **#892 etapa 3 mesclada** (Claude 4; separada pelo Claude 1 em #900–#906: embriologia, dermatologia, AP II ×3, medicina-legal, guarani; relatório 195 → 143 grupos fora de ordem). Faltam na #892: fisiopatologia-ii, toxicologia, oftalmologia, neurologia, depois farmacologia-ii e anestesiologia; ortopedia e semiologia-ii só com conferência dos traços por índice. Claude 4 também fez a revisão médica de **#724** (Primeros Auxilios, AHA 2025) → AGUARDAR (decisão de José: fica inerte). #893 aguarda o teste completo de José. Próximo do Claude 1: #891 Farmacología II (Drive).
+
+**Estado 08/12 01:30 UTC:** #892 etapa 4 feita pelo Claude 4 e separada pelo Claude 1 em **#910 fisiopatologia-ii · #911 toxicologia · #912 oftalmologia · #913 neurologia** (com o relatório; 143 → 61 grupos fora de ordem; `teste.sh` OK nas 4) → aguardam Guard + Codex. Faltam na #892: farmacologia-ii (**espera a #891**, mesmo arquivo), ortopedia e semiologia-ii (traços por índice). **#909 parte A** (Claude 4, análise matéria por matéria) → **PR #914**; parte B/C com o Claude 1. Achado da #909: `imagenologia` tem texto em português → **issue #915 atribuída ao Claude 4**. **#891 lote 1** (Claude 1): 13 itens «Completar» auditados, 2 novos (SGLT2, falla secundaria), 11 duplicatas → **PR #916** (aguarda Codex).
 
 6. Depois: #883 (→ PR #887, José decide), #724 (Primeros Auxilios, revisão médica), #686.
 
@@ -55,6 +57,9 @@ Mescladas em 08/12 (Claude 1): #900–#906 (#892 etapa 3), #907 (#890 Clase 9). 
 
 | PR | Assunto | Situação |
 |---|---|---|
+| #910–#913 | #892 etapa 4 (ordem das questões; Claude 4) | Aguardam Guard + Codex; mesclar #913 por último (relatório). |
+| #914 | #909 parte A: análise das matérias (Claude 4) | Só docs/ferramenta; Guard + auditoria. |
+| #916 | #891 lote 1 Farmacología II (Claude 1) | Aguarda Codex (PR do próprio gerente). |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; revisão médica do Claude 4 feita (08/12); não mesclar agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
