@@ -18,21 +18,22 @@
 | 7 | Larva migrans: agente + tratamento | **Reformulada no lugar** | `q-derma04-16` |
 | 8 | Miíase furunculoide | **Reformulada no lugar** | `q-derma04-15` |
 | 9 | Leishmaniose mucocutânea: forma + espécie | **Nova** | `q-derma04-17` |
-| 10–22 | Bloques 03, 05, 06, 09 | **Parte 2** (próxima PR) | — |
+| 10 | Impétigo não bolhoso: dx + mupirocina | **Nova** | `q-derma05-13` |
+| 11 | GNPE após impetigo | **Reformulada no lugar** | `q-derma05-02` |
+| 12 | Erisipela + porta de entrada | **Nova** (resumo já ensina «se trata también la puerta de entrada (pie de atleta…)») | `q-derma05-14` |
+| 13 | Forúnculo centrofacial → seio cavernoso | **Nova** + complemento no resumo (linha «Forúnculo» da tabela) | `q-derma05-15` |
+| 14–22 | Bloques 05, 06, 09 | **Parte 2** (próxima PR) | — |
 | 23–29 | Questões abertas | **Parte 3**; ❓ formato (resposta aberta × múltipla escolha) | — |
 
-### Parte 1 (esta PR) — Bloque 02
+### Parte 1 (esta PR) — Bloques 02 e 03
 - Resumo: 2 complementos curtos para que o resumo ensine antes de a questão cobrar (lei de cobertura): espécie da larva migrans (*Ancylostoma braziliense*) na tabela das «tres parasitosis» e *Leishmania braziliensis* na linha da forma mucocutânea. Só texto dentro de `<td>` já existentes.
 - Ordem: as 4 entram logo depois das questões de exame que já existiam (regra #892: exame antes de complementar).
-- Contagens: `quiz-item` 120 → 121; «Basada en preguntas de examen» 24 → 28; ids: nenhum removido (+1: `q-derma04-17`). Dermatología não declara contagens no texto.
+- Bloque 03: complemento no resumo — forúnculo centrofacial não se espreme (risco de trombose do seio cavernoso), dentro do `<td>` da linha «Forúnculo».
+- Contagens: `quiz-item` 120 → 124; «Basada en preguntas de examen» 24 → 32; ids: nenhum removido (+4: `q-derma04-17`, `q-derma05-13`, `q-derma05-14`, `q-derma05-15`). Dermatología não declara contagens no texto.
 
 ### Prévia da parte 2 (a conferir na próxima PR)
 | Nº | Provável decisão |
 |---|---|
-| 10 impetigo: dx + mupirocina | nova (resumo já ensina mupirocina 2 %, 5–7 dias) |
-| 11 GNPE pós-impetigo | reformular `q-derma05-02` |
-| 12 erisipela + porta de entrada | nova; resumo precisa ensinar tratar tiña pedis/intertrigo para evitar recorrência |
-| 13 forúnculo centrofacial | nova; resumo precisa ensinar trombose do seio cavernoso |
 | 14 tiña capitis por *M. canis* | nova; resumo precisa ensinar griseofulvina (dose/duração) |
 | 15 reação id (dermatofítide) | nova; resumo não ensina → complemento |
 | 16 tiña negra | nova (resumo ensina *Hortaea werneckii*) |
