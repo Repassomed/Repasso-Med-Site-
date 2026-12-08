@@ -1,10 +1,30 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 17:00 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 19:00 UTC · Claude 4 (gerente temporário)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
 Quem mudar o estado de algo atualiza este arquivo na mesma PR.
+
+---
+
+## ⚠️ PASSAGEM DE COMANDO TEMPORÁRIA (José, 08/12/2026 18:53 UTC) — LER PRIMEIRO
+
+**O Claude 1 ficou sem limite.** Por decisão de José, até ele voltar:
+
+- **Claude 4 (sessão claude.ai com Drive + GitHub) = gerente E executor temporário.** Faz o que o Claude 1 fazia: lê fila/PRs/Drive, prioriza, executa (inclusive tarefas de Drive), audita e recomenda/mescla com a mesma regra (PR própria só depois do Codex sem P0/P1; Guard verde) e atualiza este arquivo. O runner `@claude` (`claude-trabalhador.yml`, sem Drive) continua disponível para tarefas sem Drive.
+- **Codex = revisor independente** de toda PR (`AGENTS.md`). José já criou o ambiente do Codex → **na fila: testar o Codex como executor** (tarefa pequena, sem Drive).
+- **Rodada automática de hora em hora** recriada na conta do Claude 4 (tarefa agendada «Repasso Med · rodada horária do gerente temporário»). A do Claude 1 não existe nesta conta.
+- **Decisões de José** são pedidas a ele pelo Claude 4 e registradas aqui; a fila continua enquanto ele não responde.
+- **Quando o Claude 1 voltar:** ler esta seção e os blocos «Estado … (Claude 4)»; ele retoma a gerência e o Claude 4 volta a executor. Nada do fluxo anterior foi desligado ou mudado.
+
+**Decisões de José em 08/12 (18:40–18:53 UTC):**
+1. `anatomia-patologica.html` · «banco de la cátedra (1.º y 2.º parcial)» (~359) = **provas reais** → relabel «Basada en preguntas de examen» (#989).
+2. `anatomia-patologica-ii-practica.html` · «Parcial 2 · preguntas por bloque» (~165) **e** «Final · preguntas por bloque» (~57) = **provas reais** → relabel (#989).
+3. **Anestesiología:** 12 fotos de questões de prova do Gabriel (Drive `Anestesiologia › Questões`, 08/12 17:03 UTC) entram com **urgência** como «de examen» → **#994**.
+4. Ilustração quebrada da capnografia (Anestesiología Bloque 01, «ampliación de literatura») → **PR #993**.
+
+**Estado 08/12 19:00 UTC (Claude 4):** abertas **#985** (Toxicología #981, aguarda Codex), **#991** (Dermatología #981 parte 1, aguarda Codex), **#993** (capnografia, aguarda Codex), #724 (inerte). Fila: **#994** Anestesiología (urgente) → relabel AP I + AP II Práctica (#989) → #981 resto (Oftalmología; Dermatología Q14–29; PDF 59 MB a dividir) → arquivo novo de AP I (#989, ainda não visível no Drive) → testar Codex como executor → #891 (parada: PDF escaneado a dividir).
 
 ---
 
