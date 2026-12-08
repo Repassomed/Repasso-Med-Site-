@@ -17,6 +17,9 @@ Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado
 | Reserva | runner `@claude` (`claude-trabalhador.yml`, sem Drive) | Só se precisar. |
 
 - **Automação:** tarefa agendada «Repasso Med · rodada horária do gerente temporário» (:55 de cada hora, sessão nova) executa/audita/distribui; o **chat do Claude 4 acorda a cada ~1 h** e mescla o que está aprovado (sessões agendadas novas são bloqueadas ao mesclar).
+- **Pausa (José, 08/12 23:30 UTC):** se não houver mais nada que o gerente possa fazer (tudo aguardando revisão do Codex ou decisão de José), **pausar** a rodada horária e o despertar do chat e avisar José no chat («pausado: aguardando X»). Retomar quando José escrever ou houver novidade.
+- **Decisões de José:** a tarefa que depende dele fica **parada**; o gerente segue com as outras.
+- **Codex só sob demanda (José aprovou, 08/12 23:30 UTC):** José muda a revisão automática para «só quando chamado». O gerente chama `@codex review` apenas nas PRs do grupo B (§2). **Primeiro teste:** se o Codex responder com erro (ex.: «create an environment»), José volta à configuração antiga (revisar toda PR).
 - **Quando o Claude 1 voltar:** ler este arquivo; ele retoma a gerência, o Claude 4 volta a executor. Nada do fluxo antigo foi desligado.
 - **Nunca dois executores no mesmo arquivo ao mesmo tempo.** Atribuições em §5.
 
