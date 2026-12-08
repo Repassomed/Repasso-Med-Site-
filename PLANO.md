@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 13:10 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 14:05 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -45,6 +45,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 **Estado 08/12 13:10 UTC:** **#966** Imagenología parte 2 (Claude 4; PR aberta pelo Claude 1): conteúdo ok; «infiltrado» corrigido; **CORRIGIR** P1 do Codex (costelas flutuantes no cartão das costelas; pedido ao Claude 4). **Claude 1:** #891 **lote 10** → **PR #967** (`P1 e P2 de fármacos` 47 MB, páginas 39–62: 4 novas — citoproteção do sucralfato, clopidogrel + omeprazol/CYP2C19, citar indicações do IBP, citar antileucotrienos; 6 relabel; banco 276 → 280 · 193 de exame), aguarda Codex. **❓ José:** as páginas 9–38 desse PDF são imagens sem texto — para ler, é preciso dividir o arquivo em partes menores (como os `LEITURA_4MB_…`).
 
+**Estado 08/12 14:05 UTC:** **mescladas #966** (Imagenología parte 2; P1 do Codex das costelas flutuantes corrigido) e **#967** (Farmaco II lote 10; banco 280 · 193 de exame). Nenhuma PR aberta para auditar (só a #724, inerte). **Claude 4:** #933 **Imagenología parte 3 (final)** — 8 cartões curtos (eco pulmonar: sonda, 3 regiões, limitações com mecanismo corrigido; leitura do tórax; ICT; regra de ouro óssea; eco transfontanelar; eco de pescoço; atribuída 14:05). **Claude 1:** #891 parada até José dividir o PDF escaneado (páginas 9–38).
+
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
 1. **#893 CRÍTICO · «Olvidé mi contraseña» com erro.** Diagnóstico feito (Site URL do Supabase = `localhost:3000`; scanners de e-mail consumindo o token). Passo 1 é do José no painel do Supabase; depois o Claude 1 ajusta o modelo de e-mail/código e testa ponta a ponta.
@@ -88,7 +90,7 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 ## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas em 08/12 (Claude 1): #964, #963 (painel), #962, #961, #959, #958, #960 (painel), #956, #955, #957 (painel), #952, #953, #954 (painel), #948, #950, #949 (painel), #947, #946, #942, #944, #943 (painel), #939, #941, #940 (painel), #929, #931, #935, #936, #937 (AP II temas 04–08), #934 (painel), #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas em 08/12 (Claude 1): #966, #967, #968/#969 (painel), #964, #963 (painel), #962, #961, #959, #958, #960 (painel), #956, #955, #957 (painel), #952, #953, #954 (painel), #948, #950, #949 (painel), #947, #946, #942, #944, #943 (painel), #939, #941, #940 (painel), #929, #931, #935, #936, #937 (AP II temas 04–08), #934 (painel), #932 (Guard), #923, #925, #928 (AP II temas 01–03), #930 (painel), #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
