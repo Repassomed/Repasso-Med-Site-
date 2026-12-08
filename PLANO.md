@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 01:30 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 01:25 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -21,7 +21,7 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 **Estado 08/12 00:45 UTC:** **#890 concluída**: Clase 3 (#898) e Clase 9 (**#907**, `aneb22` = Bloque 09; 261 questões, 327 flashcards, 22 bloques) mescladas — falta publicação do José. **#892 etapa 3 mesclada** (Claude 4; separada pelo Claude 1 em #900–#906: embriologia, dermatologia, AP II ×3, medicina-legal, guarani; relatório 195 → 143 grupos fora de ordem). Faltam na #892: fisiopatologia-ii, toxicologia, oftalmologia, neurologia, depois farmacologia-ii e anestesiologia; ortopedia e semiologia-ii só com conferência dos traços por índice. Claude 4 também fez a revisão médica de **#724** (Primeros Auxilios, AHA 2025) → AGUARDAR (decisão de José: fica inerte). #893 aguarda o teste completo de José. Próximo do Claude 1: #891 Farmacología II (Drive).
 
-**Estado 08/12 01:30 UTC:** #892 etapa 4 feita pelo Claude 4 e separada pelo Claude 1 em **#910 fisiopatologia-ii · #911 toxicologia · #912 oftalmologia · #913 neurologia** (com o relatório; 143 → 61 grupos fora de ordem; `teste.sh` OK nas 4) → aguardam Guard + Codex. Faltam na #892: farmacologia-ii (**espera a #891**, mesmo arquivo), ortopedia e semiologia-ii (traços por índice). **#909 parte A** (Claude 4, análise matéria por matéria) → **PR #914**; parte B/C com o Claude 1. Achado da #909: `imagenologia` tem texto em português → **issue #915 atribuída ao Claude 4**. **#891 lote 1** (Claude 1): 13 itens «Completar» auditados, 2 novos (SGLT2, falla secundaria), 11 duplicatas → **PR #916** (aguarda Codex).
+**Estado 08/12 01:25 UTC:** **Mescladas pelo Claude 1:** #910 fisiopatologia-ii · #911 toxicologia · #912 oftalmologia · #913 neurologia (#892 etapa 4; 143 → 61 grupos fora de ordem) e #914 (#909 parte A: análise das matérias). Faltam na #892: farmacologia-ii (**espera a #891**, mesmo arquivo), ortopedia e semiologia-ii (traços por índice). **#909** partes B/C com o Claude 1. **#915 Imagenología em português** → PR **#918** (Claude 4; pedida correção de 2 resíduos). **#891 lote 1** (Claude 1) → PR **#916** (2 novas; 11 duplicatas; Codex re-pedido após remover marcador antigo do Guard). Pendência G0 achada: `imagenologia.html` cita «A la Prof.ª … le encanta preguntar…» no texto do aluno (perfil de professor; tarefa futura).
 
 6. Depois: #883 (→ PR #887, José decide), #724 (Primeros Auxilios, revisão médica), #686.
 
@@ -53,13 +53,12 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 ## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas em 08/12 (Claude 1): #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas em 08/12 (Claude 1): #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #910–#913 | #892 etapa 4 (ordem das questões; Claude 4) | Aguardam Guard + Codex; mesclar #913 por último (relatório). |
-| #914 | #909 parte A: análise das matérias (Claude 4) | Só docs/ferramenta; Guard + auditoria. |
 | #916 | #891 lote 1 Farmacología II (Claude 1) | Aguarda Codex (PR do próprio gerente). |
+| #918 | #915 Imagenología PT → castelhano (Claude 4) | CORRIGIR 2 resíduos («Espessamento…»); depois Guard + Codex. |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; revisão médica do Claude 4 feita (08/12); não mesclar agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
