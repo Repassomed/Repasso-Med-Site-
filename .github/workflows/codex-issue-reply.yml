@@ -1,0 +1,103 @@
+name: Codex nas issues
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  read:
+    if: >-
+      github.repository == 'Repassomed/Repasso-Med-Site-' &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.id == 309948376 &&
+      github.event.sender.id == 309948376 &&
+      startsWith(github.event.comment.body, '@codex')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      reply: ${{ steps.codex.outputs.final-message }}
+    steps:
+      - name: Validar autor e comando
+        id: request
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          author = event["comment"]["user"]
+          sender = event["sender"]
+          body = event["comment"]["body"]
+          command = re.match(r"@codex(?![\w-])", body)
+
+          if (
+              event["action"] != "created"
+              or "pull_request" in event["issue"]
+              or author["id"] != 309948376
+              or author["login"] != "Repassomed"
+              or author["type"] != "User"
+              or sender["id"] != author["id"]
+              or not command
+          ):
+              print("Comentário fora do escopo do gatilho.")
+              raise SystemExit(0)
+
+          request = body[command.end():].strip()
+          if not request:
+              print("A menção precisa incluir uma tarefa.")
+              raise SystemExit(0)
+
+          prompt = (
+              "Leia o checkout e siga AGENTS.md e CLAUDE.md. "
+              "Execute somente verificações de leitura. "
+              "Se o pedido exigir mudanças, explique o que pode verificar nesta execução. "
+              "Responda em português, de forma concisa. Sua resposta será publicada "
+              "em uma issue pública. Informe somente os resultados necessários, "
+              "sem reproduzir conteúdo privado, dados de alunos ou credenciais.\n\n"
+              "Pedido do autor do comentário:\n" + request + "\n"
+          )
+          Path(os.environ["RUNNER_TEMP"], "codex-issue-prompt.md").write_text(prompt, encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("accepted=true\n")
+          PY
+
+      - name: Baixar repositório
+        if: steps.request.outputs.accepted == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Executar Codex em modo somente leitura
+        if: steps.request.outputs.accepted == 'true'
+        id: codex
+        uses: openai/codex-action@7c536bb5d85a1862fb9196883f1e73ac7f857114 # v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":read-only"
+          safety-strategy: drop-sudo
+          prompt-file: ${{ runner.temp }}/codex-issue-prompt.md
+
+  reply:
+    needs: read
+    if: needs.read.outputs.reply != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Responder na issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          CODEX_REPLY: ${{ needs.read.outputs.reply }}
+        run: |
+          printf '%s\n' "$CODEX_REPLY" |
+            gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file -
