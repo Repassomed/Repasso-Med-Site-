@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 01:25 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 03:30 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -9,6 +9,15 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 ---
 
 ## 0. FILA PRIORITÁRIA (pedido de José, 07/12/2026 18:40 — vale acima da seção 4)
+
+**➡️ PRIORIDADE MÁXIMA (José, 07/12 22:43): #921 Anatomía Patológica II** — garantir as 628 questões de prova do PDF (fonte `coordination/source-packs/ap2-questoes-exame-pdf-2026-12-07.md`), formato original da prova (completar/citar) prevalece sobre múltipla escolha equivalente, e enxugar complementares nos blocos (≥10 de prova → nenhuma complementar; <10 → no máximo 3; complementares ficam no banco geral). Uma PR por tema (01→08), Claude 4 executa, Claude 1 audita.
+
+**Estado #921 (08/12 02:10 UTC):** tema 01 Cavidade oral feito pelo Claude 4 → **PR #923** (70/70 decididas: 7 entram, 9 trocam formato, 30 já existiam, 24 descartadas; banco 264 → 270). Auditoria Claude 1: CORRIGIR 1 frase que expõe padrão de prova no resumo (pedida ao Claude 4) + Codex em andamento. **Guard 🔴 `questoes-removidas` por desenho** (as complementares saem do bloco e ficam no banco): o Claude 1 não mescla com Guard vermelho → **José decide** (mesclar ele mesmo ou autorizar ajuste do Guard para «movida para o banco»). Temas 02–08 esperam a #923 (mesmo arquivo).
+
+**Estado 08/12 03:10 UTC:** #923 sem mudança (conteúdo PODE MESCLAR; só falta a decisão de José sobre o Guard). Para não parar o P0, o **tema 02 Esôfago** foi atribuído ao Claude 4 numa **PR empilhada #925** (base = branch da #923; diff mostra só o tema 02; só mescla depois da #923, quando a base volta para `main`). **#891 lote 2 (tireoide)** feito pelo Claude 1 → **PR #926** (3 novas + 1 relabel; banco 255 → 258; Guard local 🟡), aguardando Codex.
+
+**Estado 08/12 03:30 UTC:** **#926 mesclada** (Farmaco II lote 2 tireoide; Codex sem problema grave). AP II em **pilha** (cada uma sobre a anterior, mesmo arquivo; mesclar só nesta ordem): **#923** tema 01 → **#925** tema 02 (Codex ok; conteúdo PODE MESCLAR) → **#928** tema 03 (corrigido: 2 frases do resumo neutralizadas; Codex pedido) → **#929** tema 04 (Claude 4 em andamento). Todas com Guard 🔴 só por desenho (complementares vão para o banco + pontes do tema anterior). Quando José decidir a #923, o Claude 1 retarga a próxima para `main` e pede ao Claude 4 para tirar as pontes já cumpridas.
+
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
@@ -53,12 +62,14 @@ Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 aces
 
 ## 3. PRs abertas e recomendação (07/12/2026, 20:30 UTC)
 
-Mescladas em 08/12 (Claude 1): #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
+Mescladas em 08/12 (Claude 1): #926, #927 (painel), #916, #918, #919, #920, #922, #910–#914, #917 (painel), #900–#906 (#892 etapa 3), #907 (#890 Clase 9). Mescladas em 07/12: #887 (José) e, pelo Claude 1 (autorização de José): #897 (#894 mapa de qualidade · Claude 4), #896 (#892 etapa 1: ferramenta de ordem das questões + relatório, 195 grupos fora de ordem em 14 matérias · Claude 4; nas próximas PRs, conferir os 10 traços por índice em Ortopedia `otb01` e Semiología II `s2-b01`/`s2-b03` antes de reordenar), #888 (Dermatología na ordem da cátedra · Claude 4; #882 pode fechar), #881 (testes antigos de AP II com base fixa · Claude 4; #878 concluída), #880 (painel), #876 (Semiología II B4.1; #834 fechada), #877 (AP II gabaritos da professora; #666 fechada), #821 (ferramenta de âncoras), #823 (ferramenta de questões canônicas), #847 (Semiología II Bloque 1 como entrada separada; **invisível até José liberar o slug** `semiologia-ii-b01-revision`), #875 (painel). Antes: #871, #868, #865, #862, #858, #859, #856, #853, #851, #846, #832, #725, #849/#850.
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #916 | #891 lote 1 Farmacología II (Claude 1) | Aguarda Codex (PR do próprio gerente). |
-| #918 | #915 Imagenología PT → castelhano (Claude 4) | CORRIGIR 2 resíduos («Espessamento…»); depois Guard + Codex. |
+| #923 | #921 AP II tema 01 Cavidade oral (Claude 4) | Conteúdo PODE MESCLAR (correção feita; Codex sem problema grave). Guard vermelho por desenho → **José decide**. |
+| #925 | #921 AP II tema 02 Esôfago (Claude 4), empilhada sobre #923 | Conteúdo PODE MESCLAR; Codex sem problema grave. Mescla só depois da #923. |
+| #928 | #921 AP II tema 03 Estômago I (Claude 4), sobre #925 | Corrigido; conteúdo PODE MESCLAR depois de #925; Codex pedido. |
+| #929 | #921 AP II tema 04 Tumores gástricos (Claude 4), sobre #928 | EM ANDAMENTO (Claude 4). |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; revisão médica do Claude 4 feita (08/12); não mesclar agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 

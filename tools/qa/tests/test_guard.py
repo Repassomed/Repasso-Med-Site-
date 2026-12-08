@@ -685,6 +685,57 @@ def test_reordenar_e_rotular_nao_reprova_como_remocao() -> None:
     print("OK  test_reordenar_e_rotular_nao_reprova_como_remocao — Histología I deixa de ser falso positivo.")
 
 
+def _doc_banco(corpo: list[str], banco: list[str]):
+    from tools.qa.guard import materia
+    raw = ('<section id="b01">' + "\n".join(corpo) + "</section>"
+           + '<section id="bancogeral">' + "\n".join(banco) + "</section>")
+    return materia.parse("fixture.html", raw)
+
+
+def test_complementar_movida_para_o_banco_e_aviso() -> None:
+    """Decisão de José (#921): complementar sai do bloco e fica só no banco → aviso, não erro."""
+    p = _item("¿Pregunta de examen?", ["A", "B", "C", "D"], tag=EXAMEN)
+    c = _item("¿Pregunta complementaria?", ["A", "B", "C", "D"], tag=COMPLEMENTARIA)
+    base = _doc_banco([p, c], [p, c])
+    achados = checks._check_counts("anatomia-patologica-ii.html", base, _doc_banco([p], [p, c]))
+    assert not any(f.severity == HARD_FAIL for f in achados), achados
+    assert any(f.check == "questoes-movidas-para-banco" for f in achados), achados
+    print("OK  test_complementar_movida_para_o_banco_e_aviso")
+
+
+def test_remocao_do_banco_continua_hard_fail() -> None:
+    p = _item("¿Pregunta de examen?", ["A", "B", "C", "D"], tag=EXAMEN)
+    c = _item("¿Pregunta complementaria?", ["A", "B", "C", "D"], tag=COMPLEMENTARIA)
+    base = _doc_banco([p, c], [p, c])
+    # sumiu do bloco E do banco
+    achados = checks._check_counts("m.html", base, _doc_banco([p], [p]))
+    assert any(f.check == "questoes-removidas" and f.severity == HARD_FAIL for f in achados), achados
+    # sumiu só do banco
+    achados = checks._check_counts("m.html", base, _doc_banco([p, c], [p]))
+    assert any(f.check == "questoes-removidas" and f.severity == HARD_FAIL for f in achados), achados
+    # matéria sem banco: remoção do corpo continua erro
+    achados = checks._check_counts("m.html", _doc(p, c), _doc(p))
+    assert any(f.check == "questoes-removidas" and f.severity == HARD_FAIL for f in achados), achados
+    print("OK  test_remocao_do_banco_continua_hard_fail")
+
+
+def test_ponte_ja_cumprida_nao_reprova() -> None:
+    """Ponte de PR anterior: a questão já está na base com o enunciado novo."""
+    antigo = _item("¿Pregunta antigua?", ["A", "B", "C", "D"], correta=1)
+    h = _doc(antigo).questions[0].stem_sha1
+    novo = _item("¿Pregunta nueva?", ["A", "B", "C", "D"], correta=1).replace(
+        '<div class="quiz-item">', f'<div class="quiz-item" data-guard-previous-stem-sha1="{h}">', 1)
+    base = _doc(novo)          # o PR anterior já mesclou a troca
+    achados = checks._check_counts("m.html", base, _doc(novo))
+    assert not any(f.severity == HARD_FAIL for f in achados), achados
+    # ponte que não casa com nada e cuja questão é nova continua inválida
+    outra = _item("¿Otra nueva?", ["A", "B", "C", "D"], correta=1).replace(
+        '<div class="quiz-item">', '<div class="quiz-item" data-guard-previous-stem-sha1="' + "0" * 40 + '">', 1)
+    achados = checks._check_counts("m.html", base, _doc(novo, outra))
+    assert any(f.check == "rename-enunciado-invalido" for f in achados), achados
+    print("OK  test_ponte_ja_cumprida_nao_reprova")
+
+
 def main() -> int:
     testes = [
         test_valid_passes,
@@ -709,6 +760,9 @@ def main() -> int:
         test_rename_explicito_invalido_nao_esconde_remocao,
         test_rename_explicito_respeita_multiplicidade,
         test_reordenar_e_rotular_nao_reprova_como_remocao,
+        test_complementar_movida_para_o_banco_e_aviso,
+        test_remocao_do_banco_continua_hard_fail,
+        test_ponte_ja_cumprida_nao_reprova,
     ]
     falhas = 0
     for t in testes:
