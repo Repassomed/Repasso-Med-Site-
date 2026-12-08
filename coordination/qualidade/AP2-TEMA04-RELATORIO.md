@@ -4,18 +4,21 @@
 
 Fonte: `coordination/source-packs/ap2-questoes-exame-pdf-2026-12-07.md`, seção «## 04 Tumores gástricos» (105 questões 04.001–04.105). Arquivo alterado: `anatomia-patologica-ii.html` (blocos `ap2b04q` e `bancoap2`, «Bloque 04 · Tumores gástricos»). «nº» = ordem da pergunta no bloco 04 antes desta PR (34 perguntas).
 
+## Correção pós-auditoria (#929, achado P1 do Codex)
+Quatro questões que entraram foram retiradas por serem duplicatas semânticas de questões já existentes no bloco (8-A.1/8-A.1-B): 04.003, 04.004, 04.005 e 04.030 (bloco e banco; as existentes ficam como canônicas, sem alteração). Contagens abaixo já corrigidas (29→25 novas).
+
 ## Contagens
 | | antes | depois |
 |---|---|---|
-| Bloco 04 (perguntas) | 34 (31 de prova + 3 complementares) | **62, todas «Basada en preguntas de examen»** |
-| Banco geral, bloco 04 («(N preguntas)») | 34 | **63** (a complementar retirada do bloco fica aqui) |
-| Total da matéria (banco, declarado) | 286 | **315** |
-| Basadas en examen (declarado) | 234 | **265** (+29 novas +2 reclassificadas) |
+| Bloco 04 (perguntas) | 34 (31 de prova + 3 complementares) | **58, todas «Basada en preguntas de examen»** |
+| Banco geral, bloco 04 («(N preguntas)») | 34 | **59** (a complementar retirada do bloco fica aqui) |
+| Total da matéria (banco, declarado) | 286 | **311** |
+| Basadas en examen (declarado) | 234 | **261** (+25 novas +2 reclassificadas) |
 | Variantes/complementares (declarado) | 52 | **50** |
 | Verdadero/falso (declarado) | 10 | 10 |
-| `quiz-item` no arquivo | 566 | **623** (+29 bloco, +29 banco, −1 retirada do bloco) |
+| `quiz-item` no arquivo | 566 | **615** (+25 bloco, +25 banco, −1 retirada do bloco) |
 
-Resumo das 105: **29 entram** (20 completar/citar/resposta curta + 9 MC; ao fim do bloco + cópia idêntica no banco), **0 trocas de formato** (as MC do site já são MC de prova na fonte; nenhuma MC do site foi substituída), **32 já existiam** (2 eram «complementares» e passam a rótulo de prova) e **44 descartadas** por duplicata (2 delas, 04.041 e 04.104, por ambiguidade científica; ver pontos).
+Resumo das 105: **25 entram** (16 completar/citar/resposta curta + 9 MC; ao fim do bloco + cópia idêntica no banco), **0 trocas de formato** (as MC do site já são MC de prova na fonte; nenhuma MC do site foi substituída), **32 já existiam** (2 eram «complementares» e passam a rótulo de prova) e **48 descartadas** por duplicata (2 delas, 04.041 e 04.104, por ambiguidade científica; ver pontos).
 
 ## Complementares do bloco (decisão 3: ≥10 de prova → retirar todas)
 - nº12 «Variante: lesiones linfoepiteliales + t(11;18) por FISH»: **retirada do bloco, mantida no banco geral**.
@@ -31,9 +34,9 @@ Resumo das 105: **29 entram** (20 completar/citar/resposta curta + 9 MC; ao fim 
 |---|---|
 | 04.001 | descartada — duplicata de nº25 e 04.056 (lesão precursora = displasia) |
 | 04.002 | descartada — duplicata de nº1/04.079 (caso de adenocarcinoma intestinal, mesmo raciocínio) |
-| 04.003 | ENTROU — citar cromatina + marcador |
-| 04.004 | ENTROU — resposta curta: gene KIT |
-| 04.005 | ENTROU — completar: marcador c-KIT |
+| 04.003 | descartada (auditoria #929/Codex P1) — duplicata semântica da nº «Citá dos características microscópicas…» (cromatina «sal y pimienta» + cromogranina/sinaptofisina já aceitas); quem acerta uma acerta a outra; a existente é a canônica (mais ampla, mesma forma de prova) |
+| 04.004 | descartada (auditoria #929/Codex P1) — duplicata semântica da MC do GIST «características diagnósticas y pronósticas» (a opção correta já exige mutação de KIT) |
+| 04.005 | descartada (auditoria #929/Codex P1) — duplicata semântica da mesma MC do GIST (marcador c-KIT) e da MC «marcador… KIT-negativos» |
 | 04.006 | já existia — nº25 (citar 2 lesiones precursoras) |
 | 04.007 | já existia — nº29 (Borrmann I) |
 | 04.008 | descartada — duplicata de nº10 e nº15 (carcinoide ↔ gastritis atrófica autoinmunitaria) |
@@ -58,11 +61,11 @@ Resumo das 105: **29 entram** (20 completar/citar/resposta curta + 9 MC; ao fim 
 | 04.027 | já existia — nº24 (características do intestinal) |
 | 04.028 | já existia — nº26 (MALT ← linfocito B zona marginal) |
 | 04.029 | já existia — nº32 (caso MALT: dx + célula + fator de risco) |
-| 04.030 | ENTROU — citar 2 metástasis com epónimo |
+| 04.030 | descartada (auditoria #929/Codex P1) — duplicata semântica da nº4 (Virchow/irlandés/Krukenberg/Blumer com localização; o nódulo da irmã Maria José aparece como distrator e na explicação) |
 | 04.031 | ENTROU — citar 2 diferenças Lauren |
 | 04.032 | descartada — duplicata de nº22 (GIST: fusiformes e epitelioides) |
 | 04.033 | ENTROU — completar (7 lacunas; enunciado reconstruído: ver pontos) |
-| 04.034 | descartada — duplicata de 04.030 (entrou) e nº4 (ganglio irlandés = axilar izquierdo) |
+| 04.034 | descartada — duplicata da nº4 (ganglio irlandés = axilar izquierdo) |
 | 04.035 | ENTROU — citar: virus de Epstein-Barr |
 | 04.036 | descartada — duplicata de nº24 e nº28 (os dois tipos de Lauren) |
 | 04.037 | descartada — duplicata de nº24 e nº29 (macro do intestinal/Borrmann I) |
@@ -81,7 +84,7 @@ Resumo das 105: **29 entram** (20 completar/citar/resposta curta + 9 MC; ao fim 
 | 04.050 | ENTROU — citar: GIST hígado y peritoneo |
 | 04.051 | descartada — duplicata de nº22 |
 | 04.052 | descartada — duplicata de nº23 (tamaño, índice mitótico e localización) |
-| 04.053 | descartada — duplicata de 04.030 (entrou: inclui Krukenberg) e nº4 |
+| 04.053 | descartada — duplicata da nº4 |
 | 04.054 | ENTROU — ⚠ citar: cor das vacuolas de mucina |
 | 04.055 | descartada — duplicata de nº15 e nº10 (Zollinger-Ellison) |
 | 04.056 | ENTROU — completar: gastritis·metaplasia·displasia·adenoma |
@@ -111,7 +114,7 @@ Resumo das 105: **29 entram** (20 completar/citar/resposta curta + 9 MC; ao fim 
 | 04.080 | já existia — nº2 (linitis + CDH1) |
 | 04.081 | já existia — nº4 (Virchow e outros) |
 | 04.082 | descartada — duplicata de 04.033 (entrou: >90%) |
-| 04.083 | descartada — duplicata de 04.030 (entrou) e nº4 |
+| 04.083 | descartada — duplicata da nº4 |
 | 04.084 | descartada — duplicata de 04.021 (entrou) e nº2 |
 | 04.085 | ENTROU — MC: antro y curvatura menor (letra c) |
 | 04.086 | ENTROU — ⚠ MC: úlcera maligna 2–4 cm (letra b) |
@@ -126,11 +129,11 @@ Resumo das 105: **29 entram** (20 completar/citar/resposta curta + 9 MC; ao fim 
 | 04.095 | ENTROU — MC: carcinoide amarillo/pardo (letra a) |
 | 04.096 | descartada — duplicata de nº17 e nº19 (sal y pimienta = neuroendocrina) |
 | 04.097 | descartada — duplicata de nº18 |
-| 04.098 | descartada — duplicata de 04.004 (entrou: KIT) |
+| 04.098 | descartada — duplicata da MC do GIST (KIT) |
 | 04.099 | ENTROU — MC: GIST até 30 cm (letra c) |
-| 04.100 | descartada — duplicata de 04.005 (entrou: c-KIT) |
+| 04.100 | descartada — duplicata da MC do GIST (c-KIT) |
 | 04.101 | ENTROU — MC: GIST pico 60 anos (letra d) |
-| 04.102 | descartada — duplicata de 04.030 (entrou) e nº4 |
+| 04.102 | descartada — duplicata da nº4 |
 | 04.103 | descartada — duplicata de 04.021 (entrou) |
 | 04.104 | descartada ⚠ NÃO inserida: ambígua. «Tabiques fibrosos densos y desmoplasia» é a marca do tipo difuso (ensinada no bloco) e, em Robbins, a desmoplasia nos carcinoides é do intestino médio; a alternativa registrada (carcinoide) só se sustenta por exclusão. Ver pontos para auditoria |
 | 04.105 | ENTROU — MC: sexo no difuso similar (letra b) |
@@ -141,5 +144,5 @@ Resumo das 105: **29 entram** (20 completar/citar/resposta curta + 9 MC; ao fim 
 - **Não inseridas por julgamento científico (auditor pode rever):** **04.041** (via de disseminação por tipo de Lauren): a resposta registrada contradiz o próprio resumo do bloco e as MC 04.059/04.061 e não consta em Robbins (⚠ da fonte); inserir ensinaria o aluno dois critérios opostos. **04.104** («tabiques fibrosos densos y desmoplasia» → carcinoide): a desmoplasia é a marca do tipo difuso ensinada no bloco; a resposta só se sustenta por exclusão e poderia confundir. Se José quiser, ambas podem entrar como MC com a resposta registrada e a ressalva.
 - **Reconstrução de enunciado:** em 04.033 e 04.056 a extração do PDF desordenou as lacunas; reconstruí as lacunas a partir da resposta registrada (nenhuma resposta alterada). Em 04.033 troquei «complicación del cáncer difuso» por «forma macroscópica del cáncer difuso» (a linitis plástica é um aspecto macroscópico, não uma complicação). Em 04.005 mantive «del abdomen» como na fonte. Nenhuma questão com «[no recuperada]» foi inserida.
 - **Gabarito das 9 MC novas (8-A.7):** letras c, b, a, b, d, a, c, d, b (na ordem 04.085, .086, .091, .092, .094, .095, .099, .101, .105), com alternativas reordenadas nas não numéricas; as numéricas (.086, .092, .099, .101) seguem a ordem natural da fonte. As MC não têm distratores que apontem para a resposta pela forma. As MC 04.094/04.095/04.099/04.101 são fatos descritivos de prova que não consegui conferir em Robbins nesta rodada (a fonte só marca ✔/⚠ nas questões abertas).
-- **Decisões de julgamento a rever:** descartes por MC equivalente (04.058–04.081, todas já no bloco), 04.034/04.053/04.083/04.102 (epónimos individuais, cobertos por 04.030 + nº4), 04.001/04.057/04.038 (cobertas por 04.056 + nº25 + nº8), 04.002 (mesmo raciocínio da nº1).
+- **Decisões de julgamento a rever:** descartes por MC equivalente (04.058–04.081, todas já no bloco), 04.030/04.034/04.053/04.083/04.102 (epónimos, cobertos pela nº4), 04.001/04.057/04.038 (cobertas por 04.056 + nº25 + nº8), 04.002 (mesmo raciocínio da nº1).
 - Não rodei teste em navegador; só validação estrutural, comparação bloco × banco (idênticos exceto a complementar nº12, só no banco, e a ordem interna do banco, que já era diferente) e Guard.
