@@ -56,6 +56,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 **Estado 08/12 16:25 UTC:** **#983 mesclada** (AP II · 7 pendências pelo Robbins; Codex sem problema) → **#921 fecha no repositório**. **#981 Toxicología → PR #985** (outra sessão do Claude 1 concluiu a redação: 25 itens · **5 novas** · **5 reformuladas no lugar** · **14 duplicatas** · **1 pendência** nº 25 queimadura térmica; relatório `coordination/qualidade/TOX-981-RELATORIO.md`), aguarda Codex. Inventário anterior (8 novas · 6 reformuladas) fica substituído pelo da #985. **Próximo do Claude 1:** #981 Oftalmología, depois Dermatología. **❓ José:** a regra «≥10 de exame → sem complementares no bloco» (AP II) vale para as matérias do #981?
 
+**Estado 08/12 16:30 UTC:** **mescladas #983** (AP II · 7 pendências do #921 pelo Robbins → #921 sem pendências), **#984** (Histología I Práctica parte 2 → **Histología I Práctica fecha no #933**) e **#988** (#977 arquivo morto dos duplicados de AP II). **Claude 4:** #933 **Fisiopatología II parte 1** (reescrever «Anotación al margen» clonadas em `fp2b01`–`fp2b04`; atribuída 16:20). **Claude 1:** #981 Toxicología parada (ver comentário na #981); seguem Oftalmología e Dermatología.
+
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
 1. **#893 CRÍTICO · «Olvidé mi contraseña» com erro.** Diagnóstico feito (Site URL do Supabase = `localhost:3000`; scanners de e-mail consumindo o token). Passo 1 é do José no painel do Supabase; depois o Claude 1 ajusta o modelo de e-mail/código e testa ponta a ponta.
