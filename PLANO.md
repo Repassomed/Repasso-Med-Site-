@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 13:40 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 13:10 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -43,7 +43,7 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 
 **Estado 08/12 13:00 UTC:** **mesclada #964** (Imagenología parte 1: base física — métodos, formação da Rx, ALARA, Bergonié-Tribondeau, SAR; frase de perfil da professora retirada; 5 P2 do Codex corrigidos). **Claude 4:** #933 **Imagenología parte 2** (PA/AP, costelas, pleura, lateral, ecogenicidade, vantagens/limites, «Rx normal»; atribuída 13:00).
 
-**Estado 08/12 13:40 UTC:** **#966** Imagenología parte 2 (Claude 4; PR aberta pelo Claude 1): conteúdo ok; «infiltrado» corrigido; **CORRIGIR** P1 do Codex (costelas flutuantes no cartão das costelas; pedido ao Claude 4). **Claude 1:** #891 **lote 10** → **PR #967** (`P1 e P2 de fármacos` 47 MB, páginas 39–62: 4 novas — citoproteção do sucralfato, clopidogrel + omeprazol/CYP2C19, citar indicações do IBP, citar antileucotrienos; 6 relabel; banco 276 → 280 · 193 de exame), aguarda Codex. **❓ José:** as páginas 9–38 desse PDF são imagens sem texto — para ler, é preciso dividir o arquivo em partes menores (como os `LEITURA_4MB_…`).
+**Estado 08/12 13:10 UTC:** **#966** Imagenología parte 2 (Claude 4; PR aberta pelo Claude 1): conteúdo ok; «infiltrado» corrigido; **CORRIGIR** P1 do Codex (costelas flutuantes no cartão das costelas; pedido ao Claude 4). **Claude 1:** #891 **lote 10** → **PR #967** (`P1 e P2 de fármacos` 47 MB, páginas 39–62: 4 novas — citoproteção do sucralfato, clopidogrel + omeprazol/CYP2C19, citar indicações do IBP, citar antileucotrienos; 6 relabel; banco 276 → 280 · 193 de exame), aguarda Codex. **❓ José:** as páginas 9–38 desse PDF são imagens sem texto — para ler, é preciso dividir o arquivo em partes menores (como os `LEITURA_4MB_…`).
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
 
