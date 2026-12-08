@@ -52,3 +52,6 @@ O Bloque 08 ensinava família, indicações, riscos, antídotos e as doses de 5 
 - **Testes:** contagem corpo × banco, cópias idênticas, ids únicos, ordem, HTML equilibrado, Guard local.
 - **Riscos:** conteúdo de literatura sem página citável (o projeto não tem literatura de anestesiologia); conferir os pontos acima.
 - **Pode mesclar quando:** Codex sem P0/P1 e Guard 🟢/🟡.
+
+## Revisão por agente separado (política de revisão §2-B, 08/12 23:45 UTC)
+Sem P0/P1. Mecanismos e doses de referência confirmados; bloco = banco. P2 aplicados: amiodarona ganhou hipotensão (IV rápida) e toxicidade pulmonar/hepática; paracetamol — o NAPQI se forma sempre e o glutatião o neutraliza (esgota-se na sobredosis); «Para no confundir» — propofol e midazolam atuam em sítios diferentes do GABA-A (por isso o flumazenil não reverte o propofol). P2 opcionais não aplicados: midazolam (ressalva já resolvida), adrenalina acra (texto da ficha), propofol × ovo (já atribuído à ficha, sem generalizar).
