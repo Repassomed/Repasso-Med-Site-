@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 02:10 UTC · Claude 1 (gerente)
+**Atualizado:** 08/12/2026 03:10 UTC · Claude 1 (gerente)
 **Fonte dos fatos:** estado do GitHub lido em 07/12/2026 (PRs, issues, workflows). Registros antigos (painel de 17/11) são histórico, não estado atual.
 
 Este é o arquivo que todos leem primeiro: José, Claude 1, Claude 4, ChatGPT/Codex.
@@ -13,6 +13,8 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 **➡️ PRIORIDADE MÁXIMA (José, 07/12 22:43): #921 Anatomía Patológica II** — garantir as 628 questões de prova do PDF (fonte `coordination/source-packs/ap2-questoes-exame-pdf-2026-12-07.md`), formato original da prova (completar/citar) prevalece sobre múltipla escolha equivalente, e enxugar complementares nos blocos (≥10 de prova → nenhuma complementar; <10 → no máximo 3; complementares ficam no banco geral). Uma PR por tema (01→08), Claude 4 executa, Claude 1 audita.
 
 **Estado #921 (08/12 02:10 UTC):** tema 01 Cavidade oral feito pelo Claude 4 → **PR #923** (70/70 decididas: 7 entram, 9 trocam formato, 30 já existiam, 24 descartadas; banco 264 → 270). Auditoria Claude 1: CORRIGIR 1 frase que expõe padrão de prova no resumo (pedida ao Claude 4) + Codex em andamento. **Guard 🔴 `questoes-removidas` por desenho** (as complementares saem do bloco e ficam no banco): o Claude 1 não mescla com Guard vermelho → **José decide** (mesclar ele mesmo ou autorizar ajuste do Guard para «movida para o banco»). Temas 02–08 esperam a #923 (mesmo arquivo).
+
+**Estado 08/12 03:10 UTC:** #923 sem mudança (conteúdo PODE MESCLAR; só falta a decisão de José sobre o Guard). Para não parar o P0, o **tema 02 Esôfago** foi atribuído ao Claude 4 numa **PR empilhada #925** (base = branch da #923; diff mostra só o tema 02; só mescla depois da #923, quando a base volta para `main`). **#891 lote 2 (tireoide)** feito pelo Claude 1 → **PR #926** (3 novas + 1 relabel; banco 255 → 258; Guard local 🟡), aguardando Codex.
 
 
 Ordem de execução (uma tarefa ativa por trabalhador; Drive só o Claude 1 acessa):
@@ -62,7 +64,9 @@ Mescladas em 08/12 (Claude 1): #916, #918, #919, #920, #922, #910–#914, #917 (
 
 | PR | Assunto | Situação |
 |---|---|---|
-| #923 | #921 AP II tema 01 Cavidade oral (Claude 4) | CORRIGIR 1 frase (Claude 4); Codex rodando; Guard vermelho por desenho → José decide. |
+| #923 | #921 AP II tema 01 Cavidade oral (Claude 4) | Conteúdo PODE MESCLAR (correção feita; Codex sem problema grave). Guard vermelho por desenho → **José decide**. |
+| #925 | #921 AP II tema 02 Esôfago (Claude 4), empilhada sobre #923 | EM ANDAMENTO (Claude 4). Mescla só depois da #923. |
+| #926 | #891 Farmacología II lote 2 · tireoide (Claude 1) | Aguardando Codex (PR do Claude 1). |
 | #724 | Primeros Auxilios (inerte) | José: fica semipreparada; revisão médica do Claude 4 feita (08/12); não mesclar agora. |
 | #539 | MCP Supabase somente leitura | Decisão do José. |
 
