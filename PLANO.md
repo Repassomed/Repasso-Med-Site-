@@ -33,6 +33,9 @@ Quem mudar o estado de algo atualiza este arquivo na mesma PR.
 10. **Complementares:** pode enxugar nos blocos que já têm muitas questões de prova (mesmo espírito da regra de AP II; complementares continuam no banco).
 11. **AP I (#989):** José moveu um PDF de questões para a pasta de questões de Anatomía Patológica I (5º semestre) → entra como «de examen» pela 8-A.
 
+**Estado 08/12 20:05 UTC (Claude 4):** **mescladas #991** (Dermatología #981 parte 1; Codex ok) e **#995** (painel). **#985** Toxicología: P2 do Codex (fosfina no resumo, linhas 1406/1527) corrigido pelo Claude 4 → aguarda nova revisão do Codex. **#993** capnografia: Codex pedido. **#996** AP I #989 parte 1: banco de parciais 359 (+ 359 cópias nos blocos) relabel «de examen»; Guard local ok; aguarda Codex. **Próximo AP I:** PDF `Retroalimentación de AP1` (20 itens, pasta Anatopatologia › Questões) → PR separada pela 8-A.
+**⛔ AP II Práctica relabel SUSPENSO — NÃO EXECUTAR:** o próprio `anatomia-patologica-ii-practica.html` declara, em cada seção do banco (Parcial 1, Parcial 2, Final riñón, Final tiroides y piel, Refuerzo), que são **«preguntas de práctica… elaboradas por Repasso Med… no son preguntas oficiales de la cátedra»** (só alguns casos partem do material de casos da cátedra, reescritos). Rotular como «de examen» contraria a 8-A.4. Pergunta enviada a José; aguardar a resposta antes de qualquer mudança.
+
 **Estado 08/12 19:00 UTC (Claude 4):** abertas **#985** (Toxicología #981, aguarda Codex), **#991** (Dermatología #981 parte 1, aguarda Codex), **#993** (capnografia, aguarda Codex), #724 (inerte). Fila: **#994** Anestesiología (urgente) → relabel AP I + AP II Práctica (#989) → #981 resto (Oftalmología; Dermatología Q14–29; PDF 59 MB a dividir) → arquivo novo de AP I (#989, ainda não visível no Drive) → testar Codex como executor → #891 (parada: PDF escaneado a dividir).
 
 ---
