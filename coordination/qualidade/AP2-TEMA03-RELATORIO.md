@@ -49,7 +49,7 @@ Resumo das 65: **10 entram** (ao fim do bloco + cópia idêntica no banco), **6 
 | 03.018 | descartada: duplicata de 03.019 (úlcera por H. pylori → teste do aliento/ureasa positivo) |
 | 03.019 | substitui formato → resposta curta «teste do aliento com urea positivo» (substitui MC nº20) |
 | 03.020 | ENTROU ⚠ (citar macro benigna; ressalva de Robbins: o tamanho não distingue por si só) |
-| 03.021 | descartada: duplicata de nº3 (úlceras de estrés ↔ shock/sepsis/trauma grave, tabela do resumo) |
+| 03.021 | descartada: duplicata de nº3 (úlceras de estrés ↔ shock/sepsis/trauma grave, tabela do resumo). Reconferida na correção da auditoria: a nº3 é MC «Basada en preguntas de examen» que a própria fonte traz como MC de prova (asociación INCORRECTA, 03.051 no pack); logo não se aplica a troca de formato e a decisão se mantém |
 | 03.022 | já existia (nº28) |
 | 03.023 | ENTROU (citar 2 diferenças úlcera aguda × crônica: sem cicatriz/vasos; reepitelização) |
 | 03.024 | ENTROU (citar 2 doenças autoimunes associadas) |
@@ -102,3 +102,8 @@ Resumo das 65: **10 entram** (ao fim do bloco + cópia idêntica no banco), **6 
 - **Reconstrução de enunciados:** em 03.028–03.032 a extração do PDF desordenou a posição das lacunas; reconstruí as lacunas a partir da **resposta registrada** (nenhuma resposta alterada). Nenhuma questão com «[no recuperada]» foi inserida (03.035, única com alternativa D não recuperada, foi descartada). As 10 novas e as 6 trocas são de formato curto/completar/citar (sem alternativas), logo não há gabarito de MC a variar (8-A.7); as MC existentes mantiveram letra e ordem.
 - Não rodei teste em navegador; só validação estrutural, comparação bloco × banco (idênticos exceto as 2 complementares só do banco) e Guard.
 - Decisões de julgamento que o auditor pode rever: 03.021 (descartada por nº3), 03.010/03.011/03.027 (descartadas por nº27/nº28/03.028), 03.031 (entrou apesar da proximidade com 03.023: cobra vasos engrossados/trombosados e cicatriz da úlcera ativa), 03.050/03.056 (MC de prova trocadas por completar 03.007/03.032, como no tema 02).
+
+
+## Correção da auditoria do Claude 1
+- Duas frases do resumo do bloco 03 reescritas sem mencionar «examen» (G0 / 8-A.2-B): «La regla que las separa está en la última columna: …» e «Es fácil confundirlas.». Ids e âncoras intactos.
+- 03.021: nº3 é MC de prova no mesmo formato (veio como MC na fonte, 03.051); decisão mantida. Contagens inalteradas (nenhuma questão criada ou removida).
