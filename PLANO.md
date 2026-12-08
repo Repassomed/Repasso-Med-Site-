@@ -145,10 +145,15 @@ Mescladas em 08/12 (Claude 1): #966, #967, #968/#969 (painel), #964, #963 (paine
 - **Layout novo (V2): ativação PAUSADA por José.** As matérias já foram preparadas para ele; **não ativar nem avançar a ativação** até José retomar. Trabalho de conteúdo continua valendo para os dois layouts.
 - **Infográficos:** José poderá gerar imagens no ChatGPT, salvar no Drive (pasta da matéria) e pedir ao Claude para aplicar no site; cada imagem é conferida (texto em castelhano, rótulos médicos corretos, peso do arquivo) antes de entrar.
 
+## 5-C. Regras permanentes decididas por José (08/12/2026 12:49, «aceito todas — siga sempre o Robbins»)
+
+- **Patologia: divergência prova/cátedra × Robbins → o site segue o Robbins**, e a explicação menciona a versão da cátedra quando ajudar. As 7 pendências do #921 foram decididas assim (execução: Claude 4).
+- **Estilo (mapa de qualidade §4):** A voseo mantido sem forçar · B tirar estratégia de prova do texto do aluno («cae en el parcial»…), manter «según la cátedra» como fonte · C migrar aos poucos para o modelo novo · D reescrever aberturas clonadas · E conteúdo direto em vez de «el material dice…» · F duplicados antigos de AP II para arquivo morto (#977).
+
 ## 6. Pendências que dependem do José
 
 - **Publicar** (tudo do 7º semestre + o que foi mesclado hoje).
 - Criar o **ambiente do Codex** (sem ele o Codex revisa, mas não corrige).
 - ~~Slug `semiologia-ii-b01-revision`~~: resolvido com #887 (prévia separada retirada; texto já em `semiologia-ii.html`).
 - **#893:** fazer um teste completo de «Olvidé mi contraseña» (pedir link → abrir → salvar senha nova → entrar com ela).
-- **Mapa de qualidade (#897, §4):** decidir voseo, citações de «la cátedra/el parcial» no texto do aluno, formato antigo × novo, «Anotación al margen» repetida, «el material dice…», e os arquivos duplicados `anatomiapatologica-ii*`.
+- ~~Mapa de qualidade §4~~: decidido em 08/12 (ver 5-C).
