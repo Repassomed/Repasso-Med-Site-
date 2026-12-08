@@ -7,29 +7,29 @@ Fotos → questões: `284dfd98` (1–2) · `5c2fe7af` (3–7) · `7e9b2802` (8�
 | Nº | Tema | Decisão | Destino / já existia |
 |---|---|---|---|
 | 1 | Vapor de Hg ao calentar amalgama → neumonitis | **Reformulada no lugar** (complementar → versão da prova) | `q-b09q09` (+ banco) |
-| 2 | Delirium tremens: tiamina → BZD | Duplicata | `q-b15q…` «etilista crónico… 72 h» (exame) |
+| 2 | Delirium tremens: tiamina → BZD | Duplicata | `q-b15q01` (exame) |
 | 3 | Plomo en niño (pintura vieja, anemia que no responde a hierro) | **Nova** | `q-b09q21` (+ banco) |
 | 4 | Eretismo por mercurio (termómetros) | **Reformulada no lugar** | `q-b09q08` |
 | 5 | Metilmercurio, pez espada, placenta | **Reformulada no lugar** | `q-b09q10` |
 | 6 | Kayser-Fleischer = cobre | **Reformulada no lugar** | `q-b09q14` |
 | 7 | Paratión: inhibición irreversible de la AChE | **Nova** | `q-b05q28` |
 | 8 | Metanol: sin lavado ni carbón (absorción rápida) | **Nova** | `q-b14q20` |
-| 9 | Síndrome intermedio | Duplicata | `q-b05q…` período 24–96 h (exame) + complementar do caso 72 h |
+| 9 | Síndrome intermedio | Duplicata | `q-b05q20` (exame) + `q-b05q13` (caso de 72 h e tratamento) |
 | 10 | Metas de atropinización | Duplicata | `q-b05q05` (exame) |
 | 11 | Fosfina: no boca a boca, oxígeno | **Reformulada no lugar** | `q-b02q01` |
 | 12 | Loxoscelismo cutáneo-visceral → 10 ampollas + corticoides | **Nova** (a existente só pede diagnóstico + «suero y hospital»; esta cobra a dose por gravidade) | `q-b08q29` |
-| 13 | Salpicadura ocular: agua 15 min + oftalmo | Duplicata | bloco 02 (exame «vía ocular») |
-| 14 | Botrópico → antibotrópico | Duplicata | bloco 07 (exame) |
+| 13 | Salpicadura ocular: agua 15 min + oftalmo | Duplicata | `q-b02q25` (exame) |
+| 14 | Botrópico → antibotrópico | Duplicata | `q-b07q07` (exame) |
 | 15 | Carbón: contraindicación (perforación/íleo) + complicaciones de dosis repetidas | **Nova** | `q-b03q26` |
-| 16 | Caranguejeiras: pelos urticantes | Duplicata | bloco 08 (exame) |
-| 17 | Adelfa y digital en niño (bradicardia, BAV) | Duplicata semântica | bloco 10 (glucósidos de digital/adelfa; mantida a versão do site, mais completa) |
-| 18 | Cáustico: no lavado ni vómito | Duplicata | bloco 04 (exame) |
-| 19 | Síndrome simpaticomimético (metanfetamina) | Duplicata | bloco 12 (exame) |
-| 20 | LSD: fase de subida | Duplicata semântica | bloco 13 (complementar das 4 fases, mais completa) |
-| 21 | Opioides: diagnóstico + naloxona | Duplicata | bloco 13 (exame heroína) + esquema de naloxona |
-| 22 | Lonomia: diagnóstico, mecanismo, suero | Duplicata (somatório) | bloco 08 (3 de exame + suero anti-Lonomia) |
-| 23 | Body packer sintomático | Duplicata | bloco 12 (complementar body packer) |
-| 24 | Coral → antielapídico | Duplicata | bloco 07 (exame) |
+| 16 | Caranguejeiras: pelos urticantes | Duplicata | `q-b08q02` (exame) |
+| 17 | Adelfa y digital en niño (bradicardia, BAV) | Duplicata semântica | `q-b10q04` + `q-b10q10` (mantidas, mais completas) |
+| 18 | Cáustico: no lavado ni vómito | Duplicata | `q-b04q21` (exame) |
+| 19 | Síndrome simpaticomimético (metanfetamina) | Duplicata | `q-b12q21` (exame) |
+| 20 | LSD: fase de subida | Duplicata semântica | `q-b13q10` (as 4 fases; mais completa) |
+| 21 | Opioides: diagnóstico + naloxona | Duplicata | `q-b13q21` (exame) + `q-b13q07` (naloxona) |
+| 22 | Lonomia: diagnóstico, mecanismo, suero | Duplicata (somatório) | `q-b08q07`, `q-b08q24`, `q-b08q25` (exame) + `q-b08q14` |
+| 23 | Body packer sintomático | Duplicata | `q-b12q17` |
+| 24 | Coral → antielapídico | Duplicata | `q-b07q01` (exame) |
 | 25 | Quemadura térmica 25 % SCTQ: complicaciones graves | **Pendência** | O resumo de Toxicología não ensina queimadura térmica (lei 8-A.2: não cobrar o que o resumo não ensinou). José decide se entra (e onde). |
 
 **Total:** 25 itens · **5 novas** · **5 reformuladas no lugar** (mesmo id; rótulo «Basada en preguntas de examen») · **14 duplicatas** · **1 pendência**.
