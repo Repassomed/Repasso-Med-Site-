@@ -34,7 +34,7 @@ q-neu084/085 (origem aparente IV, III, VI), q-neu086 (origem real VIII), q-neu15
 
 ## Testes
 - `tools/qa/neu-8a1b/neu-8a1b.test.cjs` atualizado: conjunto `MOVED` (as 4 ids), total pelo banco, «movida para o banco» conferida, preservação de enunciado/alternativas das movidas conferida na cópia do banco, MCQ/V-F declarados contados no banco. Resultado: 3947/3949; as **2 falhas já existiam na main** («sem 3 iguais seguidas: 3» e «subtítulo do banco 08») — não introduzidas aqui.
-- Guard local: só avisos esperados (`questoes-movidas-para-banco`, corpo ≠ banco).
+- Guard local: 🔴 `ids-removidos` + `questoes-removidas` (ver «Bloqueio» abaixo); avisos esperados de corpo ≠ banco.
 
 ## Fora do escopo / observação
 - **AP II (`anatomia-patologica-ii.html`)**: conferido — os 8 blocos já só têm questões de prova; as 34 complementares/variantes estão só no banco. **Nada a enxugar.**
