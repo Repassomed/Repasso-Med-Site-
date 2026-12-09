@@ -27,21 +27,20 @@ Em bloco com **≥ 10 questões de prova**, sai **do bloco** a complementar que 
 ## Mantidas (relacionadas mas distintas — exemplos da análise)
 q-neu084/085 (origem aparente IV, III, VI), q-neu086 (origem real VIII), q-neu155 (Schwabach além de Weber/Rinne), q-neu089/092/093/094/095 (processo S, núcleos do SRAA, TCC-I, dívida de sono, causa de sonolência), q-neu101 e q-neu102 (só citadas como **uma opção** em perguntas DEFINE «citá tres…» q-neu171/q-neu236 — o aluno pode acertar estas sem saber aquelas), q-neu103/104/172, q-neu130, q-neu182/183/184/185/187/189/190, q-neu225–230, q-neu232.
 
+## Aplicação final — opção 2 (decisão do gerente, 09/12 02:25 UTC, comentário na PR)
+`CLAUDE.md` §9-B e a Lei de Atualização Contínua mandam **preservar IDs, grifos, notas e traços**. Por isso as 4 complementares **não saem da página**: continuam no **mesmo bloco, com o mesmo id** (`q-neu026/186/188/231`), recolhidas num `<details class="video-collapsible rm-mas-complementarias">` «➕ Más preguntas complementarias · N pregunta(s) de repaso», fechado por padrão, no fim da lista de perguntas do bloco. Reaproveita o estilo já existente dos vídeos recolhíveis (sem CSS novo; `enhanceVideos` ignora porque não há iframe). Banco geral **inalterado**.
+
 ## Contagens
-- Cabeçalhos dos blocos atualizados: Bloque 02 21→**20** (18 + 2), Bloque 10 19→**17** (10 + 7), Bloque 15 19→**18** (11 + 7).
-- Banco geral **inalterado**: 317 perguntas, 210 MCQ, 72 V/F; subtítulos do banco (21/19/19) continuam certos porque o banco mantém as 4.
-- Corpo: 317 → 313 questões. Hero «317 preguntas» = total da matéria (banco) → mantido.
+- Nenhuma questão some do bloco: cabeçalhos dos blocos **mantidos** (Bloque 02: 21 = 18 + 3; Bloque 10: 19 = 10 + 9; Bloque 15: 19 = 11 + 8) — as complementares recolhidas continuam contadas.
+- Banco geral inalterado: 317 perguntas, 210 MCQ, 72 V/F. Corpo = 317, banco = 317.
 
 ## Testes
-- `tools/qa/neu-8a1b/neu-8a1b.test.cjs` atualizado: conjunto `MOVED` (as 4 ids), total pelo banco, «movida para o banco» conferida, preservação de enunciado/alternativas das movidas conferida na cópia do banco, MCQ/V-F declarados contados no banco. Resultado: 3947/3949; as **2 falhas já existiam na main** («sem 3 iguais seguidas: 3» e «subtítulo do banco 08») — não introduzidas aqui.
-- Guard local: 🔴 `ids-removidos` + `questoes-removidas` (ver «Bloqueio» abaixo); avisos esperados de corpo ≠ banco.
+- `tools/qa/neu-8a1b/neu-8a1b.test.cjs` **sem mudança** (igual à main; ids todos preservados): 3974/3976; as **2 falhas já existem na main** («sem 3 iguais seguidas: 3» e «subtítulo do banco 08»).
+- Espelho bloco = banco conferido para as 4 (texto idêntico, só mudou de posição dentro do bloco).
+
+## Histórico do rascunho
+A 1.ª versão (02:00 UTC) tirava as 4 do bloco e apagava os ids (Guard 🔴 `ids-removidos`). Substituída pela opção 2 acima.
 
 ## Fora do escopo / observação
 - **AP II (`anatomia-patologica-ii.html`)**: conferido — os 8 blocos já só têm questões de prova; as 34 complementares/variantes estão só no banco. **Nada a enxugar.**
 - Próxima matéria da fila: Ortopedia (548 complementares; análise maior, em PR própria).
-
-## ⚠️ Bloqueio: Guard 🔴 `ids-removidos` (Lei 1 e Lei 7)
-Neurología usa **ids** nas questões (`q-neu…` no bloco, `bq-neu…` no banco). A lógica «movida para o banco» do Guard (#921) só reconhece a mudança em matérias **sem id** (chave = enunciado). Aqui, tirar a questão do bloco **apaga o id `q-neu…`**, e grifos/notas de aluno ancorados nele se perderiam. Por isso esta PR fica **em rascunho, aguardando José**:
-1. **Aceitar** a perda dos 4 ids (o Guard continuará 🔴; José mescla consciente), ou
-2. **Não apagar:** manter as 4 no bloco, mas recolhidas num `<details>` «Más preguntas complementarias (también en el banco)» — ids e marcações preservados, bloco mais curto visualmente (padrão novo, local à matéria), ou
-3. **Só enxugar matérias sem id** (onde o Guard já aceita), deixando as com id como estão.
