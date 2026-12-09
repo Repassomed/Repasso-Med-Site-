@@ -144,6 +144,44 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_05-05` (id `1SdlU3hgHB8_y4NB3cMDgf7C1BKCk
 - Revisão por agente separado (09/12 ~09:10 UTC): sem P0, gabaritos confirmados. P1 corrigido: explicação da `q-derma05-12` («la respuesta no es una sola bacteria») harmonizada com a nova `q-derma05-17` (hoje o mais isolado é o *S. aureus*); `q-derma05-13` com a mesma ordem de germes. P2 corrigidos: alternativas da `q-derma02-06` reduzidas ao nome (pista de repetição do enunciado) e tamanho 0,6 → 0,4 cm (fora da zona entre os cortes 0,5/1 cm); «Roncha (habón)» → «Roncha» na `q-derma14`. Mantido o distrator «Queloide» da `q-derma02-17` (é o da prova; a explicação separa o tipo da definição geral). Registro: «mancha ≥ 1 cm» e «petéquia × equimose» agora são cobradas só nas explicações das reformuladas — candidata a uma complementar futura.
 - Contagens: `quiz-item` 150 → 155; «Basada en preguntas de examen» 61 → 68 (+3 novas, +4 reformuladas); V/F «basada en examen» 7 → 9; Bloque 01 declarado «28: 15 + 13» → «31: 11 + 20». Ids: nenhum removido (+5: `q-derma02-15`, `q-derma02-16`, `q-derma02-17`, `q-derma05-16`, `q-derma05-17`). Flashcards inalteradas.
 
+### Parte 4 · lote 4 (Claude 4, rodada 09/12/2026 ~10:00 UTC) — `Provas Dermato` pp. 09–12 (1.ª prova parcial teórica, Dra. Janna Martínez, sección B)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_09-09` (id `1sFHMeh-GzUzpPqTtn-IeV9t6wUMTyw0J`), `pag_10-10` (`1Bn60HF6IKG-_N9apK9D_PPsBBP0zRS4D`), `pag_11-11` (`1eGgfHRoBTaJnZjjOkwYMBoM-8K9eLaiv`), `pag_12-12` (`18o2zxT83806zBmaowjheAB3OYNSB6yJO`), OCR do conector. Prova de 20 itens com as respostas marcadas e anotações do aluno.
+
+**Resultado: 20/20 duplicatas — nada a inserir.** É a mesma prova que já entrou pelo docx (partes 1–2): 1 → `q-derma12`; 2 → `q-derma02-02`; 3 → `q-derma02-13`; 4 → `q-derma02-04`; 5 → `q-derma20`; 6 → `q-derma22`; 7 → `q-derma02-03`; 8 → `q-derma02-01`; 9 → `q-derma05-06`; 10 → `q-derma02-05`; 11 → `q-derma04-07`; 12 → `q-derma04-11`; 13 → `q-derma04-06`; 14 → `q-derma05-10`; 15 → `q-derma05-11`; 16 → `q-derma09`; 17 → `q-derma05`; 18 → `q-derma01-01`; 19 → `q-derma01` (avascular, MCQ); 20 → `q-derma03`. Gabaritos marcados pelo aluno coincidem com os do site.
+
+### Parte 4 · lote 5 (Claude 4, rodada 09/12/2026 ~10:00 UTC) — `Provas Dermato` pp. 13–15 (outra prova parcial teórica: dermatitis de contacto, micosis, candidiasis, exantemas)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_13-13` (id `1Yc3Gois0WsDcUsYw5MM3VOauAKp3sOO_`), `pag_14-14` (`1U12l1Aj28u8pS1PIrVwYQl4MlOW40usG`), `pag_15-15` (`18iS9lO4VEMlEC6Bp4wbgSJy5TDohx07G`), OCR do conector. 20 itens (1–15 MCQ; 16–20 V/F). Prova real (decisão 7 + regra Gabriel). Gabarito: MCQ pela marca do aluno conferida com a literatura; nas V/F a marca não é legível no OCR (as palavras «Verdadero/Falso» impressas se misturam) → gabarito **pela literatura** (§1: literatura prevalece).
+
+| Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | DCA = hipersensibilidade tipo IV | **Duplicata semântica** (a `q-derma10-01` cobra tipo IV + níquel + parche) | `q-derma10-01` |
+| 2 | Níquel como causa comum de DCA | **Duplicata semântica** | `q-derma10-01` |
+| 3 | Agente mais comum da tinea pedis = *T. rubrum* | **Nova** | `q-derma06-14` (b) |
+| 4 | Tiña do couro cabeludo = capitis | **Duplicata semântica** (pressuposto de `q-derma06-06`/`06-01`) | — |
+| 5 | KOH mostra hifas septadas | **Duplicata semântica** | `q-derma06-12`, `q-derma07-04` |
+| 6 | Onicomicose leve → laca de amorolfina | **Nova** + resumo (8-A.2: o resumo dizia «tratamiento oral» para toda onicomicose) | `q-derma06-15` (c) |
+| 7 | Tiña que requer **sempre** tratamento sistêmico = capitis | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma06-01` cobria o mesmo ponto; o ensino antigo («el hongo invade el tallo, la crema no llega») foi para a explicação | `q-derma06-01` (d) |
+| 8 | Forma mais comum de candidíase oral = pseudomembranosa | **Nova** | `q-derma07-06` (a) |
+| 9 | Raspar o muguet → base eritematosa | **Nova** | `q-derma07-07` (c) |
+| 10 | Candidíase oral leve → nistatina suspensão | **Nova** + resumo (nistatina em suspensão; clotrimazol/miconazol como alternativa; fluconazol moderada–grave — IDSA 2016) | `q-derma07-08` (b) |
+| 11 | Vulvovaginite: maioria por *C. albicans* | **Nova** + resumo | `q-derma07-09` (d) |
+| 12 | pH vaginal na candidíase | **Nova** + resumo. Alternativas **reconstruídas** (8-A.5): a prova tinha «4.5» e «<4.5» lado a lado (aluno marcou «<4.5»), o que deixava duas defensáveis; a versão do site usa «Normal, en 4,5 o menos» × «por encima de 4,5» (CDC 2021: pH normal ≤ 4,5 na VVC) | `q-derma07-10` (a) |
+| 13 | Koplik patognomônica do sarampo | **Nova** (a complementar `q-derma09-05` cobra o **momento** — antes do exantema —, não a associação; mantidas as duas) | `q-derma09-08` (c) |
+| 14 | Agente do eritema infeccioso = parvovírus B19 | **Nova** + resumo (o resumo não nomeava o agente) | `q-derma09-09` (a) |
+| 15 | Sinal típico = «mejillas abofeteadas» | **Nova** (sinal ≠ agente: quem sabe um pode errar o outro) | `q-derma09-10` (b) |
+| 16 | V/F: KOH sempre positivo na reação id (F) | **Duplicata semântica** | `q-derma06-07` |
+| 17 | V/F: *T. rubrum* agente mais frequente da tinea pedis (V) | **Duplicata** do item 3 deste lote | `q-derma06-14` |
+| 18 | V/F: piedra negra mais comum em zonas tropicais (V) | **Nova** + resumo (parágrafo «Las piedras»: *Piedraia hortae* × *Trichosporon*) | `q-derma06-16` (V) |
+| 19 | V/F: candidíase mucocutânea crônica associada a imunodeficiências (V) | **Nova** + resumo (IL-17, APECED, VIH) | `q-derma07-11` (V) |
+| 20 | V/F: exantema da rubéola começa nas extremidades (F) | **Nova** (o resumo já ensina «cefalocaudal») | `q-derma09-11` (F) |
+
+- Resumo (8-A.2): Bloque 06 — tabela das tiñas: *T. rubrum* agente mais frequente da pedis; onicomicose: laca (amorolfina 5 % / ciclopirox 8 %) na forma leve sem matriz, oral quando há matriz/> 50 %/várias unhas (e o parágrafo do tratamento geral ajustado); tiña capitis «siempre sistémico»; key-box da regla com a exceção; parágrafo novo «Las piedras». Bloque 07 — muguet «la más frecuente»; vulvovaginite: *C. albicans* × *C. glabrata*, pH normal ≤ 4,5 × VB/trico > 4,5; parágrafo novo «Candidiasis mucocutánea crónica»; tabela do tratamento: nistatina em suspensão no muguet leve. Bloque 04 — tabela dos exantemas: «Eritema infeccioso (*parvovirus B19*)»; Koplik «patognomónicas»; flashcard do eritema infeccioso com o agente.
+- Ordem: exame antes de complementares nos três blocos (`ordem.py corrigir`: 0 grupos fora de ordem; `verificar` OK); V/F de exame depois das MCQ de exame.
+- Gabaritos das novas/reformuladas: 06-14 b · 06-15 c · 06-01 d · 06-16 V · 07-06 a · 07-07 c · 07-08 b · 07-09 d · 07-10 a · 07-11 V · 09-08 c · 09-09 a · 09-10 b · 09-11 F.
+- Contagens: `quiz-item` 155 → 168; marcas de exame (MCQ + V/F) 77 → 91 (+13 novas, +1 reformulada); V/F «basada en examen» 9 → 12. Os blocos 04, 06 e 07 não declaram contagem no texto. Ids: nenhum removido (+13). Flashcards: 1 alterada (eritema infeccioso), nenhuma nova.
+
 ### Pendências
-- **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_09` em diante, uma PR por lote, sem empilhar no mesmo arquivo.
+- **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_16-21` em diante (depois `pag_22-55`, `pag_56`, `pag_57`, `pag_58-71`), uma PR por lote, sem empilhar no mesmo arquivo.
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
