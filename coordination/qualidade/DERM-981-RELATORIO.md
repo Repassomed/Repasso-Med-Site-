@@ -317,6 +317,43 @@ Mapa de `pag_58-71`: (A) «Semestre passado» 1–10 com justificativas (começa
 - Ordem: `ordem.py corrigir` subiu `q-derma06-03` (agora de exame); `verificar` OK.
 - Contagens: `quiz-item` 188 → 190; tag `oficial` 116 → 119 (+2 novas, +1 reformulada). Bloque 06 não declara contagem no texto. Ids: nenhum removido (+2). Flashcards inalteradas.
 
+### Parte 4 · lote 8b (Claude 4, rodada 09/12/2026 ~16:00 UTC) — `pag_58-71` parte (D), seção I (30 MCQ)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_58-71` (id `1dhIo63Bo2IdVkrzoLLrRT5fIh2ED7vYX`), OCR do conector, **lido inteiro**. Prova real (decisão 7 + regra Gabriel). A seção I da prova (D) não traz gabarito: resposta determinada pela literatura (Fitzpatrick; IDSA 2016 candidíase; CDC 2021 CVV) e, quando existe, pelas respostas das seções II/III da mesma prova. **Escopo deste lote: só a seção I (30 MCQ)**; as seções II (10 abertas) e III (10 casos) ficam para o lote 8c, para não inchar o lote.
+
+| Nº (D-I) | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | Agente da escabiose | **Duplicata semântica** (trivial) | `q-derma04-10`, `q-derma22` |
+| 2 | DCA = tipo IV | **Duplicata** | `q-derma10-01`, `q-derma10-05` |
+| 3 | Candidíase oral leve → nistatina | **Duplicata** | `q-derma07-08` |
+| 4 | Leser-Trélat → adenocarcinoma visceral | **Duplicata** | `q-derma11-02` |
+| 5 | NÃO é critério de benignidade (invasão) | **Nova** + resumo (8-A.2: «Qué hace benigno a un tumor», Bloque 09) | `q-derma11-07` (c) |
+| 6 | DLSO → *T. rubrum* | **Duplicata semântica** | `q-derma06-10`, `q-derma06-14` |
+| 7 | Impetigo = epiderme | **Duplicata semântica** | `q-derma05-19` + resumo |
+| 8 | Prova mais sensível p/ herpes = PCR (+ caso III-9, herpes labial) | **Nova** + resumo (diagnóstico do herpes: PCR, Tzanck, cultivo viral; aciclovir/valaciclovir) | `q-derma09-12` (b) |
+| 9 | Imunidade inata primeiro | **Duplicata** | `q-derma01-02` |
+| 10 | Koplik | **Duplicata** | `q-derma09-08` |
+| 11 | Lesão da tiña corporis | **Duplicata** | `q-derma06-12` |
+| 12, 13, 28 | Sarna costrosa: mais contagiosa, ivermectina + permetrina, caso | **Duplicatas** | `q-derma04-02`, `q-derma04-07`, `q-derma04-13` |
+| 14 | DA: prurido intenso + xerose | **Nova** (nenhuma questão cobrava; resumo já ensina) | `q-derma10-11` (c) |
+| 15 | Patch test confirma DCA | **Duplicata** | `q-derma10-01`, `q-derma10-08` |
+| 16 + 27 | Lipoma: tumor mesenquimal; caso nódulo mole e móvel | **Nova** (uma questão para os dois itens) + resumo («tumor mesenquimal» na tabela) | `q-derma11-06` (b) |
+| 17 | NÃO típico do sarampo (hiperqueratose) | **Nova** + resumo (pródromo com tos, coriza, conjuntivite; isolamento, notificação, vitamina A) | `q-derma09-13` (d) |
+| 18 | Onicomicose branca superficial → superfície da lâmina | **Nova** + resumo | `q-derma06-22` (c) |
+| 19 | Causa mais frequente de DCI (detergentes, solventes) | **Nova** + resumo | `q-derma10-12` (b) |
+| 20 | Impetigo bolhoso: bolhas flácidas + toxinas esfoliativas | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma05-08` cobria o mesmo ponto → vira a versão da prova; o caso do lactente fica na explicação | `q-derma05-08` (b) |
+| 21, 23 | Impetigo não bolhoso; tiña corporis por *T. rubrum* | **Duplicatas** | `q-derma05-13`; `q-derma06-12`, `q-derma06-14` |
+| 22 | Escabiose (casal, prurido noturno) | **Duplicata** | `q-derma04-01`, `q-derma04-10` |
+| 24 | Queratose seborreica | **Duplicata semântica** | `q-derma11-02` + resumo |
+| 25 | Candidíase pseudomembranosa | **Duplicata** | `q-derma07-06`, `q-derma07-07` |
+| 26 | Tiña capitis por *Microsporum* (gato) | **Duplicata** | `q-derma06-06` |
+| 29 | CVV na gestante → clotrimazol vaginal | **Nova** + resumo (azol tópico vaginal 7 dias; evitar fluconazol oral) | `q-derma07-12` (b) |
+| 30 | VIH + placas + ardor ao engolir → fluconazol oral | **Nova** + resumo («esofágicas (14 a 21 días)») | `q-derma07-13` (a) |
+
+- Revisão por agente separado (09/12 ~16:10 UTC): sem P0. 2 P1 aplicados — `q-derma09-12`: o enunciado dizia «detectar el virus» e os distratores eram ferramentas de fungo (eliminação trivial) → enunciado neutro e distratores de virologia (Tzanck, cultivo viral, KOH); `q-derma10-12`: distratores se autoexcluíam («tras una sensibilización») → alternativas curtas e paralelas, correta passa a b (quebra também o padrão c-a-c-a). P2 aplicados: `q-derma06-22` sem eco «superficie», `q-derma10-11` distrator d → psoríase e «la filagrina suele faltar o funcionar mal», `q-derma07-13` sem absoluto e duração 14–21 d na tabela do resumo, valaciclovir na explicação, lipoma «tumor mesenquimal» na alternativa, ectima tirado da explicação de `q-derma05-08`. Gerente: letras de `q-derma11-06`, `q-derma11-07` e `q-derma07-13` reordenadas (8-A.7) para quebrar «d-a-d-a» e «c-c-c».
+- Ordem: `ordem.py corrigir` subiu `q-derma05-08` (agora de exame); `verificar` OK.
+- Contagens: `quiz-item` 190 → 199; tag `oficial` 119 → 129 (+9 novas, +1 reformulada). Blocos 03–09 não declaram contagem no texto. Ids: nenhum removido (+9). Flashcards inalteradas. Dermatología não tem banco geral de questões.
+
 ### Pendências
-- **Parte 4 · lote 8a feito.** Próximos: lote 8b = (D) prova de 30 MCQ + 10 abertas + 10 casos de `pag_58-71`; lote 8c = (E) prova de 25 itens (piodermites/parasitoses). Itens 6 e 10–12 da prova do lote 7a: não apareceram em `pag_57`/`58-71` (A–C) — conferir em (D)/(E).
+- **Parte 4 · lote 8b feito (seção I da prova D).** Próximos: lote 8c = (D) seções II (10 abertas) + III (10 casos) — candidatos já vistos: mecanismo da permetrina (canais de sódio), fases da DA, dermatoscopia do nevo displásico, classificação dos nevos (`q-derma11-04` pode virar a canônica de exame), ABCDE, fatores da candidíase oral recorrente, medidas no sarampo; lote 8d = (E) prova de 25 itens (piodermites/parasitoses). Itens 6 e 10–12 da prova do lote 7a: não apareceram em (A)–(D-I) — conferir em (E).
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
