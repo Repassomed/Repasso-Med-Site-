@@ -51,20 +51,10 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 
 ## 3. Para publicar (José)
 
-**PODE MESCLAR (auditado, aguardando o chat do Claude 4):**
-- **#1026** Neurología · enxugar complementares: 4 repetidas recolhidas em «Más preguntas complementarias» no mesmo bloco (ids preservados, banco inalterado); grupo A, Guard 🟡 sem 🔴.
-
 José informa a última PR publicada; o gerente limpa esta lista até ela.
-**Última publicação informada:** _ainda não informada_ → lista desde 07/12 (conferir o que já está no ar):
+**Última publicação informada:** **#1030** (José, 09/12 03:46 UTC) — tudo o que foi mesclado até a #1030 já está no ar.
 
-- **Anestesiología:** #898, #907 (clases 3 e 9) · #993 capnografia · #998, #1003, #1006 (3 provas teóricas do Gabriel; 284 preguntas · 49 de examen).
-- **Toxicología:** #985 (prova final). **Dermatología:** #888 (orden de la cátedra), #991 (prova, parte 1).
-- **AP I:** #956, #973 (Desde cero) · #996 (359 parciais «de examen»). **AP II:** #877, #920, #923–#937, #983, #988 (628 questões de prova + pendências). **AP Práctica:** #961, #962.
-- **Farmacología II:** #916, #926, #939, #942, #947, #950, #953, #955, #959, #967. **Farmacología I:** #941, #944, #946.
-- **Fisiopatología I** #948 · **Medicina Familiar** #952 · **Semiología I** #958, #972 · **Semiología II** #876, #887 · **Imagenología** #918, #964, #966, #971 · **Internacionalización** #974, #979 · **Histología I Práctica** #975, #984.
-- **7º semestre (estrutura por aula):** Neurología #862 · Dermatología #865 · Ortopedia #868.
-- **Ordem exame→complementar (#892):** #900–#906, #910–#913.
-- Sem efeito visível para o aluno (não precisa publicar com urgência): #821, #823, #847, #871, #881, #896, #897, #914, #932.
+- _(nada pendente; as próximas PRs mescladas entram aqui)_
 
 ## 4. Fila do Codex (revisar nesta ordem quando o limite voltar · Codex só sob demanda: `@codex review`)
 
