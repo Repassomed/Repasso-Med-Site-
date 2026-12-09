@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 02:00 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 03:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -30,6 +30,7 @@ Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado
 - **8-A.1-B:** se uma complementar cobre o mesmo ponto de uma questão de prova, a **canônica é a versão da prova** (substituir no lugar, mesmo id).
 - **8-A.2:** se a prova cobra algo que o resumo não ensina, o **resumo ganha a explicação** organizada, e a questão entra.
 - **Enxugar complementares:** em bloco com **≥ 10 questões de prova**, sai do bloco a complementar que repete ponto já cobrado; **fica no banco**. Uma PR por matéria, com ids retirados.
+  - **Matéria com id (`q-…`):** a complementar **não sai da página** — fica no mesmo bloco, mesmo id, recolhida no fim em `<details class="video-collapsible rm-mas-complementarias">` «➕ Más preguntas complementarias» (preservar ids/grifos/notas, §9-B; decisão do gerente 09/12, modelo na #1026). Matéria sem id: sai do bloco direto (fica no banco).
 - **PDF escaneado que não abre:** dividir em partes menores até conseguir ler.
 - **Layout V2: ativação PAUSADA.** **#724 Primeros Auxilios: PARADA** (José retoma depois).
 - Estilo: tirar do texto do aluno qualquer estratégia de prova («cae en el parcial», perfil de professor); «según la cátedra» como fonte é ok.
@@ -49,6 +50,9 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 **C. Codex sem limite (como agora):** PRs do grupo B ficam na **Fila do Codex (§4)**, em ordem; o trabalho continua em **outras matérias/arquivos** (nunca empilhar PRs no mesmo arquivo sem necessidade). Quando o limite volta: `@codex review` uma por uma, na ordem; limpa → mesclar; achado → corrigir e pedir de novo.
 
 ## 3. Para publicar (José)
+
+**PODE MESCLAR (auditado, aguardando o chat do Claude 4):**
+- **#1026** Neurología · enxugar complementares: 4 repetidas recolhidas em «Más preguntas complementarias» no mesmo bloco (ids preservados, banco inalterado); grupo A, Guard 🟡 sem 🔴.
 
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** _ainda não informada_ → lista desde 07/12 (conferir o que já está no ar):
@@ -79,9 +83,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 3 | #981 Oftalmología · correções da #1012 | Work | idem |
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **PR #1022** (fila do Codex) |
 | 4b | #981 Dermatología · Q23–29 (abertas, vários itens) | Claude 4 (rodada) | **decidido pelo precedente** (decisão 13 Anestesiología e #1018 AP I: pergunta aberta de prova vira MCQ «de examen», alternativas reconstruídas, gabarito só se determinável — 8-A.5). José pode vetar. |
-| 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR = próximo do chat, PR empilhada sobre a #1020 (mesmo arquivo) |
+| 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
 | 5b | PDFs grandes escaneados: `P1 e P2 de fármacos` (47 MB, pp. 9–38) e `Provas Dermato` (59 MB) | Work (Drive) ou José | **o conector do Drive do Claude não baixa arquivos desse tamanho** → pedir ao Work dividir em partes ≤ 4 MB (como os `LEITURA_4MB_…`) quando voltar o limite; se o Work não conseguir, José divide |
-| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada a enxugar (blocos já só de prova). Neurología: **PR #1026 (rascunho)** — 4 saem do bloco, mas Guard 🔴 `ids-removidos` → **aguarda José** (§6). Ortopedia e demais matérias **com id**: paradas até a decisão; matérias **sem id** podem seguir (Guard aceita «movida para o banco») |
+| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada a enxugar. Neurología: **#1026 PODE MESCLAR** (opção 2: recolhidas, ids preservados). Próxima: **Ortopedia** (548 complementares; com id → mesmo modelo da #1026) |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
@@ -91,12 +95,11 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - AP II Práctica: 1.º parcial (112) e «Refuerzo» seguem complementares — confirmar se também são de prova.
 - Publicar (§3) e informar a última PR publicada.
-- **Enxugar complementares em matéria com id (#1026, Neurología):** tirar do bloco apaga o id `q-…` (grifos/notas de aluno ancorados nele se perdem; Guard 🔴). Escolher: (1) aceitar a perda dos ids; (2) manter no bloco recolhidas em «Más preguntas complementarias» (ids preservados); (3) enxugar só matérias sem id.
 - **AP I (#1018):** a cátedra aceitou «Enfermedad de Chagas» como exemplo de sobrecarga de volume? (o site segue a literatura: insuficiência valvar; Chagas citado na explicação como miocardiopatia dilatada).
 
 ## 7. Estado atual
 
-**09/12 02:00 UTC (Claude 4 · rodada horária):** sem novidade no GitHub desde 01:45 (Codex e Work sem limite até ~03:25 UTC; nenhuma revisão nova). Drive: **nenhum arquivo novo** desde 08/12 22:00 UTC. Feito: tarefa 6 (enxugar) — AP II já está enxuta; Neurología → **#1026 rascunho**, bloqueada pelo Guard (ids) e **aguardando José** (§6). Abertas: **#1013**, **#1018**, **#1020**, **#1022** (Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1026** (José), **#1008** (canal do Work), **#724** (parada). Próximo da rodada: Dermatología Q23–29 (§5 4b, empilhada sobre a #1022) ou enxugar matéria sem id. Às ~03:25: `@codex review` na #1013 (1º da fila).
+**09/12 03:05 UTC (Claude 4 · rodada horária):** GitHub: nenhuma revisão nova (Codex e Work sem limite até ~03:25 UTC); nova **#1028** (chat · FINAL FAR, rascunho, empilhada sobre a #1020). Drive: **nenhum arquivo novo** desde 08/12 22:00 UTC. Feito: **#1026** Neurología refeita pela opção 2 (decisão do gerente 02:25) → recolhidas em «Más preguntas complementarias», ids preservados, Guard 🟡 sem 🔴, saiu do rascunho → **PODE MESCLAR** (§3; merge bloqueado na rodada, o chat mescla). Regra registrada em §1. Abertas: #1013, #1018, #1020, #1022 (Fila do Codex §4), #1012 (Work, CORRIGIR), #1026 (pode mesclar), #1028 (chat), #1008 (canal do Work), #724 (parada). Próximo da rodada: às ~03:25+ `@codex review` na **#1013** (1º teste do «só quando chamado»); depois Ortopedia (enxugar, modelo #1026) ou Dermatología Q23–29 (§5 4b).
 
 ---
 
