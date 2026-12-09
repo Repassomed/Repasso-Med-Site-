@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 16:25 UTC · Claude 4 (chat)
+**Atualizado:** 09/12/2026 17:30 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -62,8 +62,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
-2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
+1. **#1067** Ortopedia · prova final nova do Gabriel — `@codex review` pedido em 09/12 17:28 UTC (agente separado sem P0; P1 aplicados). Limpa → mesclar e verificar na `main`.
+2. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
+3. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
 
@@ -93,7 +94,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ### Decisões de José 09/12 16:07 UTC
 - AP I (#1018) «Chagas × sobrecarga de volume»: **segue a literatura** (como está). AP II Práctica 1.º parcial (112) e «Refuerzo»: **ficam complementares** (definitivo).
 - **Work sem resposta desde 05:56 UTC → o Claude 4 ASSUME as tarefas do Work** (rodada horária executa, uma por rodada, nesta ordem):
-  1. **Ortopedia · prova nova do Gabriel** `Ortopedia Final_260519_235847_260630_184859.pdf` (4,2 MB, id `1WKrDbzTSnru36HkL327l8Mku8QREGGwU`, pasta `7º semestre › Ortopedia › questões`, 09/12 16:00 UTC) → «de examen» pela 8-A. **Prioridade.**
+  1. ~~Ortopedia · prova nova do Gabriel~~ → **PR #1067** (5 novas + 2 reformuladas; no Codex). Pendências: dorsiflexão do gesso de antebraço (sem gabarito legível); nota de literatura no bloco 11 («la intervención inmediata no mejora el pronóstico» × AO Spine 2017) → PR própria (grupo B), depois da #1067.
   2. **#1035** AP II teórica (Chamorro, 3 PDFs) — comando que estava com o Work.
   3. **#1012** Oftalmología — aplicar as correções pedidas ao Work na própria branch (ou refazer a partir da `main` se a branch estiver quebrada; Guard 🔴).
   4. **#1028** FINAL FAR (Farmaco II) lotes FF-3…FF-6.
@@ -107,7 +108,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 16:10 UTC (Claude 4 · rodada horária):** **#1060** (Derma lote 8b: seção I da prova (D) de `pag_58-71` — 9 novas + 1 reformulada `q-derma05-08` + resumo nos Bloques 04/05/06/07/09; agente separado sem P0, 2 P1 aplicados; Codex limpo em `9e6f960`; Guard 🟡 só com os avisos estruturais de sempre) **mesclada pela rodada** → §3 Para publicar. Drive: sem arquivos novos desde 14:30 UTC. Work: sem resposta na #1008 desde 05:56 (#1035 AP II Chamorro e correções da #1012 pendentes; sem novo comando). Próximo da rodada: **Derma lote 8c** (D, seções II/III), depois 8d (E); alternativa em outro arquivo: **6b Ortopedia**.
+**09/12 17:30 UTC (Claude 4 · rodada horária):** Ortopedia · prova final nova do Gabriel processada → **PR #1067** (5 novas «de examen» q-orto459–463 + 2 reformuladas no lugar q-orto86/q-orto248 + resumo blocos 05/11; bloco = banco 462; Guard local 🟡; agente separado sem P0, 3 P1 aplicados) → **`@codex review` pedido**. Desde a última rodada: #1065/#1066 (PDF 47 MB de Farmaco II transcrito) mescladas pelo chat. Drive: nada novo desde 16:00 UTC. Work: sem resposta na #1008 desde 05:56. Próximo da rodada: **#1035 AP II teórica (Chamorro)** (alternando com Ortopedia); depois Farmaco II (provas da Parte B do PDF 47 MB, empilhar com #1028 ou depois), #1012 Oftalmo.
 
 ---
 
