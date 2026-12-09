@@ -29,3 +29,6 @@
 
 ## Pendente (próxima rodada)
 - AP II **Práctica** · Bloque 19 (bocio, Hashimoto, adenoma folicular): conferir o PDF `FINAL Clase 8 - Patologías tiroideas.pdf` (26 MB, id `13axMZ6YM8ezNoYdovAT4FNGCOW5QcztQ`) — as pp. 30–56 (neoplasias) podem trazer a diapositiva do adenoma folicular que o bloco diz não ter.
+
+## Revisão por agente separado (09/12 ~22:30 UTC)
+Sem P0. P1: tríada de Graves — Robbins = hipertiroidismo + oftalmopatia + dermopatia (bócio como achado); cátedra = hipertiroidismo + exoftalmos + bócio difuso → texto agora segue a cátedra e cita a versão do Robbins (regra «cátedra 1º, literatura 2º»). P2: ADCC/NK no terceiro braço de Hashimoto; subclínico com T3 normal e TSH alta/baixa conforme o caso. Corrigidos no mesmo PR.
