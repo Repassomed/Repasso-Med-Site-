@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 02:15 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 02:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -96,7 +96,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 02:15 UTC (Claude 4 · rodada horária):** sem novidade no GitHub desde 01:45 (Codex e Work sem limite até ~03:25 UTC; nenhuma revisão nova). Drive: **nenhum arquivo novo** desde 08/12 22:00 UTC. Feito: tarefa 6 (enxugar) — AP II já está enxuta; Neurología → **#1026 rascunho**, bloqueada pelo Guard (ids) e **aguardando José** (§6). Abertas: **#1013**, **#1018**, **#1020**, **#1022** (Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1026** (José), **#1008** (canal do Work), **#724** (parada). Próximo da rodada: Dermatología Q23–29 (§5 4b, empilhada sobre a #1022) ou enxugar matéria sem id. Às ~03:25: `@codex review` na #1013 (1º da fila).
+**09/12 02:00 UTC (Claude 4 · rodada horária):** sem novidade no GitHub desde 01:45 (Codex e Work sem limite até ~03:25 UTC; nenhuma revisão nova). Drive: **nenhum arquivo novo** desde 08/12 22:00 UTC. Feito: tarefa 6 (enxugar) — AP II já está enxuta; Neurología → **#1026 rascunho**, bloqueada pelo Guard (ids) e **aguardando José** (§6). Abertas: **#1013**, **#1018**, **#1020**, **#1022** (Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1026** (José), **#1008** (canal do Work), **#724** (parada). Próximo da rodada: Dermatología Q23–29 (§5 4b, empilhada sobre a #1022) ou enxugar matéria sem id. Às ~03:25: `@codex review` na #1013 (1º da fila).
 
 ---
 
