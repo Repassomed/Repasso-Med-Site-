@@ -70,12 +70,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1085** AP II teórica · Bloque 08 Tiroides (atualização pela Clase 8; 0 questões, ensino novo). Codex limpo no head `c743a79` + agente separado; Guard 🟡 só com avisos antigos da matéria. Mesclada 09/12 22:05 UTC. **✔ verificado na main** (trechos novos presentes; flashcards nas 3 cópias).
 
+- **#1089** AP II Práctica · Bloques 19–20 Tiroides — teoria da Clase 8 (adenoma folicular, clínica de Hashimoto, papilar, medular, quadro dos 4 carcinomas); 0 questões. Agente separado (P1 corrigidos) + **Codex limpo** no head `3e7eb96` + Guard 🟡 (só aviso antigo do `tasks.json`). Mesclada 09/12 ~23:25 UTC. **✔ verificado na main** (recuadros e tabelas novos presentes; explicação do psamoma 2× bloco+banco; flashcards 3×; 554 questões, banco 277 = 277).
+
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1089** AP II Práctica · Bloques 19–20 Tiroides (teoria da Clase 8; 0 questões) — agente separado feito (P1 corrigidos); `@codex review` pedido 23:1x UTC. Codex limpo + Guard 🟢 → mesclar.
+1. (vazia — #1089 mesclada 23:2x)
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
@@ -84,7 +86,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 |---|---|---|---|
 | 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | **mesclada (#1018)** |
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Claude 4 | **mesclada (#1081)**, ✔ verificada na main. Com isso o #989 fica concluído |
-| 2b | **AP II · Clase 8 Tiroides** — parte 1 (teórica) = **#1085 mesclada e verificada**; parte 2 = **#1089** (Práctica Bloques 19–20: nódulo/adenoma folicular, clínica de Hashimoto, papilar, medular, quadro dos 4 carcinomas) — **na Fila do Codex**. Bocio coloide segue sem diapositiva própria. — 2 PDFs novos de José (Drive «Slides - outras versões», 09/12 20:27): `FINAL Clase 8 - Patologías tiroideas.pdf` (26 MB, id `13axMZ6YM8ezNoYdovAT4FNGCOW5QcztQ`) e `Anatomia_Patologica_II_Clase_8_Tiroides_TRANSCRIPCION_COMPLETA.pdf` (11 MB, id `1YRTUgjXq4ZK3x1EUv9CTpGOhxVGuby98`) | Claude 4 (rodada) | fila — **lei de atualização contínua**: o bloco 19 da AP II Práctica diz que **bocio e adenoma folicular ainda não têm diapositiva** → conferir e completar; conferir também a AP II teórica (tireoide). Grupo B |
+| 2b | **AP II · Clase 8 Tiroides** — parte 1 (teórica) = **#1085 mesclada e verificada**; parte 2 = **#1089** (Práctica Bloques 19–20: nódulo/adenoma folicular, clínica de Hashimoto, papilar, medular, quadro dos 4 carcinomas) — **mesclada e ✔ verificada na main**. Bocio coloide segue sem diapositiva própria. — 2 PDFs novos de José (Drive «Slides - outras versões», 09/12 20:27): `FINAL Clase 8 - Patologías tiroideas.pdf` (26 MB, id `13axMZ6YM8ezNoYdovAT4FNGCOW5QcztQ`) e `Anatomia_Patologica_II_Clase_8_Tiroides_TRANSCRIPCION_COMPLETA.pdf` (11 MB, id `1YRTUgjXq4ZK3x1EUv9CTpGOhxVGuby98`) | Claude 4 (rodada) | fila — **lei de atualização contínua**: o bloco 19 da AP II Práctica diz que **bocio e adenoma folicular ainda não têm diapositiva** → conferir e completar; conferir também a AP II teórica (tireoide). Grupo B |
 | 3 | #981 Oftalmología · correções da #1012 | Claude 4 (assumida) | **PR #1074** (refeita a partir da `main`): 11 complementares → versão da prova, mesmo id, bloco = banco; 0 novas; 5 PEND mantidas; contagens 42 exame / 183 complementares. **Mesclada 20:13, ✔ verificada na main**; #1012 fechada. Achado para PR futura (grupo A): no banco de Oftalmo a seção do bloco 08 não fecha antes do 09 (aninhamento de `<div>`) — cuidado com o `ordem.py` nesse arquivo |
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **mesclada** (#1022, 05:07) |
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
@@ -137,7 +139,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 23:20 UTC (Claude 4 · rodada horária):** Nada novo no Drive desde 20:40; nenhuma PR nova além das conhecidas. Executada a §5 2b parte 2: **#1089** AP II Práctica · Bloques 19–20 Tiroides — teoria dos slides da Clase 8 (adenoma folicular e nódulo tiroideo, clínica/riscos de Hashimoto, complementos do papilar, carcinoma medular, quadro dos 4 carcinomas); 0 questões; explicação do psamoma (bloco + banco) e 2 flashcards (3 cópias) alinhados. Agente separado: 0 P0, 3 P1 corrigidos. `@codex review` pedido → mesclar quando limpo. PRs abertas: #1089 (Codex), #1028 (chat, rascunho), #1008/#724 (não mexer). **Gesso 20°** segue parado (pergunta a José, §6). **Próximo:** item 3 da Lista para zerar (regra cátedra 1º: Farmaco II osteoporose #1020, AP I Chagas, Ortopedia 6d — conferir slides).
+**09/12 23:20 UTC (Claude 4 · rodada horária):** Nada novo no Drive desde 20:40; nenhuma PR nova além das conhecidas. Executada a §5 2b parte 2: **#1089** AP II Práctica · Bloques 19–20 Tiroides — teoria dos slides da Clase 8 (adenoma folicular e nódulo tiroideo, clínica/riscos de Hashimoto, complementos do papilar, carcinoma medular, quadro dos 4 carcinomas); 0 questões; explicação do psamoma (bloco + banco) e 2 flashcards (3 cópias) alinhados. Agente separado: 0 P0, 3 P1 corrigidos. **Codex limpo → mesclada e ✔ verificada na main.** PRs abertas: #1028 (chat, rascunho), #1008/#724 (não mexer). **Gesso 20°** segue parado (pergunta a José, §6). **Próximo:** item 3 da Lista para zerar (regra cátedra 1º: Farmaco II osteoporose #1020, AP I Chagas, Ortopedia 6d — conferir slides).
 
 ---
 
