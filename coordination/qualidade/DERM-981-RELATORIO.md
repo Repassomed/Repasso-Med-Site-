@@ -31,7 +31,13 @@
 | 20 | Basocelular na asa nasal + Mohs | **Reformulada no lugar** `q-derma29` (Bloque 01, mesma técnica/local; a versão da prova exige também reconhecer o diagnóstico, que o Bloque 01 já ensina: «telangiectasias sobre pápula perlada = basocelular»). `q-derma12-01` mantida (cobra comportamento local, raciocínio distinto) | `q-derma29` |
 | 21 | Breslow 2,5 mm | **Nova** (distinta da V/F `q-derma13-05`, que só cobra qual é o fator) + «riesgo intermedio a alto» na faixa 2,01–4 mm do resumo | `q-derma13-06` |
 | 22 | Leser-Trélat | **Reformulada no lugar** `q-derma11-02` + «adenocarcinoma gástrico» no resumo | `q-derma11-02` |
-| 23–29 | Questões abertas | **Parte 3**; ❓ formato (resposta aberta × múltipla escolha) | — |
+| 23 | Zóster: lesão primária/secundária, configuração, distribuição, recursos auxiliares | **Nova** (itens B–C; item A = duplicata de `q-derma02-01`; item D coberto por `q-derma15`, `q-derma27`, `q-derma34`) + linha «Agrupada (herpetiforme)» na tabela de patrones | `q-derma02-14` |
+| 24 | Pediculose capitis: agente/contágio, lêndea × caspa, tratamento, repetição, contatos | **Nova** (itens C–D; item B coberto pelo resumo/flashcard «Liendre vs caspa») + parágrafo novo no resumo (Bloque 02 §5: contágio, permetrina 1 %, repetição 7–10 dias, contatos e fômites) | `q-derma04-18` |
+| 25 | Escabiose: gestante + esposo + criança de 13 kg | **Nova** (item B; item A coberto por `q-derma04-01`; item D por `q-derma04-06` e resumo) + parágrafo «Cómo se aplica la permetrina» no resumo | `q-derma04-19` |
+| 26 | Hidradenite: dx + fatores de risco, fisiopatologia, Hurley, plano, × forunculose | **2 reformuladas no lugar** (8-A.1-B: as complementares cobriam os mesmos pontos com caso quase idêntico → canônica = versão da prova): item B → `q-derma05-04` (mecanismo, agora com IMC 34/tabaco/SOP); itens C–D → `q-derma05-07` (Hurley II + plano). Item E na explicação. Resumo: fatores de risco, medidas gerais e diferença com forunculose | `q-derma05-04`, `q-derma05-07` |
+| 27 | Tiña cruris: dx/agentes, diferenciais, confirmação, tratamento | **Nova** (relacionada mas distinta de `q-derma07-01`, intertrigo submamário) + resumo (agentes, escroto respeitado, eritrasma/psoríase invertida/Candida, tratamento tópico e prevenção) | `q-derma06-09` |
+| 28 | Onicomicose: tipo clínico, VIH, exames, diferenciais, tratamento | **2 novas** (itens A e B+D); resumo ganhou o parágrafo de onicomicose (antes só uma linha na tabela) | `q-derma06-10`, `q-derma06-11` |
+| 29 | Dermatite de contato em trabalhadora de salão | **Nova** (itens B–C; item A coberto pela tabela irritativa × alérgica e `q-derma10-05`) + resumo (forma mista, parafenilendiamina, plano) | `q-derma10-08` |
 
 ### Parte 1 (esta PR) — Bloques 02 e 03
 - Resumo: 2 complementos curtos para que o resumo ensine antes de a questão cobrar (lei de cobertura): espécie da larva migrans (*Ancylostoma braziliense*) na tabela das «tres parasitosis» e *Leishmania braziliensis* na linha da forma mucocutânea. Só texto dentro de `<td>` já existentes.
@@ -46,6 +52,14 @@
 - Ordem: exame antes de complementar em todos os grupos (`ordem.py corrigir` moveu `q-derma29` para o topo do grupo do Bloque 01; `verificar` OK).
 - Contagens: `quiz-item` 124 → 130; «Basada en preguntas de examen» 32 → 41 (+6 novas, +3 reformuladas); ids: nenhum removido (+6: `q-derma06-06`, `q-derma06-07`, `q-derma06-08`, `q-derma10-06`, `q-derma10-07`, `q-derma13-06`). Flashcards inalteradas.
 
+### Parte 3 (PR desta rodada, Claude 4, 09/12/2026 ~06:00 UTC) — Q23–Q29 abertas
+- Formato pelo precedente (decisão 13 e #1018): pergunta aberta de prova vira MCQ «de examen» com alternativas reconstruídas; cada item aberto foi convertido só quando acrescenta valor avaliativo (8-A.1), e os itens já cobertos ficaram registrados acima com o id que os cobre.
+- Gabarito: a fonte não tem respostas; determinado pelo resumo + literatura (Fitzpatrick; CDC/AAP para pediculose e escabiose). Letras: Q23 a · Q24 c · Q25 b · Q26 d (05-04) e a (05-07) · Q27 d · Q28 b e a · Q29 c.
+- Resumo (8-A.2): patrón agrupado/herpetiforme; aplicação da permetrina na escabiose (inclui gestante e < 15 kg); pediculose capitis (contágio, permetrina 1 %, repetição, contatos); hidradenite (fatores de risco, medidas gerais, × forunculose); tiña cruris (agentes, escroto, diferenciais, tratamento); onicomicose (tipos, VIH, PAS, terbinafina 12 semanas, controle hepático); dermatite de contato por tinturas (PPD, forma mista, plano).
+- Reconstrução (8-A.5-B): os enunciados foram traduzidos e adaptados, não transcritos. Na Q29 a fonte diz «trabalha ao ar livre» e «lava o cabelo com xampu muitas vezes ao dia»; o caso foi reconstruído como trabalhadora de peluquería que lava as mãos com xampu — o raciocínio avaliativo (irritativa de base + alérgica à PPD das tinturas, confirmada por parche) foi preservado.
+- Revisão por agente separado (09/12 ~06:15 UTC): sem erro científico nem gabarito ambíguo; 1 P1 (contagem do bloco 02: 27/12 → 28/13) e P2 (pistas de comprimento em 02-14, 04-18, 05-07, 06-11; frase sobre VIH em 06-10; regra geral da permetrina; liendre > 1 cm) — todos corrigidos.
+- Ordem: `ordem.py corrigir` subiu `q-derma05-04` e `q-derma05-07` para o grupo de exame do Bloque 03; `verificar` OK.
+- Contagens: `quiz-item` 130 → 137; «Basada en preguntas de examen» 41 → 50 (+7 novas, +2 reformuladas); ids: nenhum removido (+7: `q-derma02-14`, `q-derma04-18`, `q-derma04-19`, `q-derma06-09`, `q-derma06-10`, `q-derma06-11`, `q-derma10-08`). Flashcards inalteradas. Dermatología não declara contagens no texto.
+
 ### Pendências
-- Parte 3 (Q23–Q29, questões abertas com vários itens): ❓ formato — decidir se viram múltipla escolha (um item por questão) ou outro formato.
-- `Provas Dermato _260304_153346 (1).pdf` (59 MB): continua não lido (precisa ser dividido — §5 linha 5b do PLANO).
+- `Provas Dermato _260304_153346 (1).pdf` (59 MB): dividido pelo Work em partes `LEITURA_4MB_DERMATO_PROVAS_pag_…` (09/12 03:40) — **parte 4**, próxima rodada (depois desta PR, para não empilhar no mesmo arquivo).
