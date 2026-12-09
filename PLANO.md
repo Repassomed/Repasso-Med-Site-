@@ -53,10 +53,9 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 ## 3. Para publicar (José)
 
 José informa a última PR publicada; o gerente limpa esta lista até ela.
-**Última publicação informada:** **#1062** (José, 09/12 16:22 UTC) — tudo o que foi mesclado até a #1062 já está no ar.
+**Última publicação informada:** **#1069** (José, 09/12 18:25 UTC) — tudo o que foi mesclado até a #1069 já está no ar.
 
-- **#1065** Farmacología II · transcrição do PDF de 47 MB (só `coordination/`, nada visível ao aluno)
-- **#1067** Ortopedia · prova final nova do Gabriel: 5 novas «de examen» (q-orto459–463) + 2 reformuladas (q-orto86, q-orto248) + resumo blocos 05/11 — Codex limpo em `71a798c` (1 P1 corrigido) — mesclada 09/12 17:12 UTC — **✔ verificado na main** (7 ids no bloco e no banco; 462 = 462; contagens dos blocos 05/06/08/11 e nota final batem)
+- _(nada pendente; as próximas PRs mescladas entram aqui, com «✔ verificado na main»)_
 
 ### ✅ PODE MESCLAR
 - **PR de painel 18:30** (este `PLANO.md` + relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`) — grupo A, só `coordination/`/painel, nada visível ao aluno. Depois do merge: fechar a issue #1035.
