@@ -70,9 +70,9 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_01-01` … `pag_04-04` (partes do PDF de 
 | 1 | Acne leve: tópico de eleição | **Nova** | `q-derma08-08` |
 | 2 | Acne moderada com risco de cicatriz: doxiciclina | **Nova** (alternativa correta reconstruída: doxiciclina **junto** ao retinoide e ao peróxido) | `q-derma08-09` |
 | 3 | Fármaco contraindicado < 8 anos | **Nova** | `q-derma08-10` |
-| 4 | Antiandrógeno na acne com SOP | **Nova**; distrator «espironolactona» da prova **trocado** (também é antiandrógeno → duas defensáveis, 8-A.6) por «isotretinoína em dose baixa» | `q-derma08-11` |
+| 4 | Antiandrógeno na acne com SOP | **Nova**; distrator «espironolactona» da prova **trocado** (também é antiandrógeno → duas defensáveis, 8-A.6) ; distratores finais = progestágenos não antiandrogênicos (levonorgestrel, noretisterona, medroxiprogesterona de depósito) | `q-derma08-11` |
 | 5 | Efeito adverso principal da isotretinoína | **Nova** (`q-derma08-03` cobra contraindicação, não efeito adverso) | `q-derma08-12` |
-| 6 | Tiña cruris recorrente, *T. rubrum*: terbinafina oral | **Nova** (`q-derma06-09` cobra diagnóstico/diferencial). Duração: prova «4 semanas»; alternativa e resumo «2 a 4 semanas» (literatura) | `q-derma06-13` |
+| 6 | Tiña cruris recorrente, *T. rubrum*: terbinafina oral | **Nova** (`q-derma06-09` cobra diagnóstico/diferencial). Duração: prova «4 semanas»; alternativa e resumo «1 a 4 semanas segundo a extensão» (literatura: Fitzpatrick) | `q-derma06-13` |
 | 7 | Criança 8 anos, eczema flexural: emolientes + tacrolimus 0,03 % | **Duplicata** do item 14 (mesma prova) — fica a versão mais completa (14) | `q-derma10-09` |
 | 8 | Transmissão do HPV | **Pendente (lote 2)**: o resumo não ensina HPV/verrugas (Bloque 04) → precisa de seção nova antes (8-A.2) | — |
 | 9 | Zóster = reativação do vírus latente | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma09-03` cobria o mesmo ponto; o caso clínico e o ensino do dermatoma foram para a explicação | `q-derma09-03` |
@@ -89,6 +89,7 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_01-01` … `pag_04-04` (partes do PDF de 
 | 20 | V/F: peróxido + antibiótico tópico reduz resistência (V; não marcado na fonte → literatura) | **Nova** | `q-derma08-15` |
 
 - Resumo (8-A.2): Bloque 08 — 5-alfa redutase tipo I/DHT no «Desde cero»; lista «Cada fármaco, con su detalle» (peróxido e resistência; doxiciclina no moderado; tetraciclinas < 8 anos/gestação → macrolídeo; ciproterona/drospirenona no hiperandrogenismo/SOP; isotretinoína: xerose cutâneo-mucosa, lípidos/transaminases). Bloque 05 — tacrolimus 0,03 % na criança (célula da tabela). Bloque 06 — parágrafo «Tiña corporis y cruris: cuándo tópico y cuándo oral».
+- Revisão por agente separado (09/12 ~07:20 UTC): sem P0. P1 corrigidos: (1) coerência «cicatriz incipiente → antibiótico oral» × «cicatrizes estabelecidas → isotretinoína» (tabela, lista e trap da 08-08); (2) distratores fracos da 08-11 trocados por progestágenos androgênicos/neutros. P2 corrigidos: pistas de comprimento (10-09, 06-12, 06-13, 08-12), «tópico» no enunciado da 08-08, distrator hematógeno devolvido à 09-03, idade × acne na 08-10 (vira infecção cutânea com antibiótico prolongado), durações das tiñas (terbinafina tópica 1–2 sem.; oral 1–4 sem.).
 - Ordem: `ordem.py corrigir` subiu `q-derma09-03` (agora de exame) para o topo do Bloque 04; `verificar` OK.
 - Correção à parte (pré-existente): o texto do grupo «Confirmar y tratar» dizia «10 preguntas construidas…», mas o grupo tem 1 de exame (`q-derma29`, desde a parte 2) → «9 construidas … y 1 basada en preguntas de examen».
 - Contagens: `quiz-item` 137 → 148; «Basada en preguntas de examen» 50 → 59 (+8 novas, +1 reformulada); V/F «basada en examen» 4 → 7; ids: nenhum removido (+11: `q-derma06-12`, `q-derma06-13`, `q-derma08-08` … `q-derma08-15`, `q-derma10-09`). Flashcards inalteradas. Os grupos alterados não declaram contagem.
