@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 17:30 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 18:30 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -59,7 +59,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1067** Ortopedia · prova final nova do Gabriel: 5 novas «de examen» (q-orto459–463) + 2 reformuladas (q-orto86, q-orto248) + resumo blocos 05/11 — Codex limpo em `71a798c` (1 P1 corrigido) — mesclada 09/12 17:12 UTC — **✔ verificado na main** (7 ids no bloco e no banco; 462 = 462; contagens dos blocos 05/06/08/11 e nota final batem)
 
 ### ✅ PODE MESCLAR
-- (nada pendente)
+- **PR de painel 18:30** (este `PLANO.md` + relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`) — grupo A, só `coordination/`/painel, nada visível ao aluno. Depois do merge: fechar a issue #1035.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
@@ -79,13 +79,13 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c mesclado (#1055); lote 8a mesclado (#1057); **lote 8b mesclado (#1060)**; **próximo: lote 8c** = (D) seções II (10 abertas) + III (10 casos), depois **8d** = (E) (25 itens piodermites/parasitoses) — mapa e candidatos no relatório. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
 | 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada. Neurología **#1026** e Ortopedia **#1032** mescladas (opção 2: recolhidas, ids preservados). Próxima: escolher a matéria seguinte com blocos ≥ 10 de prova |
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | fila (grupo B) — detalhes em `coordination/qualidade/ORTO-ENXUGAR-COMPLEMENTARES-RELATORIO.md` |
-| 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** (3 PDFs que José subiu na pasta `Chamorro`, 09/12 04:16) — **issue #1035** | **Work** | Work bloqueou às 05:05 (a #989 não cobria AP II teórica) → criada a **#1035** e comando reenviado na #1008 (06:00 UTC); entrega = PR em `anatomia-patologica-ii.html` (grupo B) |
+| 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** — **issue #1035** | Claude 4 (assumida do Work) | **CONCLUÍDA 18:30:** 64 itens (33 de prova + 31 cópias do site) → **todos já estão no Bloque 01 e no banco** como «de examen»; **0 novas**, nada muda no site. Relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`. Fechar #1035 após o merge do painel |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### Prioridades de José 09/12 16:22 UTC (substituem a ordem anterior)
-1. **PRIORIDADE MÁXIMA — AP II teórica (Chamorro, #1035)** e **Ortopedia · prova nova do Gabriel** (`Ortopedia Final…pdf`, id `1WKrDbzTSnru36HkL327l8Mku8QREGGwU`). Uma rodada cada, alternando.
+1. **PRIORIDADE MÁXIMA — AP II teórica (Chamorro, #1035 — concluída 18:30, 0 novas)** e **Ortopedia · prova nova do Gabriel (#1067 mesclada)** (`Ortopedia Final…pdf`, id `1WKrDbzTSnru36HkL327l8Mku8QREGGwU`). Uma rodada cada, alternando.
 2. **Farmacología II:** FINAL FAR (#1028, lotes FF-3…FF-6) e PDF de 47 MB (pp. 9–38).
    - **PDF de 47 MB — RESOLVIDO (09/12 17:05 UTC):** José enviou a versão comprimida; o Claude 4 transcreveu as pp. 9–38 em `coordination/source-packs/farmacologia-ii-pdf47-pp09-38-2026-12-09.md` (#1065). **Parte A** (pp. 9–30, resumo ilustrado) = **anotação** para a revisão geral do resumo; **Parte B** (pp. 31–38, fotos de 2 provas reais: corticoides, broncodilatadores, antidiabéticos, tireoide, IBP) = **questões pela 8-A** → tarefa da rodada (Farmaco II, depois de AP II e Ortopedia; mesmo arquivo do FINAL FAR #1028 → empilhar ou fazer depois).
 3. **Oftalmología (#1012).**
@@ -95,7 +95,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - AP I (#1018) «Chagas × sobrecarga de volume»: **segue a literatura** (como está). AP II Práctica 1.º parcial (112) e «Refuerzo»: **ficam complementares** (definitivo).
 - **Work sem resposta desde 05:56 UTC → o Claude 4 ASSUME as tarefas do Work** (rodada horária executa, uma por rodada, nesta ordem):
   1. ~~Ortopedia · prova nova do Gabriel~~ → **#1067 mesclada e verificada** (5 novas + 2 reformuladas). Pendências: dorsiflexão do gesso de antebraço (sem gabarito legível); nota de literatura no bloco 11 («la intervención inmediata no mejora el pronóstico» × AO Spine 2017) → PR própria (grupo B), depois da #1067.
-  2. **#1035** AP II teórica (Chamorro, 3 PDFs) — comando que estava com o Work.
+  2. ~~**#1035** AP II teórica (Chamorro)~~ → **concluída 18:30** (tudo já estava no site; relatório no painel).
   3. **#1012** Oftalmología — aplicar as correções pedidas ao Work na própria branch (ou refazer a partir da `main` se a branch estiver quebrada; Guard 🔴).
   4. **#1028** FINAL FAR (Farmaco II) lotes FF-3…FF-6.
   5. PDF de 47 MB de Farmaco II (pp. 9–38): conector não baixa → se ninguém conseguir dividir, **pedir a José** que divida em partes ≤ 4 MB.
@@ -108,7 +108,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 17:30 UTC (Claude 4 · rodada horária):** Ortopedia · prova final nova do Gabriel processada → **PR #1067** (5 novas «de examen» q-orto459–463 + 2 reformuladas no lugar q-orto86/q-orto248 + resumo blocos 05/11; bloco = banco 462; Guard local 🟡; agente separado sem P0, 3 P1 aplicados) → Codex achou 1 P1 (prognóstico da lesão completa dito de forma determinista) → corrigido → **Codex limpo** → **mesclada 17:12 UTC** e **✔ verificada na main**. Desde a última rodada: #1065/#1066 (PDF 47 MB de Farmaco II transcrito) mescladas pelo chat. Drive: nada novo desde 16:00 UTC. Work: sem resposta na #1008 desde 05:56. Próximo da rodada: **#1035 AP II teórica (Chamorro)** (alternando com Ortopedia); depois Farmaco II (provas da Parte B do PDF 47 MB, empilhar com #1028 ou depois), #1012 Oftalmo.
+**09/12 18:30 UTC (Claude 4 · rodada horária):** **#1035 AP II teórica (Chamorro) concluída sem mudança no site:** os 3 PDFs são um compilado já consolidado — 64 itens, 33 de prova (P1 6C–6H + compilado 2026) e 31 cópias do próprio site; **todos os 33 já estão no Bloque 01 e no banco** como «Basada en preguntas de examen» (bloco 46, banco «Bloque 01» 48 = 46 + 2 que ficaram só no banco; declarado 48 ✔). Relatório com o mapa item → questão em `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md` (nesta PR de painel → **PODE MESCLAR**). Sem PRs novas; Codex sem pendência; Drive: nada novo desde 16:00 UTC; Work: sem resposta na #1008 desde 05:56. **Próximo da rodada (alternando):** Ortopedia — 6b (q-orto276 × q-orto449 duplicadas; pistas em q-orto172/q-orto155) e nota de literatura do bloco 11 (grupo B); depois Farmaco II Parte B do PDF 47 MB (questões de prova) e #1012 Oftalmo.
 
 ---
 
