@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 06:20 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 07:15 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -60,6 +60,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1032** Ortopedia · 22 complementares repetidas recolhidas em «Más preguntas complementarias» (ids preservados, banco inalterado) (mesclada 05:03).
 - **#1022** Dermatología · #981 parte 2 (Q14–22): 6 novas + 3 reformuladas «de examen» + resumo (níquel, reacción id, tiña negra, *M. canis*, Leser-Trélat, Breslow) (mesclada 05:07; Codex limpo em `6941213` após corrigir 1 P1).
 - **#1036** Dermatología · #981 parte 3 (Q23–29 abertas): 7 novas + 2 reformuladas «de examen» + resumo (pediculose, escabiose na gestante/< 15 kg, hidradenite, tiña cruris, onicomicose, dermatite por tinturas/PPD) (mesclada 06:11; agente separado + Codex limpo em `8b9aadf` após corrigir 1 P1).
+- **#1038** Dermatología · #981 parte 4 lote 1 (`Provas Dermato` pp. 01–04): 11 novas + 1 reformulada «de examen» + resumo (acné por escalones e fármacos, tiña tópica × oral, tacrolimus 0,03 %) (mesclada 07:13; agente separado + Codex limpo em `0ad6309` após corrigir 2 P1).
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
@@ -76,7 +77,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **mesclada** (#1022, 05:07) |
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
-| 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora.** Dermato: **parte 4 liberada** (#1036 mesclada) — próxima da rodada. Farmaco P1P2: com o chat (dono de Farmaco II) |
+| 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: **lote 1 (pp. 01–04) mesclado (#1038)**; **lote 2** = itens 8 e 10 (HPV) + seção HPV/verrugas no Bloque 04, depois pp. 05 em diante — **próximo da rodada**. Farmaco P1P2: com o chat (dono de Farmaco II) |
 | 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada. Neurología **#1026** e Ortopedia **#1032** mescladas (opção 2: recolhidas, ids preservados). Próxima: escolher a matéria seguinte com blocos ≥ 10 de prova |
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | fila (grupo B) — detalhes em `coordination/qualidade/ORTO-ENXUGAR-COMPLEMENTARES-RELATORIO.md` |
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** (3 PDFs que José subiu na pasta `Chamorro`, 09/12 04:16) — **issue #1035** | **Work** | Work bloqueou às 05:05 (a #989 não cobria AP II teórica) → criada a **#1035** e comando reenviado na #1008 (06:00 UTC); entrega = PR em `anatomia-patologica-ii.html` (grupo B) |
@@ -93,7 +94,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 06:12 UTC (Claude 4 · rodada horária):** **#1036** Dermatología parte 3 **mesclada** (agente separado: 1 P1 de contagem + P2, corrigidos; Codex: 1 P1 — repetição justificada só para a permetrina, spinosad é ovicida — corrigido em `8b9aadf`, nova revisão limpa; Guard ✅) → §3. Drive sem arquivos novos. Work: lote Chamorro reenviado com a issue **#1035**. Fila do Codex: #1012 (aguarda Work), #1028 (chat). Próximo da rodada: Dermato parte 4 (`DERMATO_PROVAS` divididas).
+**09/12 07:15 UTC (Claude 4 · rodada horária):** **#1038** Dermatología #981 parte 4 lote 1 **mesclada** (pp. 01–04 da `Provas Dermato`: 11 novas + 1 reformulada «de examen», 6 duplicatas registradas, 2 pendentes de HPV para o lote 2; agente separado: 2 P1 + P2 corrigidos; Codex: 2 P1 — duração da terbinafina restrita à pele, progestágeno isolado × anticoncepcional combinado — corrigidos, revisão limpa em `0ad6309`; Guard 🟡 sem falha) → §3. Drive sem arquivos novos. Work: sem resposta nova na #1008. Fila do Codex: #1012 (aguarda Work), #1028 (chat). Próximo da rodada: Derma parte 4 lote 2 (HPV + pp. 05→).
 
 ---
 
