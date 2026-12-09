@@ -44,7 +44,7 @@ Bloco 05: 25 → 27 (15 compl. + 12 exame) · Bloco 06: 35 → 36 (15 + 21) · B
 Verificado por script: blocos 462 = banco 462; cada pergunta com id tem cópia idêntica (sem id) no banco; ids únicos (462); tags HTML balanceadas.
 
 ## Gabarito (8-A.7)
-Letras corretas das novas/reformuladas: q-orto459 c · q-orto460 d · q-orto461 F · q-orto462 b · q-orto463 c · q-orto86 a · q-orto248 c (reordenada de a → c, sem mudar a resposta).
+Letras corretas das novas/reformuladas: q-orto459 c · q-orto460 d · q-orto461 F · q-orto462 b · q-orto463 c · q-orto86 a · q-orto248 a (mantida em a para a ponte `data-guard-previous-stem-sha1` do Guard nas cópias do banco).
 
 ## Observação fora do escopo (não alterada)
 A nota final diz que as perguntas de exame estão nos blocos «01 … 14 y 16», mas a contagem por script acha exame no bloco 15 (11) e 0 nos blocos 14 e 16 — frase pré-existente, a conferir numa PR mecânica.
