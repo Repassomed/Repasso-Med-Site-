@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 20:05 UTC · Claude 4 (chat)
+**Atualizado:** 09/12/2026 20:30 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -57,14 +57,14 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1069** (José, 09/12 18:25 UTC) — tudo o que foi mesclado até a #1069 já está no ar.
 
-- **#1071** Ortopedia 6b — 3 complementares (q-orto276 → osteofitos; distratores de q-orto155/q-orto172). Mesclada 09/12 19:56 UTC. **✔ verificado na main** (as 3 no bloco e no banco; 462 ids únicos; 924 quiz-items; contagens inalteradas).
+- **#1071** Ortopedia 6b — 3 complementares (q-orto276 → osteofitos; distratores de q-orto155/q-orto172). Mesclada 09/12 19:56 UTC (pela rodada horária). **✔ verificado na main** (as 3 no bloco e no banco; 462 ids únicos; 924 quiz-items; contagens inalteradas).
 
 ### ✅ PODE MESCLAR
-- **PR de painel 19:30** (só este `PLANO.md`) — grupo A.
+- **PR de painel 20:30** (só este `PLANO.md`) — grupo A. (Painéis 19:30 #1072 e 20:00 #1073 já mesclados.)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
+1. **#1074** Oftalmología · decisão 14 (Claude 4; **substitui a #1012**) — 1.ª revisão do Codex (20:27): 1 P1 (`q-oft076` sem estudo do nervio) + 1 P2 (ordem do banco 08/09) → **corrigidos**; `@codex review` pedido de novo ~20:45 UTC. Agente separado já passou (P0 0; 1 P1 corrigido). Codex limpo → mesclar, verificar na main (11 enunciados no bloco e no banco; 42/183) e fechar a #1012.
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
@@ -73,7 +73,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 |---|---|---|---|
 | 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | **mesclada (#1018)** |
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Work | comando na #1008 (Work sem limite até ~03:25 UTC) |
-| 3 | #981 Oftalmología · correções da #1012 | Work | idem |
+| 3 | #981 Oftalmología · correções da #1012 | Claude 4 (assumida) | **PR #1074** (refeita a partir da `main`): 11 complementares → versão da prova, mesmo id, bloco = banco; 0 novas; 5 PEND mantidas; contagens 42 exame / 183 complementares. Aguarda Codex. #1012 fica aberta só até o merge da #1074 |
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **mesclada** (#1022, 05:07) |
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
@@ -98,7 +98,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **Work sem resposta desde 05:56 UTC → o Claude 4 ASSUME as tarefas do Work** (rodada horária executa, uma por rodada, nesta ordem):
   1. ~~Ortopedia · prova nova do Gabriel~~ → **#1067 mesclada e verificada** (5 novas + 2 reformuladas). Pendências: dorsiflexão do gesso de antebraço (sem gabarito legível); nota de literatura no bloco 11 («la intervención inmediata no mejora el pronóstico» × AO Spine 2017) → PR própria (grupo B), depois da #1067.
   2. ~~**#1035** AP II teórica (Chamorro)~~ → **concluída 18:30** (tudo já estava no site; relatório no painel).
-  3. **#1012** Oftalmología — aplicar as correções pedidas ao Work na própria branch (ou refazer a partir da `main` se a branch estiver quebrada; Guard 🔴).
+  3. ~~**#1012** Oftalmología~~ → refeita na **#1074** (aguarda Codex).
   4. **#1028** FINAL FAR (Farmaco II) lotes FF-3…FF-6.
   5. PDF de 47 MB de Farmaco II (pp. 9–38): conector não baixa → se ninguém conseguir dividir, **pedir a José** que divida em partes ≤ 4 MB.
 - Se o Work voltar, recebe só tarefas novas (nada do que já foi assumido acima).
@@ -110,7 +110,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 19:30 UTC (Claude 4 · rodada horária):** Painel 18:30 mesclado (#1069/#1070; #1035 fechada). **Nova PR #1071 — Ortopedia 6b** (grupo B): q-orto276 era duplicata exata da q-orto449 → reformulada no lugar (mesmo id) para **osteofitos**; q-orto155 e q-orto172 com distratores sem pista (e q-orto155 ancorada «Según la cátedra» + nota de literatura). Bloco = banco; contagens inalteradas. Agente separado: 2 P1 achados e corrigidos; Codex limpo → **mesclada 19:56 e ✔ verificada na main** (em §3 para publicar). Sem outras PRs novas; Drive: nada novo desde 16:00 UTC; Work: sem resposta na #1008 desde 05:56. **Próximo da rodada:** Farmaco II Parte B do PDF 47 MB (questões de prova) ou #1012 Oftalmo — ou a 6d (bloco 11 de Ortopedia; aguarda resposta de José sobre a q-orto319).
+**09/12 20:30 UTC (Claude 4 · rodada horária):** **#1071 Ortopedia 6b mesclada** e ✔ verificada na main (3 enunciados novos 2× cada — bloco + banco; contagens inalteradas); painéis #1072 e #1073 mesclados. **Nova PR #1074 — Oftalmología, decisão 14** (substitui a #1012 do Work): as 11 complementares que cobriam itens das 10 fotos do Gabriel passaram à **versão da prova**, mesmo id, bloco = banco (450 itens idênticos), ordem exame → complementar corrigida, contagens 31/194 → **42/183**; 0 novas, 5 pendências mantidas; alternativas reconstruídas onde a prova era ambígua pela literatura (q-oft100, q-oft184) e a marcação manuscrita de q-oft076 não foi usada. Agente separado: P0 0, 1 P1 corrigido. Codex 1.ª passada: P1 em q-oft076 (caso da prova sem papila/OCT/campo não exclui glaucoma → estudo completo normal acrescentado, reconstrução 8-A.5) e P2 no banco (o `ordem.py` misturou as seções 08/09 por um aninhamento antigo de `<div>` → corrigido à mão) → **corrigidos, Codex chamado de novo**. Guard 🟡 (gabarito alterado = esperado). Achado para PR futura (grupo A): no banco de Oftalmo a seção do bloco 08 não fecha antes do 09 (aninhamento) — o `ordem.py` deve ser usado com cuidado nesse arquivo. Drive: nada novo desde 16:00 UTC; Work: sem resposta desde 05:56. **Próximo da rodada:** Farmaco II Parte B do PDF 47 MB (questões de prova; mesmo arquivo da #1028 do chat → combinar) ou Ortopedia 6d (aguarda resposta de José sobre a q-orto319).
 
 ---
 
