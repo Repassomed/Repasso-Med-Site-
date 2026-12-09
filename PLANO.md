@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 22:45 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 22:07 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -66,16 +66,16 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1081** AP II Práctica · relabel Parcial 2 + Final (decisão 16, grupo A) — 157 questões → «Basada en preguntas de examen» no bloco **e** no banco (314 etiquetas) + 3 notas de origem reescritas; 0 enunciados alterados. Mesclada 09/12 21:05 UTC (Guard 🟢). **✔ verificado na main** (314 `oficial`, 0 etiquetas antigas nos blocos 08–22 e nas 3 seções do banco; banco espelhado 277 = 277; contagens inalteradas).
 
 - **#1080** Ortopedia · 3.ª prova do Gabriel (12 novas q-orto464–475). Mesclada 09/12 21:08 UTC. **✔ verificado na main** (rodada 22:00: os 12 enunciados no bloco e no banco, item do banco idêntico ao do bloco; 474 ids; 202 exame / 272 complementares). Faltavam contagens → **#1084**.
-- **#1084** Ortopedia · contagens após a #1080 (grupo A): intros Unidad VI (42 = 15 + 27) e VII (36 = 16 + 20), «Las otras **202**», blocos com prova «01…13 y 15». Mesclada 09/12 ~22:05 UTC (Guard 🟢). **✔ verificado na main.**
+- **#1084** Ortopedia · contagens após a #1080 (grupo A): intros Unidad VI (42 = 15 + 27) e VII (36 = 16 + 20), «Las otras **202**», blocos com prova «01…13 y 15». Mesclada 09/12 21:59 UTC (Guard 🟢). **✔ verificado na main.**
 
-- **#1085** AP II teórica · Bloque 08 Tiroides (atualização pela Clase 8; 0 questões, ensino novo). Codex limpo no head `c743a79` + agente separado; Guard 🟡 só com avisos antigos da matéria. Mesclada 09/12 ~22:43 UTC. **✔ verificado na main** (trechos novos presentes; flashcards nas 3 cópias).
+- **#1085** AP II teórica · Bloque 08 Tiroides (atualização pela Clase 8; 0 questões, ensino novo). Codex limpo no head `c743a79` + agente separado; Guard 🟡 só com avisos antigos da matéria. Mesclada 09/12 22:05 UTC. **✔ verificado na main** (trechos novos presentes; flashcards nas 3 cópias).
 
 ### ✅ PODE MESCLAR
-- **PR de painel 22:45** (só este `PLANO.md`) — grupo A.
+- (nada pendente — painéis #1086/#1087 já mesclados)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1085 mesclada 22:43)
+1. (vazia — #1085 mesclada 22:05)
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
@@ -137,7 +137,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 22:35 UTC (Claude 4 · rodada horária):** Verificação pós-merge da **#1080** (Ortopedia): 12 questões ok no bloco e no banco, mas 4 contagens desatualizadas → corrigidas e **mescladas na #1084** (grupo A, ✔ verificada). **Gesso 20°** parado: o Bloque 12 do próprio site ensina 30-40° para o yeso antebraquial → pergunta a José (§6). Executada a §5 2b parte 1: **#1085** AP II teórica · Tiroides (transcrição da Clase 8; 0 questões; agente separado limpo após correções; Codex limpo → **mesclada 22:43**, ✔ verificada). Drive: nada novo desde 20:40. PRs abertas: #1028 (chat, rascunho), #1008/#724 (não mexer). **Próximo:** §5 2b parte 2 (AP II Práctica Bloque 19 com o PDF de slides); item 3 da lista (regra cátedra 1º).
+**09/12 22:07 UTC (Claude 4 · rodada horária):** Verificação pós-merge da **#1080** (Ortopedia): 12 questões ok no bloco e no banco, mas 4 contagens desatualizadas → corrigidas e **mescladas na #1084** (grupo A, ✔ verificada). **Gesso 20°** parado: o Bloque 12 do próprio site ensina 30-40° para o yeso antebraquial → pergunta a José (§6). Executada a §5 2b parte 1: **#1085** AP II teórica · Tiroides (transcrição da Clase 8; 0 questões; agente separado limpo após correções; Codex limpo → **mesclada 22:05**, ✔ verificada). Drive: nada novo desde 20:40. PRs abertas: #1028 (chat, rascunho), #1008/#724 (não mexer). **Próximo:** §5 2b parte 2 (AP II Práctica Bloque 19 com o PDF de slides); item 3 da lista (regra cátedra 1º).
 
 ---
 
