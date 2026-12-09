@@ -94,7 +94,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
-1. **Ortopedia · prova nova do Gabriel** `Provas_Ortopedia_Respondidas.pdf` (id `1XXbwrn9jOaK80Ju5k4JOqg325owWQfD2`, 2,3 MB, 09/12 20:34 UTC) → «de examen» pela 8-A, gabarito pela regra cátedra → literatura. **PRIORIDADE.**
+1. ✅ **Ortopedia · prova nova do Gabriel — MESCLADA (#1080, 09/12 21:08 UTC)**: 12 questões novas q-orto464–475 (bloco + banco; 474 no total), 9 quadros de ensino; 5 itens pendentes por OCR ilegível (relatório `ORTO-PROVA-GABRIEL-3-2026-12-09-RELATORIO.md`). **Para publicar: #1080 (depois da #1074).**
 2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — pode ir na mesma PR do item 1.
 3. **Revisão pela regra nova (cátedra 1º):** reabrir o que foi decidido pela literatura contra a cátedra — Farmaco II osteoporose (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
 4. ~~**AP II Práctica** · relabel Parcial 2 + Final~~ → **#1081 mesclada e verificada**.
