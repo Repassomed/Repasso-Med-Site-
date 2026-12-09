@@ -111,5 +111,39 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_02-02` (id `1v6MBHuAkSux6JSqXbWK4rSNA0d8M
 - Revisão por agente separado (09/12 ~08:10 UTC): sem P0. P1 corrigidos: arquivo acidental `ORDEM-QUESTOES-RELATORIO.md` na raiz retirado; «todos carcinomas espinocelulares» → «en su gran mayoría» (+ adenocarcinoma de colo/VPH 18). P2 corrigidos: «el principal virus», cobertura da vacina por formulação, «entra por la capa basal», «toallas» (fômite) tirado do caso da 09-06, frase truncada da explicação da 09-07.
 - Codex (09/12 08:02 UTC): 1 P1 corrigido — separar a oncogênese dos VPH mucosos de alto risco (16/18: E6/E7 → p53/Rb; colo, ânus, pênis, vulva, orofaringe, Bowen) da dos VPH beta cutâneos (5/8: cofatores da UV na pele fotoexposta do imunodeprimido e na epidermodisplasia verruciforme), no resumo, na explicação e no raciocínio clínico da `q-derma09-07`.
 
+### Parte 4 · lote 3 (Claude 4, rodada 09/12/2026 ~09:00 UTC) — `Provas Dermato` pp. 05–08 (outra prova parcial teórica: lesões elementares, zooparasitoses, piodermites)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_05-05` (id `1SdlU3hgHB8_y4NB3cMDgf7C1BKCkpjNo`), `pag_06-06` (`1vS8Q3tiNQs0V0ViJz43fKjNq1FclHx-U`), `pag_07-07` (`1W70XhDkfvUFmojZyY_kkoD_oub-DdGow`), `pag_08-08` (`1OHuNkt-93yOQbStgzSr1K7aRYrdAN8QC`), lidas por OCR do conector. Prova parcial teórica de 20 itens (1–15 múltipla escolha; 16–20 V/F) com as respostas marcadas pelo aluno. Prova real (decisão 7 + regra Gabriel). Gabarito: marca do aluno conferida com o resumo e a literatura (Fitzpatrick).
+
+| Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | Pápula × placa | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma12` cobria o mesmo ponto; ensino do nódulo («iceberg») preservado na explicação | `q-derma12` |
+| 2 | Fisura (grieta lineal dolorosa) | **Nova** | `q-derma02-15` |
+| 3 | Cavidade com líquido > 0,5 cm = ampolla | **Duplicata semântica** (mesmo corte de 0,5 cm) | `q-derma02-01` |
+| 4 | Lesão plana púrpura de 2 cm que não blanqueia = equimose | **Reformulada no lugar** (8-A.1-B): `q-derma02-08` (petéquia × equimose); ensino de petéquia/diascopia na explicação | `q-derma02-08` |
+| 5 | Liquenificação por coçadura crônica | **Duplicata exata** | `q-derma02-03` |
+| 6 | Lesão com pus que cura sem cicatriz = pústula | **Nova** | `q-derma02-16` |
+| 7 | Definição de cicatriz | **Nova** | `q-derma02-17` |
+| 8 | Mácula (< 1 cm, plana, só cor) | **Reformulada no lugar** (8-A.1-B): `q-derma02-06` (mancha de 3 cm); mancha ensinada na explicação | `q-derma02-06` |
+| 9 | Roncha/habón (evanescente, horas) | **Reformulada no lugar** (8-A.1-B): `q-derma14`; caso clínico e urticária vasculítica na explicação | `q-derma14` |
+| 10 | Galería (túnel do parasito) | **Duplicata exata** | `q-derma22` |
+| 11 | Escabiose em família (criança, prurido noturno) | **Duplicata** | `q-derma04-10` |
+| 12 | Leishmaniose cutânea → antimoniais pentavalentes | **Duplicata** | `q-derma04-11` |
+| 13 | Pediculose capitis → permetrina 1 % | **Duplicata** | `q-derma04-18` |
+| 14 | Larva migrans → ivermectina oral | **Duplicata semântica** (diagnóstico + 1.ª linha; o resumo já ensina albendazol **ou** ivermectina na tabela) | `q-derma04-16` |
+| 15 | Gestante com escabiose → permetrina 5 % | **Duplicata** | `q-derma04-19` |
+| 16 | V/F: «a flora patógena da pele inclui *Proteus* e *Pseudomonas*» (aluno: F) | **Pendente** — o resumo não ensina a classificação da flora (residente/transitória/patógena) da cátedra, e a afirmação é ambígua na literatura (*Pseudomonas* é patógeno cutâneo reconhecido). Não inventar gabarito; precisa do slide da cátedra | — |
+| 17 | V/F: piodermite = infecção bacteriana com pus, inflamação e destruição tecidual (V) | **Não inserida**: a definição já é ensinada no «Desde cero» do Bloque 03, e a afirmação generaliza «destruição tecidual» a toda piodermite (o impetigo não destrói tecido) — inseri-la ensinaria algo impreciso (hierarquia: ciência primeiro) | — |
+| 18 | V/F: *S. aureus* é a principal causa do impetigo costroso (V) | **Nova** (`q-derma05-12` cobra «S. pyogenes y/o S. aureus», não qual predomina) | `q-derma05-17` |
+| 19 | V/F: mupirocina 2 % **oral** na foliculite leve (F; é tópica) | **Nova** | `q-derma05-16` |
+| 20 | V/F: furúnculo superficial × foliculite profunda (F) | **Duplicata** | `q-derma05-06` |
+
+- Resumo (8-A.2): Bloque 01 — fisura como grieta que pode chegar à derme (tabela de secundárias); pústula superficial cura sem cicatriz × furúnculo/abscesso podem deixá-la. Bloque 03 — tabela do impetigo: *S. aureus* hoje o mais frequente; parágrafo novo «Cómo se trata la foliculitis» (medidas locais, mupirocina/ácido fusídico **tópicos**, mupirocina não existe por via oral; oral antiestafilocócico se extensa/recorrente; jacuzzi sem antibiótico no sadio).
+- Ordem: `ordem.py corrigir` subiu `q-derma12`, `q-derma14`, `q-derma02-06`, `q-derma02-08` (agora de exame) para o grupo de exame do Bloque 01; `verificar` OK. As V/F novas entraram depois das MCQ de exame do Bloque 03, antes das complementares.
+- Gabaritos das novas/reformuladas: 02-15 a · 02-16 c · 02-17 b · 12 c · 14 b · 02-06 b · 02-08 d · 05-16 F · 05-17 V.
+- Revisão por agente separado (09/12 ~09:10 UTC): sem P0, gabaritos confirmados. P1 corrigido: explicação da `q-derma05-12` («la respuesta no es una sola bacteria») harmonizada com a nova `q-derma05-17` (hoje o mais isolado é o *S. aureus*); `q-derma05-13` com a mesma ordem de germes. P2 corrigidos: alternativas da `q-derma02-06` reduzidas ao nome (pista de repetição do enunciado) e tamanho 0,6 → 0,4 cm (fora da zona entre os cortes 0,5/1 cm); «Roncha (habón)» → «Roncha» na `q-derma14`. Mantido o distrator «Queloide» da `q-derma02-17` (é o da prova; a explicação separa o tipo da definição geral). Registro: «mancha ≥ 1 cm» e «petéquia × equimose» agora são cobradas só nas explicações das reformuladas — candidata a uma complementar futura.
+- Contagens: `quiz-item` 150 → 155; «Basada en preguntas de examen» 61 → 68 (+3 novas, +4 reformuladas); V/F «basada en examen» 7 → 9; Bloque 01 declarado «28: 15 + 13» → «31: 11 + 20». Ids: nenhum removido (+5: `q-derma02-15`, `q-derma02-16`, `q-derma02-17`, `q-derma05-16`, `q-derma05-17`). Flashcards inalteradas.
+
 ### Pendências
-- **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_05` em diante (p. 5 começa outra prova parcial teórica: lesões elementares — pápula × placa, fissura…), uma PR por lote, sem empilhar no mesmo arquivo.
+- **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_09` em diante, uma PR por lote, sem empilhar no mesmo arquivo.
+- **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
