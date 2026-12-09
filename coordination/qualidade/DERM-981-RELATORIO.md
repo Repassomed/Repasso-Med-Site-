@@ -95,6 +95,19 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_01-01` … `pag_04-04` (partes do PDF de 
 - Correção à parte (pré-existente): o texto do grupo «Confirmar y tratar» dizia «10 preguntas construidas…», mas o grupo tem 1 de exame (`q-derma29`, desde a parte 2) → «9 construidas … y 1 basada en preguntas de examen».
 - Contagens: `quiz-item` 137 → 148; «Basada en preguntas de examen» 50 → 59 (+8 novas, +1 reformulada); V/F «basada en examen» 4 → 7; ids: nenhum removido (+11: `q-derma06-12`, `q-derma06-13`, `q-derma08-08` … `q-derma08-15`, `q-derma10-09`). Flashcards inalteradas. Os grupos alterados não declaram contagem.
 
+### Parte 4 · lote 2 (Claude 4, rodada 09/12/2026 ~08:00 UTC) — itens 8 e 10 da mesma prova (VPH)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_02-02` (id `1v6MBHuAkSux6JSqXbWK4rSNA0d8MAuEZ`), itens 8 e 10, com a resposta marcada pelo aluno (8: contato direto com pele ou mucosas; 10: papilomavírus humano), conferida com a literatura (Fitzpatrick; Robbins para E6/E7).
+
+| Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| 8 | Transmissão do VPH | **Nova** (nenhuma questão do site cobria VPH). Enunciado reconstruído com caso curto (irmãos com verrugas); alternativas da prova mantidas, só redigidas | `q-derma09-06` |
+| 10 | Vírus que causa câncer cutâneo | **Nova**. Distrator «Herpesvirus» da prova **trocado** por «Virus del molusco contagioso»: o HHV-8 (herpesvírus) causa sarcoma de Kaposi → duas alternativas defensáveis (8-A.6). O HHV-8 ficou no resumo (nota à margem) e no raciocínio clínico | `q-derma09-07` |
+
+- Resumo (8-A.2): Bloque 04 ganhou a seção **«5 · Verrugas: el virus del papiloma humano (VPH)»** — epitélio-tropismo, transmissão por contato direto/microlesões/autoinoculação/sexual, tabela vulgar (2 e 4) · plantar (1) · plana (3 e 10) · condiloma (6 e 11), verruga plantar × calo, oncogênese (16/18, E6→p53, E7→Rb; colo, ânus, pênis, vulva, orofaringe; CEC do imunodeprimido, epidermodisplasia verruciforme 5/8, Bowen/16), vacina, tratamento (involução espontânea; ácido salicílico, crioterapia) — e uma nota à margem «Virus y cáncer de piel» (HHV-8/Kaposi; poliomavírus de Merkel; os que não causam câncer, incluindo o molusco). «Puntos a dominar»: +1 linha (VPH). Inserida depois da figura 34 e antes da figura 35, que já mostrava as verrugas por papilomavírus.
+- Ordem: as duas novas logo após `q-derma09-03` (exame primeiro); `ordem.py relatorio`: nenhum grupo fora de ordem.
+- Contagens: `quiz-item` 148 → 150; «Basada en preguntas de examen» 59 → 61 (+2 novas); ids: nenhum removido (+2: `q-derma09-06`, `q-derma09-07`). Flashcards inalteradas (o mazo geral repete as do bloco; não criar divergência). Bloque 04 não declara contagem.
+- Gabarito do bloco 04: c · b · a (exame) · c · c · d · V.
+
 ### Pendências
-- **Parte 4 · lote 2:** itens 8 e 10 (HPV) — escrever no Bloque 04 uma seção curta sobre HPV/verrugas (transmissão por contato direto; tipos oncogênicos) e então inserir as questões.
 - **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_05` em diante (p. 5 começa outra prova parcial teórica: lesões elementares — pápula × placa, fissura…), uma PR por lote, sem empilhar no mesmo arquivo.
