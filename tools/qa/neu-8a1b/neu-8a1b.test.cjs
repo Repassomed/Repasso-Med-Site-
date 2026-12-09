@@ -18,10 +18,14 @@ const GONEIDS = ['263', '265', '266', '267', '268', '283'];
 const KEEP = ['233', '234'], NEWID = ['249', '250', '251', '252', '253', '254', '255', '256', '257', '258', '259', '260', '261', '262', '264', '269', '270', '271', '272', '273', '274', '275', '276', '277', '278', '279', '280', '281', '282', '284', '285', '286', '287', '288', '289', '290', '291', '292', '293', '294', '295', '296', '297'];
 const REWORDED = new Set(["-2509-01", "-2509-05", "002", "005", "007", "011", "014", "015", "016", "025", "026", "032", "043", "044", "046", "048", "051", "057", "058", "060", "061", "064", "066", "067", "068", "071", "073", "075", "078", "081", "082", "086", "087", "090", "091", "093", "099", "101", "102", "109", "111", "114", "115", "120", "121", "123", "124", "130", "132", "135", "138", "144", "145", "146", "173", "175", "179", "180", "182", "183", "184", "187", "188", "190", "191", "192", "193", "197", "199", "203", "205", "207", "210", "212", "213", "214", "217", "219", "224", "225", "232", "234", "238", "242", "243", "244", "247", "248", "249", "250"]); /* alternativas reescritas na revisão de viés: mesmo conceito e mesma resposta */
 const STEM_CHANGED = new Set(['135', '090', '181', '224', '249']); /* enunciado reformulado (8-A.1-B) */
-const nq = Object.keys(B).filter(k => k.startsWith('q-')).length;
-T(nq === 317 && Object.keys(B).length === 634, '317 perguntas e 317 espelhos (290 da #687 + 7 da prova de 18/11 + 20 das fotos de 29/11, lote de 01/12): ' + nq);
+/* enxugar complementares (decisão 20 de José, 08/12): saíram só do bloco; continuam no banco */
+const MOVED = new Set(['q-neu026', 'q-neu186', 'q-neu188', 'q-neu231']);
+const nq = Object.keys(B).filter(k => k.startsWith('bq-')).length;
+const nBody = Object.keys(B).filter(k => k.startsWith('q-')).length;
+T(nq === 317 && nBody === 317 - MOVED.size, '317 perguntas no banco e ' + (317 - MOVED.size) + ' nos blocos (4 complementares só no banco): ' + nq + '/' + nBody);
+for (const k of MOVED) T(!(k in B) && ('b' + k) in B, 'movida para o banco ' + k);
 /* ids */
-for (const k of Object.keys(A)) T(k in B, 'id preservado ' + k);
+for (const k of Object.keys(A)) if (!MOVED.has(k)) T(k in B, 'id preservado ' + k);
 for (const n of NEWID) for (const p of ['q', 'bq']) T(p + '-neu' + n in B, 'nova ' + p + '-neu' + n);
 /* espelho */
 for (const k of Object.keys(B)) if (k.startsWith('q-')) T(B[k].replace('id="q-', 'id="bq-') === B['b' + k], 'espelho bloco = banco ' + k);
@@ -29,7 +33,7 @@ for (const k of Object.keys(B)) if (k.startsWith('q-')) T(B[k].replace('id="q-',
 for (const n of KEEP) { const a = A['q-neu' + n], b = B['q-neu' + n]; T(stemOf(a) === stemOf(b), 'enunciado idêntico ' + n); T(txt(optsOf(a)['abcd'.indexOf(corrOf(a))]).slice(0, 30) === txt(optsOf(b)['abcd'.indexOf(corrOf(b))]).slice(0, 30), 'mesma resposta (início idêntico; alternativas reordenadas/equilibradas) ' + n); }
 /* perguntas antigas: enunciado e (salvo reescritas declaradas) alternativas iguais; resposta correta = mesmo texto */
 for (const k of Object.keys(A)) {
-  if (!k.startsWith('q-')) continue; const n = k.slice(5), a = A[k], b = B[k];
+  if (!k.startsWith('q-')) continue; const n = k.slice(5), a = A[k], b = B[k] || B['b' + k]; /* movida: confere a cópia do banco */
   if (!STEM_CHANGED.has(n)) T(stemOf(a).replace(/\s+/g, '') === stemOf(b).replace(/\s+/g, '') || /^q-neu-2509-0[35]$|neu(091|134|-2509-03)/.test(k), 'enunciado preservado ' + k);
   if (/class="options"/.test(a) && !REWORDED.has(n) && !STEM_CHANGED.has(n) && !/^(091|134|-2509-03)$/.test(n)) {
     const oa = optsOf(a).map(txt).sort(), ob = optsOf(b).map(txt).sort(); T(JSON.stringify(oa) === JSON.stringify(ob), 'alternativas preservadas (só reordenadas) ' + k);
@@ -70,7 +74,7 @@ for (const n of ['251', '252', '255']) T(/Pregunta reconstruida/.test(B['q-neu' 
 for (const n of ['090', '181', '224', '253', '254', '261']) T(/<i>Reconstruida/.test(B['q-neu' + n]), 'nota de reconstrução na explicação ' + n);
 for (const n of ['249', '250', '256', '257', '258', '259', '260']) T(/<i>(Clave no publicada|Enunciado|Caso copiado)/.test(B['q-neu' + n]), 'nota de proveniência/clave ' + n);
 /* contagens declaradas */
-const mcqN = Object.keys(B).filter(k => k.startsWith('q-') && /class="options"/.test(B[k])).length, vfN = Object.keys(B).filter(k => k.startsWith('q-') && /tf-btn/.test(B[k])).length;
+const mcqN = Object.keys(B).filter(k => k.startsWith('bq-') && /class="options"/.test(B[k])).length, vfN = Object.keys(B).filter(k => k.startsWith('bq-') && /tf-btn/.test(B[k])).length;
 T(cur.includes('<h3>Las ' + nq + ' preguntas de la asignatura, reunidas y en orden</h3>') && cur.includes('<div><b>' + nq + '</b><span>Preguntas</span></div>') && cur.includes('<span>' + nq + ' preguntas</span>'), 'total declarado = ' + nq);
 T(cur.includes('<div><b>' + mcqN + '</b><span>MCQ</span></div>'), 'MCQ declarado = ' + mcqN); T(cur.includes('<div><b>' + vfN + '</b><span>Verdadero o falso</span></div>'), 'V/F declarado = ' + vfN);
 for (let b = 1; b <= 27; b++) {
