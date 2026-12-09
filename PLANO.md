@@ -55,10 +55,9 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1069** (José, 09/12 18:25 UTC) — tudo o que foi mesclado até a #1069 já está no ar.
 
-- _(nada pendente; as próximas PRs mescladas entram aqui, com «✔ verificado na main»)_
+- **#1071** Ortopedia 6b — 3 complementares (q-orto276 → osteofitos; distratores de q-orto155/q-orto172). Mesclada 09/12 19:56 UTC. **✔ verificado na main** (as 3 no bloco e no banco; 462 ids únicos; 924 quiz-items; contagens inalteradas).
 
 ### ✅ PODE MESCLAR
-- **#1071 Ortopedia 6b** — Codex limpo no head `9be2330` («Didn't find any major issues»), Guard 🟡 (só avisos habituais), agente separado sem P0/P1. **Depois do merge:** verificar na main (q-orto276/155/172 no bloco e no banco; contagens inalteradas) e registrar «✔ verificado na main» aqui.
 - **PR de painel 19:30** (só este `PLANO.md`) — grupo A.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
@@ -78,8 +77,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
 | 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c mesclado (#1055); lote 8a mesclado (#1057); **lote 8b mesclado (#1060)**; **próximo: lote 8c** = (D) seções II (10 abertas) + III (10 casos), depois **8d** = (E) (25 itens piodermites/parasitoses) — mapa e candidatos no relatório. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
 | 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada. Neurología **#1026** e Ortopedia **#1032** mescladas (opção 2: recolhidas, ids preservados). Próxima: escolher a matéria seguinte com blocos ≥ 10 de prova |
-| 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | **PR #1071 — Codex limpo, PODE MESCLAR** (relatório `coordination/qualidade/ORTO-6B-DUPLICATA-PISTAS-RELATORIO.md`) |
-| 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | fila (grupo B) — **depois do merge da #1071** (mesmo arquivo) |
+| 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | **mesclada (#1071)**, ✔ verificada na main (relatório `coordination/qualidade/ORTO-6B-DUPLICATA-PISTAS-RELATORIO.md`) |
+| 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | fila (grupo B) — liberada (#1071 mesclada) |
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** — **issue #1035** | Claude 4 (assumida do Work) | **CONCLUÍDA 18:30:** 64 itens (33 de prova + 31 cópias do site) → **todos já estão no Bloque 01 e no banco** como «de examen»; **0 novas**, nada muda no site. Relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`. Fechar #1035 após o merge do painel |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
@@ -109,7 +108,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 19:30 UTC (Claude 4 · rodada horária):** Painel 18:30 mesclado (#1069/#1070; #1035 fechada). **Nova PR #1071 — Ortopedia 6b** (grupo B): q-orto276 era duplicata exata da q-orto449 → reformulada no lugar (mesmo id) para **osteofitos**; q-orto155 e q-orto172 com distratores sem pista (e q-orto155 ancorada «Según la cátedra» + nota de literatura). Bloco = banco; contagens inalteradas. Agente separado: 2 P1 achados e corrigidos; Codex limpo no head final → **PODE MESCLAR**. Sem outras PRs novas; Drive: nada novo desde 16:00 UTC; Work: sem resposta na #1008 desde 05:56. **Próximo da rodada:** Farmaco II Parte B do PDF 47 MB (questões de prova) ou #1012 Oftalmo — a 6d (bloco 11 de Ortopedia) só depois do merge da #1071.
+**09/12 19:30 UTC (Claude 4 · rodada horária):** Painel 18:30 mesclado (#1069/#1070; #1035 fechada). **Nova PR #1071 — Ortopedia 6b** (grupo B): q-orto276 era duplicata exata da q-orto449 → reformulada no lugar (mesmo id) para **osteofitos**; q-orto155 e q-orto172 com distratores sem pista (e q-orto155 ancorada «Según la cátedra» + nota de literatura). Bloco = banco; contagens inalteradas. Agente separado: 2 P1 achados e corrigidos; Codex limpo → **mesclada 19:56 e ✔ verificada na main** (em §3 para publicar). Sem outras PRs novas; Drive: nada novo desde 16:00 UTC; Work: sem resposta na #1008 desde 05:56. **Próximo da rodada:** Farmaco II Parte B do PDF 47 MB (questões de prova) ou #1012 Oftalmo — ou a 6d (bloco 11 de Ortopedia; aguarda resposta de José sobre a q-orto319).
 
 ---
 
