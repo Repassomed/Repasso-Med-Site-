@@ -201,6 +201,37 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_16-21` (id `1_J6cVwK5Hvo_NlDlRMf2IHvquAz2
 - gabarito comentado com «agente da erisipela = *S. pyogenes*» e forúnculo (mupirocina/cefalexina).
 Cada item precisa da auditoria 8-A.1 contra o site antes de entrar (vários já devem estar cobertos).
 
+### Parte 4 · lote 7a (Claude 4, rodada 09/12/2026 ~12:00 UTC) — `pag_22-55`: prova com «diana / *Tunga* / *Rickettsia* / ectima»
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-BR1Ol`), OCR do conector, **lido inteiro** (68 358 caracteres). Mapa do arquivo:
+- cópias de provas **já integradas**: itens 3–20 da prova do lote 3; itens 12–20 da prova do lote 5; prova do lote 1 inteira (acne/tiñas/VPH, duas cópias); «Turma A P1 02/2025» comentada (= lote 3); «Turma B P1 02/2025» comentada e «1º PARCIAL DERMATOLOGIA TURMA B» com gabarito (= lote 4) → **duplicatas, nada a inserir**. Divergências de gabarito registradas (a literatura prevalece, §1, e o site já segue a literatura): ántrax cutâneo «amoxicilina» no gabarito da Turma B × ciprofloxacino no site (`q-derma05-11`); V/F 16 (colágeno I), 18 (melanócitos) e 20 (Odland) marcadas «F según gabarito» com o próprio comentário dizendo que são verdadeiras → o site mantém V (`q-derma09`, `q-derma01-01`) e a localização de Odland em `q-derma03`;
+- **prova nova** (sem cabeçalho de turma; itens 1–5, 7–9, 13–20 legíveis) → **este lote**;
+- «SEMESTRE ANTERIOR» (18 itens abertos com resposta comentada) e «Turma D» (micoses/imunidade/dermatite de contato/acne, itens 1–12, continua em `pag_56`) → **lote 7b**.
+
+| Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | Pápula = sólida, sobreelevada, < 1 cm | **Duplicata semântica** | `q-derma12` |
+| 2 | Lesão da urticária = habón | **Duplicata** | `q-derma14` |
+| 3 | Poiquilodermia | **Duplicata** | `q-derma20` |
+| 4 | Lesão em diana → eritema multiforme | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma25` cobria o mesmo ponto; o caso do herpes labial, as outras formas e a diana atípica foram para a explicação. Distrator «queratosis atípica» (OCR) → «queratosis actínica» | `q-derma25` (b) |
+| 5 | Lesão encapsulada com material líquido/semissólido = quiste | **Nova** (nenhuma questão cobrava o quiste como resposta) | `q-derma02-18` (d) |
+| 6, 10–12 | — | **Não legíveis** no OCR (o texto salta do 5 ao 7 e do 9 ao 13) — pendentes; procurar em `pag_56`–`58-71` | — |
+| 7 | Principal transmissão do piolho da cabeça | **Nova**. A prova marcava «compartir peines o gorras»; a literatura (CDC/AAP) e o resumo dão **contato direto cabeça com cabeça** como principal → alternativa correta reconstruída (8-A.5) e a da prova mantida como distrator, com a explicação citando a versão da prova (§1: literatura prevalece) | `q-derma04-20` (c) |
+| 8 | Localização da *Tunga penetrans* | **Nova** (`q-derma04-14` cobra a complicação, não o sítio) | `q-derma04-21` (a) |
+| 9 | Antibiótico da febre maculosa por *R. rickettsii* = doxiciclina | **Reformulada no lugar** (8-A.1-B): a complementar `q-derma04-12` (febre botonosa → doxiciclina) cobria o mesmo ponto; o caso da botonosa foi para a explicação | `q-derma04-12` (d) |
+| 13 | Por que não retirar a escara do carbunco | **Nova** (`q-derma05-11` cobra o antibiótico; a razão não era cobrada). A prova dizia «diseminar esporas»; a alternativa diz «diseminar la infección» e a explicação cita a versão da prova | `q-derma05-18` (b) |
+| 14 | Ectima × impétigo (idosa com insuficiência venosa) | **Nova** | `q-derma05-19` (a) |
+| V/F 15 | Epiderme é a camada mais profunda e tem vasos (F) | **Duplicata semântica** | `q-derma01` |
+| V/F 16 | Vesículas têm pus e deixam cicatriz (F) | **Duplicata semântica** | `q-derma02-01`, `q-derma02-16` |
+| V/F 17 | Liquenificação (V) | **Duplicata** | `q-derma02-03` |
+| V/F 18 | Diascopia = pressionar com objeto transparente (V) | **Duplicata semântica** (a de exame `q-derma02-08` exige usar a diascopia; `q-derma15` cobra o fundamento) | `q-derma02-08`, `q-derma15` |
+| V/F 19 | Pápula (V) | **Duplicata** | `q-derma12` |
+| V/F 20 | Melanócitos na basal produzem melanina (V) | **Duplicata** | `q-derma01-01` |
+
+- Resumo (8-A.2): Bloque 01 — quiste «con contenido líquido o semisólido» na lista das lesões elementares. Bloque 02 — parágrafo das rickettsioses: febre maculosa por *R. rickettsii* (a mais grave; escara costuma faltar; exantema começa em punhos e tornozelos) e **correção científica**: a doxiciclina na suspeita de rickettsiose se dá **em qualquer idade** (CDC/AAP; curso curto não mancha os dentes), saindo a frase «las excepciones clásicas son la embarazada y el niño menor de 8 años»; a contraindicação das tetraciclinas < 8 anos no uso prolongado (Bloque 08, acne) segue igual. Tabela das três parasitoses: tungíase «plantas, espacios interdigitales y zona periungueal». Bloque 03 — carbunco: a escara não se retira porque manipular não acelera a cura e pode disseminar a infecção.
+- Ordem: `ordem.py corrigir` subiu `q-derma25` e `q-derma04-12` (agora de exame) para os grupos de exame; `verificar` OK (só a ordem mudou).
+- Contagens: `quiz-item` 168 → 173; «Basada en preguntas de examen» (tag `oficial`, inclui V/F) 91 → 98 (+5 novas, +2 reformuladas). Grupo «El lenguaje de las lesiones» declarado «31: 11 + 20» → «32: 10 + 22» (conferido por script). Os blocos 02 e 03 não declaram contagem. Ids: nenhum removido (+5: `q-derma02-18`, `q-derma04-20`, `q-derma04-21`, `q-derma05-18`, `q-derma05-19`). Flashcards inalteradas.
+
 ### Pendências
-- **Parte 4 · lotes seguintes:** `pag_22-55` (lote 7; inventário acima), depois `pag_56`, `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo.
+- **Parte 4 · lote 7b:** «SEMESTRE ANTERIOR» e «Turma D» de `pag_22-55` (+ continuação em `pag_56`); depois `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo. Itens 6 e 10–12 da prova do lote 7a: procurar nas páginas seguintes.
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
