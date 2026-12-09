@@ -48,3 +48,7 @@ Letras corretas das novas/reformuladas: q-orto459 c · q-orto460 d · q-orto461 
 
 ## Observação fora do escopo (não alterada)
 A nota final diz que as perguntas de exame estão nos blocos «01 … 14 y 16», mas a contagem por script acha exame no bloco 15 (11) e 0 nos blocos 14 e 16 — frase pré-existente, a conferir numa PR mecânica.
+
+## Revisão por agente separado (09/12 ~17:20 UTC)
+Sem P0. 3 P1 aplicados: (1) armadilha da q-orto459 dizia «la que menos urge operar» — trocada (AO Spine 2017/STASCIS sugerem descompressão precoce também na completa); (2) parágrafo novo do bloco 11 colidia com «Los cuatro cuadros incompletos» → «la lesión completa y los tres síndromes clásicos»; (3) q-orto462: LIPUS «ayuda» → cátedra cita como favorecedor, evidência atual (TRUST 2016) dá pouco benefício, mas não retarda. P2 aplicados: frase-ponte da tabela do bloco 05, «ASIA A» retirado do resumo antes de a escala ser apresentada, nota de «abstención ≠ não cuidar» na q-orto248, alternativa c) da q-orto248 alongada (pista de comprimento), nuance do síndrome central (mão/idoso).
+**Pendente fora do diff (literatura × cátedra):** o resumo do bloco 11 (pré-existente) diz «cuanto peor es la lesión medular, menos urge operar» / «en la lesión completa la intervención inmediata no mejora el pronóstico». A literatura atual (AO Spine 2017) sugere descompressão precoce (< 24 h) em toda lesão medular aguda → merece nota de literatura numa PR própria (regra §1: literatura prevalece).
