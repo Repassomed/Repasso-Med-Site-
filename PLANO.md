@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 16:15 UTC · Claude 4 (chat)
+**Atualizado:** 09/12/2026 16:25 UTC · Claude 4 (chat)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -53,28 +53,9 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 ## 3. Para publicar (José)
 
 José informa a última PR publicada; o gerente limpa esta lista até ela.
-**Última publicação informada:** **#1030** (José, 09/12 03:46 UTC) — tudo o que foi mesclado até a #1030 já está no ar.
+**Última publicação informada:** **#1062** (José, 09/12 16:22 UTC) — tudo o que foi mesclado até a #1062 já está no ar.
 
-- **#1013** Anestesiología · #994 lote 4: parcial prático de fármacos — 10 fichas «de examen» + tabela 3-B no Bloque 08 (mesclada 03:56).
-- **#1018** AP I · #989 Retroalimentación de AP1 — 8 novas «de examen» + exemplos de Grocott no resumo (mesclada 04:56).
-- **#1020** Farmacología II · osteoporose pela literatura + bismuto e pancreatite «de examen» + resumo (mesclada 05:02).
-- **#1032** Ortopedia · 22 complementares repetidas recolhidas em «Más preguntas complementarias» (ids preservados, banco inalterado) (mesclada 05:03).
-- **#1022** Dermatología · #981 parte 2 (Q14–22): 6 novas + 3 reformuladas «de examen» + resumo (níquel, reacción id, tiña negra, *M. canis*, Leser-Trélat, Breslow) (mesclada 05:07; Codex limpo em `6941213` após corrigir 1 P1).
-- **#1036** Dermatología · #981 parte 3 (Q23–29 abertas): 7 novas + 2 reformuladas «de examen» + resumo (pediculose, escabiose na gestante/< 15 kg, hidradenite, tiña cruris, onicomicose, dermatite por tinturas/PPD) (mesclada 06:11; agente separado + Codex limpo em `8b9aadf` após corrigir 1 P1).
-- **#1038** Dermatología · #981 parte 4 lote 1 (`Provas Dermato` pp. 01–04): 11 novas + 1 reformulada «de examen» + resumo (acné por escalones e fármacos, tiña tópica × oral, tacrolimus 0,03 %) (mesclada 07:13; agente separado + Codex limpo em `0ad6309` após corrigir 2 P1).
-
-- **#1040** Dermatología · #981 parte 4 lote 2: seção «Verrugas: el VPH» no Bloque 04 + 2 «de examen» (`q-derma09-06`, `q-derma09-07`) (mesclada 09/12 ~09:00 pela rodada; agente separado + Codex limpo em `75d6e7e`).
-
-- **#1043** Dermatología · #981 parte 4 lote 3 (pp. 05–08): 3 novas + 4 reformuladas «de examen» no Bloque 01, 2 V/F no Bloque 03 + resumo (fisura, pústula × cicatriz, impetigo, foliculite) (mesclada 09/12 09:56 pela rodada; agente separado + Codex limpo em `ecf1ead`).
-
-- **#1046** Dermatología · #981 lotes 4–5 (pp. 09–15): 13 novas + 1 reformulada «de examen» (Bloques 04/06/07) + resumo (onicomicose leve → amorolfina, tiña capitis sempre sistêmica, piedras, *C. albicans* e pH, CMC, nistatina, parvovírus B19) (mesclada 09/12 ~10:55 pela rodada; agente separado + Codex limpo em `160a499`).
-
-- **#1050** Dermatología · #981 lote 7a (`pag_22-55`): 5 novas + 2 reformuladas «de examen» + resumo (quiste, piolho, *Tunga*, febre maculosa/doxiciclina em qualquer idade, escara do carbunco, ectima) (mesclada 09/12 ~12:56 pela rodada; agente separado + Codex limpo em `171492c`).
-- **#1052** Dermatología · #981 lote 7b («Turma D»): 8 novas + 2 reformuladas «de examen» + resumo (imunidade inata, gêneros de dermatófitos e origem, fatores, dermatite de contato, acne conglobata, isotretinoína, luz de Wood) (mesclada 09/12 13:08 pela rodada; agente separado + Codex limpo em `8272ddf`).
-- **#1055** Dermatología · #981 lote 7c («Semestre anterior»): 7 novas + 1 reformulada «de examen» + resumo (estratos, queratinócito, petéquias, tungíase, reinfestação na escabiose, *S. pyogenes* na erisipela, tratamento do furúnculo, LCL) (mesclada 09/12 14:56 pela rodada; agente separado + Codex limpo em `2623ece`).
-- **#1057** Dermatología · #981 lote 8a (`pag_57` + `pag_58-71` A–C): 2 novas + 1 reformulada «de examen» + resumo (tiña da barba, querión não se drena, tiña não toma mucosas) (mesclada 09/12 ~15:10 pela rodada; agente separado + Codex limpo em `08292ff`).
-
-- **#1060** Dermatología · #981 lote 8b (`pag_58-71` D, seção I): 9 novas + 1 reformulada «de examen» + resumo (PCR no herpes, pródromo do sarampo, DA, causas da DCI, onicomicose branca superficial, CVV na gestante, fluconazol no VIH, lipoma, critérios de benignidade, impétigo ampolloso) (mesclada 09/12 ~16:20 pela rodada; agente separado + Codex limpo em `9e6f960`).
+- _(nada pendente; as próximas PRs mescladas entram aqui, com «✔ verificado na main»)_
 
 ### ✅ PODE MESCLAR
 - (nada pendente)
@@ -101,6 +82,13 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
+
+### Prioridades de José 09/12 16:22 UTC (substituem a ordem anterior)
+1. **PRIORIDADE MÁXIMA — AP II teórica (Chamorro, #1035)** e **Ortopedia · prova nova do Gabriel** (`Ortopedia Final…pdf`, id `1WKrDbzTSnru36HkL327l8Mku8QREGGwU`). Uma rodada cada, alternando.
+2. **Farmacología II:** FINAL FAR (#1028, lotes FF-3…FF-6) e PDF de 47 MB (pp. 9–38).
+   - **PDF de 47 MB:** José autorizou dividir **ou comprimir**. **Muito do arquivo é resumo:** usar as **questões** pela 8-A e o que for **resumo como anotação** (Lei de Atualização Contínua). Limite técnico: o conector do Drive não baixa arquivos > ~10 MB → se não houver como, pedir a José a versão dividida/comprimida.
+3. **Oftalmología (#1012).**
+4. **NOVA TAREFA — Farmacología II: revisão geral do resumo** (pedido de José): o conteúdo tem **excesso de informação**. **Manter as tabelas (melhoradas)**, **enxugar as explicações «Desde cero»**, deixar tudo **mais objetivo**, com linguagem **simples, clara e direta**; as anotações (parte «resumo» do PDF grande) orientam o que importa. Regras: G0, preservar ids/âncoras/grifos/notas, não tirar conteúdo cobrado em prova (8-A.2-B), uma PR por bloco (grupo B → agente separado + Codex). Começar **depois** do FINAL FAR para não haver duas mãos no mesmo arquivo.
 
 ### Decisões de José 09/12 16:07 UTC
 - AP I (#1018) «Chagas × sobrecarga de volume»: **segue a literatura** (como está). AP II Práctica 1.º parcial (112) e «Refuerzo»: **ficam complementares** (definitivo).
