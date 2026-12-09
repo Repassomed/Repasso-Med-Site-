@@ -39,3 +39,9 @@ q-neu084/085 (origem aparente IV, III, VI), q-neu086 (origem real VIII), q-neu15
 ## Fora do escopo / observação
 - **AP II (`anatomia-patologica-ii.html`)**: conferido — os 8 blocos já só têm questões de prova; as 34 complementares/variantes estão só no banco. **Nada a enxugar.**
 - Próxima matéria da fila: Ortopedia (548 complementares; análise maior, em PR própria).
+
+## ⚠️ Bloqueio: Guard 🔴 `ids-removidos` (Lei 1 e Lei 7)
+Neurología usa **ids** nas questões (`q-neu…` no bloco, `bq-neu…` no banco). A lógica «movida para o banco» do Guard (#921) só reconhece a mudança em matérias **sem id** (chave = enunciado). Aqui, tirar a questão do bloco **apaga o id `q-neu…`**, e grifos/notas de aluno ancorados nele se perderiam. Por isso esta PR fica **em rascunho, aguardando José**:
+1. **Aceitar** a perda dos 4 ids (o Guard continuará 🔴; José mescla consciente), ou
+2. **Não apagar:** manter as 4 no bloco, mas recolhidas num `<details>` «Más preguntas complementarias (también en el banco)» — ids e marcações preservados, bloco mais curto visualmente (padrão novo, local à matéria), ou
+3. **Só enxugar matérias sem id** (onde o Guard já aceita), deixando as com id como estão.
