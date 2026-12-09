@@ -291,6 +291,32 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-B
 - Ordem: `ordem.py corrigir` subiu `q-derma04-04` (agora de exame); `verificar` OK.
 - Contagens: `quiz-item` 181 → 188; tag `oficial` 108 → 116 (+7 novas, +1 reformulada). Declaradas: «La piel por dentro» 14 (7 + 7) → 16 (7 + 9); «El lenguaje de las lesiones» 32 (10 + 22) → 33 (10 + 23) — conferido por script. Ids: nenhum removido (+7). Flashcards inalteradas.
 
+### Parte 4 · lote 8a (Claude 4, rodada 09/12/2026 ~15:00 UTC) — `pag_57` + `pag_58-71` (primeira metade)
+
+Fontes: `LEITURA_4MB_DERMATO_PROVAS_pag_57-57` (id `1IgjlPJ9Rmr2qMKo5DoJ2i42EfxQxLlUy`) e `LEITURA_4MB_DERMATO_PROVAS_pag_58-71` (id `1dhIo63Bo2IdVkrzoLLrRT5fIh2ED7vYX`), OCR do conector, **lidos inteiros**. Prova real (decisão 7 + regra Gabriel). Gabaritos pelas justificativas do próprio documento, conferidos com a literatura (Fitzpatrick; sem divergência).
+
+Mapa de `pag_58-71`: (A) «Semestre passado» 1–10 com justificativas (começa no fim de `pag_57`); (B) «Casos clínicos dados no repasse» 01–06; (C) a prova de 20 itens do lote 5, **duas cópias**; (D) prova de 30 MCQ + 10 abertas + 10 casos clínicos; (E) prova de 25 itens de piodermites/parasitoses. **Este lote: `pag_57` + (A) + (B) + (C).** (D) e (E) → lote 8b/8c.
+
+| Fonte / Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| Turma D 18 (V/F) | Onicomicose só tópica (F) | **Duplicata semântica** | `q-derma06-15` (+ resumo: leve → laca, matriz → oral) |
+| Turma D 19 (V/F) | Cultivo micológico para diagnóstico (V) | **Duplicata semântica** (= item 6 da Turma D, lote 7b) | `q-derma06-11`, `q-derma06-13` |
+| Turma D 20 (V/F) | Itraconazol em casos extensos (V) | **Duplicata semântica** (regra «extensa/recorrente → oral», `q-derma06-13`; resumo já ensina itraconazol como alternativa) | `q-derma06-13` |
+| Turma D 21 (V/F) | Tiña corporis afeta mucosa (F) | **Nova** + resumo (cláusula: a tiña não toma as mucosas) | `q-derma06-21` (F) |
+| (A) 1–7, (A) 8–10 V/F | DCA tipo IV, níquel, *T. rubrum*, capitis, KOH, amorolfina, capitis sistêmica, reação id, *T. rubrum*, piedra negra | **Duplicatas** (mesma prova do lote 5) | `q-derma10-01`, `q-derma06-14`, `q-derma06-06`, `q-derma06-12`, `q-derma06-15`, `q-derma06-01`, `q-derma06-07`, `q-derma06-16` |
+| (B) Caso 01 | Rinofima (rosácea fimatosa, varão) | **Duplicata** | `q-derma08-06` |
+| (B) Caso 02 | DCA por tintura de cabelo | **Duplicata** (lote parte 3, PPD) | `q-derma10-01` e a de tinturas da parte 3 |
+| (B) Caso 03 | Querión (criança, supura, alopecia, falha do antibiótico tópico) | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma06-03` (não drenar) cobria o mesmo raciocínio → vira o caso da prova; o «não drenar» fica na explicação e no resumo | `q-derma06-03` (b) |
+| (B) Caso 04 | Tiña da barba inflamatória (agricultor, gado) | **Nova** + resumo (8-A.2: parágrafo «La tiña de la barba»; antes só havia menção de passagem) | `q-derma06-20` (c) |
+| (B) Caso 05 | Onicomicose DLSO em diabético, falha de ciclopirox → oral | **Duplicata semântica** | `q-derma06-11`, `q-derma06-15` |
+| (B) Caso 06 | Eczema numular | **Duplicata** | `q-derma10-07` |
+| (C) 2 × 20 itens | Prova do lote 5 | **Duplicatas** (40/40) | ver tabela do lote 5 |
+
+- Resumo (8-A.2), Bloque 06: «Desde cero» ganha «la tiña no toma las mucosas»; tiña capitis ganha «el querión no se drena ni se incide»; parágrafo novo «La tiña de la barba» (zoofílicos do gado, forma inflamatória, sicose como diferencial, KOH/cultivo do pelo, tratamento oral).
+- Revisão por agente separado (09/12 ~15:15 UTC): sem P0; gabaritos, `checkTF` e HTML confirmados. 3 P1 aplicados: «não drenar» ensinado no resumo; pistas nas alternativas (8-A.6-C) — opções de `q-derma06-03` e `q-derma06-20` igualadas em comprimento, sem «sin drenar» nem «zoofílico» na correta; «mucosas sem capa córnea» corrigido (gengiva/palato são queratinizados). P2 aplicados: localizações com nome próprio, «el pelo se arranca con facilidad», SAMR na explicação da b, «sobre todo» em vez de «casi siempre».
+- Ordem: `ordem.py corrigir` subiu `q-derma06-03` (agora de exame); `verificar` OK.
+- Contagens: `quiz-item` 188 → 190; tag `oficial` 116 → 119 (+2 novas, +1 reformulada). Bloque 06 não declara contagem no texto. Ids: nenhum removido (+2). Flashcards inalteradas.
+
 ### Pendências
-- **Parte 4 · lote 7c feito (PR do lote 7c).** Próximos: `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo. Itens 6 e 10–12 da prova do lote 7a: procurar nas páginas seguintes.
+- **Parte 4 · lote 8a feito.** Próximos: lote 8b = (D) prova de 30 MCQ + 10 abertas + 10 casos de `pag_58-71`; lote 8c = (E) prova de 25 itens (piodermites/parasitoses). Itens 6 e 10–12 da prova do lote 7a: não apareceram em `pag_57`/`58-71` (A–C) — conferir em (D)/(E).
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
