@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 00:40 UTC · Claude 4 (chat)
+**Atualizado:** 09/12/2026 01:55 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -67,7 +67,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 1. **#1013** Anestesiología · #994 lote 4 (prático de fármacos: 10 novas + seção nova no Bloque 08). **1º teste do «só quando chamado»** — se o Codex responder com erro, avisar José para religar a revisão automática.
 2. **#1018** AP I · #989 «Retroalimentación de AP1» (8 novas · 12 duplicatas).
 3. **#1020** Farmacología II · osteoporose por corticoide pela literatura (decisão 8): questão reformulada + resumo; revisão por agente separado feita (1 correção aplicada).
-4. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
+4. **#1022** Dermatología · #981 parte 2 (Q14–22: 6 novas + 3 reformuladas + resumo); revisão por agente separado feita (6 P2 aplicados).
+5. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
 
 ## 5. Fila de tarefas e atribuições
 
@@ -76,7 +77,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | **PR #1018** (fila do Codex) |
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Work | comando na #1008 (Work sem limite até ~03:25 UTC) |
 | 3 | #981 Oftalmología · correções da #1012 | Work | idem |
-| 4 | #981 Dermatología · docx Q14–29 + PDF 59 MB (dividir) | Claude 4 | **próxima** |
+| 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **PR #1022** (fila do Codex) |
+| 4b | #981 Dermatología · Q23–29 (abertas, vários itens) | Claude 4 | ❓ formato — pergunta a José (§6) |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7) + bismuto «↑ mucina» e pancreatite por corticoide (decisão 9) | Claude 4 (chat) | próxima do chat (osteoporose → #1020 feita) |
 | 5b | PDFs grandes escaneados: `P1 e P2 de fármacos` (47 MB, pp. 9–38) e `Provas Dermato` (59 MB) | Work (Drive) ou José | **o conector do Drive do Claude não baixa arquivos desse tamanho** → pedir ao Work dividir em partes ≤ 4 MB (como os `LEITURA_4MB_…`) quando voltar o limite; se o Work não conseguir, José divide |
 | 6 | Enxugar complementares (§1), uma matéria por PR, começando por AP II, Neurología, Ortopedia | Claude 4 / Work | fila (grupo A) |
@@ -89,11 +91,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - AP II Práctica: 1.º parcial (112) e «Refuerzo» seguem complementares — confirmar se também são de prova.
 - Publicar (§3) e informar a última PR publicada.
+- **Dermatología Q23–29 (#981):** são questões abertas com 4–5 itens cada. Transformar cada item em pergunta de múltipla escolha «de examen» (proposta do gerente) ou deixar de fora?
 - **AP I (#1018):** a cátedra aceitou «Enfermedad de Chagas» como exemplo de sobrecarga de volume? (o site segue a literatura: insuficiência valvar; Chagas citado na explicação como miocardiopatia dilatada).
 
 ## 7. Estado atual
 
-**09/12 00:40 UTC (Claude 4 · chat):** nada do grupo A para mesclar. Codex e Work sem limite até ~03:25 UTC. Abertas: **#1013**, **#1018**, **#1020** (grupo B, Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1008** (canal do Work), **#724** (parada). Feito no chat: **#1020** Farmacología II osteoporose (decisão 8). Bloqueio registrado: PDFs de 47 MB e 59 MB não baixam pelo conector → Work/José (§5 linha 5b). Rodada horária segue com Dermatología (docx Q14–29).
+**09/12 01:55 UTC (Claude 4 · rodada horária):** nada do grupo A para mesclar. Codex e Work sem limite até ~03:25 UTC; nenhuma resposta nova na #1008 nem revisões novas. Drive: nenhum arquivo novo desde a rodada anterior. Feito: **#1022** Dermatología parte 2 (Q14–22) — autoauditoria + agente separado (sem P0/P1, 6 P2 aplicados), Guard local 🟡 (avisos herdados). Abertas: **#1013**, **#1018**, **#1020**, **#1022** (Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1008** (canal do Work), **#724** (parada). Próximo da rodada: Farmacología II `FINAL FAR.pdf` (§5 linha 5) se o chat não tiver começado; senão, enxugar complementares de AP II (§5 linha 6, grupo A).
 
 ---
 
