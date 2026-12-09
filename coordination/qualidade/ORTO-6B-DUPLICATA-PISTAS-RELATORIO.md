@@ -7,7 +7,7 @@
 | id | Bloco | Problema | Decisão (8-A.1-B / 8-A.6-C) |
 |---|---|---|---|
 | q-orto276 | otb01 | Duplicata exata de q-orto449 (mesma pergunta «pinzamiento», ambas complementares) | Canônica = **q-orto449** (mais completa, mantida intacta). q-orto276 **reformulada no lugar, mesmo id**, para um ponto ensinado e não cobrado: o que representam os **osteofitos** (resumo bloco 01, «los cuatro signos»). Gabarito b). |
-| q-orto155 | otb11 | Só a correta começava por «tráfico» → a ordem nunca era testada; enunciado sem âncora | Distratores reconstruídos (3 começam por tráfico; a) testa caídas × tráfico); sem convergência de posições. Enunciado ancorado: «Según la cátedra». Nota de literatura na explicação (GBD 2016/registros: caídas lideram no mundo e em idosos; violência > deporte em alguns países). Gabarito mantido em a). |
+| q-orto155 | otb11 | Só a correta começava por «tráfico» → a ordem nunca era testada; enunciado sem âncora | Distratores reconstruídos (3 começam por tráfico; d) testa caídas × tráfico); sem convergência de posições. Enunciado ancorado: «Según la cátedra». Nota de literatura na explicação (GBD 2016/registros: caídas lideram no mundo e em idosos; violência > deporte em alguns países). Gabarito mantido em a). |
 | q-orto172 | otb12 | Correta era a única com «túnel carpiano» e a mais longa | Lista de 6 em todas as alternativas; cada distrator troca 2 itens por complicações de **outra** fratura (NAV do polo proximal do escafoides, paralisia radial com mão caída, embolia grasa), em arranjo 2–2 por posição (sem «maioria» que denuncie a correta). Todos os conceitos ensinados antes. Gabarito mantido em b). |
 
 **Contagens:** nenhuma muda (mesmo número de questões, mesmos rótulos; 462 ids `q-orto`, únicos; 924 quiz-items; `<div>` 6679/6679).
