@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 03:05 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 03:45 UTC · Claude 4 (chat)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -99,7 +99,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 03:05 UTC (Claude 4 · rodada horária):** GitHub: nenhuma revisão nova (Codex e Work sem limite até ~03:25 UTC); nova **#1028** (chat · FINAL FAR, rascunho, empilhada sobre a #1020). Drive: **nenhum arquivo novo** desde 08/12 22:00 UTC. Feito: **#1026** Neurología refeita pela opção 2 (decisão do gerente 02:25) → recolhidas em «Más preguntas complementarias», ids preservados, Guard 🟡 sem 🔴, saiu do rascunho → **PODE MESCLAR** (§3; merge bloqueado na rodada, o chat mescla). Regra registrada em §1. Abertas: #1013, #1018, #1020, #1022 (Fila do Codex §4), #1012 (Work, CORRIGIR), #1026 (pode mesclar), #1028 (chat), #1008 (canal do Work), #724 (parada). Próximo da rodada: às ~03:25+ `@codex review` na **#1013** (1º teste do «só quando chamado»); depois Ortopedia (enxugar, modelo #1026) ou Dermatología Q23–29 (§5 4b).
+**09/12 03:45 UTC (Claude 4 · chat):** **Codex sob demanda FUNCIONA** (1º teste na #1013: revisou em ~3 min). Mescladas: **#1026** (Neurología, 4 complementares recolhidas em `<details>`, ids preservados — publicar) e painel #1029. **#1013**: 3 P1 do Codex corrigidos pelo chat (midazolam/CYP3A4; contraindicações da dexametasona; tabela 3-B de RAM/contraindicações de todas as fichas) → `@codex review` pedido de novo. **Atribuição:** correções de PR em revisão do Codex = **quem pediu o review** (hoje o chat); a rodada horária NÃO mexe na mesma PR ao mesmo tempo. Work: PDFs grandes (comando 03:31 na #1008), Oftalmología #1012 e AP II Práctica. #1028 (FINAL FAR, rascunho empilhado na #1020): FF-1/FF-2 feitos.
 
 ---
 
