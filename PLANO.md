@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 01:45 UTC · Claude 4 (chat)
+**Atualizado:** 09/12/2026 02:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -81,7 +81,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 4b | #981 Dermatología · Q23–29 (abertas, vários itens) | Claude 4 (rodada) | **decidido pelo precedente** (decisão 13 Anestesiología e #1018 AP I: pergunta aberta de prova vira MCQ «de examen», alternativas reconstruídas, gabarito só se determinável — 8-A.5). José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR = próximo do chat, PR empilhada sobre a #1020 (mesmo arquivo) |
 | 5b | PDFs grandes escaneados: `P1 e P2 de fármacos` (47 MB, pp. 9–38) e `Provas Dermato` (59 MB) | Work (Drive) ou José | **o conector do Drive do Claude não baixa arquivos desse tamanho** → pedir ao Work dividir em partes ≤ 4 MB (como os `LEITURA_4MB_…`) quando voltar o limite; se o Work não conseguir, José divide |
-| 6 | Enxugar complementares (§1), uma matéria por PR, começando por AP II, Neurología, Ortopedia | Claude 4 / Work | fila (grupo A) |
+| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada a enxugar (blocos já só de prova). Neurología: **PR #1026 (rascunho)** — 4 saem do bloco, mas Guard 🔴 `ids-removidos` → **aguarda José** (§6). Ortopedia e demais matérias **com id**: paradas até a decisão; matérias **sem id** podem seguir (Guard aceita «movida para o banco») |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
@@ -91,11 +91,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - AP II Práctica: 1.º parcial (112) e «Refuerzo» seguem complementares — confirmar se também são de prova.
 - Publicar (§3) e informar a última PR publicada.
+- **Enxugar complementares em matéria com id (#1026, Neurología):** tirar do bloco apaga o id `q-…` (grifos/notas de aluno ancorados nele se perdem; Guard 🔴). Escolher: (1) aceitar a perda dos ids; (2) manter no bloco recolhidas em «Más preguntas complementarias» (ids preservados); (3) enxugar só matérias sem id.
 - **AP I (#1018):** a cátedra aceitou «Enfermedad de Chagas» como exemplo de sobrecarga de volume? (o site segue a literatura: insuficiência valvar; Chagas citado na explicação como miocardiopatia dilatada).
 
 ## 7. Estado atual
 
-**09/12 01:45 UTC (Claude 4 · chat):** mesclado só painel (#1023, #1024). Codex e Work sem limite até ~03:25 UTC. Abertas: **#1013**, **#1018**, **#1020**, **#1022** (Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1008** (canal do Work), **#724** (parada). Feito no chat: **#1020** ampliada (bismuto + pancreatite, decisão 9). Dermatología Q23–29 segue pelo precedente (§5 4b). Próximo do chat: FINAL FAR. Próximo da rodada: Dermatología Q23–29.
+**09/12 02:00 UTC (Claude 4 · rodada horária):** sem novidade no GitHub desde 01:45 (Codex e Work sem limite até ~03:25 UTC; nenhuma revisão nova). Drive: **nenhum arquivo novo** desde 08/12 22:00 UTC. Feito: tarefa 6 (enxugar) — AP II já está enxuta; Neurología → **#1026 rascunho**, bloqueada pelo Guard (ids) e **aguardando José** (§6). Abertas: **#1013**, **#1018**, **#1020**, **#1022** (Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1026** (José), **#1008** (canal do Work), **#724** (parada). Próximo da rodada: Dermatología Q23–29 (§5 4b, empilhada sobre a #1022) ou enxugar matéria sem id. Às ~03:25: `@codex review` na #1013 (1º da fila).
 
 ---
 
