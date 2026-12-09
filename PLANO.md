@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 20:15 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 20:45 UTC · Claude 4 (chat)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -24,6 +24,9 @@ Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado
 - **Nunca dois executores no mesmo arquivo ao mesmo tempo.** Atribuições em §5.
 
 > **⛔ WORK SUSPENSO (José, 09/12 20:03 UTC):** não enviar comandos `WORK EXECUTAR` nem esperar entregas do ChatGPT Work. **O Claude 4 assume todas as tarefas dele** (Oftalmología #1012/#1074, AP II, PDFs, enxugar complementares, etc.). A PR #1008 continua aberta só como registro (não mesclar). Só retomar o Work por nova decisão de José.
+
+> **🆕 Gabarito de prova (José, 09/12 20:36 UTC):** nem toda resposta marcada nas provas está certa → o gabarito segue **1º os materiais da cátedra** e **2º a literatura-base**. ⚠️ Isto inverte a regra anterior («literatura prevalece sobre a cátedra», decisões de 08/12 e 09/12 16:07) — **conflito cátedra × literatura perguntado a José**; até a resposta, nada já mesclado é revertido.
+> **Ortopedia · gesso de antebraço (pendência da #1067):** cátedra (Dr. Torres, «UNIDAD IV – Inmovilizaciones», slide «Yeso completo de antebrazo»): «muñeca en **ligera dorsiflexión**», sem número; literatura (posição funcional do punho no gesso antebraquial ≈ 20°) → gabarito **d) 20°**. Entra como «de examen» (opções 90 / 15° / 45° / 20° / ninguna), explicando que a cátedra diz «ligera» e a literatura a quantifica em ~20°. Tarefa da rodada (grupo B).
 
 ## 1. Regras permanentes de José (valem acima de pedidos antigos)
 
