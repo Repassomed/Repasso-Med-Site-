@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 21:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 22:35 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -65,12 +65,15 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1081** AP II Práctica · relabel Parcial 2 + Final (decisão 16, grupo A) — 157 questões → «Basada en preguntas de examen» no bloco **e** no banco (314 etiquetas) + 3 notas de origem reescritas; 0 enunciados alterados. Mesclada 09/12 21:05 UTC (Guard 🟢). **✔ verificado na main** (314 `oficial`, 0 etiquetas antigas nos blocos 08–22 e nas 3 seções do banco; banco espelhado 277 = 277; contagens inalteradas).
 
+- **#1080** Ortopedia · 3.ª prova do Gabriel (12 novas q-orto464–475). Mesclada 09/12 21:08 UTC. **✔ verificado na main** (rodada 22:00: os 12 enunciados no bloco e no banco, item do banco idêntico ao do bloco; 474 ids; 202 exame / 272 complementares). Faltavam contagens → **#1084**.
+- **#1084** Ortopedia · contagens após a #1080 (grupo A): intros Unidad VI (42 = 15 + 27) e VII (36 = 16 + 20), «Las otras **202**», blocos com prova «01…13 y 15». Mesclada 09/12 ~22:05 UTC (Guard 🟢). **✔ verificado na main.**
+
 ### ✅ PODE MESCLAR
-- **PR de painel 21:10** (só este `PLANO.md`) — grupo A.
+- **PR de painel 22:35** (só este `PLANO.md`) — grupo A.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1080** Ortopedia · 3.ª prova do Gabriel (12 novas, q-orto464–475) — aberta por outra sessão do Claude 4 às 20:52; agente separado ok; **Codex P1** (20:56) em q-orto473: Ottawa exige incapacidade de apoiar peso **imediatamente após o trauma e na emergência** → completar enunciado + explicação (bloco e banco) e pedir `@codex review` de novo. A rodada das 21:00 **não mexeu** (dono ativo). Gesso de antebraço = 20° ainda **não** está nela.
+1. **#1085** AP II teórica · Bloque 08 Tiroides — atualização contínua pela transcrição da Clase 8 (0 questões; ensino novo: células gigantes de tipo corpo estranho × Langhans, braços imunes de Hashimoto, vacúolos de reabsorção, mixedema sem fóvea, caixa de laboratório). Agente separado: sem P0, 1 P1 + 2 P2 corrigidos. **`@codex review` pedido 22:3x** → limpo = mesclar.
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
@@ -79,7 +82,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 |---|---|---|---|
 | 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | **mesclada (#1018)** |
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Claude 4 | **mesclada (#1081)**, ✔ verificada na main. Com isso o #989 fica concluído |
-| 2b | **AP II · Clase 8 Tiroides** — 2 PDFs novos de José (Drive «Slides - outras versões», 09/12 20:27): `FINAL Clase 8 - Patologías tiroideas.pdf` (26 MB, id `13axMZ6YM8ezNoYdovAT4FNGCOW5QcztQ`) e `Anatomia_Patologica_II_Clase_8_Tiroides_TRANSCRIPCION_COMPLETA.pdf` (11 MB, id `1YRTUgjXq4ZK3x1EUv9CTpGOhxVGuby98`) | Claude 4 (rodada) | fila — **lei de atualização contínua**: o bloco 19 da AP II Práctica diz que **bocio e adenoma folicular ainda não têm diapositiva** → conferir e completar; conferir também a AP II teórica (tireoide). Grupo B |
+| 2b | **AP II · Clase 8 Tiroides** — parte 1 (teórica) = **PR #1085** (Codex); parte 2 = **Práctica Bloque 19** com o PDF de slides (pp. 30–56: adenoma folicular?) — próxima rodada. — 2 PDFs novos de José (Drive «Slides - outras versões», 09/12 20:27): `FINAL Clase 8 - Patologías tiroideas.pdf` (26 MB, id `13axMZ6YM8ezNoYdovAT4FNGCOW5QcztQ`) e `Anatomia_Patologica_II_Clase_8_Tiroides_TRANSCRIPCION_COMPLETA.pdf` (11 MB, id `1YRTUgjXq4ZK3x1EUv9CTpGOhxVGuby98`) | Claude 4 (rodada) | fila — **lei de atualização contínua**: o bloco 19 da AP II Práctica diz que **bocio e adenoma folicular ainda não têm diapositiva** → conferir e completar; conferir também a AP II teórica (tireoide). Grupo B |
 | 3 | #981 Oftalmología · correções da #1012 | Claude 4 (assumida) | **PR #1074** (refeita a partir da `main`): 11 complementares → versão da prova, mesmo id, bloco = banco; 0 novas; 5 PEND mantidas; contagens 42 exame / 183 complementares. **Mesclada 20:13, ✔ verificada na main**; #1012 fechada. Achado para PR futura (grupo A): no banco de Oftalmo a seção do bloco 08 não fecha antes do 09 (aninhamento de `<div>`) — cuidado com o `ordem.py` nesse arquivo |
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **mesclada** (#1022, 05:07) |
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
@@ -95,7 +98,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
 1. ✅ **Ortopedia · prova nova do Gabriel — MESCLADA (#1080, 09/12 21:08 UTC)**: 12 questões novas q-orto464–475 (bloco + banco; 474 no total), 9 quadros de ensino; 5 itens pendentes por OCR ilegível (relatório `ORTO-PROVA-GABRIEL-3-2026-12-09-RELATORIO.md`). **Para publicar: #1080 (depois da #1074).**
-2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — pode ir na mesma PR do item 1.
+2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — **PARADA: pergunta a José (§6)**. O próprio site (Bloque 12, «Metacarpianos», segundo a cátedra) ensina «férula dorsal o yeso antebraquial: muñeca en posición funcional, **30-40°** de extensión» (prosa, figura, questão e flashcard). Com as opções 90/15°/45°/20°/ninguna, «20°» contradiz esse trecho e «ninguna» fica defensável → duas respostas possíveis (8-A.6).
 3. **Revisão pela regra nova (cátedra 1º):** reabrir o que foi decidido pela literatura contra a cátedra — Farmaco II osteoporose (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
 4. ~~**AP II Práctica** · relabel Parcial 2 + Final~~ → **#1081 mesclada e verificada**.
 5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
@@ -128,10 +131,11 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - Publicar (§3) e informar a última PR publicada.
+- **Gesso de antebraço (Ortopedia):** a cátedra diz «ligera dorsiflexión» (Unidad IV) **e** «30-40° de extensión» (Bloque 12, yeso antebraquial em fratura de metacarpo). Opções da prova: 90 / 15° / 45° / 20° / ninguna. Manter **20°** (e explicar que os 30-40° são a posição da mão nas fraturas de metacarpo), aceitar «ninguna», ou deixar a questão de fora?
 
 ## 7. Estado atual
 
-**09/12 21:10 UTC (Claude 4 · rodada horária):** Mesclada **#1081 AP II Práctica** (decisão 16, grupo A): Parcial 2 (108) + Final riñón (24) + Final tiroides y piel (25) = 157 questões «Basada en preguntas de examen» no bloco e no banco, notas de origem reescritas; ✔ verificada na main. **#1080 Ortopedia** (3.ª prova do Gabriel) foi aberta às 20:52 por outra sessão do Claude 4 e tem **1 P1 do Codex** (critério de Ottawa na q-orto473) — a rodada não mexeu para não haver duas mãos; o dono corrige e pede o Codex de novo. Drive: além da prova de Ortopedia (já na #1080), **2 PDFs novos de José da Clase 8 · Tiroides de AP II** → tarefa §5 2b. **Próximo da rodada:** item 2 da lista (gesso 20°, depois que a #1080 for mesclada — mesmo arquivo) ou §5 2b (AP II tireoide, arquivo livre); item 3 (revisão pela regra cátedra 1º) pede conferir slides.
+**09/12 22:35 UTC (Claude 4 · rodada horária):** Verificação pós-merge da **#1080** (Ortopedia): 12 questões ok no bloco e no banco, mas 4 contagens desatualizadas → corrigidas e **mescladas na #1084** (grupo A, ✔ verificada). **Gesso 20°** parado: o Bloque 12 do próprio site ensina 30-40° para o yeso antebraquial → pergunta a José (§6). Executada a §5 2b parte 1: **#1085** AP II teórica · Tiroides (transcrição da Clase 8; 0 questões; agente separado limpo após correções; `@codex review` pedido). Drive: nada novo desde 20:40. PRs abertas: #1085 (Codex), #1028 (chat, rascunho), #1008/#724 (não mexer). **Próximo:** mesclar #1085 se o Codex vier limpo; §5 2b parte 2 (AP II Práctica Bloque 19 com o PDF de slides); item 3 da lista (regra cátedra 1º).
 
 ---
 
