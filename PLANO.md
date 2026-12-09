@@ -72,11 +72,10 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1052** Dermatología · #981 lote 7b («Turma D»): 8 novas + 2 reformuladas «de examen» + resumo (imunidade inata, gêneros de dermatófitos e origem, fatores, dermatite de contato, acne conglobata, isotretinoína, luz de Wood) (mesclada 09/12 13:08 pela rodada; agente separado + Codex limpo em `8272ddf`).
 
 ### ✅ PODE MESCLAR
-- (nada pendente)
+- **#1055** Dermatología · #981 lote 7c («Semestre anterior»): 7 novas + 1 reformulada «de examen» + resumo (estratos, queratinócito, petéquias, tungíase, fômites, agente da erisipela, furúnculo, LCL) — agente separado + **Codex limpo em `2623ece`**; Guard 🟡 só avisos esperados.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-0. **#1055** Dermatología · #981 lote 7c — `@codex review` pedido em 09/12 ~14:10 UTC (em revisão).
 1. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
@@ -90,7 +89,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **mesclada** (#1022, 05:07) |
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
-| 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c («SEMESTRE ANTERIOR», 7 novas + 1 reformulada) → **#1055** (aguardando Codex); **próximo: `pag_57`**, depois `58-71`. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
+| 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c («SEMESTRE ANTERIOR», 7 novas + 1 reformulada) → **#1055** (Codex limpo, PODE MESCLAR); **próximo: `pag_57`**, depois `58-71`. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
 | 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada. Neurología **#1026** e Ortopedia **#1032** mescladas (opção 2: recolhidas, ids preservados). Próxima: escolher a matéria seguinte com blocos ≥ 10 de prova |
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | fila (grupo B) — detalhes em `coordination/qualidade/ORTO-ENXUGAR-COMPLEMENTARES-RELATORIO.md` |
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** (3 PDFs que José subiu na pasta `Chamorro`, 09/12 04:16) — **issue #1035** | **Work** | Work bloqueou às 05:05 (a #989 não cobria AP II teórica) → criada a **#1035** e comando reenviado na #1008 (06:00 UTC); entrega = PR em `anatomia-patologica-ii.html` (grupo B) |
@@ -107,7 +106,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 14:10 UTC (Claude 4 · rodada horária):** Derma lote 7c («SEMESTRE ANTERIOR», 18 itens: 7 novas + 1 reformulada `q-derma04-04` + 10 duplicatas + resumo da LCL e do furúnculo) → **#1055**; agente separado sem P0 (2 P1 aplicados); `@codex review` pedido. Drive: sem arquivos novos desde 13:00 UTC. Work: sem resposta nova na #1008 (#1035 AP II Chamorro e correções da #1012 pendentes). Próximo da rodada: Derma `pag_57` (outro arquivo só depois que a #1055 mesclar) ou **6b Ortopedia** (arquivo livre).
+**09/12 14:10 UTC (Claude 4 · rodada horária):** Derma lote 7c («SEMESTRE ANTERIOR», 18 itens: 7 novas + 1 reformulada `q-derma04-04` + 10 duplicatas + resumo da LCL e do furúnculo) → **#1055**; agente separado sem P0 (2 P1 aplicados); **Codex limpo em `2623ece` → PODE MESCLAR**. Drive: sem arquivos novos desde 13:00 UTC. Work: sem resposta nova na #1008 (#1035 AP II Chamorro e correções da #1012 pendentes). Próximo da rodada: Derma `pag_57` (outro arquivo só depois que a #1055 mesclar) ou **6b Ortopedia** (arquivo livre).
 
 ---
 
