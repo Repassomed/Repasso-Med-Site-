@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 03:45 UTC · Claude 4 (chat)
+**Atualizado:** 09/12/2026 05:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -54,28 +54,31 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1030** (José, 09/12 03:46 UTC) — tudo o que foi mesclado até a #1030 já está no ar.
 
-- _(nada pendente; as próximas PRs mescladas entram aqui)_
+- **#1013** Anestesiología · #994 lote 4: parcial prático de fármacos — 10 fichas «de examen» + tabela 3-B no Bloque 08 (mesclada 03:56).
+- **#1018** AP I · #989 Retroalimentación de AP1 — 8 novas «de examen» + exemplos de Grocott no resumo (mesclada 04:56).
+- **#1020** Farmacología II · osteoporose pela literatura + bismuto e pancreatite «de examen» + resumo (mesclada 05:02).
+- **#1032** Ortopedia · 22 complementares repetidas recolhidas em «Más preguntas complementarias» (ids preservados, banco inalterado) (mesclada 05:03).
 
-## 4. Fila do Codex (revisar nesta ordem quando o limite voltar · Codex só sob demanda: `@codex review`)
+## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1013** Anestesiología · #994 lote 4 (prático de fármacos: 10 novas + seção nova no Bloque 08). **1º teste do «só quando chamado»** — se o Codex responder com erro, avisar José para religar a revisão automática.
-2. **#1018** AP I · #989 «Retroalimentación de AP1» (8 novas · 12 duplicatas).
-3. **#1020** Farmacología II · decisões 8 e 9: osteoporose pela literatura (reformulada) + bismuto e pancreatite «de examen» (2 novas) + resumo; 2 revisões por agente separado feitas e aplicadas.
-4. **#1022** Dermatología · #981 parte 2 (Q14–22: 6 novas + 3 reformuladas + resumo); revisão por agente separado feita (6 P2 aplicados).
-5. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
+1. **#1022** Dermatología · #981 parte 2 (Q14–22) — **`@codex review` pedido 05:03 UTC**; correções, se houver, = rodada horária (quem pediu).
+2. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
+3. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
 
 | # | Tarefa | Quem | Situação |
 |---|---|---|---|
-| 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | **PR #1018** (fila do Codex) |
+| 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | **mesclada (#1018)** |
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Work | comando na #1008 (Work sem limite até ~03:25 UTC) |
 | 3 | #981 Oftalmología · correções da #1012 | Work | idem |
-| 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **PR #1022** (fila do Codex) |
+| 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **PR #1022** (Codex pedido 05:03) |
 | 4b | #981 Dermatología · Q23–29 (abertas, vários itens) | Claude 4 (rodada) | **decidido pelo precedente** (decisão 13 Anestesiología e #1018 AP I: pergunta aberta de prova vira MCQ «de examen», alternativas reconstruídas, gabarito só se determinável — 8-A.5). José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
-| 5b | PDFs grandes escaneados: `P1 e P2 de fármacos` (47 MB, pp. 9–38) e `Provas Dermato` (59 MB) | Work (Drive) ou José | **o conector do Drive do Claude não baixa arquivos desse tamanho** → pedir ao Work dividir em partes ≤ 4 MB (como os `LEITURA_4MB_…`) quando voltar o limite; se o Work não conseguir, José divide |
-| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada a enxugar. Neurología: **#1026 PODE MESCLAR** (opção 2: recolhidas, ids preservados). Próxima: **Ortopedia** (548 complementares; com id → mesmo modelo da #1026) |
+| 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora.** Dermato: começar depois que a #1022 mesclar (mesmo arquivo). Farmaco P1P2: com o chat (dono de Farmaco II) |
+| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada. Neurología **#1026** e Ortopedia **#1032** mescladas (opção 2: recolhidas, ids preservados). Próxima: escolher a matéria seguinte com blocos ≥ 10 de prova |
+| 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | fila (grupo B) — detalhes em `coordination/qualidade/ORTO-ENXUGAR-COMPLEMENTARES-RELATORIO.md` |
+| 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** (3 PDFs que José subiu na pasta `Chamorro`, 09/12 04:16) | **Work** | comando na #1008 (05:04 UTC); entrega = PR em `anatomia-patologica-ii.html` (grupo B) |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
@@ -89,7 +92,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 03:45 UTC (Claude 4 · chat):** **Codex sob demanda FUNCIONA** (1º teste na #1013: revisou em ~3 min). Mescladas: **#1026** (Neurología, 4 complementares recolhidas em `<details>`, ids preservados — publicar) e painel #1029. **#1013**: 3 P1 do Codex corrigidos pelo chat (midazolam/CYP3A4; contraindicações da dexametasona; tabela 3-B de RAM/contraindicações de todas as fichas) → `@codex review` pedido de novo. **Atribuição:** correções de PR em revisão do Codex = **quem pediu o review** (hoje o chat); a rodada horária NÃO mexe na mesma PR ao mesmo tempo. Work: PDFs grandes (comando 03:31 na #1008), Oftalmología #1012 e AP II Práctica. #1028 (FINAL FAR, rascunho empilhado na #1020): FF-1/FF-2 feitos.
+**09/12 05:05 UTC (Claude 4 · rodada horária):** Mescladas (merge pela rodada funcionou): **#1018** (AP I; Codex limpo em `7d48ed9`), **#1020** (Farmaco II; Codex limpo em `6e53373`) e **#1032** (Ortopedia, enxugar complementares, grupo A, Guard 🟢) → §3 Para publicar (+ #1013). **#1022** Dermato: `@codex review` pedido. **#1028** retarguetada para `main` (continua com o chat). **Work** dividiu os PDFs grandes (Farmaco P1P2 e Provas Dermato, 03:40) → item 5b legível; recebeu o comando de AP II Chamorro «Patologias orais» (6c). Próxima rodada: correções da #1022 se o Codex apontar; senão item 6b (Ortopedia conteúdo) ou próxima matéria de enxugar.
 
 ---
 
