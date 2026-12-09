@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 00:30 UTC · Claude 4 (gerente temporário)
+**Atualizado:** 09/12/2026 00:40 UTC · Claude 4 (chat)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -62,12 +62,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **Ordem exame→complementar (#892):** #900–#906, #910–#913.
 - Sem efeito visível para o aluno (não precisa publicar com urgência): #821, #823, #847, #871, #881, #896, #897, #914, #932.
 
-## 4. Fila do Codex (revisar nesta ordem quando o limite voltar)
+## 4. Fila do Codex (revisar nesta ordem quando o limite voltar · Codex só sob demanda: `@codex review`)
 
-1. **#1013** Anestesiología · #994 lote 4 (prático de fármacos: 10 novas + seção nova no Bloque 08).
-2. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
-3. **#1018** AP I · «Retroalimentación de AP1» (8 novas «de examen» + 12 duplicatas; revisão por agente separado feita, P1 corrigido).
-4. _(próximas PRs do grupo B entram aqui, em ordem de abertura)_
+1. **#1013** Anestesiología · #994 lote 4 (prático de fármacos: 10 novas + seção nova no Bloque 08). **1º teste do «só quando chamado»** — se o Codex responder com erro, avisar José para religar a revisão automática.
+2. **#1018** AP I · #989 «Retroalimentación de AP1» (8 novas · 12 duplicatas).
+3. **#1020** Farmacología II · osteoporose por corticoide pela literatura (decisão 8): questão reformulada + resumo; revisão por agente separado feita (1 correção aplicada).
+4. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
 
 ## 5. Fila de tarefas e atribuições
 
@@ -77,7 +77,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Work | comando na #1008 (Work sem limite até ~03:25 UTC) |
 | 3 | #981 Oftalmología · correções da #1012 | Work | idem |
 | 4 | #981 Dermatología · docx Q14–29 + PDF 59 MB (dividir) | Claude 4 | **próxima** |
-| 5 | #891 Farmacología II · PDF escaneado pp. 9–38 (dividir) + `FINAL FAR.pdf` | Claude 4 | fila |
+| 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7) + bismuto «↑ mucina» e pancreatite por corticoide (decisão 9) | Claude 4 (chat) | próxima do chat (osteoporose → #1020 feita) |
+| 5b | PDFs grandes escaneados: `P1 e P2 de fármacos` (47 MB, pp. 9–38) e `Provas Dermato` (59 MB) | Work (Drive) ou José | **o conector do Drive do Claude não baixa arquivos desse tamanho** → pedir ao Work dividir em partes ≤ 4 MB (como os `LEITURA_4MB_…`) quando voltar o limite; se o Work não conseguir, José divide |
 | 6 | Enxugar complementares (§1), uma matéria por PR, começando por AP II, Neurología, Ortopedia | Claude 4 / Work | fila (grupo A) |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
@@ -92,7 +93,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 00:30 UTC (Claude 4):** Codex e Work sem limite até ~03:25 UTC. Abertas: **#1013** e **#1018** (grupo B, Fila do Codex), **#1012** (Work; aguardando correções pedidas na #1008), **#1008** (canal do Work, não mesclar), **#724** (parada). Nesta rodada: #989 AP I «Retroalimentación» → **PR #1018** (8 novas, 12 duplicatas; Guard 🟡 só avisos de escopo/registro). Nada para mesclar agora. Drive: nenhum arquivo novo desde 21:30 UTC. Próxima tarefa do Claude 4: Dermatología (#981, docx Q14–29 + PDF 59 MB).
+**09/12 00:40 UTC (Claude 4 · chat):** nada do grupo A para mesclar. Codex e Work sem limite até ~03:25 UTC. Abertas: **#1013**, **#1018**, **#1020** (grupo B, Fila do Codex §4), **#1012** (Work, CORRIGIR), **#1008** (canal do Work), **#724** (parada). Feito no chat: **#1020** Farmacología II osteoporose (decisão 8). Bloqueio registrado: PDFs de 47 MB e 59 MB não baixam pelo conector → Work/José (§5 linha 5b). Rodada horária segue com Dermatología (docx Q14–29).
 
 ---
 
