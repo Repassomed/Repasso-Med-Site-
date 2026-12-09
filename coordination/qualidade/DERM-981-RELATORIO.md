@@ -263,6 +263,34 @@ Fontes: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-
 - Contagens: `quiz-item` 173 → 181; tag `oficial` 98 → 108 (+8 novas, +2 reformuladas). Declaradas: «La piel por dentro» 12 (7 + 5) → 14 (7 + 7); «Confirmar y tratar» 10 (9 + 1) → 10 (8 + 2) — conferido por script. Ids: nenhum removido (+8). Flashcards inalteradas.
 - «SEMESTRE ANTERIOR» (18 itens abertos de `pag_22-55`) → **lote 7c** (inventário prévio: a maioria são duplicatas — hidradenite, LCL, vesícula, piolho, *Sarcoptes*, larva migrans, escabiose, erisipela/celulite, leishmaniose mucocutânea; candidatos: ordem dos estratos, queratinócito como célula mais abundante, tungíase pelo ponto negro, reinfestação/fômites na escabiose, agente da erisipela, tratamento do furúnculo, petéquias; `q-derma04-04` pode virar a canônica de exame do diagnóstico da LCL).
 
+### Parte 4 · lote 7c (Claude 4, rodada 09/12/2026 ~14:00 UTC) — «SEMESTRE ANTERIOR» (`pag_22-55`)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-BR1Ol`), OCR do conector, trecho «SEMESTRE ANTERIOR» **lido inteiro** (18 itens abertos com resposta comentada). Prova real (decisão 7 + regra Gabriel). Itens abertos → MCQ/V/F «de examen» pelo precedente da #1036; alternativas reconstruídas (8-A.5), resposta = a da prova conferida com a literatura.
+
+| Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | Nódulos axilares + cicatriz → hidradenite | **Duplicata semântica** | `q-derma05-04`, `q-derma05-07` |
+| 2 | Pápula → úlcera após picadas em zona de bosque → LCL | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma04-04` cobria o mesmo ponto → vira a versão da prova (correta a → c) + resumo (8-A.2: pápula → úlcera em «volcán» na tabela) | `q-derma04-04` (c) |
+| 3 | Ordem dos estratos da epiderme | **Nova** | `q-derma01-04` (b) |
+| 4 | Vesícula ≤ 0,5 cm | **Duplicata** | `q-derma02-01` |
+| 5 | Pontos vermelhos por extravasamento de hemácias (rickettsiose) = petéquias | **Nova** (`q-derma02-08` cobra equimose; `q-derma17` púrpura palpável) + resumo «(1 a 2 mm)» | `q-derma02-19` (c) |
+| 6 | Célula mais abundante = queratinócito | **Nova** | `q-derma01-05` (d) |
+| 7 | Agente da pediculose | **Duplicata semântica** (trivial; `q-derma04-18`, `q-derma04-20`) | — |
+| 8 | Onde age o *Sarcoptes* (estrato córneo) | **Duplicata semântica** | `q-derma22` (+ explicação de `q-derma04-01`) |
+| 9, 11 | Lesão serpiginosa pruriginosa (pós-praia) = larva migrans | **Duplicata** | `q-derma04-16` |
+| 10 | Prurido noturno + colega de quarto = escabiose | **Duplicata** | `q-derma04-10` |
+| 12 | Corte na perna, febre, dor sem abscesso → celulite ou erisipela | **Duplicata** (a própria prova diz «necesita más datos») | `q-derma05-14`, `q-derma05-01` |
+| 13 | Pápula/nódulo com ponto negro central = tungíase | **Nova** (`q-derma04-21` cobra o sítio, não o diagnóstico) | `q-derma04-22` (b) |
+| 14 | Ivermectina 1.ª linha na escabiose (F) | **Duplicata semântica** | `q-derma04-19` |
+| 15 | Evitar reinfestação (fômites) | **Nova** | `q-derma04-23` (d) |
+| 16 | Leishmaniose mucocutânea | **Duplicata** | `q-derma04-17` |
+| 17 | Agente da erisipela = *S. pyogenes* | **Nova** (só aparecia em explicações/tabela) | `q-derma05-20` (c) |
+| 18 | Furúnculo: ivermectina 1.ª linha (F) | **Nova** V/F + resumo (8-A.2: parágrafo «Cómo se trata el forúnculo», IDSA 2014). Divergência: o comentário da prova dá mupirocina tópica como 1.ª linha do furúnculo leve; a literatura (IDSA) dá calor local/drenagem ± antibiótico oral → **literatura prevalece** (§1); o site diz que a mupirocina «como único tratamiento» não alcança | `q-derma05-21` (F) |
+
+- Revisão por agente separado (09/12 ~14:10 UTC): sem P0; 2 P1 aplicados — resumo da LCL ganhou pápula → úlcera em «volcán» (8-A.2), e tirado do parágrafo do furúnculo o aparte «no con antiparasitarios» (pista da V/F). P2 aplicados: distrator b de `q-derma04-23` alongado (pista de comprimento), dica de prova trocada por conteúdo em `q-derma01-05`, «(1 a 2 mm)» nas petéquias, mupirocina suavizada para «como único tratamiento». Pendente de conferência: se o slide da cátedra lista mupirocina no furúnculo leve.
+- Ordem: `ordem.py corrigir` subiu `q-derma04-04` (agora de exame); `verificar` OK.
+- Contagens: `quiz-item` 181 → 188; tag `oficial` 108 → 116 (+7 novas, +1 reformulada). Declaradas: «La piel por dentro» 14 (7 + 7) → 16 (7 + 9); «El lenguaje de las lesiones» 32 (10 + 22) → 33 (10 + 23) — conferido por script. Ids: nenhum removido (+7). Flashcards inalteradas.
+
 ### Pendências
-- **Parte 4 · lote 7c:** «SEMESTRE ANTERIOR» de `pag_22-55`; depois `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo. Itens 6 e 10–12 da prova do lote 7a: procurar nas páginas seguintes.
+- **Parte 4 · lote 7c feito (PR do lote 7c).** Próximos: `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo. Itens 6 e 10–12 da prova do lote 7a: procurar nas páginas seguintes.
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
