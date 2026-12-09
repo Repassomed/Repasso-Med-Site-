@@ -109,6 +109,7 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_02-02` (id `1v6MBHuAkSux6JSqXbWK4rSNA0d8M
 - Contagens: `quiz-item` 148 → 150; «Basada en preguntas de examen» 59 → 61 (+2 novas); ids: nenhum removido (+2: `q-derma09-06`, `q-derma09-07`). Flashcards inalteradas (o mazo geral repete as do bloco; não criar divergência). Bloque 04 não declara contagem.
 - Gabarito do bloco 04: c · b · a (exame) · c · c · d · V.
 - Revisão por agente separado (09/12 ~08:10 UTC): sem P0. P1 corrigidos: arquivo acidental `ORDEM-QUESTOES-RELATORIO.md` na raiz retirado; «todos carcinomas espinocelulares» → «en su gran mayoría» (+ adenocarcinoma de colo/VPH 18). P2 corrigidos: «el principal virus», cobertura da vacina por formulação, «entra por la capa basal», «toallas» (fômite) tirado do caso da 09-06, frase truncada da explicação da 09-07.
+- Codex (09/12 08:02 UTC): 1 P1 corrigido — separar a oncogênese dos VPH mucosos de alto risco (16/18: E6/E7 → p53/Rb; colo, ânus, pênis, vulva, orofaringe, Bowen) da dos VPH beta cutâneos (5/8: cofatores da UV na pele fotoexposta do imunodeprimido e na epidermodisplasia verruciforme), no resumo, na explicação e no raciocínio clínico da `q-derma09-07`.
 
 ### Pendências
 - **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_05` em diante (p. 5 começa outra prova parcial teórica: lesões elementares — pápula × placa, fissura…), uma PR por lote, sem empilhar no mesmo arquivo.
