@@ -183,6 +183,24 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_13-13` (id `1Yc3Gois0WsDcUsYw5MM3VOauAKp3
 - Revisão por agente separado (09/12 ~10:20 UTC): sem P0; gabaritos, `checkTF` e HTML confirmados. P1 corrigido: «la única tiña en la que el tópico nunca alcanza» exagerava (tiña da barba e granuloma de Majocchi também pedem sistêmico) → resumo e raciocínio da `q-derma06-01` ajustados. P2 corrigidos: alternativas da `q-derma07-10` sem a pista «Normal» e com um distrator baixo («Menor de 3,5»); tabela da candidíase oral separa atrófica aguda (pós-antibiótico) × crônica (prótese); explicação da `q-derma09-10` cita a síndrome «en guante y calcetín» do B19; relatório corrigido sobre o IDSA 2016. Registro consciente: a `q-derma06-01` deixa de cobrar o «por quê» como item; o mecanismo segue na explicação.
 - Contagens: `quiz-item` 155 → 168; marcas de exame (MCQ + V/F) 77 → 91 (+13 novas, +1 reformulada); V/F «basada en examen» 9 → 12. Os blocos 04, 06 e 07 não declaram contagem no texto. Ids: nenhum removido (+13). Flashcards: 1 alterada (eritema infeccioso), nenhuma nova.
 
+### Parte 4 · lote 6 (Claude 4, rodada 09/12/2026 ~11:00 UTC) — `Provas Dermato` pp. 16–21
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_16-21` (id `1_J6cVwK5Hvo_NlDlRMf2IHvquAz2_Rw-`), OCR do conector. Contém três trechos de provas **já integradas**:
+
+- itens 12–20 da prova do lote 5 (pH vaginal → `q-derma07-10`; Koplik → `q-derma09-08`; parvovírus B19 → `q-derma09-09`; mejillas abofeteadas → `q-derma09-10`; V/F reação id → `q-derma06-07`; *T. rubrum* → `q-derma06-14`; piedra negra → `q-derma06-16`; CMC → `q-derma07-11`; rubéola → `q-derma09-11`);
+- outra cópia completa da 1.ª prova parcial da Dra. Janna Martínez, sección B (a mesma do docx e do lote 4: itens 1–20 → `q-derma12`, `q-derma02-02`, `q-derma02-13`, `q-derma02-04`, `q-derma20`, `q-derma22`, `q-derma02-03`, `q-derma02-01`, `q-derma05-06`, `q-derma02-05`, `q-derma04-07`, `q-derma04-11`, `q-derma04-06`, `q-derma05-10`, `q-derma05-11`, `q-derma09`, `q-derma05`, `q-derma01-01`, `q-derma01`, `q-derma03`);
+- itens 1–2 da prova do lote 3 (pápula × placa → `q-derma12`; fisura → `q-derma02-15`).
+
+**Resultado: 31/31 duplicatas — nada a inserir, site inalterado.** As respostas marcadas coincidem com os gabaritos do site (nas V/F ilegíveis pelo OCR vale o gabarito da literatura já registrado no lote 5).
+
+### Inventário prévio de `pag_22-55` (para o lote 7)
+
+`LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-BR1Ol`, ~68 mil caracteres no OCR). A maior parte são **cópias/gabaritos comentados** das provas já integradas (lotes 1, 3, 4, 5). Trechos **ainda não processados** (candidatos):
+- prova com «¿Una pápula se define como…», urticária → habón, poiquilodermia, lesão em diana → eritema multiforme, quiste, transmissão dos piolhos, *Tunga penetrans* (plantas/interdigitais), febre maculosa → doxiciclina, carbúnculo/ántrax (não remover a escara), ectima × impetigo, V/F 15–20 (epiderme, vesícula × pústula, liquenificação, diascopia, pápula, melanócitos);
+- «Turma D»: *Epidermophyton* (pele e unhas, não cabelo), dermatófitos zoofílicos/geofílicos mais inflamatórios, cultivo micológico, imunidade inata, andrógenos na acne, corticoide oral na dermatite de contato grave, e outros;
+- gabarito comentado com «agente da erisipela = *S. pyogenes*» e forúnculo (mupirocina/cefalexina).
+Cada item precisa da auditoria 8-A.1 contra o site antes de entrar (vários já devem estar cobertos).
+
 ### Pendências
-- **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_16-21` em diante (depois `pag_22-55`, `pag_56`, `pag_57`, `pag_58-71`), uma PR por lote, sem empilhar no mesmo arquivo.
+- **Parte 4 · lotes seguintes:** `pag_22-55` (lote 7; inventário acima), depois `pag_56`, `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo.
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
