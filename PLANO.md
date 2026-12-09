@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 16:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 09/12/2026 16:15 UTC · Claude 4 (chat)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -25,7 +25,8 @@ Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado
 
 ## 1. Regras permanentes de José (valem acima de pedidos antigos)
 
-- **Literatura prevalece** sobre prova/cátedra em divergência (Patologia: Robbins; Semiología II: literatura clássica); a explicação pode citar a versão da prova.
+- **Na dúvida, em QUALQUER matéria, segue-se a literatura** (José, 09/12 16:07 UTC). **Literatura prevalece** sobre prova/cátedra em divergência (Patologia: Robbins; Semiología II: literatura clássica); a explicação pode citar a versão da prova.
+- **Verificação pós-merge obrigatória** (José, 09/12): depois de cada merge de questões, conferir na `main` que cada enunciado novo/reformulado está no arquivo — no bloco **e** no banco quando a matéria tem banco (Dermatología não tem) — e que as contagens declaradas batem. Registrar «✔ verificado na main» na linha da PR em §3. (Conferido em 09/12 16:10: #1013, #1018, #1020, #1022–#1057 — todas presentes.) O site publicado não é conferível daqui (conteúdo atrás de login); por isso José informa a última PR publicada.
 - **Tudo o que Gabriel Monteiro subir no Drive é prova real** → «Basada en preguntas de examen» pela 8-A, sem perguntar.
 - **8-A.1-B:** se uma complementar cobre o mesmo ponto de uma questão de prova, a **canônica é a versão da prova** (substituir no lugar, mesmo id).
 - **8-A.2:** se a prova cobra algo que o resumo não ensina, o **resumo ganha a explicação** organizada, e a questão entra.
@@ -101,12 +102,20 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
+### Decisões de José 09/12 16:07 UTC
+- AP I (#1018) «Chagas × sobrecarga de volume»: **segue a literatura** (como está). AP II Práctica 1.º parcial (112) e «Refuerzo»: **ficam complementares** (definitivo).
+- **Work sem resposta desde 05:56 UTC → o Claude 4 ASSUME as tarefas do Work** (rodada horária executa, uma por rodada, nesta ordem):
+  1. **Ortopedia · prova nova do Gabriel** `Ortopedia Final_260519_235847_260630_184859.pdf` (4,2 MB, id `1WKrDbzTSnru36HkL327l8Mku8QREGGwU`, pasta `7º semestre › Ortopedia › questões`, 09/12 16:00 UTC) → «de examen» pela 8-A. **Prioridade.**
+  2. **#1035** AP II teórica (Chamorro, 3 PDFs) — comando que estava com o Work.
+  3. **#1012** Oftalmología — aplicar as correções pedidas ao Work na própria branch (ou refazer a partir da `main` se a branch estiver quebrada; Guard 🔴).
+  4. **#1028** FINAL FAR (Farmaco II) lotes FF-3…FF-6.
+  5. PDF de 47 MB de Farmaco II (pp. 9–38): conector não baixa → se ninguém conseguir dividir, **pedir a José** que divida em partes ≤ 4 MB.
+- Se o Work voltar, recebe só tarefas novas (nada do que já foi assumido acima).
+
 ## 6. Pendências que dependem de José
 
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
-- AP II Práctica: 1.º parcial (112) e «Refuerzo» seguem complementares — confirmar se também são de prova.
 - Publicar (§3) e informar a última PR publicada.
-- **AP I (#1018):** a cátedra aceitou «Enfermedad de Chagas» como exemplo de sobrecarga de volume? (o site segue a literatura: insuficiência valvar; Chagas citado na explicação como miocardiopatia dilatada).
 
 ## 7. Estado atual
 
