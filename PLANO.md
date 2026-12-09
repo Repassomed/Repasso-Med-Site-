@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 20:45 UTC · Claude 4 (chat)
+**Atualizado:** 09/12/2026 20:50 UTC · Claude 4 (chat)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -25,12 +25,12 @@ Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado
 
 > **⛔ WORK SUSPENSO (José, 09/12 20:03 UTC):** não enviar comandos `WORK EXECUTAR` nem esperar entregas do ChatGPT Work. **O Claude 4 assume todas as tarefas dele** (Oftalmología #1012/#1074, AP II, PDFs, enxugar complementares, etc.). A PR #1008 continua aberta só como registro (não mesclar). Só retomar o Work por nova decisão de José.
 
-> **🆕 Gabarito de prova (José, 09/12 20:36 UTC):** nem toda resposta marcada nas provas está certa → o gabarito segue **1º os materiais da cátedra** e **2º a literatura-base**. ⚠️ Isto inverte a regra anterior («literatura prevalece sobre a cátedra», decisões de 08/12 e 09/12 16:07) — **conflito cátedra × literatura perguntado a José**; até a resposta, nada já mesclado é revertido.
+> **🆕 REGRA DEFINITIVA DE GABARITO E CONTEÚDO (José, 09/12 20:44 UTC): SEMPRE a cátedra primeiro, depois a literatura.** Nem toda resposta marcada em prova está certa: o gabarito segue **1º os materiais da cátedra** (slides, aulas, provas oficiais da cátedra) e **2º a literatura-base** — a literatura completa o que a cátedra não diz (ex.: gesso de antebraço «ligera dorsiflexión» → 20°) e, em divergência, entra **na explicação**, sem trocar a resposta da cátedra. **Substitui** a regra anterior «literatura prevalece» (decisões de 08/12 e 09/12 16:07).
 > **Ortopedia · gesso de antebraço (pendência da #1067):** cátedra (Dr. Torres, «UNIDAD IV – Inmovilizaciones», slide «Yeso completo de antebrazo»): «muñeca en **ligera dorsiflexión**», sem número; literatura (posição funcional do punho no gesso antebraquial ≈ 20°) → gabarito **d) 20°**. Entra como «de examen» (opções 90 / 15° / 45° / 20° / ninguna), explicando que a cátedra diz «ligera» e a literatura a quantifica em ~20°. Tarefa da rodada (grupo B).
 
 ## 1. Regras permanentes de José (valem acima de pedidos antigos)
 
-- **Na dúvida, em QUALQUER matéria, segue-se a literatura** (José, 09/12 16:07 UTC). **Literatura prevalece** sobre prova/cátedra em divergência (Patologia: Robbins; Semiología II: literatura clássica); a explicação pode citar a versão da prova.
+- ~~Na dúvida, segue-se a literatura~~ → **substituída em 09/12 20:44: cátedra 1º, literatura 2º** (ver aviso no topo). A prova marcada pelo aluno nunca é gabarito automático (Patologia: Robbins; Semiología II: literatura clássica); a explicação pode citar a versão da prova.
 - **Verificação pós-merge obrigatória** (José, 09/12): depois de cada merge de questões, conferir na `main` que cada enunciado novo/reformulado está no arquivo — no bloco **e** no banco quando a matéria tem banco (Dermatología não tem) — e que as contagens declaradas batem. Registrar «✔ verificado na main» na linha da PR em §3. (Conferido em 09/12 16:10: #1013, #1018, #1020, #1022–#1057 — todas presentes.) O site publicado não é conferível daqui (conteúdo atrás de login); por isso José informa a última PR publicada.
 - **Tudo o que Gabriel Monteiro subir no Drive é prova real** → «Basada en preguntas de examen» pela 8-A, sem perguntar.
 - **8-A.1-B:** se uma complementar cobre o mesmo ponto de uma questão de prova, a **canônica é a versão da prova** (substituir no lugar, mesmo id).
@@ -89,6 +89,20 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
+
+### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
+1. **Ortopedia · prova nova do Gabriel** `Provas_Ortopedia_Respondidas.pdf` (id `1XXbwrn9jOaK80Ju5k4JOqg325owWQfD2`, 2,3 MB, 09/12 20:34 UTC) → «de examen» pela 8-A, gabarito pela regra cátedra → literatura. **PRIORIDADE.**
+2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — pode ir na mesma PR do item 1.
+3. **Revisão pela regra nova (cátedra 1º):** reabrir o que foi decidido pela literatura contra a cátedra — Farmaco II osteoporose (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
+4. **AP II Práctica** · relabel Parcial 2 + Final + notas de origem (decisão 16, grupo A).
+5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
+6. **Farmaco II** · questões das 2 provas reais do PDF comprimido (source-pack #1065, parte B).
+7. **Farmaco II** · revisão geral do resumo (tabelas mantidas; «Desde cero» enxuto; anotações parte A).
+8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados).
+9. **#892** ordem exame → complementar nas matérias que faltam (grupo A).
+10. **Oftalmología** · seção do bloco 08 no banco que não fecha (achado da #1074, grupo A).
+11. **#894** relatório de qualidade por matéria.
+- **José:** #893 teste do «Olvidé mi contraseña».
 
 ### Prioridades de José 09/12 16:22 UTC (substituem a ordem anterior)
 1. **PRIORIDADE MÁXIMA — AP II teórica (Chamorro, #1035 — concluída 18:30, 0 novas)** e **Ortopedia · prova nova do Gabriel (#1067 mesclada)** (`Ortopedia Final…pdf`, id `1WKrDbzTSnru36HkL327l8Mku8QREGGwU`). Uma rodada cada, alternando.
