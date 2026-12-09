@@ -233,6 +233,36 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-B
 - Ordem: `ordem.py corrigir` subiu `q-derma25` e `q-derma04-12` (agora de exame) para os grupos de exame; `verificar` OK (só a ordem mudou).
 - Contagens: `quiz-item` 168 → 173; «Basada en preguntas de examen» (tag `oficial`, inclui V/F) 91 → 98 (+5 novas, +2 reformuladas). Grupo «El lenguaje de las lesiones» declarado «31: 11 + 20» → «32: 10 + 22» (conferido por script). Os blocos 02 e 03 não declaram contagem. Ids: nenhum removido (+5: `q-derma02-18`, `q-derma04-20`, `q-derma04-21`, `q-derma05-18`, `q-derma05-19`). Flashcards inalteradas.
 
+### Parte 4 · lote 7b (Claude 4, rodada 09/12/2026 ~13:00 UTC) — «Turma D» (`pag_22-55` fim + `pag_56`)
+
+Fontes: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-BR1Ol`, itens 1–12 da «Turma D», com justificativas) e `LEITURA_4MB_DERMATO_PROVAS_pag_56-56` (id `1OGA-i9R10FuWQxxBijMLmThUS9QQQXal`, justificativa do 12 e itens 13–17), OCR do conector, **lidos inteiros**. Gabaritos determináveis pelas justificativas do próprio documento; todos conferidos com a literatura (sem divergência).
+
+| Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | Gênero que afeta pele e unhas, não pelo = *Epidermophyton* | **Nova** | `q-derma06-17` (c) |
+| 2 | Maior inflamação = zoofílicos (e geofílicos) | **Nova**; alternativas reconstruídas (8-A.5) | `q-derma06-18` (d) |
+| 3 | Para que serve o KOH (ver hifas) | **Duplicata semântica** | `q-derma06-02`, `q-derma33`, `q-derma06-11` |
+| 4 | Tiña do couro cabeludo = tinea capitis | **Duplicata** (trivial; coberta por `q-derma06-06`, `q-derma06-01`) | — |
+| 5 | Fatores ambientais das dermatofitoses | **Nova** (reordenada: correta em a) | `q-derma06-19` (a) |
+| 6 | Para que serve o cultivo (identificar a espécie) | **Duplicata semântica** (`q-derma06-11` confirma com KOH + cultivo; `q-derma06-13` usa o cultivo que identifica *T. rubrum*) | — |
+| 7 | Imunidade inata: rápida, sem exposição prévia | **Nova** + resumo (8-A.2: o resumo não ensinava inata × adaptativa) | `q-derma01-02` (c) |
+| 8 | Barreira física da inata = pele e mucosas | **Nova** (reordenada: correta em a) | `q-derma01-03` (a) |
+| 9 | DCA = hipersensibilidade tipo IV | **Duplicata semântica** | `q-derma10-01` |
+| 10 | DCI = dano direto, sem sensibilização | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar V/F `q-derma10-05` cobria o mesmo ponto → vira a MCQ da prova; alternativa d) («vesículas e prurido», que não é mecanismo) trocada por IgE/tipo I | `q-derma10-05` (a) |
+| 11 | Medida-chave na dermatite de contato = retirar o agente | **Nova** + resumo (pilar geral, corticoide oral só em quadro extenso/grave, sem dose); distrator «laca de ciclopirox» trocado por «corticoide oral em todos os casos» | `q-derma10-10` (c) |
+| 12 | Andrógenos no acne | **Duplicata semântica** (`q-derma08-14` 5-alfa-redutase → sebo; `q-derma08-11` antiandrógeno) | — |
+| 13 | Acne leve → tópico (peróxido ± retinoide) | **Duplicata** | `q-derma08-08` |
+| 14 | Acne conglobata | **Nova** + resumo (nódulos/quistes/abscessos por fístulas, cicatrizes) | `q-derma08-16` (d) |
+| 15 | Indicação da isotretinoína | **Nova** + resumo (conglobata e fulminans; fulminans começa com corticoide oral); distrator «profilaxia de pediculose» trocado por «acne comedoniano leve» | `q-derma08-17` (a) |
+| 16 | Efeito adverso mais frequente da isotretinoína = xerose | **Duplicata exata** | `q-derma08-12` |
+| V/F 17 | Luz de Wood serve para todas as tiñas (F) | **Reformulada no lugar** (8-A.1-B): a complementar `q-derma33` (Wood negativo → KOH) cobria o mesmo ponto → vira a V/F da prova; o caso e a tiña incógnito ficam na explicação | `q-derma33` (F) |
+
+- Resumo (8-A.2): Bloque 01 — parágrafo «La piel también es un órgano de defensa» (inata × adaptativa, barreiras físicas, defensinas, neutrófilos/macrófagos, Langerhans como ponte). Bloque 06 — novo quadro «Los tres géneros: qué invade cada uno y de dónde viene» (piel/pelo/unha por gênero; antropofílico × zoofílico × geofílico; fatores que favorecem). Bloque 05 — pilar comum do tratamento da dermatite de contato (identificar e retirar o agente). Bloque 08 — conglobata detalhado + indicação da isotretinoína nas formas graves.
+- Revisão por agente separado (09/12 ~13:15 UTC): sem P0; 2 P1 de pista por comprimento (8-A.6-C) aplicados — alternativas de `q-derma06-19` e `q-derma08-17` equilibradas; P2 aplicados: Wood «sobre todo» *Microsporum*, linha de *Trichophyton* no quadro, sequências de letras quebradas (`q-derma06-18` → d, `q-derma10-05` → a), distrator absoluto de `q-derma10-10` suavizado.
+- Ordem: `ordem.py corrigir` subiu `q-derma10-05` e `q-derma33` (agora de exame); `verificar` OK (só a ordem mudou).
+- Contagens: `quiz-item` 173 → 181; tag `oficial` 98 → 108 (+8 novas, +2 reformuladas). Declaradas: «La piel por dentro» 12 (7 + 5) → 14 (7 + 7); «Confirmar y tratar» 10 (9 + 1) → 10 (8 + 2) — conferido por script. Ids: nenhum removido (+8). Flashcards inalteradas.
+- «SEMESTRE ANTERIOR» (18 itens abertos de `pag_22-55`) → **lote 7c** (inventário prévio: a maioria são duplicatas — hidradenite, LCL, vesícula, piolho, *Sarcoptes*, larva migrans, escabiose, erisipela/celulite, leishmaniose mucocutânea; candidatos: ordem dos estratos, queratinócito como célula mais abundante, tungíase pelo ponto negro, reinfestação/fômites na escabiose, agente da erisipela, tratamento do furúnculo, petéquias; `q-derma04-04` pode virar a canônica de exame do diagnóstico da LCL).
+
 ### Pendências
-- **Parte 4 · lote 7b:** «SEMESTRE ANTERIOR» e «Turma D» de `pag_22-55` (+ continuação em `pag_56`); depois `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo. Itens 6 e 10–12 da prova do lote 7a: procurar nas páginas seguintes.
+- **Parte 4 · lote 7c:** «SEMESTRE ANTERIOR» de `pag_22-55`; depois `pag_57`, `pag_58-71`, uma PR por lote, sem empilhar no mesmo arquivo. Itens 6 e 10–12 da prova do lote 7a: procurar nas páginas seguintes.
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
