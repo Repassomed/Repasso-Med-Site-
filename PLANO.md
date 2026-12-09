@@ -55,16 +55,16 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1062** (José, 09/12 16:22 UTC) — tudo o que foi mesclado até a #1062 já está no ar.
 
-- _(nada pendente; as próximas PRs mescladas entram aqui, com «✔ verificado na main»)_
+- **#1065** Farmacología II · transcrição do PDF de 47 MB (só `coordination/`, nada visível ao aluno)
+- **#1067** Ortopedia · prova final nova do Gabriel: 5 novas «de examen» (q-orto459–463) + 2 reformuladas (q-orto86, q-orto248) + resumo blocos 05/11 — Codex limpo em `71a798c` (1 P1 corrigido) — mesclada 09/12 17:12 UTC — **✔ verificado na main** (7 ids no bloco e no banco; 462 = 462; contagens dos blocos 05/06/08/11 e nota final batem)
 
 ### ✅ PODE MESCLAR
 - (nada pendente)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1067** Ortopedia · prova final nova do Gabriel — `@codex review` pedido em 09/12 17:28 UTC (agente separado sem P0; P1 aplicados). Limpa → mesclar e verificar na `main`.
-2. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
-3. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
+1. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
+2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
 
@@ -94,7 +94,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ### Decisões de José 09/12 16:07 UTC
 - AP I (#1018) «Chagas × sobrecarga de volume»: **segue a literatura** (como está). AP II Práctica 1.º parcial (112) e «Refuerzo»: **ficam complementares** (definitivo).
 - **Work sem resposta desde 05:56 UTC → o Claude 4 ASSUME as tarefas do Work** (rodada horária executa, uma por rodada, nesta ordem):
-  1. ~~Ortopedia · prova nova do Gabriel~~ → **PR #1067** (5 novas + 2 reformuladas; no Codex). Pendências: dorsiflexão do gesso de antebraço (sem gabarito legível); nota de literatura no bloco 11 («la intervención inmediata no mejora el pronóstico» × AO Spine 2017) → PR própria (grupo B), depois da #1067.
+  1. ~~Ortopedia · prova nova do Gabriel~~ → **#1067 mesclada e verificada** (5 novas + 2 reformuladas). Pendências: dorsiflexão do gesso de antebraço (sem gabarito legível); nota de literatura no bloco 11 («la intervención inmediata no mejora el pronóstico» × AO Spine 2017) → PR própria (grupo B), depois da #1067.
   2. **#1035** AP II teórica (Chamorro, 3 PDFs) — comando que estava com o Work.
   3. **#1012** Oftalmología — aplicar as correções pedidas ao Work na própria branch (ou refazer a partir da `main` se a branch estiver quebrada; Guard 🔴).
   4. **#1028** FINAL FAR (Farmaco II) lotes FF-3…FF-6.
@@ -108,7 +108,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 17:30 UTC (Claude 4 · rodada horária):** Ortopedia · prova final nova do Gabriel processada → **PR #1067** (5 novas «de examen» q-orto459–463 + 2 reformuladas no lugar q-orto86/q-orto248 + resumo blocos 05/11; bloco = banco 462; Guard local 🟡; agente separado sem P0, 3 P1 aplicados) → **`@codex review` pedido**. Desde a última rodada: #1065/#1066 (PDF 47 MB de Farmaco II transcrito) mescladas pelo chat. Drive: nada novo desde 16:00 UTC. Work: sem resposta na #1008 desde 05:56. Próximo da rodada: **#1035 AP II teórica (Chamorro)** (alternando com Ortopedia); depois Farmaco II (provas da Parte B do PDF 47 MB, empilhar com #1028 ou depois), #1012 Oftalmo.
+**09/12 17:30 UTC (Claude 4 · rodada horária):** Ortopedia · prova final nova do Gabriel processada → **PR #1067** (5 novas «de examen» q-orto459–463 + 2 reformuladas no lugar q-orto86/q-orto248 + resumo blocos 05/11; bloco = banco 462; Guard local 🟡; agente separado sem P0, 3 P1 aplicados) → Codex achou 1 P1 (prognóstico da lesão completa dito de forma determinista) → corrigido → **Codex limpo** → **mesclada 17:12 UTC** e **✔ verificada na main**. Desde a última rodada: #1065/#1066 (PDF 47 MB de Farmaco II transcrito) mescladas pelo chat. Drive: nada novo desde 16:00 UTC. Work: sem resposta na #1008 desde 05:56. Próximo da rodada: **#1035 AP II teórica (Chamorro)** (alternando com Ortopedia); depois Farmaco II (provas da Parte B do PDF 47 MB, empilhar com #1028 ou depois), #1012 Oftalmo.
 
 ---
 
