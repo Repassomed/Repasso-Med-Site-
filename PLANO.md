@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 08/12/2026 23:35 UTC · Claude 4 (gerente temporário)
+**Atualizado:** 09/12/2026 00:30 UTC · Claude 4 (gerente temporário)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -66,16 +66,17 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 1. **#1013** Anestesiología · #994 lote 4 (prático de fármacos: 10 novas + seção nova no Bloque 08).
 2. **#1012** Oftalmología (Work) — **só depois** que o Work aplicar as correções do gerente (comando na #1008).
-3. _(próximas PRs do grupo B entram aqui, em ordem de abertura)_
+3. **#1018** AP I · «Retroalimentación de AP1» (8 novas «de examen» + 12 duplicatas; revisão por agente separado feita, P1 corrigido).
+4. _(próximas PRs do grupo B entram aqui, em ordem de abertura)_
 
 ## 5. Fila de tarefas e atribuições
 
 | # | Tarefa | Quem | Situação |
 |---|---|---|---|
-| 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | próxima |
+| 1 | #989 AP I · PDF «Retroalimentación de AP1» (20 itens) | Claude 4 | **PR #1018** (fila do Codex) |
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Work | comando na #1008 (Work sem limite até ~03:25 UTC) |
 | 3 | #981 Oftalmología · correções da #1012 | Work | idem |
-| 4 | #981 Dermatología · docx Q14–29 + PDF 59 MB (dividir) | Claude 4 | fila |
+| 4 | #981 Dermatología · docx Q14–29 + PDF 59 MB (dividir) | Claude 4 | **próxima** |
 | 5 | #891 Farmacología II · PDF escaneado pp. 9–38 (dividir) + `FINAL FAR.pdf` | Claude 4 | fila |
 | 6 | Enxugar complementares (§1), uma matéria por PR, começando por AP II, Neurología, Ortopedia | Claude 4 / Work | fila (grupo A) |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
@@ -87,10 +88,11 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - AP II Práctica: 1.º parcial (112) e «Refuerzo» seguem complementares — confirmar se também são de prova.
 - Publicar (§3) e informar a última PR publicada.
+- **AP I (#1018):** a cátedra aceitou «Enfermedad de Chagas» como exemplo de sobrecarga de volume? (o site segue a literatura: insuficiência valvar; Chagas citado na explicação como miocardiopatia dilatada).
 
 ## 7. Estado atual
 
-**08/12 23:35 UTC (Claude 4):** Codex **e** Work sem limite até ~03:25 UTC (00:25 em Asunción). Abertas: **#1013** (grupo B, fila do Codex), **#1012** (Work; CORRIGIR, ver §4), **#1008** (canal do Work, não mesclar), **#724** (parada). #1015 (painel da rodada 23:25) incorporada aqui e fechada. As 12 fotos da #994 (Anestesiología) estão no site ou na #1013. Drive: nenhum arquivo novo desde 21:30 UTC.
+**09/12 00:30 UTC (Claude 4):** Codex e Work sem limite até ~03:25 UTC. Abertas: **#1013** e **#1018** (grupo B, Fila do Codex), **#1012** (Work; aguardando correções pedidas na #1008), **#1008** (canal do Work, não mesclar), **#724** (parada). Nesta rodada: #989 AP I «Retroalimentación» → **PR #1018** (8 novas, 12 duplicatas; Guard 🟡 só avisos de escopo/registro). Nada para mesclar agora. Drive: nenhum arquivo novo desde 21:30 UTC. Próxima tarefa do Claude 4: Dermatología (#981, docx Q14–29 + PDF 59 MB).
 
 ---
 
