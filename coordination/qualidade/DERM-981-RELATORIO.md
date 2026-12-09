@@ -240,7 +240,7 @@ Fontes: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-
 | Nº | Tema | Decisão | Destino |
 |---|---|---|---|
 | 1 | Gênero que afeta pele e unhas, não pelo = *Epidermophyton* | **Nova** | `q-derma06-17` (c) |
-| 2 | Maior inflamação = zoofílicos (e geofílicos) | **Nova**; alternativas reconstruídas (8-A.5) para não haver duas «espécies» sem sentido | `q-derma06-18` (b) |
+| 2 | Maior inflamação = zoofílicos (e geofílicos) | **Nova**; alternativas reconstruídas (8-A.5) | `q-derma06-18` (d) |
 | 3 | Para que serve o KOH (ver hifas) | **Duplicata semântica** | `q-derma06-02`, `q-derma33`, `q-derma06-11` |
 | 4 | Tiña do couro cabeludo = tinea capitis | **Duplicata** (trivial; coberta por `q-derma06-06`, `q-derma06-01`) | — |
 | 5 | Fatores ambientais das dermatofitoses | **Nova** (reordenada: correta em a) | `q-derma06-19` (a) |
@@ -248,7 +248,7 @@ Fontes: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-
 | 7 | Imunidade inata: rápida, sem exposição prévia | **Nova** + resumo (8-A.2: o resumo não ensinava inata × adaptativa) | `q-derma01-02` (c) |
 | 8 | Barreira física da inata = pele e mucosas | **Nova** (reordenada: correta em a) | `q-derma01-03` (a) |
 | 9 | DCA = hipersensibilidade tipo IV | **Duplicata semântica** | `q-derma10-01` |
-| 10 | DCI = dano direto, sem sensibilização | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar V/F `q-derma10-05` cobria o mesmo ponto → vira a MCQ da prova; alternativa d) («vesículas e prurido», que não é mecanismo) trocada por IgE/tipo I | `q-derma10-05` (b) |
+| 10 | DCI = dano direto, sem sensibilização | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar V/F `q-derma10-05` cobria o mesmo ponto → vira a MCQ da prova; alternativa d) («vesículas e prurido», que não é mecanismo) trocada por IgE/tipo I | `q-derma10-05` (a) |
 | 11 | Medida-chave na dermatite de contato = retirar o agente | **Nova** + resumo (pilar geral, corticoide oral só em quadro extenso/grave, sem dose); distrator «laca de ciclopirox» trocado por «corticoide oral em todos os casos» | `q-derma10-10` (c) |
 | 12 | Andrógenos no acne | **Duplicata semântica** (`q-derma08-14` 5-alfa-redutase → sebo; `q-derma08-11` antiandrógeno) | — |
 | 13 | Acne leve → tópico (peróxido ± retinoide) | **Duplicata** | `q-derma08-08` |
@@ -258,6 +258,7 @@ Fontes: `LEITURA_4MB_DERMATO_PROVAS_pag_22-55` (id `1c5dc2OmMslYWLrsYsLqNfWdyPA-
 | V/F 17 | Luz de Wood serve para todas as tiñas (F) | **Reformulada no lugar** (8-A.1-B): a complementar `q-derma33` (Wood negativo → KOH) cobria o mesmo ponto → vira a V/F da prova; o caso e a tiña incógnito ficam na explicação | `q-derma33` (F) |
 
 - Resumo (8-A.2): Bloque 01 — parágrafo «La piel también es un órgano de defensa» (inata × adaptativa, barreiras físicas, defensinas, neutrófilos/macrófagos, Langerhans como ponte). Bloque 06 — novo quadro «Los tres géneros: qué invade cada uno y de dónde viene» (piel/pelo/unha por gênero; antropofílico × zoofílico × geofílico; fatores que favorecem). Bloque 05 — pilar comum do tratamento da dermatite de contato (identificar e retirar o agente). Bloque 08 — conglobata detalhado + indicação da isotretinoína nas formas graves.
+- Revisão por agente separado (09/12 ~13:15 UTC): sem P0; 2 P1 de pista por comprimento (8-A.6-C) aplicados — alternativas de `q-derma06-19` e `q-derma08-17` equilibradas; P2 aplicados: Wood «sobre todo» *Microsporum*, linha de *Trichophyton* no quadro, sequências de letras quebradas (`q-derma06-18` → d, `q-derma10-05` → a), distrator absoluto de `q-derma10-10` suavizado.
 - Ordem: `ordem.py corrigir` subiu `q-derma10-05` e `q-derma33` (agora de exame); `verificar` OK (só a ordem mudou).
 - Contagens: `quiz-item` 173 → 181; tag `oficial` 98 → 108 (+8 novas, +2 reformuladas). Declaradas: «La piel por dentro» 12 (7 + 5) → 14 (7 + 7); «Confirmar y tratar» 10 (9 + 1) → 10 (8 + 2) — conferido por script. Ids: nenhum removido (+8). Flashcards inalteradas.
 - «SEMESTRE ANTERIOR» (18 itens abertos de `pag_22-55`) → **lote 7c** (inventário prévio: a maioria são duplicatas — hidradenite, LCL, vesícula, piolho, *Sarcoptes*, larva migrans, escabiose, erisipela/celulite, leishmaniose mucocutânea; candidatos: ordem dos estratos, queratinócito como célula mais abundante, tungíase pelo ponto negro, reinfestação/fômites na escabiose, agente da erisipela, tratamento do furúnculo, petéquias; `q-derma04-04` pode virar a canônica de exame do diagnóstico da LCL).
