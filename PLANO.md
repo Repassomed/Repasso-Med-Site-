@@ -78,8 +78,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 2 | #989 AP II Práctica · relabel Parcial 2 + Final + notas de origem (decisão 16) | Work | comando na #1008 (Work sem limite até ~03:25 UTC) |
 | 3 | #981 Oftalmología · correções da #1012 | Work | idem |
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **PR #1022** (fila do Codex) |
-| 4b | #981 Dermatología · Q23–29 (abertas, vários itens) | Claude 4 | ❓ formato — pergunta a José (§6) |
-| 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7) + bismuto «↑ mucina» e pancreatite por corticoide (decisão 9) | Claude 4 (chat) | próxima do chat (osteoporose → #1020 feita) |
+| 4b | #981 Dermatología · Q23–29 (abertas, vários itens) | Claude 4 (rodada) | **decidido pelo precedente** (decisão 13 Anestesiología e #1018 AP I: pergunta aberta de prova vira MCQ «de examen», alternativas reconstruídas, gabarito só se determinável — 8-A.5). José pode vetar. |
+| 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7) + bismuto «↑ mucina» e pancreatite por corticoide (decisão 9) | **Claude 4 (chat) — EM ANDAMENTO desde 01:15 UTC; a rodada horária NÃO pega** | osteoporose → #1020 feita |
 | 5b | PDFs grandes escaneados: `P1 e P2 de fármacos` (47 MB, pp. 9–38) e `Provas Dermato` (59 MB) | Work (Drive) ou José | **o conector do Drive do Claude não baixa arquivos desse tamanho** → pedir ao Work dividir em partes ≤ 4 MB (como os `LEITURA_4MB_…`) quando voltar o limite; se o Work não conseguir, José divide |
 | 6 | Enxugar complementares (§1), uma matéria por PR, começando por AP II, Neurología, Ortopedia | Claude 4 / Work | fila (grupo A) |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
@@ -91,7 +91,6 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - AP II Práctica: 1.º parcial (112) e «Refuerzo» seguem complementares — confirmar se também são de prova.
 - Publicar (§3) e informar a última PR publicada.
-- **Dermatología Q23–29 (#981):** são questões abertas com 4–5 itens cada. Transformar cada item em pergunta de múltipla escolha «de examen» (proposta do gerente) ou deixar de fora?
 - **AP I (#1018):** a cátedra aceitou «Enfermedad de Chagas» como exemplo de sobrecarga de volume? (o site segue a literatura: insuficiência valvar; Chagas citado na explicação como miocardiopatia dilatada).
 
 ## 7. Estado atual
