@@ -57,7 +57,7 @@ A PR #1012 (Work) ficou parada com Guard 🔴 (escopo) e sem aplicar a **decisã
 | `q-oft118` | 08 | P1 p.3 · 9 | MCQ epidemiologia do DR regmatógeno | «tipo de DR más frecuente» (alt. «infeccioso» da prova → «combinado traccional-regmatógeno») | c) regmatógeno · números epidemiológicos na explicação |
 | `q-oft121` | 09 | P1 p.3 · 10 | MCQ «cuál es la tríada» | «cuál NO forma parte de la tríada» (alt. «retinosis infecciosa» da prova → «exudados duros en anillo», plausível) | d) · tríada na explicação |
 | `q-oft153` | 11 | P2 p.3 · 12 | MCQ «por qué el álcali es peor» | «la quemadura más grave sería por…» (álcalis × ácidos), alternativas com mecanismo | c) álcalis · saponificação × coagulação |
-| `q-oft154` | 11 | P2 p.3 · 17 | DEFINE penetrante × perfurante | V/F «herida penetrante… orificio de entrada y salida» | FALSO (isso é perfurante) · literatura (BETT) |
+| `q-oft154` | 11 | P2 p.3 · 17 | DEFINE penetrante × perfurante | V/F «herida penetrante… atraviesa el globo ocular, orificio de entrada y salida» («dicha estructura» da prova sem referente → «el globo ocular») | FALSO (isso é perfurante) · literatura (BETT) |
 | `q-oft184` | 15 | P2 p.3 · 18 | MCQ efeitos dos corticoides | «¿cuál NO corresponde a los glucocorticoides?» | a) DR **regmatógeno** — a prova dizia só «desprendimiento de retina»; especificado porque a coriorretinopatia serosa central (DR seroso) é associada aos corticoides (literatura) |
 
 **Cobertura 8-A.2:** todos os pontos já são ensinados no resumo (órbita/lâmina papirácea, humor aquoso no epitélio não pigmentário, acomodação, hipertensão ocular × glaucoma, RD proliferativa, zonificação da retina, tipos de DR, tríada da retinose, álcali × ácido, penetrante × perfurante, efeitos dos corticoides). Nada acrescentado ao resumo.
@@ -67,3 +67,5 @@ A PR #1012 (Work) ficou parada com Guard 🔴 (escopo) e sem aplicar a **decisã
 **Contagens atualizadas:** comentário do topo, nota do banco, selo «42 de exámenes · 183 complementarias» e intros dos blocos 01, 05, 06, 07, 08, 09, 11 e 15 — todos conferidos por script contra as tags reais.
 
 **Pendências mantidas:** P1 #2, #16 (Pentacam), #18 («RDNP muy severa»); P2 variantes #5 (função da íris), #6 (irrigação do nervo óptico).
+
+**Revisão por agente separado (09/12):** P0 nenhum. P1 em `q-oft100` (na literatura «retina central» = mácula, com cones e bastonetes) → acrescentada nota 🔬 explicando a zonificação da cátedra × literatura. P2 aplicados: `q-oft063` (3 D = esforço para 33 cm, não amplitude máxima), `q-oft076` (gonioscopia no passo seguinte e contra a alt. b), `q-oft154` («dicha estructura» → «el globo ocular»). P2 aceitos sem mudança: pista leve em `q-oft121`/`q-oft153` (comprimentos semelhantes), bilateralidade 15 % (cátedra; Kanski ~10 %).
