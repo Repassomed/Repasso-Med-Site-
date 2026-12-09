@@ -61,5 +61,39 @@
 - Ordem: `ordem.py corrigir` subiu `q-derma05-04` e `q-derma05-07` para o grupo de exame do Bloque 03; `verificar` OK.
 - Contagens: `quiz-item` 130 → 137; «Basada en preguntas de examen» 41 → 50 (+7 novas, +2 reformuladas); ids: nenhum removido (+7: `q-derma02-14`, `q-derma04-18`, `q-derma04-19`, `q-derma06-09`, `q-derma06-10`, `q-derma06-11`, `q-derma10-08`). Flashcards inalteradas. Dermatología não declara contagens no texto.
 
+### Parte 4 · lote 1 (Claude 4, rodada 09/12/2026 ~07:00 UTC) — `Provas Dermato` pp. 01–04 (1.ª prova parcial teórica, Dra. Janna Martínez)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_01-01` … `pag_04-04` (partes do PDF de 59 MB divididas pelo Work), lidas por OCR do conector. Prova parcial teórica de 20 itens (1–15 múltipla escolha; 16–20 verdadeiro/falso) com as respostas marcadas pelo aluno. Prova real (decisão 7 + regra Gabriel). Gabarito: a marca do aluno conferida com a literatura (Fitzpatrick; AAD 2024 para acne); onde a fonte não marcou (item 20), pela literatura.
+
+| Nº | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | Acne leve: tópico de eleição | **Nova** | `q-derma08-08` |
+| 2 | Acne moderada com risco de cicatriz: doxiciclina | **Nova** (alternativa correta reconstruída: doxiciclina **junto** ao retinoide e ao peróxido) | `q-derma08-09` |
+| 3 | Fármaco contraindicado < 8 anos | **Nova** | `q-derma08-10` |
+| 4 | Antiandrógeno na acne com SOP | **Nova**; distrator «espironolactona» da prova **trocado** (também é antiandrógeno → duas defensáveis, 8-A.6) ; distratores finais = progestágenos não antiandrogênicos (levonorgestrel, noretisterona, medroxiprogesterona de depósito) | `q-derma08-11` |
+| 5 | Efeito adverso principal da isotretinoína | **Nova** (`q-derma08-03` cobra contraindicação, não efeito adverso) | `q-derma08-12` |
+| 6 | Tiña cruris recorrente, *T. rubrum*: terbinafina oral | **Nova** (`q-derma06-09` cobra diagnóstico/diferencial). Duração: prova «4 semanas»; alternativa e resumo «1 a 4 semanas segundo a extensão» (literatura: Fitzpatrick) | `q-derma06-13` |
+| 7 | Criança 8 anos, eczema flexural: emolientes + tacrolimus 0,03 % | **Duplicata** do item 14 (mesma prova) — fica a versão mais completa (14) | `q-derma10-09` |
+| 8 | Transmissão do HPV | **Pendente (lote 2)**: o resumo não ensina HPV/verrugas (Bloque 04) → precisa de seção nova antes (8-A.2) | — |
+| 9 | Zóster = reativação do vírus latente | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma09-03` cobria o mesmo ponto; o caso clínico e o ensino do dermatoma foram para a explicação | `q-derma09-03` |
+| 10 | Vírus que causa câncer cutâneo (HPV) | **Pendente (lote 2)**, como o item 8 | — |
+| 11 | Griseofulvina: eleição na tiña capitis infantil | **Duplicata semântica** | `q-derma06-06` |
+| 12 | Tiña capitis por *M. canis*, Wood verde, griseofulvina | **Duplicata exata** | `q-derma06-06` |
+| 13 | Dermatite de contato alérgica ao níquel (brincos) | **Duplicata** (só uma alternativa traz o diagnóstico certo; não exige saber mais que `q-derma10-01`) | `q-derma10-01` |
+| 14 | Dermatite atópica escolar: tirar irritantes, emolientes, tacrolimus 0,03 % nas dobras | **Nova** | `q-derma10-09` |
+| 15 | Tiña corporis: KOH + terbinafina tópica | **Nova** | `q-derma06-12` |
+| 16 | V/F: acne = doença inflamatória crônica do folículo pilossebáceo | **Duplicata** | `q-derma08-07` |
+| 17 | V/F: *C. acnes* tem papel na patogenia (V) | **Nova** | `q-derma08-13` |
+| 18 | V/F: 5-alfa redutase ↑ diminui o sebo (F) | **Nova** | `q-derma08-14` |
+| 19 | V/F: isotretinoína é inicial na acne leve (F) | **Duplicata** do item 1 (mesmo raciocínio: escalão da acne leve) | `q-derma08-08` |
+| 20 | V/F: peróxido + antibiótico tópico reduz resistência (V; não marcado na fonte → literatura) | **Nova** | `q-derma08-15` |
+
+- Resumo (8-A.2): Bloque 08 — 5-alfa redutase tipo I/DHT no «Desde cero»; lista «Cada fármaco, con su detalle» (peróxido e resistência; doxiciclina no moderado; tetraciclinas < 8 anos/gestação → macrolídeo; ciproterona/drospirenona no hiperandrogenismo/SOP; isotretinoína: xerose cutâneo-mucosa, lípidos/transaminases). Bloque 05 — tacrolimus 0,03 % na criança (célula da tabela). Bloque 06 — parágrafo «Tiña corporis y cruris: cuándo tópico y cuándo oral».
+- Revisão por agente separado (09/12 ~07:20 UTC): sem P0. P1 corrigidos: (1) coerência «cicatriz incipiente → antibiótico oral» × «cicatrizes estabelecidas → isotretinoína» (tabela, lista e trap da 08-08); (2) distratores fracos da 08-11 trocados por progestágenos androgênicos/neutros. P2 corrigidos: pistas de comprimento (10-09, 06-12, 06-13, 08-12), «tópico» no enunciado da 08-08, distrator hematógeno devolvido à 09-03, idade × acne na 08-10 (vira infecção cutânea com antibiótico prolongado), durações das tiñas (terbinafina tópica 1–2 sem.; oral 1–4 sem.).
+- Ordem: `ordem.py corrigir` subiu `q-derma09-03` (agora de exame) para o topo do Bloque 04; `verificar` OK.
+- Correção à parte (pré-existente): o texto do grupo «Confirmar y tratar» dizia «10 preguntas construidas…», mas o grupo tem 1 de exame (`q-derma29`, desde a parte 2) → «9 construidas … y 1 basada en preguntas de examen».
+- Contagens: `quiz-item` 137 → 148; «Basada en preguntas de examen» 50 → 59 (+8 novas, +1 reformulada); V/F «basada en examen» 4 → 7; ids: nenhum removido (+11: `q-derma06-12`, `q-derma06-13`, `q-derma08-08` … `q-derma08-15`, `q-derma10-09`). Flashcards inalteradas. Os grupos alterados não declaram contagem.
+
 ### Pendências
-- `Provas Dermato _260304_153346 (1).pdf` (59 MB): dividido pelo Work em partes `LEITURA_4MB_DERMATO_PROVAS_pag_…` (09/12 03:40) — **parte 4**, próxima rodada (depois desta PR, para não empilhar no mesmo arquivo).
+- **Parte 4 · lote 2:** itens 8 e 10 (HPV) — escrever no Bloque 04 uma seção curta sobre HPV/verrugas (transmissão por contato direto; tipos oncogênicos) e então inserir as questões.
+- **Parte 4 · lotes seguintes:** `LEITURA_4MB_DERMATO_PROVAS_pag_05` em diante (p. 5 começa outra prova parcial teórica: lesões elementares — pápula × placa, fissura…), uma PR por lote, sem empilhar no mesmo arquivo.
