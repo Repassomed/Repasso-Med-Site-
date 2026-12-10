@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 01:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 02:10 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -77,6 +77,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1095** AP I · «remodelación ventricular por sobrecarga de volumen» pela regra «cátedra 1º»: resposta inclui a enfermedad de Chagas (retroalimentação da cátedra), explicação/resumo com o mecanismo e o Robbins. 0 questões novas. Agente separado 0 P0/P1 + **Codex limpo** no head `dc34326` + Guard 🟢. Mesclada 10/12 ~01:02 UTC. **✔ verificado na main** (questão 2× bloco+banco com Chagas; nota do resumo 1×; frase antiga «no por sobrecarga de volumen» 0×; banco espelhado 367 = 367).
 
+- **#1098** Toxicología · enxugar complementares (grupo A, opção 2): 4 recolhidas em «➕ Más preguntas complementarias» (q-b02q03, q-b02q05, q-b02q09, q-b04q14), mesmo bloco, mesmo id; banco inalterado; 0 enunciados alterados. Guard 🟡 (só avisos de escopo/`tasks.json`). Mesclada 10/12 ~02:05 UTC. **✔ verificado na main** (2 `<details>`; os 4 ids presentes 1×; 732 quiz-items, como antes).
+
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
 
@@ -97,7 +99,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
 | 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c mesclado (#1055); lote 8a mesclado (#1057); **lote 8b mesclado (#1060)**; **próximo: lote 8c** = (D) seções II (10 abertas) + III (10 casos), depois **8d** = (E) (25 itens piodermites/parasitoses) — mapa e candidatos no relatório. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
-| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada. Neurología **#1026** e Ortopedia **#1032** mescladas (opção 2: recolhidas, ids preservados). Próxima: escolher a matéria seguinte com blocos ≥ 10 de prova |
+| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 | AP II: nada. Neurología **#1026**, Ortopedia **#1032** e **Toxicología #1098** mescladas (opção 2: recolhidas, ids preservados). Candidatas restantes (blocos ≥ 10 de prova, com id): **Dermatología** (b02/b04/b05/b06/b08 — esperar o lote 8c/8d da parte 4?), **Anestesiología** (b16, b20), **Bioestadística** (b01), **Ortopedia 2.ª passada** (otb06 ficou elegível com a #1080). Farmaco II fica com o chat. Matérias sem id (Medicina Legal, Guaraní, Histología II, Embriología) quase não têm complementares nos blocos elegíveis |
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | **mesclada (#1071)**, ✔ verificada na main (relatório `coordination/qualidade/ORTO-6B-DUPLICATA-PISTAS-RELATORIO.md`) |
 | 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | **mesclada (#1093)**, ✔ verificada na main — slide da cátedra (Unidad 11, slides 3 e 12) confirma «tráfico» e «no mejora pronóstico» → **ficam**; literatura só como ampliação (caídas em idosos; AO Spine 2024). Na fila do Codex |
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** — **issue #1035** | Claude 4 (assumida do Work) | **CONCLUÍDA 18:30:** 64 itens (33 de prova + 31 cópias do site) → **todos já estão no Bloque 01 e no banco** como «de examen»; **0 novas**, nada muda no site. Relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`. Fechar #1035 após o merge do painel |
@@ -114,7 +116,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
 6. **Farmaco II** · questões das 2 provas reais do PDF comprimido (source-pack #1065, parte B).
 7. **Farmaco II** · revisão geral do resumo (tabelas mantidas; «Desde cero» enxuto; anotações parte A).
-8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados).
+8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). Próximas: Anestesiología → Bioestadística → Ortopedia otb06 → Dermatología.
 9. **#892** ordem exame → complementar nas matérias que faltam (grupo A).
 10. **Oftalmología** · seção do bloco 08 no banco que não fecha (achado da #1074, grupo A).
 11. **#894** relatório de qualidade por matéria.
@@ -145,7 +147,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 01:10 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 00:10. PRs abertas: #1028 (chat), #1008/#724 (não mexer). Executado o item 3 da Lista (AP I «Chagas × sobrecarga de volume») pela regra «cátedra 1º»: a retroalimentação da cátedra lista «Enfermedad de Chagas, Insuficiencia mitral o aórtica»; slides de AP I sobre adaptação não estão no Drive (pasta «Slides atualizados» vazia). → **#1095**: resposta (bloco = banco) inclui Chagas «según la cátedra»; explicação e resumo dão o mecanismo (miocardiopatia dilatada → ↑ VDF, insuficiência mitral/tricúspide funcional → excêntrica) e mantêm o Robbins (valvulopatia = exemplo clássico). 0 questões novas. Agente separado 0 P0/P1 → Codex limpo → **mesclada e ✔ verificada na main** (01:02). **Gesso 20°** segue parado (§6). **Próximo:** item 8 da Lista (enxugar complementares na próxima matéria com blocos ≥ 10 de prova) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
+**10/12 02:10 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 01:10. PRs abertas: #1028 (chat), #1008/#724 (não mexer). Executado o item 8 da Lista (enxugar complementares) em **Toxicología**: 5 blocos elegíveis, 2 agentes separados + conferência do gerente → **4 recolhidas** (blocos 02 e 04; q-b04q16 mantida por cautela) → **#1098 mesclada e ✔ verificada na main**. **Gesso 20°** segue parado (§6). **Próximo:** item 8 em Anestesiología (aneb16, aneb20) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
 
 ---
 
