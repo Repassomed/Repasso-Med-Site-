@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 19:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 20:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -85,7 +85,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1135 revisada pelo Codex e mesclada)
+1. **#1138** Toxicología · Bloque 02 editorial (fósforo branco corrigido; agente separado sem P0/P1) — `@codex review` pedido 20:00
 
 ## 5. Fila de tarefas e atribuições
 
@@ -107,7 +107,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
-| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; próximo: **B02** (tem outra caixa «Las seis ideas» a conferir). Achados: pele do sedante-hipnótico; nota tóxico × veneno (PR própria) |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 (fila do Codex)**; próximo: **B03** (arquivo livre só depois do merge da #1138). Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -159,7 +159,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 19:00 UTC (Claude 4 · rodada horária):** **#1134** (Farmaco II B01, piloto editorial, chat) e **#1133** (painel com as decisões de José) **mescladas** 18:13; #1132 (painel 18:00, obsoleto) fechada. Drive: nada novo desde 17:30. **Programa editorial, item 1 — EM ANDAMENTO:** Farmacología II segue com o chat (pendente de José: cartas por fármaco 6.3/7.3 × Cuadro de memorización). A rodada começou **Toxicología** → **PR #1135** (Bloque 01: «seis ideas» repetidas, frase-molde, atropina e «anotación» duplicadas removidas; **erro corrigido** na escala de Paracelso: «diez mil millones» → «siete mil millones»; 732 quiz-items iguais; 0 grifos/traços/notas na matéria) — agente separado + Codex sem achados → **mesclada 19:08, ✔ verificada na main**. Achados deixados para PR própria: pele do sedante-hipnótico (lámina «fría» × tabela «normal») e nota «divergencia de evaluación» tóxico × veneno com comentário editorial visível. **Para publicar: #1103 … #1129 (lista §3) + #1134 + #1135.** **Layout (item 3)** e **ilustrações (item 4, «pedir ao Work»)**: a rodada não executa SQL de escrita e o Work está suspenso → ver perguntas a José.
+**10/12 20:00 UTC (Claude 4 · rodada horária):** Nenhuma PR aberta além de #1008/#724; Drive: nada novo desde 17:30. **Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B02 → PR #1138** (Desde cero enxuto, frase-molde e repetição fora; **erro corrigido:** «el fósforo blanco reacciona con el agua» → arde ao ar, com nota de literatura; cátedra mantém as 3 exceções, gabarito igual; 732 quiz-items iguais; bloco = banco; 0 grifos/traços/notas) — agente separado sem P0/P1 (2 P2 aplicados) → **`@codex review` pedido**; mesclar quando o Codex não tiver P0/P1. Farmacología II segue com o chat. **Para publicar: #1103 … #1129 (lista §3) + #1134 + #1135.** Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
 ---
 
 ## Anexo · decisões numeradas de José em 08/12 (registro original)
