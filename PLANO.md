@@ -139,13 +139,17 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 6. Pendências que dependem de José
 
-- **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
-- Publicar (§3) e informar a última PR publicada.
-- **Farmacología II · critérios diagnósticos de DM** (achado da #1105): uma prova real cobra HbA1c ≥ 6,5 % / jejum ≥ 126 / 2 h ≥ 200, mas o resumo só ensina os critérios de **insulinização**. Criar uma subseção curta de critérios diagnósticos (para a questão poder entrar pela 8-A.2) ou deixar de fora? (pergunta em aberto, 10/12 05:05)
-- **Áudio «tireóide» (Chamorro, 10/12 05:49):** é a aula da Clase 8 já transcrita no PDF `…TRANSCRIPCION_COMPLETA` (já usado nas #1085/#1089) ou uma aula nova? Se for nova, pode mandar a transcrição (texto/PDF)? Daqui não consigo transcrever áudio.
-- **Semiología II · ordem exame → complementar (#892, 22 grupos):** é a matéria do piloto da sua caneta. Reordenar as questões pode fazer traços que você desenhou **em questões** de Semiología II aparecerem em outra questão do **mesmo bloco** (nada é apagado; grifos não são afetados). Posso reordenar mesmo assim? (10/12 16:10)
-- **#894 · ordem das reformulações** (mapa `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md`): o mapa sugere (1) refazer o «Desde cero» de **AP I Práctica** e **Imagenología** (piores notas), depois (2) passar para o modelo novo, por blocos, Farmacología I, Fisiopatología I, Medicina Familiar, Semiología I, AP I e Internacionalización. Posso começar pela AP I Práctica? (10/12 17:00)
-- ~~Gesso de antebraço~~ → decidido 10/12 03:15 (fica de fora).
+- **#893 «Olvidé mi contraseña»:** José testa no tempo dele (aparentemente já funcionava). Não cobrar.
+- **Publicar** (§3): José publica a última mesclada e avisa o número.
+- **Aprovação final:** só depois de o layout novo + caneta estarem ativos em TODAS as matérias na conta do administrador, José confere uma por uma; só então a liberação para todos os alunos (tarefa final, precisa da aprovação dele).
+- ~~Gesso de antebraço~~ → fora (10/12 03:15). ~~Gabriel: páginas 1–3/7+ da prova de 04/12~~ → **não existe pendência** (José, 10/12 17:59 UTC: o que havia ele já enviou). ~~Áudio «tireóide»~~ → **não fazer nada** (José, 17:59 UTC). ~~Critérios diagnósticos de DM (Farmaco II)~~ → **decidido:** segue a cátedra e, se a cátedra não tiver, a literatura médica. ~~#894 ordem~~ e ~~Semiología II #892~~ → substituídos pelo **programa editorial** abaixo.
+
+### 🎯 PROGRAMA EDITORIAL + LAYOUT NOVO (José, 10/12 17:59 UTC) — ordem de execução
+1. **Revisão editorial de qualidade, começando por Farmacología II e depois TODAS as matérias** (uma PR por bloco/matéria, grupo B): resumo = **material da cátedra + literatura-base + direcionamento pelas questões de prova**. Enxugar excesso; **«Desde cero» só como lembrete** de fisiologia/básicas já vistas (hoje massivo e repetitivo, sobretudo 6.º/7.º semestre e 1.º/2.º); tirar palavras complicadas, **repetição da mesma informação**, contradições; manter/melhorar tabelas; **não perder conteúdo cobrado em prova** (G0, §2-A/2-B). Em cada matéria também caçar **erros** e melhorias. Preservar ids, âncoras, grifos, notas, traços.
+2. **Estratégia:** primeiro a manutenção editorial (enxugar, sobretudo «Desde cero»), **depois** ativar o layout (o layout herda um texto já limpo). Avaliar por matéria o que fica melhor.
+3. **Layout novo + caneta em TODAS as matérias, só na conta do administrador (`preview`)** — **exceto Bioestadística e Imagenología** (José as refará do zero; registrar «nada a fazer»). A caneta que funcionou em Semiología II vai junto. Ativação = linha em `rm_materia_rollout` (`layout_stage`/`pen_stage` = `preview`; escrita só pelo painel SQL, ver `get-pilot-flags.js`). **Antes de ligar cada uma, conferir as tabelas** (as últimas ativadas — Medicina Legal/Familiar — tinham erro no formato das tabelas). Ir avisando José **uma a uma** («matéria X ativa no preview, pode testar»).
+4. **Ilustrações estilo colagem (Vox)** para cada matéria no layout novo (capa da matéria, uma por bloco na página principal, laterais/ao lado de títulos, subtítulos e post-its; Semiología II ganha as dos demais blocos) → **pedir ao Work** produzi-las e salvar numa pasta nova do Drive (sem tocar nas existentes); depois integrar no layout.
+5. **Última etapa (precisa de aprovação de José):** liberar para todos os alunos, depois de José revisar cada matéria.
 
 ## 7. Estado atual
 
