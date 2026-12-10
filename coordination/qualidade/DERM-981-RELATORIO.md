@@ -386,6 +386,43 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_58-71` (id `1dhIo63Bo2IdVkrzoLLrRT5fIh2ED
 - Ordem: `ordem.py corrigir` subiu `q-derma11-04` (agora de exame); `verificar` OK; relatório: 0 fora de ordem.
 - Contagens: `quiz-item` 199 → 204; tag `oficial` 129 → 135 (+5 novas, +1 reformulada). Blocos 02–09 não declaram contagem no texto (as declaradas são do Bloque 01, inalteradas). Ids: nenhum removido (+5). Flashcards inalteradas. Dermatología não tem banco geral. Todas as questões dentro de `quiz-section` (0 fora). HTML balanceado.
 
+### Parte 4 · lote 8d (Claude 4, rodada 10/12/2026 ~13:00 UTC) — `pag_58-71` parte (E): prova de 25 itens (piodermites/parasitoses)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_58-71` (id `1dhIo63Bo2IdVkrzoLLrRT5fIh2ED7vYX`), OCR do conector, **lido inteiro**. Prova real (decisão 7 + regra Gabriel). A prova (E) não traz gabarito, exceto os V/F 16–20 marcados; resposta determinada pela cátedra quando o resumo a ensina e pela literatura (IDSA 2014 SSTI; Fitzpatrick/Bolognia; CDC tungíase). Sem divergência cátedra × literatura.
+
+| Nº (E) | Tema | Decisão | Destino |
+|---|---|---|---|
+| 1 | Agente da foliculite superficial = *S. aureus* | **Nova** (resumo já ensina: «el germen habitual de los tres escalones») | `q-derma05-22` (d) |
+| 2 | Celulite não complicada → cefalexina/clindamicina | **Nova**; alternativas reconstruídas (8-A.5/8-A.6; as da prova eram triviais: aciclovir, miconazol, cetoconazol) | `q-derma05-23` (a) |
+| 3, 12 | Hidradenite: abscessos profundos em áreas apócrinas; axilas e virilhas | **Duplicata semântica** | `q-derma05-04`, `q-derma05-07`, flashcard «Dónde aparece la hidradenitis» |
+| 4 | Caso de celulite (panturrilha, sem flutuação, afebril) | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma05-01` (erisipela × celulite pelo borde) cobria o mesmo ponto → vira a versão da prova. **A resposta muda de erisipela para celulite** (o raciocínio — borde e profundidade — é o mesmo; o caso de erisipela continua cobrado por `q-derma05-14`). «Bordes difusos» acrescentado ao enunciado (o OCR não traz o borde; objetivo avaliativo determinável). Distrator TVP no lugar de ectima | `q-derma05-01` (a) |
+| 5 | Erisipela: febre alta + bordes nítidos | **Duplicata** | `q-derma05-14`, `q-derma05-20` |
+| 6 | «Ántrax (carbúnculo)» → placa dolorosa com vários orifícios | **Nova**; enunciado desambiguado («ántrax estafilocócico»), escara negra do carbunco como distrator | `q-derma05-24` (c) |
+| 7 | Complicação sistêmica da celulite grave = sepse | **Nova** + resumo (8-A.2: bacteriemia/sepse, abscesso, fasciíte necrotizante) | `q-derma05-25` (b) |
+| 8, 14 | Larva migrans: *A. braziliense*; lesão linear serpiginosa | **Duplicatas** | `q-derma04-16` |
+| 9 | Permetrina 5 % = 1.ª linha tópica | **Duplicata** | `q-derma04-19`, `q-derma04-23` |
+| 10, 21 | Caso de tungíase (planta, calcanhar) | **Duplicatas** | `q-derma04-22` |
+| 11, 22, 25 | Miíase furunculoide / *Dermatobia hominis* | **Duplicatas** | `q-derma04-15` |
+| 13 | Escabiose: prurido noturno | **Duplicata** | `q-derma04-10`, `q-derma04-01` |
+| 15 + V/F 20 | Foliculite do jacuzzi → *Pseudomonas*; águas contaminadas | **Reformulada no lugar** (8-A.1-B): a complementar `q-derma05-09` vira a versão da prova (mulher, coxas, jacuzzi público) | `q-derma05-09` (c) |
+| V/F 16 + 24 | Tunga é pulga, não ácaro (F); tratamento da tungíase subungueal | **Nova** (uma questão para os dois itens; `q-derma04-22` cobra o diagnóstico, `q-derma04-14` a complicação) | `q-derma04-25` (c) |
+| V/F 17 | Sarna crostosa no imunocomprometido (V) | **Duplicata** | `q-derma04-07`, `q-derma04-13` |
+| V/F 18 | Carbunco: úlcera com escara negra indolor (V) | **Duplicata** | `q-derma05-05`, `q-derma05-11`, `q-derma05-18` |
+| V/F 19 | Celulite só na epiderme (F) | **Duplicata semântica** | `q-derma05-01` (reformulada) + flashcard «profundidad» |
+| 23 | Impetigo crostoso perioral | **Duplicata** | `q-derma05-13` |
+
+- Itens 6 e 10–12 da prova do lote 7a: **não estão em (E)** (é outra prova) → continuam pendentes por OCR ilegível.
+- Revisão por agente separado (10/12 ~13:10 UTC): sem P0. 2 P1 aplicados — `q-derma05-24`: o enunciado definia ántrax como «varios folículos vecinos» (entregava a c) → enunciado neutro «ántrax estafilocócico (por *S. aureus*)»; `q-derma05-23`: alternativa correta mais longa e eco do resumo + «sin pus ni colección» eliminava o drenagem → alternativas curtas e paralelas, enunciado «sin fluctuación ni pus». P2 aplicados: TVP como distrator em `q-derma05-01`; em `q-derma05-09` a c deixou de ecoar «agua» («bacilo gramnegativo»); «muslos» no resumo do jacuzzi; explicação do ántrax sem expor a terminologia da cátedra. P2 **não** aplicado (fora do escopo, anterior): resumo diz 7–10 dias de antibiótico na celulite; IDSA 2014 recomenda 5 dias, prolongando se não melhora → anotado para a revisão geral.
+- Codex (#1122, 10/12 ~13:20): 1 P1 aplicado — explicação da alternativa d de `q-derma05-01` dizia que a TVP «no da una placa roja y caliente» (critério de exclusão incorreto: a TVP pode dar eritema e calor) → agora explica probabilidade clínica + Doppler. Guard: aviso «gabarito-alterado» em `q-derma05-01` (b→a) = reformulação pela decisão 14 de José (8-A.1-B), mesmo precedente da #1050.
+- Ordem: `ordem.py corrigir` subiu `q-derma05-01` e `q-derma05-09` (agora de exame); `verificar` OK; relatório: 0 fora de ordem.
+- Contagens: `quiz-item` 204 → 209; tag `oficial` 135 → 142 (+5 novas, +2 reformuladas). Blocos 02–03 não declaram contagem no texto. Ids: nenhum removido (+5: `q-derma05-22`…`25`, `q-derma04-25`). Flashcards inalteradas. Dermatología não tem banco geral. 0 questões fora de `quiz-section`; HTML balanceado.
+
 ### Pendências
+- **Parte 4 concluída** (lotes 1–8d; `pag_01-71` inteiro). Próximo em Dermatología: enxugar complementares (b02/b04/b05/b06/b08).
+- Itens 6 e 10–12 da prova do lote 7a: ilegíveis no OCR, não reaparecem em outra cópia.
+- Celulite: duração do antibiótico (7–10 d no resumo × 5 d IDSA 2014) — revisar com o slide da cátedra.
+
+<!-- pendências anteriores -->
+### Pendências (até o lote 8c)
 - **Parte 4 · lotes 8b e 8c feitos (prova D completa).** Próximo: lote 8d = (E) prova de 25 itens (piodermites/parasitoses). Itens 6 e 10–12 da prova do lote 7a: não apareceram em (A)–(D-I) — conferir em (E).
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
