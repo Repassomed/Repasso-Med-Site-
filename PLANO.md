@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 06:05 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 07:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -65,6 +65,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1106** painel (Farmaco lote 3) — mesclada 05:00
 - **#1107** Oftalmología · banco: `quiz-section` do Bloque 08 fechada antes do 09 (+1/−1 linha, grupo A) — mesclada 05:05, ✔ verificada na main (450 quiz-items, 0 fora, 0 aninhadas)
 - **#1109** Embriología · 23 questões de prova (Bloques 04, 05, 07, 08, 09, 12) voltam para dentro da `quiz-section` (só o `</div>` movido; texto/ordem idênticos; grupo A) — mesclada 06:00, ✔ verificada na main (214 quiz-items, 0 fora)
+- **#1111** Fisiopatología I · 23 «Preguntas del tema» de 8 blocos voltam para dentro da `quiz-section` (só o `</div>` movido; texto/ordem idênticos; grupo A) — mesclada 06:55, ✔ verificada na main (332 quiz-items, 0 fora; banco 170 = declarado)
 
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
@@ -107,7 +108,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 9. **#892** ordem exame → complementar nas matérias que faltam (grupo A).
 10. ~~**Oftalmología** · seção do bloco 08 no banco~~ → **#1107 mesclada e verificada**.
 11. **#894** relatório de qualidade por matéria.
-12. **(grupo A)** quiz-items fora da `quiz-section`. **Reconferido 10/12 06:00:** os de AP I (159), AP II (105), Fisiopato II (53) e AP II Práctica (12) estão **todos no banco geral** — o banco não é isolado pela navegação → **sem efeito, nada a corrigir**. Nos blocos: ✅ **Embriología 23 → #1109 mesclada**. Falta (uma matéria por rodada): **Fisiopatología I 23** (coagulação 8, anemias 4, choque 3…), **Farmacología I 20** (seção `cuestionario1` — conferir se é contêiner próprio), **Medicina Legal 14** (medlegb07), **Histología II 2** (h2b12). Nos blocos da Embriología as questões de prova vêm depois das complementares → #892.
+12. **(grupo A)** quiz-items fora da `quiz-section`. **Reconferido 10/12 06:00:** os de AP I (159), AP II (105), Fisiopato II (53) e AP II Práctica (12) estão **todos no banco geral** — o banco não é isolado pela navegação → **sem efeito, nada a corrigir**. Nos blocos: ✅ **Embriología 23 → #1109 mesclada**. ✅ **Fisiopatología I 23 → #1111 mesclada**. Falta (uma matéria por rodada): **Farmacología I 20** (seção `cuestionario1` — conferir se é contêiner próprio), **Medicina Legal 14** (medlegb07), **Histología II 2** (h2b12). Nos blocos da Embriología as questões de prova vêm depois das complementares → #892.
 - **José:** #893 teste do «Olvidé mi contraseña».
 
 ### Prioridades de José 09/12 16:22 UTC (substituem a ordem anterior)
@@ -137,7 +138,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 06:05 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer); sem issues novas. **#1109** (Embriología: 23 questões de prova de volta à `quiz-section`, grupo A) **mesclada e ✔ verificada na main**. Item 12 reconferido: AP I/AP II/Fisiopato II/AP II Práctica = itens no banco geral, sem efeito. **Drive:** 1 arquivo novo — áudio «tireóide» de José na pasta Chamorro (AP II) → tarefa 2c, pergunta em §6. **Para publicar: #1103, #1105, #1107, #1109.** **Próximo da rodada:** item 12 — Fisiopatología I (23), depois Farmaco I, Medicina Legal, Histología II; depois Dermatología lote 8c.
+**10/12 07:05 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer); sem issues novas; **Drive: nada novo** desde 05:55. **#1111** (Fisiopatología I: 23 questões do tema de 8 blocos de volta à `quiz-section`, grupo A) **mesclada e ✔ verificada na main**. Observação: o aviso de contagem do Guard na #1111 é falso alarme (o Guard não reconhece a seção `#prova-fisio` como banco; banco real = 170 = declarado). **Para publicar: #1103, #1105, #1107, #1109, #1111.** **Próximo da rodada:** item 12 — Farmacología I (20, seção `cuestionario1`), depois Medicina Legal (14), Histología II (2); depois Dermatología lote 8c.
 
 ---
 
