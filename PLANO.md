@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 11:05 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 12:15 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -69,13 +69,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1113** Farmacología I · 20 questões do «Cuestionario 1» (seção `#cuestionario1`, sem nenhuma `quiz-section` → no modo «Preguntas» o contador dizia 20 e nada aparecia) envolvidas numa `quiz-section` (+4/−1, texto idêntico; grupo A) — mesclada 08:00, ✔ verificada na main (191 quiz-items, 0 fora)
 - **#1115** Medicina Legal · 14 questões do Bloque 07 voltam para dentro da `quiz-section` `#medlegb07q` (um `</div>` sobrando no fim da 11.ª questão movido para antes dos flashcards; texto/ordem idênticos; grupo A) — mesclada 09:00, ✔ verificada na main (490 quiz-items, 0 fora, 0 aninhadas)
 - **#1117** Histología II · 2 «Preguntas complementarias» do Bloque 12 (conductos eferentes; recorrido do espermatozoide) voltam para dentro da `quiz-section` (só o `</div>` movido; texto/ordem idênticos; grupo A) — mesclada 10:05, ✔ verificada na main (452 quiz-items, 0 fora, 0 aninhadas)
+- **#1119** Dermatología · lote 8c (prova D, seções II–III): **5 questões novas «de examen»** (permetrina, sarampo, candidíase oral recorrente, ABCDE + seguimento, dermatoscopia do nevo displásico) + `q-derma11-04` reformulada (classificação dos nevos), resumo ampliado e erro antigo corrigido («los nidos bajan») — agente separado + Codex (1 P1 aplicado, depois 👍), mesclada 12:10, **✔ verificada na main** (204 quiz-items, 135 «de examen», 0 fora; Dermatología não tem banco)
 
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1119** Dermatología lote 8c (5 novas «de examen» + 1 reformulada; grupo B) — autoauditoria + agente separado feitos (sem P0; P1 aplicados); **`@codex review` pedido 10/12 ~11:00**. Codex limpo → mesclar e verificar na main (204 quiz-items, 135 oficial)
+1. (vazia — #1119 revisada pelo Codex e mesclada)
 
 ## 5. Fila de tarefas e atribuições
 
@@ -88,7 +89,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 4 | #981 Dermatología · docx Q14–22 | Claude 4 | **mesclada** (#1022, 05:07) |
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR + PDF parte B → **#1105 mesclada (10/12)**: 13 novas «de examen» (inclui FF-2; #1028 fechada), 4 notas de ensino, banco real 295 / 208 de examen / 87 complementares. Pendentes opcionais: 138a/138c, 221 MIT/DIT, 140 (critério AHA/ACC da cátedra), critérios diagnósticos de DM (não ensinados) |
-| 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c mesclado (#1055); lote 8a mesclado (#1057); **lote 8b mesclado (#1060)**; **lote 8c = PR #1119** (no Codex); **próximo: 8d** = (E) (25 itens piodermites/parasitoses) — mapa e candidatos no relatório. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
+| 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c mesclado (#1055); lote 8a mesclado (#1057); **lote 8b mesclado (#1060)**; **lote 8c mesclado (#1119)**; **próximo: 8d** = (E) (25 itens piodermites/parasitoses) — mapa e candidatos no relatório. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
 | 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 | AP II: nada. Neurología **#1026**, Ortopedia **#1032**, **Toxicología #1098**, **Anestesiología #1100** e **Ortopedia otb06 #1103** mescladas (opção 2: recolhidas, ids preservados). **Bioestadística: 0 a recolher** (relatório `BIO-ENXUGAR-COMPLEMENTARES-RELATORIO.md`). Restante: **Dermatología** (b02/b04/b05/b06/b08 — depois do lote 8c/8d da parte 4). Farmaco II fica com o chat. Matérias sem id (Medicina Legal, Guaraní, Histología II, Embriología) quase não têm complementares nos blocos elegíveis |
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | **mesclada (#1071)**, ✔ verificada na main (relatório `coordination/qualidade/ORTO-6B-DUPLICATA-PISTAS-RELATORIO.md`) |
 | 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | **mesclada (#1093)**, ✔ verificada na main — slide da cátedra (Unidad 11, slides 3 e 12) confirma «tráfico» e «no mejora pronóstico» → **ficam**; literatura só como ampliação (caídas em idosos; AO Spine 2024). Na fila do Codex |
@@ -141,7 +142,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 11:05 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer) antes desta rodada; sem issues novas; **Drive: nada novo** desde 10:05. **Feito:** Dermatología **lote 8c** (prova D, seções II e III: 20 itens → 14 duplicatas, **5 novas + 1 reformulada**, resumo ganhou permetrina/sarampo/prótese/dermatoscopia do displásico/seguimento ABCDE e corrigiu «los nevos suben») → **PR #1119**, revisão por agente separado aplicada, **aguardando o Codex** (§4). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117.** **Próximo da rodada:** Dermatología lote 8d (prova E, 25 itens) — mesmo arquivo da #1119 → só depois do merge dela; enquanto isso, outra matéria (#892 ordem exame→complementar ou #894).
+**10/12 12:15 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer); sem issues novas; **Drive: nada novo** desde 10:05. **Feito nesta rodada:** Dermatología **lote 8c** → **#1119** (5 novas + 1 reformulada; 14 duplicatas) — agente separado e Codex (P1 de distratores aplicado, depois 👍), **mesclada e ✔ verificada na main**. Painel #1120 mesclado. **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119.** **Próximo da rodada:** Dermatología lote 8d (prova E, 25 itens de piodermites/parasitoses; conferir ali os itens 6 e 10–12 da prova do lote 7a), depois o enxugamento de Dermatología.
 
 ---
 
