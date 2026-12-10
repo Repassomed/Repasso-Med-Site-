@@ -74,7 +74,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1122** Dermatología · lote 8d (prova E, piodermites/parasitoses): **5 questões novas «de examen»** (agente da foliculite, tratamento da celulite, ántrax estafilocócico, sepse na celulite grave, tratamento da tungíase) + `q-derma05-01` (agora caso de celulite) e `q-derma05-09` (jacuzzi) reformuladas para a versão da prova; resumo: sepse como complicação da celulite — agente separado (2 P1) + Codex (1 P1 aplicado, depois sem achados), mesclada 13:40, **✔ verificada na main** (209 quiz-items, 142 «de examen», 0 fora, 0 fora de ordem; Dermatología não tem banco)
 
 ### ✅ PODE MESCLAR
-- **#1125** Dermatología · enxugar complementares (grupo A): 3 recolhidas em «➕ Más preguntas complementarias» (q-derma16, q-derma05-03, q-derma05-05; mesmo id, texto idêntico), 29 ficam visíveis; 209 quiz-items, `<div>` balanceado; **Guard 🟢** — auditoria do gerente feita; a rodada agendada não consegue mesclar → **chat do Claude 4 mescla**
+- **#1125** Dermatología · enxugar complementares (grupo A): 3 recolhidas em «➕ Más preguntas complementarias» (q-derma16, q-derma05-03, q-derma05-05; mesmo id, texto idêntico), 29 ficam visíveis; 209 quiz-items, `<div>` balanceado; **Guard 🟡 só com os avisos rotineiros** (contagem heurística [10, 16, 33] × 209 e escopo — os mesmos da #1122 já mesclada; check `guard` = success) — auditoria do gerente feita; a rodada agendada não consegue mesclar → **chat do Claude 4 mescla**
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
@@ -144,7 +144,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 14:15 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer) e da nova #1125; sem issues/comentários novos; **Drive: nada novo** desde 13:00. **Feito nesta rodada:** Dermatología · enxugar complementares → **#1125** (6 blocos elegíveis, 32 complementares avaliadas, 3 recolhidas com id preservado; relatório `coordination/qualidade/DERMA-ENXUGAR-COMPLEMENTARES-RELATORIO.md`), Guard 🟢, **PODE MESCLAR** (a rodada agendada é bloqueada ao mesclar → chat). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122 (+ #1125 depois do merge).** **Próximo da rodada:** #892 ordem exame → complementar (grupo A) nas matérias que faltam; em paralelo, conferir no slide da cátedra a duração do antibiótico na celulite (resumo 7–10 d × IDSA 5 d). Parados por José: critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
+**10/12 14:15 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer) e da nova #1125; sem issues/comentários novos; **Drive: nada novo** desde 13:00. **Feito nesta rodada:** Dermatología · enxugar complementares → **#1125** (6 blocos elegíveis, 32 complementares avaliadas, 3 recolhidas com id preservado; relatório `coordination/qualidade/DERMA-ENXUGAR-COMPLEMENTARES-RELATORIO.md`), Guard 🟡 só com avisos rotineiros (iguais aos da #1122), **PODE MESCLAR** (a rodada agendada é bloqueada ao mesclar → chat). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122 (+ #1125 depois do merge).** **Próximo da rodada:** #892 ordem exame → complementar (grupo A) nas matérias que faltam; em paralelo, conferir no slide da cátedra a duração do antibiótico na celulite (resumo 7–10 d × IDSA 5 d). Parados por José: critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
 
 ---
 
