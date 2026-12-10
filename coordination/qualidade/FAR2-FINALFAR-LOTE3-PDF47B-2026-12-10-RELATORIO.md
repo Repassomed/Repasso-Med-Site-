@@ -4,13 +4,13 @@
 **Fontes:** Drive `FINAL FAR.pdf` (itens 81–222; texto sem gabarito, mistura espanhol/português, OCR com letras gregas corrompidas) e `coordination/source-packs/farmacologia-ii-pdf47-pp09-38-2026-12-09.md` parte B (fotos de provas P1/P2). Todas são provas reais → «Basada en preguntas de examen» (decisão de José). **Gabarito: 1.º cátedra (o resumo do site, que é a cátedra), 2.º literatura.** Comparação com as 282 questões do site por duas leituras independentes (agentes de leitura) e conferência minha dos itens candidatos a NOVA contra o resumo.
 
 ## Resultado
-**14 questões novas «de examen»** (bloco + banco, 592 quiz-items = 296 × 2): as 2 do lote FF-2 (GR×MR/11β-HSD2; bismuto INCORRETA — portadas da #1028, que ficava presa) e 12 novas deste lote (inclui o magaldrato). Contagens do banco recalculadas pela contagem real: **296 questões · 209 de exame · 87 complementares** (o texto anterior declarava 282/195/87 e já estava defasado; a primeira conta real do arquivo em `main` era 280).
+**13 questões novas «de examen»** (bloco + banco, 590 quiz-items = 295 × 2): as 2 do lote FF-2 (GR×MR/11β-HSD2; bismuto INCORRETA — portadas da #1028, que ficava presa) e 11 novas deste lote (inclui o magaldrato). Contagens do banco recalculadas pela contagem real: **295 questões · 208 de exame · 87 complementares** (o texto anterior declarava 282/195/87 e já estava defasado; a primeira conta real do arquivo em `main` era 280).
 
 | Item | Tema | Decisão | Destino |
 |---|---|---|---|
 | 60 (FF-2) | GR × MR e sentido da 11β-HSD2 | NOVA | Bloque 06 |
 | 73 (FF-2) | bismuto: afirmação INCORRETA | NOVA (+ resumo ganha farmacocinética do bismuto) | Bloque 09 |
-| 82, 96 | prasugrel contraindicado com AIT/ACV; clopidogrel (CYP2C19) × ticagrelor | NOVA | Bloque 04 |
+| 82, 96 | prasugrel contraindicado com AIT/ACV; alternativas reescritas com justificativas de tamanho comparável (Codex P1) | NOVA | Bloque 04 |
 | 222f | cangrelor: P2Y12 IV, reversível, periprocedimento (V) | NOVA | Bloque 04 |
 | 183 | ivabradina inibe a corrente I_f | NOVA (+ nota de ensino) | Bloque 05 |
 | 184 | ALDH2 bioativa a nitroglicerina | NOVA | Bloque 05 |
@@ -20,7 +20,7 @@
 | 190 | célula dendrítica inicia a cascata | NOVA | Bloque 08 |
 | 192 | três processos do asma | NOVA | Bloque 08 |
 | 121 | magaldrato/almagato: antiácido não absorvível equilibrado | NOVA (+ nota) | Bloque 09 |
-| PDF 12.1P | ausência de hormônios corticais EXCETO (↑ volume plasmático = falsa) | NOVA | Bloque 06 |
+| PDF 12.1P | ausência de hormônios corticais EXCETO (↑ volume plasmático = falsa) | **DUPLICATA SEMÂNTICA** da questão de Addison já existente no Bloque 06 (Codex P1) — não entra | — |
 | PDF P2·4.1 | levotiroxina crônica + emagrecimento/nervosismo/taquicardia = excesso | NOVA (+ nota) | Bloque 10 |
 
 **Duplicatas (não entram):** os demais itens 82–222 do FINAL FAR (antiagregantes, nitratos, β-bloqueadores, diuréticos, IECA/ARA II, antiarrítmicos, asma/EPOC, corticoides, IBP/H₂/misoprostol/sucralfato, tireoide) já têm questão equivalente (Q cobre: ver mapa do agente no histórico do chat; os mais próximos: Q70–Q79 antiagregantes, Q80–Q94 antianginosos, Q103–Q131 corticoides, Q140–Q174 asma/EPOC, Q176–Q201 gastro, Q204–Q224 tireoide). Parte B do PDF: 1.1P–13.1P (acarbose, insulina 10 UI, meglitinidas, glibenclamida, metformina, sitagliptina, hipoglicemia…), V/F, completar e itens 2)–12) são duplicatas exatas ou semânticas das Q231–Q259, Q103–Q112, Q140–Q164.
