@@ -16,3 +16,8 @@ Resultado: −38 linhas, ≈ −490 palavras; 590 quiz-items iguais; div 6189/61
 
 ## Achado estrutural (precisa de decisão de José)
 As seções **6.3 e 7.3 («Los fármacos, uno por uno», ≈ 500–900 palavras)** e o **Cuadro de memorización (§9, ≈ 1 900 palavras)** descrevem os **mesmos 14 fármacos** com quase os mesmos dados (classe, mecanismo, uso, cuidado). Manter os dois é a maior repetição do bloco. Proposta: manter o Cuadro (é a tabela) e reduzir as cartas 6.3/7.3 ao que o Cuadro não diz (liposolubilidade/CYP, o erro labetalol × celiprolol, farmacocinética). Isso se repete nos 17 blocos; não apliquei sem a decisão.
+
+## Segurança de traços, grifos e notas (conferido no Supabase, só leitura, 10/12)
+- **Traços da caneta** (`user_ink_strokes`, ancoram por `seção>índice`): em `farmacologia-ii` existe **1** traço, ancorado em `f2b00` (não no Bloque 01). A caneta está `off` nesta matéria; só será ligada (preview) **depois** da limpeza editorial, então nenhum traço futuro nasce sobre a estrutura antiga. Nada é deslocado.
+- **Grifos** (`user_highlights`, ancoram por texto): 543 na matéria; conferi os do `f2b01` contra o texto removido (caixa «cinco líneas», tabela/parágrafo de dose, bullet Nn/M) — **nenhum** cai no trecho removido (os grifos de «5 cosas» são de outras caixas, mantidas).
+- **Notas** (`user_notes`): 0 em Farmacología II.
