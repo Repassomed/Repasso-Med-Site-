@@ -13,7 +13,7 @@ Drive: `UNIDAD 11 - Lesión Raquimedular y Fracturas de columna.pdf` (Dr. Torres
 | Ponto | Decisão | Destino |
 |---|---|---|
 | Origem mais frequente = tráfico (cátedra) × caídas lideram em idosos / GBD 2016 | mantém a cátedra; nota «📚 Ampliación de literatura» | resumo bloco 11 (após o parágrafo do origem) + explicação de q-orto319 (bloco + banco) |
-| Lesão completa: «intervención inmediata no mejora el pronóstico» (cátedra) × AO Spine 2017 (descompressão ≤ 24 h como opção, qualquer nível, evidência baixa) | mantém a cátedra; nota de ampliação | resumo bloco 11 (após o detalhe dos 3 tempos) + explicação de q-orto145 (bloco + banco) |
+| Lesão completa: «intervención inmediata no mejora el pronóstico» (cátedra) × AO Spine 2024 (descompressão ≤ 24 h como opção preferida, qualquer nível; Codex P1 — antes citava 2017) | mantém a cátedra; nota de ampliação | resumo bloco 11 (após o detalhe dos 3 tempos) + explicação de q-orto145 (bloco + banco) |
 | «graduóa» (4×) | → «gradúa» (grupo A) | bloco 01 + banco |
 | P2: distrofia simpática refleja agrupada «del nervio» | → «del sistema nervioso», com nota: SDRC tipo I, sem lesão de nervo identificável | bloco 12 (lista + explicação de q-orto172, bloco + banco) |
 
@@ -21,4 +21,4 @@ Drive: `UNIDAD 11 - Lesión Raquimedular y Fracturas de columna.pdf` (Dr. Torres
 
 ## Revisão
 - Autoauditoria: diff conferido; cópias bloco = banco idênticas; HTML balanceado (parser: 0 erros, igual ao antes); sem linguagem de estratégia de prova.
-- Agente separado: 0 P0, 0 P1; P2-1, P2-3, P2-4 aplicados; P2-2 (citar atualização 2024) não aplicado — fica só a guia de 2017.
+- Agente separado: 0 P0, 0 P1; P2-1, P2-3, P2-4 aplicados; Codex P1: nota e explicações atualizadas para a guia AO Spine 2024 (recomendação ≤ 24 h, qualquer nível, inclui completa e incompleta estável).
