@@ -1,0 +1,2 @@
+# Fisiopatología I · enxugamento editorial (2) — 10/12/2026
+Três «Desde cero» da auditoria: tríada de Beck/taponamiento (~100 → ~70 palavras), anemia falciforme (~108 → ~80; o «Cuadro perfecto (1)…(5)» vira uma frase), policitemia secundaria × vera (~97 → ~70). Fatos de prova mantidos: tríada, pulso paradójico > 10 mmHg, pericardiocentesis, autoesplenectomía, HbS (Glu→Val), electroforesis, EPO ↑, JAK2 V617F. Grifos de José em `fisiopatologia` conferidos (Supabase, só leitura): nenhum nesses trechos. Questões, ids e opções intactos.
