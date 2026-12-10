@@ -4,7 +4,7 @@
 **Fontes:** Drive `FINAL FAR.pdf` (itens 81–222; texto sem gabarito, mistura espanhol/português, OCR com letras gregas corrompidas) e `coordination/source-packs/farmacologia-ii-pdf47-pp09-38-2026-12-09.md` parte B (fotos de provas P1/P2). Todas são provas reais → «Basada en preguntas de examen» (decisão de José). **Gabarito: 1.º cátedra (o resumo do site, que é a cátedra), 2.º literatura.** Comparação com as 282 questões do site por duas leituras independentes (agentes de leitura) e conferência minha dos itens candidatos a NOVA contra o resumo.
 
 ## Resultado
-**13 questões novas «de examen»** (bloco + banco, 586 quiz-items = 293 × 2): as 2 do lote FF-2 (GR×MR/11β-HSD2; bismuto INCORRETA — portadas da #1028, que ficava presa) e 11 novas deste lote; **+1** (magaldrato) = **14 novas no total**. Contagens do banco recalculadas pela contagem real: **294 questões · 209 de exame · 85 complementares** (o texto anterior declarava 282/195/87 e já estava defasado; a primeira conta real do arquivo em `main` era 280).
+**14 questões novas «de examen»** (bloco + banco, 592 quiz-items = 296 × 2): as 2 do lote FF-2 (GR×MR/11β-HSD2; bismuto INCORRETA — portadas da #1028, que ficava presa) e 12 novas deste lote (inclui o magaldrato). Contagens do banco recalculadas pela contagem real: **296 questões · 209 de exame · 87 complementares** (o texto anterior declarava 282/195/87 e já estava defasado; a primeira conta real do arquivo em `main` era 280).
 
 | Item | Tema | Decisão | Destino |
 |---|---|---|---|
