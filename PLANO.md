@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 14:15 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 15:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -72,6 +72,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1119** Dermatología · lote 8c (prova D, seções II–III): **5 questões novas «de examen»** (permetrina, sarampo, candidíase oral recorrente, ABCDE + seguimento, dermatoscopia do nevo displásico) + `q-derma11-04` reformulada (classificação dos nevos), resumo ampliado e erro antigo corrigido («los nidos bajan») — agente separado + Codex (1 P1 aplicado, depois 👍), mesclada 12:10, **✔ verificada na main** (204 quiz-items, 135 «de examen», 0 fora; Dermatología não tem banco)
 
 - **#1122** Dermatología · lote 8d (prova E, piodermites/parasitoses): **5 questões novas «de examen»** (agente da foliculite, tratamento da celulite, ántrax estafilocócico, sepse na celulite grave, tratamento da tungíase) + `q-derma05-01` (agora caso de celulite) e `q-derma05-09` (jacuzzi) reformuladas para a versão da prova; resumo: sepse como complicação da celulite — agente separado (2 P1) + Codex (1 P1 aplicado, depois sem achados), mesclada 13:40, **✔ verificada na main** (209 quiz-items, 142 «de examen», 0 fora, 0 fora de ordem; Dermatología não tem banco)
+- **#1125** Dermatología · enxugar complementares: 3 recolhidas em «➕ Más preguntas complementarias» (q-derma16, q-derma05-03, q-derma05-05; ids preservados; grupo A) — mesclada 14:57, **✔ verificada na main** (209 quiz-items, 3 ids presentes, 2 `<details>`)
+- **#1127** Embriología · #892: questões de prova antes das complementares nos Bloques 04 e 05 (só reordenação; grupo A) — mesclada 15:00, **✔ verificada na main** (`teste.sh`: 214 itens idênticos, 0 grupos fora de ordem)
 
 ### ✅ PODE MESCLAR
 - **#1125** Dermatología · enxugar complementares (grupo A): 3 recolhidas em «➕ Más preguntas complementarias» (q-derma16, q-derma05-03, q-derma05-05; mesmo id, texto idêntico), 29 ficam visíveis; 209 quiz-items, `<div>` balanceado; **Guard 🟡 só com os avisos rotineiros** (contagem heurística [10, 16, 33] × 209 e escopo — os mesmos da #1122 já mesclada; check `guard` = success) — auditoria do gerente feita; a rodada agendada não consegue mesclar → **chat do Claude 4 mescla**
@@ -111,7 +113,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 6. ~~**Farmaco II** · PDF comprimido parte B~~ → **incluída na #1105**.
 7. **Farmaco II** · revisão geral do resumo (tabelas mantidas; «Desde cero» enxuto; anotações parte A).
 8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). ✅ Anestesiología (#1100). ✅ Bioestadística (0 a recolher). ✅ Ortopedia otb06 (#1103). ✅ Dermatología (#1125, pode mesclar). **Item 8 concluído** após o merge.
-9. **#892** ordem exame → complementar nas matérias que faltam (grupo A).
+9. **#892** ordem exame → complementar: ✅ Embriología (#1127). Falta (relatório `ordem.py`, 10/12 15:00): **Semiología II** 22 grupos e **Ortopedia** 30 (15 blocos + 15 banco) — ambas com **traços por índice** → conferir antes se reordenar quebra traços salvos dos alunos; Farmacología II 9 (dono: chat).
 10. ~~**Oftalmología** · seção do bloco 08 no banco~~ → **#1107 mesclada e verificada**.
 11. **#894** relatório de qualidade por matéria.
 12. **(grupo A)** quiz-items fora da `quiz-section`. **Reconferido 10/12 06:00:** os de AP I (159), AP II (105), Fisiopato II (53) e AP II Práctica (12) estão **todos no banco geral** — o banco não é isolado pela navegação → **sem efeito, nada a corrigir**. Nos blocos: ✅ **Embriología 23 → #1109 mesclada**. ✅ **Fisiopatología I 23 → #1111 mesclada**. ✅ **Farmacología I 20 → #1113 mesclada**. ✅ **Medicina Legal 14 → #1115 mesclada**. ✅ **Histología II 2 (h2b12) → #1117 mesclada.** **Item 12 concluído.** Nos blocos da Embriología as questões de prova vêm depois das complementares → #892.
@@ -144,7 +146,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 14:15 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer) e da nova #1125; sem issues/comentários novos; **Drive: nada novo** desde 13:00. **Feito nesta rodada:** Dermatología · enxugar complementares → **#1125** (6 blocos elegíveis, 32 complementares avaliadas, 3 recolhidas com id preservado; relatório `coordination/qualidade/DERMA-ENXUGAR-COMPLEMENTARES-RELATORIO.md`), Guard 🟡 só com avisos rotineiros (iguais aos da #1122), **PODE MESCLAR** (a rodada agendada é bloqueada ao mesclar → chat). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122 (+ #1125 depois do merge).** **Próximo da rodada:** #892 ordem exame → complementar (grupo A) nas matérias que faltam; em paralelo, conferir no slide da cátedra a duração do antibiótico na celulite (resumo 7–10 d × IDSA 5 d). Parados por José: critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
+**10/12 15:05 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer); sem issues novas; **Drive: nada novo** desde 13:00. **Feito nesta rodada:** #1125 (Dermatología, enxugar complementares) e painel #1126 **mesclados**, #1125 ✔ verificada na main; **#1127** Embriología #892 (ordem exame → complementar, Bloques 04–05) criada, Guard 🟢, **mesclada e ✔ verificada**. **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122, #1125, #1127.** **Próximo da rodada:** #892 em Semiología II/Ortopedia — antes, verificar como os traços por índice são guardados (se dependem da posição do item, reordenar apagaria traços dos alunos → então perguntar a José); em paralelo, conferir no slide da cátedra a duração do antibiótico na celulite (resumo 7–10 d × IDSA 5 d). Parados por José: critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
 
 ---
 
