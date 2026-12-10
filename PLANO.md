@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 09/12/2026 23:20 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 00:10 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -72,12 +72,15 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1089** AP II Práctica · Bloques 19–20 Tiroides — teoria da Clase 8 (adenoma folicular, clínica de Hashimoto, papilar, medular, quadro dos 4 carcinomas); 0 questões. Agente separado (P1 corrigidos) + **Codex limpo** no head `3e7eb96` + Guard 🟡 (só aviso antigo do `tasks.json`). Mesclada 09/12 ~23:25 UTC. **✔ verificado na main** (recuadros e tabelas novos presentes; explicação do psamoma 2× bloco+banco; flashcards 3×; 554 questões, banco 277 = 277).
 
+- **#1091** Ortopedia · prova final 04/12 (fotos do Gabriel) — 10 novas q-orto476–485. Mesclada 09/12 23:49 UTC. **✔ verificado na main** (rodada 00:10: os 10 enunciados 2× — bloco + banco; 484 ids; 212 exame = soma das intros dos 15 blocos com prova; tags por bloco = intros).
+- **#1093** Ortopedia 6d · bloco 11: cátedra confirmada no slide (fica); 2 notas «📚 Ampliación de literatura» (caídas em idosos; AO Spine 2024 ≤ 24 h) + explicações de q-orto145/q-orto319; «gradúa»; DSR → «del sistema nervioso». Agente separado + **Codex limpo** no head `d7213e9`. Mesclada 10/12 ~00:10 UTC. **✔ verificado na main** (explicações 2× bloco+banco; 0 «graduóa»; 484 ids; 0 questões novas).
+
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1089 mesclada 23:2x)
+1. (vazia — #1093 mesclada 00:1x)
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
@@ -94,7 +97,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c mesclado (#1055); lote 8a mesclado (#1057); **lote 8b mesclado (#1060)**; **próximo: lote 8c** = (D) seções II (10 abertas) + III (10 casos), depois **8d** = (E) (25 itens piodermites/parasitoses) — mapa e candidatos no relatório. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
 | 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 / Work | AP II: nada. Neurología **#1026** e Ortopedia **#1032** mescladas (opção 2: recolhidas, ids preservados). Próxima: escolher a matéria seguinte com blocos ≥ 10 de prova |
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | **mesclada (#1071)**, ✔ verificada na main (relatório `coordination/qualidade/ORTO-6B-DUPLICATA-PISTAS-RELATORIO.md`) |
-| 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | fila (grupo B) — liberada (#1071 mesclada) |
+| 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | **mesclada (#1093)**, ✔ verificada na main — slide da cátedra (Unidad 11, slides 3 e 12) confirma «tráfico» e «no mejora pronóstico» → **ficam**; literatura só como ampliação (caídas em idosos; AO Spine 2024). Na fila do Codex |
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** — **issue #1035** | Claude 4 (assumida do Work) | **CONCLUÍDA 18:30:** 64 itens (33 de prova + 31 cópias do site) → **todos já estão no Bloque 01 e no banco** como «de examen»; **0 novas**, nada muda no site. Relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`. Fechar #1035 após o merge do painel |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
@@ -104,7 +107,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 1. ✅ **Ortopedia · prova nova do Gabriel — MESCLADA (#1080, 09/12 21:08 UTC)**: 12 questões novas q-orto464–475 (bloco + banco; 474 no total), 9 quadros de ensino; 5 itens pendentes por OCR ilegível (relatório `ORTO-PROVA-GABRIEL-3-2026-12-09-RELATORIO.md`). **Para publicar: #1080 (depois da #1074).**
    - ✅ **Ortopedia · 3 fotos da prova final de 04/12 — MESCLADA (#1091, 09/12 23:55 UTC)**: 10 questões novas q-orto476–485 (banco 484; 212 «de examen» / 272 complementares), 2 quadros, contagens dos blocos corrigidas (inclui bloco 06 da #1080). Resolve o gesso de antebraço. **Para publicar: #1091.** **Pendência com o Gabriel:** páginas 1–3 e 7+ dessa prova (itens 1–15 e 35+).
 2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — **PARADA: pergunta a José (§6)**. O próprio site (Bloque 12, «Metacarpianos», segundo a cátedra) ensina «férula dorsal o yeso antebraquial: muñeca en posición funcional, **30-40°** de extensión» (prosa, figura, questão e flashcard). Com as opções 90/15°/45°/20°/ninguna, «20°» contradiz esse trecho e «ninguna» fica defensável → duas respostas possíveis (8-A.6).
-3. **Revisão pela regra nova (cátedra 1º):** reabrir o que foi decidido pela literatura contra a cátedra — Farmaco II osteoporose (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
+3. **Revisão pela regra nova (cátedra 1º):** Ortopedia 6d → **#1093 mesclada** (cátedra confirmada e mantida). Faltam: reabrir o que foi decidido pela literatura contra a cátedra — Farmaco II osteoporose (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
 4. ~~**AP II Práctica** · relabel Parcial 2 + Final~~ → **#1081 mesclada e verificada**.
 5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
 6. **Farmaco II** · questões das 2 provas reais do PDF comprimido (source-pack #1065, parte B).
@@ -140,7 +143,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**09/12 23:20 UTC (Claude 4 · rodada horária):** Nada novo no Drive desde 20:40; nenhuma PR nova além das conhecidas. Executada a §5 2b parte 2: **#1089** AP II Práctica · Bloques 19–20 Tiroides — teoria dos slides da Clase 8 (adenoma folicular e nódulo tiroideo, clínica/riscos de Hashimoto, complementos do papilar, carcinoma medular, quadro dos 4 carcinomas); 0 questões; explicação do psamoma (bloco + banco) e 2 flashcards (3 cópias) alinhados. Agente separado: 0 P0, 3 P1 corrigidos. **Codex limpo → mesclada e ✔ verificada na main.** PRs abertas: #1028 (chat, rascunho), #1008/#724 (não mexer). **Gesso 20°** segue parado (pergunta a José, §6). **Próximo:** item 3 da Lista para zerar (regra cátedra 1º: Farmaco II osteoporose #1020, AP I Chagas, Ortopedia 6d — conferir slides).
+**10/12 00:10 UTC (Claude 4 · rodada horária):** Drive: só as 3 fotos do Gabriel de 23:08 (já incorporadas na #1091). **#1091 ✔ verificada na main** (10 enunciados no bloco e no banco; 212/272; intros = tags). Executada a §5 6d (item 3 da Lista): **#1093** Ortopedia bloco 11 — slide da cátedra confere com o site, então ensino e gabarito ficam; entram 2 notas «📚 Ampliación de literatura» (caídas lideram em idosos; AO Spine 2024: descompressão ≤ 24 h em qualquer nível) + explicações de q-orto145/q-orto319 (bloco = banco), «gradúa» (4×), DSR no grupo «del sistema nervioso». Agente separado 0 P0/P1; Codex P1 (2017 → 2024) corrigido → Codex limpo → **mesclada e ✔ verificada na main**. PRs abertas: #1028 (chat), #1008/#724 (não mexer). **Gesso 20°** segue parado (§6). **Próximo:** item 3 restante — AP I «Chagas × sobrecarga de volume» (conferir slides de AP I); Farmaco II osteoporose fica com o chat (dono de Farmaco II).
 
 ---
 
