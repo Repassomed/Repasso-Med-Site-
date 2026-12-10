@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 05:05 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 06:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -64,6 +64,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1105** Farmacología II · FINAL FAR 82–222 + PDF parte B: 13 questões novas «de examen» (inclui FF-2), 4 notas de ensino, contagens 295 / 208 / 87 — mesclada 04:40 (chat), **✔ verificada na main** (05:00: 590 quiz-items = 295 × 2, cada enunciado 1× no bloco e 1× no banco, 208 exame / 87 complementares = declarado)
 - **#1106** painel (Farmaco lote 3) — mesclada 05:00
 - **#1107** Oftalmología · banco: `quiz-section` do Bloque 08 fechada antes do 09 (+1/−1 linha, grupo A) — mesclada 05:05, ✔ verificada na main (450 quiz-items, 0 fora, 0 aninhadas)
+- **#1109** Embriología · 23 questões de prova (Bloques 04, 05, 07, 08, 09, 12) voltam para dentro da `quiz-section` (só o `</div>` movido; texto/ordem idênticos; grupo A) — mesclada 06:00, ✔ verificada na main (214 quiz-items, 0 fora)
 
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
@@ -90,6 +91,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** — **issue #1035** | Claude 4 (assumida do Work) | **CONCLUÍDA 18:30:** 64 itens (33 de prova + 31 cópias do site) → **todos já estão no Bloque 01 e no banco** como «de examen»; **0 novas**, nada muda no site. Relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`. Fechar #1035 após o merge do painel |
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
+| 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -105,7 +107,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 9. **#892** ordem exame → complementar nas matérias que faltam (grupo A).
 10. ~~**Oftalmología** · seção do bloco 08 no banco~~ → **#1107 mesclada e verificada**.
 11. **#894** relatório de qualidade por matéria.
-12. **NOVO (grupo A):** quiz-items fora da `quiz-section` em outras matérias (scanner da #1103): AP I 159, AP II 105, Fisiopato II 53, Embriología 23, Fisiopato I 23, Farmaco I 20, Medicina Legal 14, AP II Práctica 12, Semiología II 7, Histología II 2 — conferir caso a caso (parte pode ser contêiner próprio) e corrigir onde esconde questões no modo «Preguntas».
+12. **(grupo A)** quiz-items fora da `quiz-section`. **Reconferido 10/12 06:00:** os de AP I (159), AP II (105), Fisiopato II (53) e AP II Práctica (12) estão **todos no banco geral** — o banco não é isolado pela navegação → **sem efeito, nada a corrigir**. Nos blocos: ✅ **Embriología 23 → #1109 mesclada**. Falta (uma matéria por rodada): **Fisiopatología I 23** (coagulação 8, anemias 4, choque 3…), **Farmacología I 20** (seção `cuestionario1` — conferir se é contêiner próprio), **Medicina Legal 14** (medlegb07), **Histología II 2** (h2b12). Nos blocos da Embriología as questões de prova vêm depois das complementares → #892.
 - **José:** #893 teste do «Olvidé mi contraseña».
 
 ### Prioridades de José 09/12 16:22 UTC (substituem a ordem anterior)
@@ -130,11 +132,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - Publicar (§3) e informar a última PR publicada.
 - **Farmacología II · critérios diagnósticos de DM** (achado da #1105): uma prova real cobra HbA1c ≥ 6,5 % / jejum ≥ 126 / 2 h ≥ 200, mas o resumo só ensina os critérios de **insulinização**. Criar uma subseção curta de critérios diagnósticos (para a questão poder entrar pela 8-A.2) ou deixar de fora? (pergunta em aberto, 10/12 05:05)
+- **Áudio «tireóide» (Chamorro, 10/12 05:49):** é a aula da Clase 8 já transcrita no PDF `…TRANSCRIPCION_COMPLETA` (já usado nas #1085/#1089) ou uma aula nova? Se for nova, pode mandar a transcrição (texto/PDF)? Daqui não consigo transcrever áudio.
 - ~~Gesso de antebraço~~ → decidido 10/12 03:15 (fica de fora).
 
 ## 7. Estado atual
 
-**10/12 05:05 UTC (Claude 4 · rodada horária):** **#1105** (Farmacología II, FINAL FAR + PDF parte B, 13 novas) mesclada pelo chat e **✔ verificada na main**; painel **#1106** mesclado; **#1107** (Oftalmología, aninhamento do Bloque 08 no banco, item 10) mesclada e verificada. **Para publicar: #1103, #1105, #1107.** Sem issues novas; **Drive sem arquivos novos** desde 04:00. Farmacología II destravada (#1028 fechada). **Próximo da rodada:** item 12 (quiz-items fora da `quiz-section` em AP I, AP II, Fisiopato II…; grupo A, uma matéria por PR); depois Dermatología lote 8c. Pergunta a José em §6 (critérios diagnósticos de DM).
+**10/12 06:05 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer); sem issues novas. **#1109** (Embriología: 23 questões de prova de volta à `quiz-section`, grupo A) **mesclada e ✔ verificada na main**. Item 12 reconferido: AP I/AP II/Fisiopato II/AP II Práctica = itens no banco geral, sem efeito. **Drive:** 1 arquivo novo — áudio «tireóide» de José na pasta Chamorro (AP II) → tarefa 2c, pergunta em §6. **Para publicar: #1103, #1105, #1107, #1109.** **Próximo da rodada:** item 12 — Fisiopatología I (23), depois Farmaco I, Medicina Legal, Histología II; depois Dermatología lote 8c.
 
 ---
 
