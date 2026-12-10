@@ -75,12 +75,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1091** Ortopedia · prova final 04/12 (fotos do Gabriel) — 10 novas q-orto476–485. Mesclada 09/12 23:49 UTC. **✔ verificado na main** (rodada 00:10: os 10 enunciados 2× — bloco + banco; 484 ids; 212 exame = soma das intros dos 15 blocos com prova; tags por bloco = intros).
 - **#1093** Ortopedia 6d · bloco 11: cátedra confirmada no slide (fica); 2 notas «📚 Ampliación de literatura» (caídas em idosos; AO Spine 2024 ≤ 24 h) + explicações de q-orto145/q-orto319; «gradúa»; DSR → «del sistema nervioso». Agente separado + **Codex limpo** no head `d7213e9`. Mesclada 10/12 ~00:10 UTC. **✔ verificado na main** (explicações 2× bloco+banco; 0 «graduóa»; 484 ids; 0 questões novas).
 
+- **#1095** AP I · «remodelación ventricular por sobrecarga de volumen» pela regra «cátedra 1º»: resposta inclui a enfermedad de Chagas (retroalimentação da cátedra), explicação/resumo com o mecanismo e o Robbins. 0 questões novas. Agente separado 0 P0/P1 + **Codex limpo** no head `dc34326` + Guard 🟢. Mesclada 10/12 ~01:02 UTC. **✔ verificado na main** (questão 2× bloco+banco com Chagas; nota do resumo 1×; frase antiga «no por sobrecarga de volumen» 0×; banco espelhado 367 = 367).
+
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1095** AP I · Chagas como sobrecarga de volume (cátedra 1º) — agente separado 0 P0/P1 (P2 aplicados); `@codex review` pedido 10/12 ~01:05 UTC.
+1. (vazia — #1095 mesclada 01:02)
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
@@ -107,7 +109,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 1. ✅ **Ortopedia · prova nova do Gabriel — MESCLADA (#1080, 09/12 21:08 UTC)**: 12 questões novas q-orto464–475 (bloco + banco; 474 no total), 9 quadros de ensino; 5 itens pendentes por OCR ilegível (relatório `ORTO-PROVA-GABRIEL-3-2026-12-09-RELATORIO.md`). **Para publicar: #1080 (depois da #1074).**
    - ✅ **Ortopedia · 3 fotos da prova final de 04/12 — MESCLADA (#1091, 09/12 23:55 UTC)**: 10 questões novas q-orto476–485 (banco 484; 212 «de examen» / 272 complementares), 2 quadros, contagens dos blocos corrigidas (inclui bloco 06 da #1080). Resolve o gesso de antebraço. **Para publicar: #1091.** **Pendência com o Gabriel:** páginas 1–3 e 7+ dessa prova (itens 1–15 e 35+).
 2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — **PARADA: pergunta a José (§6)**. O próprio site (Bloque 12, «Metacarpianos», segundo a cátedra) ensina «férula dorsal o yeso antebraquial: muñeca en posición funcional, **30-40°** de extensión» (prosa, figura, questão e flashcard). Com as opções 90/15°/45°/20°/ninguna, «20°» contradiz esse trecho e «ninguna» fica defensável → duas respostas possíveis (8-A.6).
-3. **Revisão pela regra nova (cátedra 1º):** Ortopedia 6d → **#1093 mesclada** (cátedra confirmada e mantida). AP I «Chagas» → **#1095** (retroalimentação da cátedra aceita Chagas; slides de AP I não estão no Drive; Robbins na explicação), na fila do Codex. Falta: Farmaco II osteoporose (com o chat, dono de Farmaco II) — (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
+3. **Revisão pela regra nova (cátedra 1º):** Ortopedia 6d → **#1093 mesclada** (cátedra confirmada e mantida). AP I «Chagas» → **#1095 mesclada e verificada** (retroalimentação da cátedra aceita Chagas; slides de AP I não estão no Drive; Robbins na explicação). Falta: Farmaco II osteoporose (com o chat, dono de Farmaco II) — (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
 4. ~~**AP II Práctica** · relabel Parcial 2 + Final~~ → **#1081 mesclada e verificada**.
 5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
 6. **Farmaco II** · questões das 2 provas reais do PDF comprimido (source-pack #1065, parte B).
@@ -143,7 +145,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 01:10 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 00:10. PRs abertas: #1028 (chat), #1008/#724 (não mexer). Executado o item 3 da Lista (AP I «Chagas × sobrecarga de volume») pela regra «cátedra 1º»: a retroalimentação da cátedra lista «Enfermedad de Chagas, Insuficiencia mitral o aórtica»; slides de AP I sobre adaptação não estão no Drive (pasta «Slides atualizados» vazia). → **#1095**: resposta (bloco = banco) inclui Chagas «según la cátedra»; explicação e resumo dão o mecanismo (miocardiopatia dilatada → ↑ VDF, insuficiência mitral/tricúspide funcional → excêntrica) e mantêm o Robbins (valvulopatia = exemplo clássico). 0 questões novas. Agente separado 0 P0/P1 → `@codex review` pedido. **Gesso 20°** segue parado (§6). **Próximo:** mesclar #1095 quando o Codex limpar; depois item 8 da Lista (enxugar complementares na próxima matéria com blocos ≥ 10 de prova) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
+**10/12 01:10 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 00:10. PRs abertas: #1028 (chat), #1008/#724 (não mexer). Executado o item 3 da Lista (AP I «Chagas × sobrecarga de volume») pela regra «cátedra 1º»: a retroalimentação da cátedra lista «Enfermedad de Chagas, Insuficiencia mitral o aórtica»; slides de AP I sobre adaptação não estão no Drive (pasta «Slides atualizados» vazia). → **#1095**: resposta (bloco = banco) inclui Chagas «según la cátedra»; explicação e resumo dão o mecanismo (miocardiopatia dilatada → ↑ VDF, insuficiência mitral/tricúspide funcional → excêntrica) e mantêm o Robbins (valvulopatia = exemplo clássico). 0 questões novas. Agente separado 0 P0/P1 → Codex limpo → **mesclada e ✔ verificada na main** (01:02). **Gesso 20°** segue parado (§6). **Próximo:** item 8 da Lista (enxugar complementares na próxima matéria com blocos ≥ 10 de prova) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
 
 ---
 
