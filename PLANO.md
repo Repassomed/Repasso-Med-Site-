@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 22:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 23:15 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -85,12 +85,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1148** Toxicología · Bloque 04: revisão editorial (pila botón: umbral píloro→cardias; carvão só para iodo, não para metais; SVG sobreposto corrigido; nota ESPGHAN/NASPGHAN com deglutição segura, >12 h e ímã) — agente separado (1 P1) + Codex (2 P1 aplicados, depois sem achados), mesclada 22:07, **✔ verificada na main** (732 quiz-items; q-b04q05 bloco = banco, explicação nova presente)
 
+- **#1151** Anatomía Patológica I · enxugar 3 «Desde cero» (fibrinoide, calcio, p53) — mesclada 22:09 por outra sessão (chat); só texto, sem questões novas
+
 ### ✅ PODE MESCLAR
 - (nada pendente)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1148 revisada pelo Codex e mesclada)
+1. **#1152** Toxicología · Bloque 05 (revisão editorial; `@codex review` pedido 23:06) — aguardando parecer
 
 ## 5. Fila de tarefas e atribuições
 
@@ -112,7 +114,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
-| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; próximo: **B05**. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 aberta (fila do Codex)**; próximo: **B06 (AINEs)**. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -164,7 +166,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 22:10 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 17:30. Outra sessão (chat) mesclou #1143, #1144, #1146, #1147 (Fisio I / AP I, editorial; em §3). **Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B04 → #1148, mesclada 22:07 e ✔ verificada na main** (cátedra 04.1/04.2 lida inteira; umbral da pila botón «píloro» → «cardias»; carvão só para iodo; SVG corrigido; nota ESPGHAN/NASPGHAN; 732 quiz-items; 0 grifos/traços/notas) — agente separado + Codex (1.ª chamada deu «Unknown error», 2.ª funcionou; 2 P1 aplicados, depois sem achados). Próximo: **B05**. **Para publicar: #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148.** Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
+**10/12 23:15 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 17:30 (busca por `createdTime`/`modifiedTime` sem resultados). PRs abertas: **#1152** (nova, minha), **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José). Outra sessão (chat) mesclou **#1150** (painel) e **#1151** (AP I editorial) às 22:07–22:09.
+
+**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B05 → PR #1152, aberta 23:05, Guard 🟢, na fila do Codex**. Achado principal: a nota de margem atribuía errado o tempo da **neuropatía retardada** («a cátedra fixa 6–18 meses» × «a literatura descreve 1–3 semanas») — os slides do Dr. Bellón trazem **as duas cifras** (início 1–3 semanas no slide da neuropatía; 6–18 meses no slide do tratamento, junto da fisioterapia larga). Corrigidos a nota, a célula «Cuándo» da tabela e as 3 cópias do flashcard; «Desde cero» enxuto; repetição dos rodenticidas retirada. **0 questões alteradas** (732 quiz-items e todos os enunciados/explicações byte a byte iguais; ids idênticos; 0 grifos/traços/notas). Agente separado: 2 P1 aplicados. Próximo bloco: **B06 (AINEs)**.
+
+**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151.
+
+Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
+
 ---
 
 ## Anexo · decisões numeradas de José em 08/12 (registro original)
