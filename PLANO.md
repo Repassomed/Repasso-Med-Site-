@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 04:15 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 05:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -61,14 +61,16 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
 - **#1103** Ortopedia · enxugar complementares otb06 (3 recolhidas, mesmo id) + correção de HTML: questões de prova novas (#1080/#1091) estavam fora da `quiz-section` e 3 do banco aninhadas — mesclada 04:08, ✔ verificada na main (0 itens fora, ids presentes)
+- **#1105** Farmacología II · FINAL FAR 82–222 + PDF parte B: 13 questões novas «de examen» (inclui FF-2), 4 notas de ensino, contagens 295 / 208 / 87 — mesclada 04:40 (chat), **✔ verificada na main** (05:00: 590 quiz-items = 295 × 2, cada enunciado 1× no bloco e 1× no banco, 208 exame / 87 complementares = declarado)
+- **#1106** painel (Farmaco lote 3) — mesclada 05:00
+- **#1107** Oftalmología · banco: `quiz-section` do Bloque 08 fechada antes do 09 (+1/−1 linha, grupo A) — mesclada 05:05, ✔ verificada na main (450 quiz-items, 0 fora, 0 aninhadas)
 
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1095 mesclada 01:02)
-2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
+1. (vazia — #1028 fechada; o FINAL FAR entrou pela #1105, revisada pelo Codex e mesclada)
 
 ## 5. Fila de tarefas e atribuições
 
@@ -96,12 +98,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 2. ✅ **Ortopedia · gesso de antebraço** — **fora** (José, 10/12 03:15: sem resposta pela cátedra → não entra). Registro anterior: O próprio site (Bloque 12, «Metacarpianos», segundo a cátedra) ensina «férula dorsal o yeso antebraquial: muñeca en posición funcional, **30-40°** de extensión» (prosa, figura, questão e flashcard). Com as opções 90/15°/45°/20°/ninguna, «20°» contradiz esse trecho e «ninguna» fica defensável → duas respostas possíveis (8-A.6).
 3. **Revisão pela regra nova (cátedra 1º):** Ortopedia 6d → **#1093 mesclada** (cátedra confirmada e mantida). AP I «Chagas» → **#1095 mesclada e verificada** (retroalimentação da cátedra aceita Chagas; slides de AP I não estão no Drive; Robbins na explicação). Falta: Farmaco II osteoporose (com o chat, dono de Farmaco II) — (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
 4. ~~**AP II Práctica** · relabel Parcial 2 + Final~~ → **#1081 mesclada e verificada**.
-5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
-6. **Farmaco II** · questões das 2 provas reais do PDF comprimido (source-pack #1065, parte B).
+5. ~~**Farmaco II** · FINAL FAR FF-3…FF-6~~ → **#1105 mesclada e verificada** (#1028 fechada). Candidatos opcionais para lote futuro: V/F 138a/138c, 221 MIT/DIT (exigem uma frase nova de ensino cada).
+6. ~~**Farmaco II** · PDF comprimido parte B~~ → **incluída na #1105**.
 7. **Farmaco II** · revisão geral do resumo (tabelas mantidas; «Desde cero» enxuto; anotações parte A).
 8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). ✅ Anestesiología (#1100). ✅ Bioestadística (0 a recolher). ✅ Ortopedia otb06 (#1103). Falta: Dermatología (depois dos lotes 8c/8d).
 9. **#892** ordem exame → complementar nas matérias que faltam (grupo A).
-10. **Oftalmología** · seção do bloco 08 no banco que não fecha (achado da #1074, grupo A).
+10. ~~**Oftalmología** · seção do bloco 08 no banco~~ → **#1107 mesclada e verificada**.
 11. **#894** relatório de qualidade por matéria.
 12. **NOVO (grupo A):** quiz-items fora da `quiz-section` em outras matérias (scanner da #1103): AP I 159, AP II 105, Fisiopato II 53, Embriología 23, Fisiopato I 23, Farmaco I 20, Medicina Legal 14, AP II Práctica 12, Semiología II 7, Histología II 2 — conferir caso a caso (parte pode ser contêiner próprio) e corrigir onde esconde questões no modo «Preguntas».
 - **José:** #893 teste do «Olvidé mi contraseña».
@@ -127,12 +129,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - Publicar (§3) e informar a última PR publicada.
-- **Farmacología II parada:** a #1028 (chat) não anda desde 09/12 05:02 UTC; os itens 3, 5, 6 e 7 da Lista dependem dela. Passar Farmaco II para a rodada horária? (pergunta em aberto, 10/12 03:20)
+- **Farmacología II · critérios diagnósticos de DM** (achado da #1105): uma prova real cobra HbA1c ≥ 6,5 % / jejum ≥ 126 / 2 h ≥ 200, mas o resumo só ensina os critérios de **insulinização**. Criar uma subseção curta de critérios diagnósticos (para a questão poder entrar pela 8-A.2) ou deixar de fora? (pergunta em aberto, 10/12 05:05)
 - ~~Gesso de antebraço~~ → decidido 10/12 03:15 (fica de fora).
 
 ## 7. Estado atual
 
-**10/12 04:15 UTC (Claude 4 · rodada horária):** sem PRs novas, sem issues novas, **Drive sem arquivos novos** desde 02:30. Item 8 da Lista: **Bioestadística = 0 a recolher** (só relatório); **Ortopedia otb06 → #1103 mesclada e verificada** (3 recolhidas + correção das questões de prova da #1080/#1091 que estavam fora da `quiz-section`). **Para publicar: #1103.** Gargalo continua: Farmacología II (#1028, chat) parada → pergunta a José em §6. **Próximo da rodada:** item 10 (Oftalmo, bloco 08 do banco) ou item 12 (quiz-section nas outras matérias), ambos grupo A.
+**10/12 05:05 UTC (Claude 4 · rodada horária):** **#1105** (Farmacología II, FINAL FAR + PDF parte B, 13 novas) mesclada pelo chat e **✔ verificada na main**; painel **#1106** mesclado; **#1107** (Oftalmología, aninhamento do Bloque 08 no banco, item 10) mesclada e verificada. **Para publicar: #1103, #1105, #1107.** Sem issues novas; **Drive sem arquivos novos** desde 04:00. Farmacología II destravada (#1028 fechada). **Próximo da rodada:** item 12 (quiz-items fora da `quiz-section` em AP I, AP II, Fisiopato II…; grupo A, uma matéria por PR); depois Dermatología lote 8c. Pergunta a José em §6 (critérios diagnósticos de DM).
 
 ---
 
