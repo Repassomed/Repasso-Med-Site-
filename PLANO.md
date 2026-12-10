@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 21:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 22:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -80,6 +80,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1135** Toxicología · Bloque 01: revisão editorial (repetições fora; «siete mil millones» corrigido) — agente separado + Codex sem achados, mesclada 19:08, **✔ verificada na main** (732 quiz-items iguais; nenhuma questão alterada)
 - **#1138** Toxicología · Bloque 02: revisão editorial (fósforo branco: «reacciona con el agua» corrigido + nota de literatura; cátedra e gabarito mantidos) — agente separado + Codex sem achados, mesclada 20:03, **✔ verificada na main** (732 quiz-items; explicação de q-b02q02 igual no bloco e no banco; 3 flashcards iguais)
+- **#1143 / #1147** Fisiopatología I · enxugar «Desde cero» (Coagulación; Beck, falciforme, policitemia) e **#1144 / #1146** AP I (lepra ≠ caseosa; 3 «Desde cero» de necrosis/inflamación) — mescladas 21:11–21:40 por outra sessão (chat); só texto, sem questões novas
 - **#1141** Toxicología · Bloque 03: revisão editorial (4 critérios da cátedra para dose repetida agora ensinados — cobertura de `q-b03q04`; nota de literatura no lavado intestinal, cátedra mantida) — agente separado + Codex sem achados, mesclada 21:03, **✔ verificada na main** (732 quiz-items iguais; parágrafo novo e nota presentes; frase antiga ausente)
 
 ### ✅ PODE MESCLAR
@@ -87,7 +88,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1141 revisada pelo Codex e mesclada)
+1. **#1148** Toxicología · Bloque 04 (editorial: pila botón umbral píloro→cardias, carvão × metais, nota de literatura, explicação de q-b04q05 bloco = banco) — agente separado sem P0 (P1 aplicado); `@codex review` pedido 22:00
 
 ## 5. Fila de tarefas e atribuições
 
@@ -109,7 +110,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
-| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; próximo: **B04**. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 (Codex)**; próximo: **B05**. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -161,7 +162,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 21:10 UTC (Claude 4 · rodada horária):** Nenhuma PR aberta além de #1008/#724; Drive: nada novo desde 17:30. **Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B03 → #1141, mesclada 21:03 e ✔ verificada na main** (Desde cero enxuto; 4 critérios da cátedra para dose repetida ensinados na prosa, cobrindo `q-b03q04`; nota de literatura no lavado intestinal; 732 quiz-items iguais; 0 grifos/traços/notas) — agente separado sem P0/P1 + Codex sem achados. Próximo: **B04**; achado para PR própria: hemoperfusão × EXTRIP. Farmacología II segue com o chat. **Para publicar: #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141.** Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
+**10/12 22:05 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 17:30. Outra sessão (chat) mesclou #1143, #1144, #1146, #1147 (Fisio I / AP I, editorial; registradas em §3). **Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B04 → #1148** aberta (cátedra 04.1/04.2 lida inteira; corrigidos o umbral da pila botón «píloro» → «cardias», que contradizia a própria tabela, e «carbón activado» para metais; SVG com caixa sobreposta corrigido; nota ESPGHAN/NASPGHAN; 732 quiz-items iguais; 0 grifos/traços/notas) — agente separado sem P0, P1 aplicado, **aguardando Codex**. Próximo: **B05**. **Para publicar: #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147.** Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
 ---
 
 ## Anexo · decisões numeradas de José em 08/12 (registro original)
