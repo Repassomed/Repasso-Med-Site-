@@ -354,6 +354,37 @@ Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_58-71` (id `1dhIo63Bo2IdVkrzoLLrRT5fIh2ED
 - Ordem: `ordem.py corrigir` subiu `q-derma05-08` (agora de exame); `verificar` OK.
 - Contagens: `quiz-item` 190 → 199; tag `oficial` 119 → 129 (+9 novas, +1 reformulada). Blocos 03–09 não declaram contagem no texto. Ids: nenhum removido (+9). Flashcards inalteradas. Dermatología não tem banco geral de questões.
 
+### Parte 4 · lote 8c (Claude 4, rodada 10/12/2026 ~11:00 UTC) — `pag_58-71` parte (D), seções II (10 abertas) e III (10 casos)
+
+Fonte: `LEITURA_4MB_DERMATO_PROVAS_pag_58-71` (id `1dhIo63Bo2IdVkrzoLLrRT5fIh2ED7vYX`), OCR do conector, **lido inteiro**. Prova real (decisão 7 + regra Gabriel). Itens abertos com a resposta da própria prova → MCQ «de examen» pelo precedente da #1036; alternativas reconstruídas (8-A.5), resposta = a da prova conferida com a literatura (Fitzpatrick/Bolognia; IDSA 2016; OMS/CDC sarampo; AAD). Sem divergência cátedra × literatura.
+
+| Nº (D) | Tema | Decisão | Destino |
+|---|---|---|---|
+| II-1 | Diferenças DCI × DCA | **Duplicata semântica** | `q-derma10-05`, `q-derma10-01`, `q-derma10-12` |
+| II-2 | Mecanismo da permetrina (canais de sódio, neurotóxico) | **Nova** + resumo (8-A.2: «Cómo mata al ácaro», Bloque 02) | `q-derma04-24` (a) |
+| II-3 | Reação id: o que é e como se trata | **Duplicata** | `q-derma06-07` |
+| II-4 | Fases da DA (aguda/subaguda/crônica-liquenificação) | **Duplicata semântica** (resumo já ensina na tabela por idade) | `q-derma10-06`, `q-derma02-03`, `q-derma10-02` |
+| II-5 | Papel do patch test | **Duplicata** | `q-derma10-01`, `q-derma10-08` |
+| II-6 | Dermatoscopia do nevo displásico | **Nova** + resumo (parágrafo de dermatoscopia nevo comum × displásico). A prova cita «zonas de regresión»; o resumo usa «áreas claras sin pigmento» (estruturas de regressão sugerem mais melanoma) | `q-derma11-08` (a) |
+| II-7 | Classificação dos nevos melanocíticos | **Reformulada no lugar** (8-A.1-B; decisão 14): a complementar `q-derma11-04` (nevo plano = de unión) cobria o mesmo ponto → vira a versão da prova; o raciocínio antigo fica no 🩺 | `q-derma11-04` (d) |
+| II-8 | Patogenia do impetigo não bolhoso | **Duplicata semântica** | `q-derma05-12`, `q-derma05-13`, `q-derma05-17` |
+| II-9 | Diagnóstico da onicomicose | **Duplicata** | `q-derma06-11` |
+| II-10 | Prevenção das micoses cutâneas | **Duplicata semântica** (fatores ambientais) | `q-derma06-19` |
+| III-1 | Impetigo não bolhoso: dx + mupirocina | **Duplicata** | `q-derma05-13` |
+| III-2 | Tiña corporis por *T. rubrum* | **Duplicata** | `q-derma06-12` |
+| III-3 | Sarna costrosa: ivermectina + permetrina | **Duplicata** | `q-derma04-07` |
+| III-4 | Sarampo: medidas (isolamento, vitamina A, evitar aspirina) | **Nova** + resumo (isolamento até 4 dias após o exantema; paracetamol, sem aspirina — Reye) | `q-derma09-14` (c) |
+| III-5 | Múltiplos nevos + mãe com melanoma: ABCDE + dermatoscopia + controle | **Nova** (nenhuma questão cobrava as letras do ABCDE) + resumo (seguimento do paciente de alto risco, 6–12 meses) | `q-derma13-07` (c) |
+| III-6 | Candidíase oral recorrente: fatores e tratamento | **Nova** (`q-derma07-02` cobra o adulto sem causa) + resumo (higiene da prótese na tabela) | `q-derma07-14` (d) |
+| III-7 | Furúnculos recorrentes axilares | **Duplicata semântica** | `q-derma05-10` |
+| III-8 | Tiña capitis por *M. canis* | **Duplicata** | `q-derma06-06` |
+| III-9 | Herpes labial: PCR, aciclovir | **Duplicata** | `q-derma09-12` |
+| III-10 | DCA ao níquel + patch test | **Duplicata** | `q-derma10-01` |
+
+- Revisão por agente separado (10/12 ~11:10 UTC): sem P0. 2 P1 aplicados — `q-derma07-14`: o enunciado não dizia a gravidade (fluconazol ficava defensável) → «pocas placas… sin dolor al tragar», «sin enjuagarse la boca», «duerme con la prótesis»; `q-derma11-04` e **resumo** (erro antigo): «los nevos suben» estava invertido → «los nidos bajan hacia la dermis mientras la lesión se eleva». P2 aplicados: permetrina «desde los 2 meses», «canales de cloro dependientes de glutamato» no resumo, distrator d → acetilcolinesterasa (organofosforados), 🩺 sem «una sola noche»; sarampo «¿Qué conducta corresponde?»; `q-derma11-04` sem convergência de alternativas (só d diz «elevada… clara» com nidos certos; b/c com aspecto plausível e nidos errados); `q-derma13-07` distrator b mais próximo (extirpação preventiva).
+- Ordem: `ordem.py corrigir` subiu `q-derma11-04` (agora de exame); `verificar` OK; relatório: 0 fora de ordem.
+- Contagens: `quiz-item` 199 → 204; tag `oficial` 129 → 135 (+5 novas, +1 reformulada). Blocos 02–09 não declaram contagem no texto (as declaradas são do Bloque 01, inalteradas). Ids: nenhum removido (+5). Flashcards inalteradas. Dermatología não tem banco geral. Todas as questões dentro de `quiz-section` (0 fora). HTML balanceado.
+
 ### Pendências
-- **Parte 4 · lote 8b feito (seção I da prova D).** Próximos: lote 8c = (D) seções II (10 abertas) + III (10 casos) — candidatos já vistos: mecanismo da permetrina (canais de sódio), fases da DA, dermatoscopia do nevo displásico, classificação dos nevos (`q-derma11-04` pode virar a canônica de exame), ABCDE, fatores da candidíase oral recorrente, medidas no sarampo; lote 8d = (E) prova de 25 itens (piodermites/parasitoses). Itens 6 e 10–12 da prova do lote 7a: não apareceram em (A)–(D-I) — conferir em (E).
+- **Parte 4 · lotes 8b e 8c feitos (prova D completa).** Próximo: lote 8d = (E) prova de 25 itens (piodermites/parasitoses). Itens 6 e 10–12 da prova do lote 7a: não apareceram em (A)–(D-I) — conferir em (E).
 - **Lote 3, item 16 (flora *Proteus*/*Pseudomonas*):** pendente até haver o slide da cátedra sobre flora cutânea.
