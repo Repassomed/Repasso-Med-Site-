@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 17:00 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 18:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -149,7 +149,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 17:00 UTC (Claude 4 · rodada horária):** **NADA A FAZER — aguardando decisões de José (§6).** Sem PRs abertas além de #1008/#724 (não mexer); sem issues novas; **Drive: nada novo** desde 15:30. **Conferido nesta rodada (sem PR, nada muda no site):** (1) **celulite · duração do antibiótico** — slide da cátedra («3. Piodermitis», Dra. Janna Martínez, Unidad III) diz dicloxacilina/cefalexina **7–10 días** na celulite leve = o que o site ensina → **fica** (cátedra 1º); (2) **AP II Práctica · bocio coloide** — sem diapositiva própria nos slides da Clase 8 → bloco 19 fica como está; (3) **#894** — o mapa de qualidade já existe (07/12) → só falta José escolher a ordem; (4) **#892** — só faltam Semiología II (parada, caneta) e Farmacología II (chat). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122, #1125, #1127, #1129.** **Parados por José:** ordem do #894, Semiología II #892 (caneta), critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
+**10/12 18:00 UTC (Claude 4 · rodada horária):** **NADA A FAZER — aguardando decisões de José (§6).** Reconferido às 18:00: sem PRs abertas além de #1008/#724 (não mexer); sem issues nem comentários novos; **Drive: nada novo** desde 16:30. Tudo o que restava foi conferido às 17:00 (celulite 7–10 d = cátedra; bocio coloide sem diapositiva; #894 mapa já existe; #892 só Semiología II e Farmaco II). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122, #1125, #1127, #1129.** **Parados por José:** ordem do #894, Semiología II #892 (caneta), critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
 
 ---
 
