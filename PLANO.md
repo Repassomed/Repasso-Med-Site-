@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 17:00 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 19:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -76,12 +76,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1127** Embriología · #892: questões de prova antes das complementares nos Bloques 04 e 05 (só reordenação; grupo A) — mesclada 15:00, **✔ verificada na main** (`teste.sh`: 214 itens idênticos, 0 grupos fora de ordem)
 - **#1129** Ortopedia · #892: questões de prova antes das complementares (15 blocos + 15 grupos do banco; só reordenação; grupo A) — mesclada 16:05, **✔ verificada na main** (`teste.sh`: 968 itens idênticos, fora dos quiz-items byte a byte igual, 0 grupos fora de ordem; 9 caixas «Más preguntas complementarias» com os mesmos ids)
 
+- **#1134** Farmacología II · Bloque 01: piloto editorial (chat; agente + Codex sem achados) — mesclada 18:13 (sem questões alteradas: 590 quiz-items iguais)
+
 ### ✅ PODE MESCLAR
-- (nada pendente)
+- (nada pendente — #1135 aguarda o Codex)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1122 revisada pelo Codex e mesclada)
+1. **#1135** Toxicología · Bloque 01 editorial — `@codex review` pedido 19:00 (agente separado: sem P0/P1)
 
 ## 5. Fila de tarefas e atribuições
 
@@ -102,6 +104,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 7 | #892 Ordem exame→complementar nas matérias que faltam | Claude 4 | ✅ Embriología (#1127), ✅ Ortopedia (#1129). **Semiología II: parada — pergunta a José (§6)**. Farmaco II: chat |
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
+| 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135** (Codex); próximo: B02 depois do merge. Achados: pele do sedante-hipnótico; nota tóxico × veneno (PR própria) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -153,8 +157,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 17:00 UTC (Claude 4 · rodada horária):** **NADA A FAZER — aguardando decisões de José (§6).** Sem PRs abertas além de #1008/#724 (não mexer); sem issues novas; **Drive: nada novo** desde 15:30. **Conferido nesta rodada (sem PR, nada muda no site):** (1) **celulite · duração do antibiótico** — slide da cátedra («3. Piodermitis», Dra. Janna Martínez, Unidad III) diz dicloxacilina/cefalexina **7–10 días** na celulite leve = o que o site ensina → **fica** (cátedra 1º); (2) **AP II Práctica · bocio coloide** — sem diapositiva própria nos slides da Clase 8 → bloco 19 fica como está; (3) **#894** — o mapa de qualidade já existe (07/12) → só falta José escolher a ordem; (4) **#892** — só faltam Semiología II (parada, caneta) e Farmacología II (chat). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122, #1125, #1127, #1129.** **Parados por José:** ordem do #894, Semiología II #892 (caneta), critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
-
+**10/12 19:00 UTC (Claude 4 · rodada horária):** **#1134** (Farmaco II B01, piloto editorial, chat) e **#1133** (painel com as decisões de José) **mescladas** 18:13; #1132 (painel 18:00, obsoleto) fechada. Drive: nada novo desde 17:30. **Programa editorial, item 1 — EM ANDAMENTO:** Farmacología II segue com o chat (pendente de José: cartas por fármaco 6.3/7.3 × Cuadro de memorización). A rodada começou **Toxicología** → **PR #1135** (Bloque 01: «seis ideas» repetidas, frase-molde, atropina e «anotación» duplicadas removidas; **erro corrigido** na escala de Paracelso: «diez mil millones» → «siete mil millones»; 732 quiz-items iguais; 0 grifos/traços/notas na matéria) — agente separado sem P0/P1, **`@codex review` pedido**. Achados deixados para PR própria: pele do sedante-hipnótico (lámina «fría» × tabela «normal») e nota «divergencia de evaluación» tóxico × veneno com comentário editorial visível. **Para publicar: #1103 … #1129 (lista §3) + #1134.** **Layout (item 3)** e **ilustrações (item 4, «pedir ao Work»)**: a rodada não executa SQL de escrita e o Work está suspenso → ver perguntas a José.
 ---
 
 ## Anexo · decisões numeradas de José em 08/12 (registro original)
