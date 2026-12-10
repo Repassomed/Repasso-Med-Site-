@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 15:05 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 16:10 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -74,9 +74,10 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1122** Dermatología · lote 8d (prova E, piodermites/parasitoses): **5 questões novas «de examen»** (agente da foliculite, tratamento da celulite, ántrax estafilocócico, sepse na celulite grave, tratamento da tungíase) + `q-derma05-01` (agora caso de celulite) e `q-derma05-09` (jacuzzi) reformuladas para a versão da prova; resumo: sepse como complicação da celulite — agente separado (2 P1) + Codex (1 P1 aplicado, depois sem achados), mesclada 13:40, **✔ verificada na main** (209 quiz-items, 142 «de examen», 0 fora, 0 fora de ordem; Dermatología não tem banco)
 - **#1125** Dermatología · enxugar complementares: 3 recolhidas em «➕ Más preguntas complementarias» (q-derma16, q-derma05-03, q-derma05-05; ids preservados; grupo A) — mesclada 14:57, **✔ verificada na main** (209 quiz-items, 3 ids presentes, 2 `<details>`)
 - **#1127** Embriología · #892: questões de prova antes das complementares nos Bloques 04 e 05 (só reordenação; grupo A) — mesclada 15:00, **✔ verificada na main** (`teste.sh`: 214 itens idênticos, 0 grupos fora de ordem)
+- **#1129** Ortopedia · #892: questões de prova antes das complementares (15 blocos + 15 grupos do banco; só reordenação; grupo A) — mesclada 16:05, **✔ verificada na main** (`teste.sh`: 968 itens idênticos, fora dos quiz-items byte a byte igual, 0 grupos fora de ordem; 9 caixas «Más preguntas complementarias» com os mesmos ids)
 
 ### ✅ PODE MESCLAR
-- **#1125** Dermatología · enxugar complementares (grupo A): 3 recolhidas em «➕ Más preguntas complementarias» (q-derma16, q-derma05-03, q-derma05-05; mesmo id, texto idêntico), 29 ficam visíveis; 209 quiz-items, `<div>` balanceado; **Guard 🟡 só com os avisos rotineiros** (contagem heurística [10, 16, 33] × 209 e escopo — os mesmos da #1122 já mesclada; check `guard` = success) — auditoria do gerente feita; a rodada agendada não consegue mesclar → **chat do Claude 4 mescla**
+- (nada pendente)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
@@ -98,7 +99,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | **mesclada (#1071)**, ✔ verificada na main (relatório `coordination/qualidade/ORTO-6B-DUPLICATA-PISTAS-RELATORIO.md`) |
 | 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | **mesclada (#1093)**, ✔ verificada na main — slide da cátedra (Unidad 11, slides 3 e 12) confirma «tráfico» e «no mejora pronóstico» → **ficam**; literatura só como ampliação (caídas em idosos; AO Spine 2024). Na fila do Codex |
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** — **issue #1035** | Claude 4 (assumida do Work) | **CONCLUÍDA 18:30:** 64 itens (33 de prova + 31 cópias do site) → **todos já estão no Bloque 01 e no banco** como «de examen»; **0 novas**, nada muda no site. Relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`. Fechar #1035 após o merge do painel |
-| 7 | #892 Ordem exame→complementar nas matérias que faltam | Work | fila (grupo A) |
+| 7 | #892 Ordem exame→complementar nas matérias que faltam | Claude 4 | ✅ Embriología (#1127), ✅ Ortopedia (#1129). **Semiología II: parada — pergunta a José (§6)**. Farmaco II: chat |
 | 8 | #894 Relatório de qualidade por matéria | Work | fila |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
@@ -113,7 +114,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 6. ~~**Farmaco II** · PDF comprimido parte B~~ → **incluída na #1105**.
 7. **Farmaco II** · revisão geral do resumo (tabelas mantidas; «Desde cero» enxuto; anotações parte A).
 8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). ✅ Anestesiología (#1100). ✅ Bioestadística (0 a recolher). ✅ Ortopedia otb06 (#1103). ✅ Dermatología (#1125, mesclada). **Item 8 concluído.**
-9. **#892** ordem exame → complementar: ✅ Embriología (#1127). Falta (relatório `ordem.py`, 10/12 15:00): **Semiología II** 22 grupos e **Ortopedia** 30 (15 blocos + 15 banco) — ambas com **traços por índice** → conferir antes se reordenar quebra traços salvos dos alunos; Farmacología II 9 (dono: chat).
+9. **#892** ordem exame → complementar: ✅ Embriología (#1127). ✅ **Ortopedia (#1129)**. Conferido 16:00: **grifos** ancoram por texto (não dependem da posição); **traços da caneta V2** ancoram por `seção>índice` → reordenar pode deslocar um traço **dentro do mesmo bloco** (não apaga). Ortopedia: caneta só com liberação por matéria → feito. **Semiología II** (22 grupos) é a matéria do **piloto da caneta do José** → **parada, pergunta em §6**. Farmacología II 9 (dono: chat).
 10. ~~**Oftalmología** · seção do bloco 08 no banco~~ → **#1107 mesclada e verificada**.
 11. **#894** relatório de qualidade por matéria.
 12. **(grupo A)** quiz-items fora da `quiz-section`. **Reconferido 10/12 06:00:** os de AP I (159), AP II (105), Fisiopato II (53) e AP II Práctica (12) estão **todos no banco geral** — o banco não é isolado pela navegação → **sem efeito, nada a corrigir**. Nos blocos: ✅ **Embriología 23 → #1109 mesclada**. ✅ **Fisiopatología I 23 → #1111 mesclada**. ✅ **Farmacología I 20 → #1113 mesclada**. ✅ **Medicina Legal 14 → #1115 mesclada**. ✅ **Histología II 2 (h2b12) → #1117 mesclada.** **Item 12 concluído.** Nos blocos da Embriología as questões de prova vêm depois das complementares → #892.
@@ -142,11 +143,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - Publicar (§3) e informar a última PR publicada.
 - **Farmacología II · critérios diagnósticos de DM** (achado da #1105): uma prova real cobra HbA1c ≥ 6,5 % / jejum ≥ 126 / 2 h ≥ 200, mas o resumo só ensina os critérios de **insulinização**. Criar uma subseção curta de critérios diagnósticos (para a questão poder entrar pela 8-A.2) ou deixar de fora? (pergunta em aberto, 10/12 05:05)
 - **Áudio «tireóide» (Chamorro, 10/12 05:49):** é a aula da Clase 8 já transcrita no PDF `…TRANSCRIPCION_COMPLETA` (já usado nas #1085/#1089) ou uma aula nova? Se for nova, pode mandar a transcrição (texto/PDF)? Daqui não consigo transcrever áudio.
+- **Semiología II · ordem exame → complementar (#892, 22 grupos):** é a matéria do piloto da sua caneta. Reordenar as questões pode fazer traços que você desenhou **em questões** de Semiología II aparecerem em outra questão do **mesmo bloco** (nada é apagado; grifos não são afetados). Posso reordenar mesmo assim? (10/12 16:10)
 - ~~Gesso de antebraço~~ → decidido 10/12 03:15 (fica de fora).
 
 ## 7. Estado atual
 
-**10/12 15:05 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer); sem issues novas; **Drive: nada novo** desde 13:00. **Feito nesta rodada:** #1125 (Dermatología, enxugar complementares) e painel #1126 **mesclados**, #1125 ✔ verificada na main; **#1127** Embriología #892 (ordem exame → complementar, Bloques 04–05) criada, Guard 🟢, **mesclada e ✔ verificada**. **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122, #1125, #1127.** **Próximo da rodada:** #892 em Semiología II/Ortopedia — antes, verificar como os traços por índice são guardados (se dependem da posição do item, reordenar apagaria traços dos alunos → então perguntar a José); em paralelo, conferir no slide da cátedra a duração do antibiótico na celulite (resumo 7–10 d × IDSA 5 d). Parados por José: critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
+**10/12 16:10 UTC (Claude 4 · rodada horária):** sem PRs abertas além de #1008/#724 (não mexer); sem issues novas; **Drive: nada novo** desde 14:50. **Feito nesta rodada:** **#1129** Ortopedia #892 (ordem exame → complementar, 30 grupos) criada, Guard 🟡 só com os avisos rotineiros (idênticos aos da #1103), **mesclada e ✔ verificada na main**. Conferido como grifos/traços são guardados (grifos por texto; traços da caneta por índice → Semiología II parada para José). **Para publicar: #1103, #1105, #1107, #1109, #1111, #1113, #1115, #1117, #1119, #1122, #1125, #1127, #1129.** **Próximo da rodada:** #894 relatório de qualidade por matéria (item 11) ou conferir no slide da cátedra a duração do antibiótico na celulite (resumo 7–10 d × IDSA 5 d). Parados por José: Semiología II #892 (caneta), critérios diagnósticos de DM (Farmaco II), áudio «tireóide», #893.
 
 ---
 
