@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 00:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 01:10 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -80,7 +80,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1093 mesclada 00:1x)
+1. **#1095** AP I · Chagas como sobrecarga de volume (cátedra 1º) — agente separado 0 P0/P1 (P2 aplicados); `@codex review` pedido 10/12 ~01:05 UTC.
 2. **#1028** Farmacología II · FINAL FAR (chat; rascunho, retarguetada para `main` após a #1020) — quando o chat marcar pronta.
 
 ## 5. Fila de tarefas e atribuições
@@ -107,7 +107,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 1. ✅ **Ortopedia · prova nova do Gabriel — MESCLADA (#1080, 09/12 21:08 UTC)**: 12 questões novas q-orto464–475 (bloco + banco; 474 no total), 9 quadros de ensino; 5 itens pendentes por OCR ilegível (relatório `ORTO-PROVA-GABRIEL-3-2026-12-09-RELATORIO.md`). **Para publicar: #1080 (depois da #1074).**
    - ✅ **Ortopedia · 3 fotos da prova final de 04/12 — MESCLADA (#1091, 09/12 23:55 UTC)**: 10 questões novas q-orto476–485 (banco 484; 212 «de examen» / 272 complementares), 2 quadros, contagens dos blocos corrigidas (inclui bloco 06 da #1080). Resolve o gesso de antebraço. **Para publicar: #1091.** **Pendência com o Gabriel:** páginas 1–3 e 7+ dessa prova (itens 1–15 e 35+).
 2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — **PARADA: pergunta a José (§6)**. O próprio site (Bloque 12, «Metacarpianos», segundo a cátedra) ensina «férula dorsal o yeso antebraquial: muñeca en posición funcional, **30-40°** de extensión» (prosa, figura, questão e flashcard). Com as opções 90/15°/45°/20°/ninguna, «20°» contradiz esse trecho e «ninguna» fica defensável → duas respostas possíveis (8-A.6).
-3. **Revisão pela regra nova (cátedra 1º):** Ortopedia 6d → **#1093 mesclada** (cátedra confirmada e mantida). Faltam: reabrir o que foi decidido pela literatura contra a cátedra — Farmaco II osteoporose (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
+3. **Revisão pela regra nova (cátedra 1º):** Ortopedia 6d → **#1093 mesclada** (cátedra confirmada e mantida). AP I «Chagas» → **#1095** (retroalimentação da cátedra aceita Chagas; slides de AP I não estão no Drive; Robbins na explicação), na fila do Codex. Falta: Farmaco II osteoporose (com o chat, dono de Farmaco II) — (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
 4. ~~**AP II Práctica** · relabel Parcial 2 + Final~~ → **#1081 mesclada e verificada**.
 5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
 6. **Farmaco II** · questões das 2 provas reais do PDF comprimido (source-pack #1065, parte B).
@@ -143,7 +143,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 00:10 UTC (Claude 4 · rodada horária):** Drive: só as 3 fotos do Gabriel de 23:08 (já incorporadas na #1091). **#1091 ✔ verificada na main** (10 enunciados no bloco e no banco; 212/272; intros = tags). Executada a §5 6d (item 3 da Lista): **#1093** Ortopedia bloco 11 — slide da cátedra confere com o site, então ensino e gabarito ficam; entram 2 notas «📚 Ampliación de literatura» (caídas lideram em idosos; AO Spine 2024: descompressão ≤ 24 h em qualquer nível) + explicações de q-orto145/q-orto319 (bloco = banco), «gradúa» (4×), DSR no grupo «del sistema nervioso». Agente separado 0 P0/P1; Codex P1 (2017 → 2024) corrigido → Codex limpo → **mesclada e ✔ verificada na main**. PRs abertas: #1028 (chat), #1008/#724 (não mexer). **Gesso 20°** segue parado (§6). **Próximo:** item 3 restante — AP I «Chagas × sobrecarga de volume» (conferir slides de AP I); Farmaco II osteoporose fica com o chat (dono de Farmaco II).
+**10/12 01:10 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 00:10. PRs abertas: #1028 (chat), #1008/#724 (não mexer). Executado o item 3 da Lista (AP I «Chagas × sobrecarga de volume») pela regra «cátedra 1º»: a retroalimentação da cátedra lista «Enfermedad de Chagas, Insuficiencia mitral o aórtica»; slides de AP I sobre adaptação não estão no Drive (pasta «Slides atualizados» vazia). → **#1095**: resposta (bloco = banco) inclui Chagas «según la cátedra»; explicação e resumo dão o mecanismo (miocardiopatia dilatada → ↑ VDF, insuficiência mitral/tricúspide funcional → excêntrica) e mantêm o Robbins (valvulopatia = exemplo clássico). 0 questões novas. Agente separado 0 P0/P1 → `@codex review` pedido. **Gesso 20°** segue parado (§6). **Próximo:** mesclar #1095 quando o Codex limpar; depois item 8 da Lista (enxugar complementares na próxima matéria com blocos ≥ 10 de prova) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
 
 ---
 
