@@ -112,7 +112,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 5. ~~**Farmaco II** · FINAL FAR FF-3…FF-6~~ → **#1105 mesclada e verificada** (#1028 fechada). Candidatos opcionais para lote futuro: V/F 138a/138c, 221 MIT/DIT (exigem uma frase nova de ensino cada).
 6. ~~**Farmaco II** · PDF comprimido parte B~~ → **incluída na #1105**.
 7. **Farmaco II** · revisão geral do resumo (tabelas mantidas; «Desde cero» enxuto; anotações parte A).
-8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). ✅ Anestesiología (#1100). ✅ Bioestadística (0 a recolher). ✅ Ortopedia otb06 (#1103). ✅ Dermatología (#1125, pode mesclar). **Item 8 concluído** após o merge.
+8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). ✅ Anestesiología (#1100). ✅ Bioestadística (0 a recolher). ✅ Ortopedia otb06 (#1103). ✅ Dermatología (#1125, mesclada). **Item 8 concluído.**
 9. **#892** ordem exame → complementar: ✅ Embriología (#1127). Falta (relatório `ordem.py`, 10/12 15:00): **Semiología II** 22 grupos e **Ortopedia** 30 (15 blocos + 15 banco) — ambas com **traços por índice** → conferir antes se reordenar quebra traços salvos dos alunos; Farmacología II 9 (dono: chat).
 10. ~~**Oftalmología** · seção do bloco 08 no banco~~ → **#1107 mesclada e verificada**.
 11. **#894** relatório de qualidade por matéria.
