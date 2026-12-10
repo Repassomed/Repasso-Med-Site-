@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 03:05 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 03:20 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -26,7 +26,7 @@ Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado
 > **⛔ WORK SUSPENSO (José, 09/12 20:03 UTC):** não enviar comandos `WORK EXECUTAR` nem esperar entregas do ChatGPT Work. **O Claude 4 assume todas as tarefas dele** (Oftalmología #1012/#1074, AP II, PDFs, enxugar complementares, etc.). A PR #1008 continua aberta só como registro (não mesclar). Só retomar o Work por nova decisão de José.
 
 > **🆕 REGRA DEFINITIVA DE GABARITO E CONTEÚDO (José, 09/12 20:44 UTC): SEMPRE a cátedra primeiro, depois a literatura.** Nem toda resposta marcada em prova está certa: o gabarito segue **1º os materiais da cátedra** (slides, aulas, provas oficiais da cátedra) e **2º a literatura-base** — a literatura completa o que a cátedra não diz (ex.: gesso de antebraço «ligera dorsiflexión» → 20°) e, em divergência, entra **na explicação**, sem trocar a resposta da cátedra. **Substitui** a regra anterior «literatura prevalece» (decisões de 08/12 e 09/12 16:07).
-> **Ortopedia · gesso de antebraço (pendência da #1067):** cátedra (Dr. Torres, «UNIDAD IV – Inmovilizaciones», slide «Yeso completo de antebrazo»): «muñeca en **ligera dorsiflexión**», sem número; literatura (posição funcional do punho no gesso antebraquial ≈ 20°) → gabarito **d) 20°**. Entra como «de examen» (opções 90 / 15° / 45° / 20° / ninguna), explicando que a cátedra diz «ligera» e a literatura a quantifica em ~20°. Tarefa da rodada (grupo B).
+> **Ortopedia · gesso de antebraço — DECIDIDO (José, 10/12 03:15 UTC): «se não der para ir pela cátedra, deixar a questão de fora».** A cátedra só diz «ligera dorsiflexión», sem número, e nenhuma opção da versão 90/15°/45°/20° é determinável por ela → **a questão fica de fora** (não está no site; nada a mudar). A versão da prova de 04/12 com «ligera dorsiflexión» (#1091) continua. Registro antigo: ~~ cátedra (Dr. Torres, «UNIDAD IV – Inmovilizaciones», slide «Yeso completo de antebrazo»): «muñeca en **ligera dorsiflexión**», sem número; literatura (posição funcional do punho no gesso antebraquial ≈ 20°) → gabarito **d) 20°**. Entra como «de examen» (opções 90 / 15° / 45° / 20° / ninguna), explicando que a cátedra diz «ligera» e a literatura a quantifica em ~20°. Tarefa da rodada (grupo B).~~
 
 ## 1. Regras permanentes de José (valem acima de pedidos antigos)
 
@@ -58,27 +58,9 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 ## 3. Para publicar (José)
 
 José informa a última PR publicada; o gerente limpa esta lista até ela.
-**Última publicação informada:** **#1069** (José, 09/12 18:25 UTC) — tudo o que foi mesclado até a #1069 já está no ar.
+**Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
-- **#1071** Ortopedia 6b — 3 complementares (q-orto276 → osteofitos; distratores de q-orto155/q-orto172). Mesclada 09/12 19:56 UTC (pela rodada horária). **✔ verificado na main** (as 3 no bloco e no banco; 462 ids únicos; 924 quiz-items; contagens inalteradas).
-- **#1074** Oftalmología · decisão 14 — 11 questões passaram à versão da prova do Gabriel (mesmo id; 0 novas); 42 de exame / 183 complementares. Mesclada 09/12 20:13 UTC (Codex limpo no head `0aceaea`, agente separado sem P0). **✔ verificado na main** (os 11 enunciados 2× cada — bloco + banco —, todos «de examen»; intros dos blocos, nota e selo do banco batem com as tags). #1012 fechada como substituída.
-
-- **#1081** AP II Práctica · relabel Parcial 2 + Final (decisão 16, grupo A) — 157 questões → «Basada en preguntas de examen» no bloco **e** no banco (314 etiquetas) + 3 notas de origem reescritas; 0 enunciados alterados. Mesclada 09/12 21:05 UTC (Guard 🟢). **✔ verificado na main** (314 `oficial`, 0 etiquetas antigas nos blocos 08–22 e nas 3 seções do banco; banco espelhado 277 = 277; contagens inalteradas).
-
-- **#1080** Ortopedia · 3.ª prova do Gabriel (12 novas q-orto464–475). Mesclada 09/12 21:08 UTC. **✔ verificado na main** (rodada 22:00: os 12 enunciados no bloco e no banco, item do banco idêntico ao do bloco; 474 ids; 202 exame / 272 complementares). Faltavam contagens → **#1084**.
-- **#1084** Ortopedia · contagens após a #1080 (grupo A): intros Unidad VI (42 = 15 + 27) e VII (36 = 16 + 20), «Las otras **202**», blocos com prova «01…13 y 15». Mesclada 09/12 21:59 UTC (Guard 🟢). **✔ verificado na main.**
-
-- **#1085** AP II teórica · Bloque 08 Tiroides (atualização pela Clase 8; 0 questões, ensino novo). Codex limpo no head `c743a79` + agente separado; Guard 🟡 só com avisos antigos da matéria. Mesclada 09/12 22:05 UTC. **✔ verificado na main** (trechos novos presentes; flashcards nas 3 cópias).
-
-- **#1089** AP II Práctica · Bloques 19–20 Tiroides — teoria da Clase 8 (adenoma folicular, clínica de Hashimoto, papilar, medular, quadro dos 4 carcinomas); 0 questões. Agente separado (P1 corrigidos) + **Codex limpo** no head `3e7eb96` + Guard 🟡 (só aviso antigo do `tasks.json`). Mesclada 09/12 ~23:25 UTC. **✔ verificado na main** (recuadros e tabelas novos presentes; explicação do psamoma 2× bloco+banco; flashcards 3×; 554 questões, banco 277 = 277).
-
-- **#1091** Ortopedia · prova final 04/12 (fotos do Gabriel) — 10 novas q-orto476–485. Mesclada 09/12 23:49 UTC. **✔ verificado na main** (rodada 00:10: os 10 enunciados 2× — bloco + banco; 484 ids; 212 exame = soma das intros dos 15 blocos com prova; tags por bloco = intros).
-- **#1093** Ortopedia 6d · bloco 11: cátedra confirmada no slide (fica); 2 notas «📚 Ampliación de literatura» (caídas em idosos; AO Spine 2024 ≤ 24 h) + explicações de q-orto145/q-orto319; «gradúa»; DSR → «del sistema nervioso». Agente separado + **Codex limpo** no head `d7213e9`. Mesclada 10/12 ~00:10 UTC. **✔ verificado na main** (explicações 2× bloco+banco; 0 «graduóa»; 484 ids; 0 questões novas).
-
-- **#1095** AP I · «remodelación ventricular por sobrecarga de volumen» pela regra «cátedra 1º»: resposta inclui a enfermedad de Chagas (retroalimentação da cátedra), explicação/resumo com o mecanismo e o Robbins. 0 questões novas. Agente separado 0 P0/P1 + **Codex limpo** no head `dc34326` + Guard 🟢. Mesclada 10/12 ~01:02 UTC. **✔ verificado na main** (questão 2× bloco+banco com Chagas; nota do resumo 1×; frase antiga «no por sobrecarga de volumen» 0×; banco espelhado 367 = 367).
-
-- **#1098** Toxicología · enxugar complementares (grupo A, opção 2): 4 recolhidas em «➕ Más preguntas complementarias» (q-b02q03, q-b02q05, q-b02q09, q-b04q14), mesmo bloco, mesmo id; banco inalterado; 0 enunciados alterados. Guard 🟡 (só avisos de escopo/`tasks.json`). Mesclada 10/12 ~02:05 UTC. **✔ verificado na main** (2 `<details>`; os 4 ids presentes 1×; 732 quiz-items, como antes).
-- **#1100** Anestesiología · enxugar complementares (grupo A, opção 2): bloco 08 (fichas de fármacos) — 11 complementares recolhidas em «➕ Más preguntas complementarias» (q-ane227–230, q-ane232–238: cada uma pergunta um campo já escrito na ficha de prova); q-ane231 fica visível; bloco 05 (aneb16): 0 recolhidas. Banco idêntico; 0 enunciados alterados. Guard 🟡 (só avisos antigos: espelho bq-/q- do banco, escopo, `tasks.json`). Mesclada 10/12 ~03:00 UTC. **✔ verificado na main** (1 `<details>`; os 12 ids presentes 1×; 588 quiz-items, como antes). Relatório `coordination/qualidade/ANE-ENXUGAR-COMPLEMENTARES-RELATORIO.md`.
+- (nada pendente de publicação)
 
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
@@ -111,7 +93,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
 1. ✅ **Ortopedia · prova nova do Gabriel — MESCLADA (#1080, 09/12 21:08 UTC)**: 12 questões novas q-orto464–475 (bloco + banco; 474 no total), 9 quadros de ensino; 5 itens pendentes por OCR ilegível (relatório `ORTO-PROVA-GABRIEL-3-2026-12-09-RELATORIO.md`). **Para publicar: #1080 (depois da #1074).**
    - ✅ **Ortopedia · 3 fotos da prova final de 04/12 — MESCLADA (#1091, 09/12 23:55 UTC)**: 10 questões novas q-orto476–485 (banco 484; 212 «de examen» / 272 complementares), 2 quadros, contagens dos blocos corrigidas (inclui bloco 06 da #1080). Resolve o gesso de antebraço. **Para publicar: #1091.** **Pendência com o Gabriel:** páginas 1–3 e 7+ dessa prova (itens 1–15 e 35+).
-2. **Ortopedia · gesso de antebraço = 20°** (pendência da #1067) — **PARADA: pergunta a José (§6)**. O próprio site (Bloque 12, «Metacarpianos», segundo a cátedra) ensina «férula dorsal o yeso antebraquial: muñeca en posición funcional, **30-40°** de extensión» (prosa, figura, questão e flashcard). Com as opções 90/15°/45°/20°/ninguna, «20°» contradiz esse trecho e «ninguna» fica defensável → duas respostas possíveis (8-A.6).
+2. ✅ **Ortopedia · gesso de antebraço** — **fora** (José, 10/12 03:15: sem resposta pela cátedra → não entra). Registro anterior: O próprio site (Bloque 12, «Metacarpianos», segundo a cátedra) ensina «férula dorsal o yeso antebraquial: muñeca en posición funcional, **30-40°** de extensión» (prosa, figura, questão e flashcard). Com as opções 90/15°/45°/20°/ninguna, «20°» contradiz esse trecho e «ninguna» fica defensável → duas respostas possíveis (8-A.6).
 3. **Revisão pela regra nova (cátedra 1º):** Ortopedia 6d → **#1093 mesclada** (cátedra confirmada e mantida). AP I «Chagas» → **#1095 mesclada e verificada** (retroalimentação da cátedra aceita Chagas; slides de AP I não estão no Drive; Robbins na explicação). Falta: Farmaco II osteoporose (com o chat, dono de Farmaco II) — (#1020; atenção: a própria prova oficial da cátedra marcou «diferenciación osteoblástica», e o material lista o hiperparatireoidismo → conferir os slides), AP I «Chagas × sobrecarga de volume» (#1018; conferir os slides de AP I), Ortopedia 6d (bloco 11: conferir o slide antes de mexer).
 4. ~~**AP II Práctica** · relabel Parcial 2 + Final~~ → **#1081 mesclada e verificada**.
 5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
@@ -144,11 +126,12 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#893 «Olvidé mi contraseña»:** passo no painel do Supabase + teste completo (pedir link → abrir → salvar senha → entrar).
 - Publicar (§3) e informar a última PR publicada.
-- **Gesso de antebraço (Ortopedia):** a cátedra diz «ligera dorsiflexión» (Unidad IV) **e** «30-40° de extensión» (Bloque 12, yeso antebraquial em fratura de metacarpo). Opções da prova: 90 / 15° / 45° / 20° / ninguna. Manter **20°** (e explicar que os 30-40° são a posição da mão nas fraturas de metacarpo), aceitar «ninguna», ou deixar a questão de fora?
+- **Farmacología II parada:** a #1028 (chat) não anda desde 09/12 05:02 UTC; os itens 3, 5, 6 e 7 da Lista dependem dela. Passar Farmaco II para a rodada horária? (pergunta em aberto, 10/12 03:20)
+- ~~Gesso de antebraço~~ → decidido 10/12 03:15 (fica de fora).
 
 ## 7. Estado atual
 
-**10/12 03:05 UTC (Claude 4 · rodada horária):** Drive: nada novo desde 02:10. PRs abertas: #1028 (chat), #1008/#724 (não mexer); issues sem novidade. Executado o item 8 da Lista (enxugar complementares) em **Anestesiología**: blocos elegíveis aneb16 (0 recolhidas) e aneb20 (11 recolhidas — complementares que repetem um campo da ficha de prova) → **#1100 mesclada e ✔ verificada na main**. **Gesso 20°** segue parado (§6). **Próximo:** item 8 em Bioestadística (b01) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
+**10/12 03:20 UTC (Claude 4 · chat com José):** José publicou até a **#1101** (§3 limpa) e decidiu o **gesso de antebraço: fica de fora** (sem resposta pela cátedra). Automação conferida: rodada horária ativa (:55), última execução ok, mesclando sozinha. **Gargalo:** Farmacología II (#1028, chat) parada há ~22 h → pergunta a José em §6. **Próximo da rodada:** item 8 em Bioestadística (b01) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
 
 ---
 
