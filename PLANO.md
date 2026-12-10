@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 03:20 UTC · Claude 4 (rodada horária)
+**Atualizado:** 10/12/2026 04:15 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -60,7 +60,7 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
-- (nada pendente de publicação)
+- **#1103** Ortopedia · enxugar complementares otb06 (3 recolhidas, mesmo id) + correção de HTML: questões de prova novas (#1080/#1091) estavam fora da `quiz-section` e 3 do banco aninhadas — mesclada 04:08, ✔ verificada na main (0 itens fora, ids presentes)
 
 ### ✅ PODE MESCLAR
 - (nada pendente — painéis #1086/#1087 já mesclados)
@@ -82,7 +82,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 4b | #981 Dermatología · Q23–29 (abertas) | Claude 4 | **mesclada (#1036)**, 06:11 — 7 novas + 2 reformuladas + resumo. Formato pelo precedente (pergunta aberta → MCQ «de examen»); José pode vetar. |
 | 5 | #891 Farmacología II · `FINAL FAR.pdf` (prova real, decisão 7; 222 itens, em lotes) | **Claude 4 (chat)** — a rodada horária NÃO pega | osteoporose + bismuto + pancreatite (decisões 8 e 9) → **#1020** pronta para o Codex; FINAL FAR → **#1028 (rascunho, chat)**, empilhada sobre a #1020: FF-1/FF-2 feitos (2 novas), faltam FF-3…FF-6 |
 | 5b | PDFs grandes escaneados divididos pelo Work (09/12 03:40, partes `LEITURA_4MB_…` ≤ 4 MB): Farmaco `P1P2` pp. 14–62 e `DERMATO_PROVAS` pp. 01–71 | Farmaco → chat; Dermato → Claude 4 (rodada) | **legíveis agora** (OCR do conector funciona). Dermato parte 4: lotes 1–5 mesclados (#1038, #1040, #1043, #1046); lote 6 (`pag_16-21`) = 31/31 duplicatas; lote 7a mesclado (#1050); lote 7b mesclado (#1052); lote 7c mesclado (#1055); lote 8a mesclado (#1057); **lote 8b mesclado (#1060)**; **próximo: lote 8c** = (D) seções II (10 abertas) + III (10 casos), depois **8d** = (E) (25 itens piodermites/parasitoses) — mapa e candidatos no relatório. Item 16 do lote 3 (flora) pendente de slide da cátedra. Farmaco P1P2: com o chat (dono de Farmaco II) |
-| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 | AP II: nada. Neurología **#1026**, Ortopedia **#1032**, **Toxicología #1098** e **Anestesiología #1100** mescladas (opção 2: recolhidas, ids preservados). Candidatas restantes (blocos ≥ 10 de prova, com id): **Dermatología** (b02/b04/b05/b06/b08 — esperar o lote 8c/8d da parte 4?), **Bioestadística** (b01), **Ortopedia 2.ª passada** (otb06 ficou elegível com a #1080). Farmaco II fica com o chat. Matérias sem id (Medicina Legal, Guaraní, Histología II, Embriología) quase não têm complementares nos blocos elegíveis |
+| 6 | Enxugar complementares (§1), uma matéria por PR | Claude 4 | AP II: nada. Neurología **#1026**, Ortopedia **#1032**, **Toxicología #1098**, **Anestesiología #1100** e **Ortopedia otb06 #1103** mescladas (opção 2: recolhidas, ids preservados). **Bioestadística: 0 a recolher** (relatório `BIO-ENXUGAR-COMPLEMENTARES-RELATORIO.md`). Restante: **Dermatología** (b02/b04/b05/b06/b08 — depois do lote 8c/8d da parte 4). Farmaco II fica com o chat. Matérias sem id (Medicina Legal, Guaraní, Histología II, Embriología) quase não têm complementares nos blocos elegíveis |
 | 6b | Ortopedia · achados de conteúdo do enxugamento: q-orto276 × q-orto449 duplicadas entre si (8-A.1-B); pistas nas alternativas de q-orto172 e q-orto155 (8-A.6-C) | Claude 4 (rodada) | **mesclada (#1071)**, ✔ verificada na main (relatório `coordination/qualidade/ORTO-6B-DUPLICATA-PISTAS-RELATORIO.md`) |
 | 6d | Ortopedia · **nota de literatura do bloco 11**: «la intervención inmediata no mejora el pronóstico» × AO Spine 2017 **e** «origen más frecuente = tráfico» (resumo l. ~14011 + q-orto319) × GBD 2016 (caídas lideram no mundo/idosos). Mais: «graduóa» (4×, grupo A); P2 «distrofia simpática refleja» em «del nervio» (bloco 12) | Claude 4 (rodada) | **mesclada (#1093)**, ✔ verificada na main — slide da cátedra (Unidad 11, slides 3 e 12) confirma «tráfico» e «no mejora pronóstico» → **ficam**; literatura só como ampliação (caídas em idosos; AO Spine 2024). Na fila do Codex |
 | 6c | **AP II (teórica) · Chamorro · «Patologias orais» partes 1–3** — **issue #1035** | Claude 4 (assumida do Work) | **CONCLUÍDA 18:30:** 64 itens (33 de prova + 31 cópias do site) → **todos já estão no Bloque 01 e no banco** como «de examen»; **0 novas**, nada muda no site. Relatório `coordination/qualidade/AP2-1035-CHAMORRO-PATOLOGIAS-ORAIS-RELATORIO.md`. Fechar #1035 após o merge do painel |
@@ -99,10 +99,11 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 5. **Farmaco II** · FINAL FAR FF-3…FF-6 (#1028, 142 itens).
 6. **Farmaco II** · questões das 2 provas reais do PDF comprimido (source-pack #1065, parte B).
 7. **Farmaco II** · revisão geral do resumo (tabelas mantidas; «Desde cero» enxuto; anotações parte A).
-8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). ✅ Anestesiología (#1100). Próximas: Bioestadística → Ortopedia otb06 → Dermatología.
+8. **Enxugar complementares** nas matérias restantes com blocos ≥ 10 de prova (opção 2: recolher, ids preservados). ✅ Toxicología (#1098). ✅ Anestesiología (#1100). ✅ Bioestadística (0 a recolher). ✅ Ortopedia otb06 (#1103). Falta: Dermatología (depois dos lotes 8c/8d).
 9. **#892** ordem exame → complementar nas matérias que faltam (grupo A).
 10. **Oftalmología** · seção do bloco 08 no banco que não fecha (achado da #1074, grupo A).
 11. **#894** relatório de qualidade por matéria.
+12. **NOVO (grupo A):** quiz-items fora da `quiz-section` em outras matérias (scanner da #1103): AP I 159, AP II 105, Fisiopato II 53, Embriología 23, Fisiopato I 23, Farmaco I 20, Medicina Legal 14, AP II Práctica 12, Semiología II 7, Histología II 2 — conferir caso a caso (parte pode ser contêiner próprio) e corrigir onde esconde questões no modo «Preguntas».
 - **José:** #893 teste do «Olvidé mi contraseña».
 
 ### Prioridades de José 09/12 16:22 UTC (substituem a ordem anterior)
@@ -131,7 +132,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 03:20 UTC (Claude 4 · chat com José):** José publicou até a **#1101** (§3 limpa) e decidiu o **gesso de antebraço: fica de fora** (sem resposta pela cátedra). Automação conferida: rodada horária ativa (:55), última execução ok, mesclando sozinha. **Gargalo:** Farmacología II (#1028, chat) parada há ~22 h → pergunta a José em §6. **Próximo da rodada:** item 8 em Bioestadística (b01) ou item 10 (Oftalmo, bloco 08 do banco, grupo A).
+**10/12 04:15 UTC (Claude 4 · rodada horária):** sem PRs novas, sem issues novas, **Drive sem arquivos novos** desde 02:30. Item 8 da Lista: **Bioestadística = 0 a recolher** (só relatório); **Ortopedia otb06 → #1103 mesclada e verificada** (3 recolhidas + correção das questões de prova da #1080/#1091 que estavam fora da `quiz-section`). **Para publicar: #1103.** Gargalo continua: Farmacología II (#1028, chat) parada → pergunta a José em §6. **Próximo da rodada:** item 10 (Oftalmo, bloco 08 do banco) ou item 12 (quiz-section nas outras matérias), ambos grupo A.
 
 ---
 
