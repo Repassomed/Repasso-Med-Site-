@@ -109,7 +109,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:03
+1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:00 → **Codex sem limite** («usage limits», 10:00) → aguarda o limite voltar e então `@codex review` de novo (§2.C)
 
 ## 5. Fila de tarefas e atribuições
 
@@ -192,7 +192,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 **11/12 10:05 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 08:50. PRs abertas: **#1179** (Toxicología B13, no Codex), **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
 
-**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B01–B12** mescladas e verificadas. **B13 → #1179**: «Desde cero» 2 → 1; **três lacunas 8-A.2 fechadas** pelos slides da cátedra (efeitos psicotrópicos/sistêmicos do opioide — `q-b13q06`; fatores de risco e diagnóstico do mal viaje — `q-b13q11`) e pela literatura rotulada (comestível de cannabis na criança — `q-b13q17`); comparação alucinógenos × disociativos rotulada como literatura; meta-linguagem de prova da ginecomastia fora; contagem «Veinte» → «Veintiuna». 732 quiz-items byte a byte iguais. Agente separado sem P1; **aguarda Codex** → se limpo, PODE MESCLAR. Próximo bloco: **B14** (metanol).
+**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B01–B12** mescladas e verificadas. **B13 → #1179**: «Desde cero» 2 → 1; **três lacunas 8-A.2 fechadas** pelos slides da cátedra (efeitos psicotrópicos/sistêmicos do opioide — `q-b13q06`; fatores de risco e diagnóstico do mal viaje — `q-b13q11`) e pela literatura rotulada (comestível de cannabis na criança — `q-b13q17`); comparação alucinógenos × disociativos rotulada como literatura; meta-linguagem de prova da ginecomastia fora; contagem «Veinte» → «Veintiuna». 732 quiz-items byte a byte iguais. Agente separado sem P1; Guard 🟡 (os dois avisos de sempre). **Codex atingiu o limite de uso às 10:00** → a #1179 fica na Fila do Codex (§4) até o limite voltar; se limpo, PODE MESCLAR. Enquanto isso, o B14 pode seguir em PR própria **só depois** da #1179 (mesmo arquivo) — ou trabalhar em outra matéria. Próximo bloco: **B14** (metanol).
 
 **Achado do B12 para PR própria (grupo B):** «el bloqueo de canales de Na⁺ **potencia** el efecto ino/crono +» é literal do slide 22 da cátedra; a literatura diz que o bloqueio de Na⁺ é inotrópico negativo → nota de literatura, sem trocar a cátedra.
 
