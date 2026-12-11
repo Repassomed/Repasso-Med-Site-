@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 11/12/2026 05:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 11/12/2026 06:15 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -98,12 +98,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1167** Toxicología · Bloque 10 (Plantas tóxicas): revisão editorial (**erro de fonte corrigido** — o site dizia que a cátedra só nomeia teixo e eléboro e que as linhas vinham da literatura; a Clase 10 desenvolve os dois → linhas reescritas pela cátedra, morte súbita do teixo incluída, literatura em nota rotulada; convallaria: cefalea/mareos/confusión; **3 lacunas 8-A.2 fechadas** — Fab antidigoxina (q-b10q12), 4 medidas preventivas (q-b10q16), «flores» (q-b10q10/q-b10q17); «Desde cero» 2→1) — agente separado sem P1 (2 P2 aplicados) + Codex sem achados, mesclada 05:05, **✔ verificada na main** (732 quiz-items iguais; 6 frases novas presentes, 3 antigas ausentes)
 
+- **#1169** Toxicología · Bloque 11 (Gases): revisão editorial («Desde cero» 2→1; **clínica do CO e critérios do oxigênio hiperbárico** agora na prosa — antes só na lâmina/flashcard (q-b11q15, q-b11q06); legenda do cianuro sem o critério inventado «con dos de ellos ya se trata» e com o rótulo da lâmina «el oxígeno no llega a la célula» esclarecido; nota de literatura do cloro (solubilidade intermediária) restrita aos solúveis. **Limite:** o PDF da Clase 11 é só imagem e passa de 10 MB → conferido nas 3 lâminas da aula já no bloco) — agente separado (1 P1 aplicado: ATP ≠ complexo IV) + Codex (1 P1 aplicado, depois 👍), mesclada 06:12, **✔ verificada na main** (732 quiz-items iguais; 5 frases novas presentes, 3 antigas ausentes)
+
 ### ✅ PODE MESCLAR
 - (nada pendente)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1167 revisada pelo Codex e mesclada)
+1. (vazia — #1169 revisada pelo Codex e mesclada)
 
 ## 5. Fila de tarefas e atribuições
 
@@ -125,7 +127,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
-| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; **B06 → #1157 mesclada e verificada**; **B07 → #1160 mesclada e verificada**; **B08 → #1163 mesclada e verificada**; **B09 → #1165 mesclada e verificada**; **B10 → #1167 mesclada e verificada**; próximo: **B11**. Para PR própria (questão, bloco + banco): explicação de `q-b10q11` diz «la misma lógica del bloque 09 con la digital» — o bloco 09 é metais pesados (referência errada). Para PR própria (flashcards 3 cópias + questões, grupo B) — B08: compresa do escorpião «fría según la cátedra; PCDT: tibia» nos flashcards «Escorpión: tratamiento»/«Error frecuente · Bloque 08» e nas explicações das questões do escorpião e de q-b08q21; flashcard «Loxosceles: conducta práctica» (a lista de conduta da cátedra diz tibia); q-b08q21 «de elección» = literatura → atribuir. Para PR própria (flashcard, 3 cópias): tirar «el material no menciona un suero antilaquético» do flashcard do laquético. Para PR própria (questão, grupo B): explicação do meloxicam «del orden de 45 horas» (literatura ~15–20 h; atribuir as 45 h ao grupo, pela cátedra); conferir se as barras `rmc-freq` e o flashcard «Error frecuente · Bloque 06» expõem estratégia de prova. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; **B06 → #1157 mesclada e verificada**; **B07 → #1160 mesclada e verificada**; **B08 → #1163 mesclada e verificada**; **B09 → #1165 mesclada e verificada**; **B10 → #1167 mesclada e verificada**; **B11 → #1169 mesclada e verificada**; próximo: **B12** (drogas ilícitas, parte 1). Pendência de fonte do B11: o PDF da Clase 11 (`1GQyCvP8wea0o6PJFwxJeRaKZrZo0MR98`, 27 MB, só imagem) não abre pelo conector — se José subir uma versão ≤ 10 MB, reconferir o bloco contra os slides que não estão nas 3 lâminas. Para PR própria (questão, bloco + banco): explicação de `q-b10q11` diz «la misma lógica del bloque 09 con la digital» — o bloco 09 é metais pesados (referência errada). Para PR própria (flashcards 3 cópias + questões, grupo B) — B08: compresa do escorpião «fría según la cátedra; PCDT: tibia» nos flashcards «Escorpión: tratamiento»/«Error frecuente · Bloque 08» e nas explicações das questões do escorpião e de q-b08q21; flashcard «Loxosceles: conducta práctica» (a lista de conduta da cátedra diz tibia); q-b08q21 «de elección» = literatura → atribuir. Para PR própria (flashcard, 3 cópias): tirar «el material no menciona un suero antilaquético» do flashcard do laquético. Para PR própria (questão, grupo B): explicação do meloxicam «del orden de 45 horas» (literatura ~15–20 h; atribuir as 45 h ao grupo, pela cátedra); conferir se as barras `rmc-freq` e o flashcard «Error frecuente · Bloque 06» expõem estratégia de prova. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -184,13 +186,13 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**11/12 05:10 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 02:00. **#1167 (Toxicología B10 · Plantas tóxicas) mesclada e ✔ verificada na main** (agente separado sem P1; Codex sem achados). PRs abertas: só **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
+**11/12 06:15 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 02:00. **#1169 (Toxicología B11 · Gases) mesclada e ✔ verificada na main** (agente separado: 1 P1 aplicado; Codex: 1 P1 aplicado, depois 👍). PRs abertas: só **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
 
-**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B10 mescladas e verificadas. No B10 a correção principal foi de **fonte**: o site afirmava que a cátedra só nomeia o teixo e o eléboro, mas a Clase 10 tem um slide para cada um — a tabela agora segue a cátedra (inclui «muerte súbita sin aviso previo» do teixo) e a literatura ficou em nota rotulada. Próximo: **B11** (gases).
+**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B11 mescladas e verificadas. No B11: clínica do CO e critérios da câmara hiperbárica passaram a estar no texto (antes só na lâmina); saiu da legenda do cianuro um critério que a lâmina não traz. Limite: o PDF da Clase 11 é só imagem (27 MB) → conferência feita pelas 3 lâminas da aula. Próximo: **B12** (drogas ilícitas, parte 1).
 
 **Pergunta a José (§6):** SALon (Lonomia) — cátedra 5/10/20 ampolas × bula Butantan/MS sem soro/5/10.
 
-**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + #1163 + #1165 + **#1167**.
+**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + #1163 + #1165 + #1167 + **#1169**.
 
 Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
 
