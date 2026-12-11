@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 11/12/2026 03:20 UTC · Claude 4 (rodada horária)
+**Atualizado:** 11/12/2026 04:10 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -94,12 +94,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1163** Toxicología · Bloque 08 (Otros accidentes con animales): revisão editorial (foneutrismo: o texto dizia que a cátedra «casi no dice qué hacer» — falso, conduta da cátedra agora ensinada e literatura rotulada; soro antilatrodéctico ensinado — indicações + esquema da cátedra × dose por produto/protocolo; compresa do escorpião pela cátedra 1º, PCDT como nota; repetição do soro antiescorpiônico da cátedra × máximo de 6 frascos do PCDT; SVG «TIBIA marrón» corrigido; estratégia de prova fora) — agente separado (3 P1) + Codex (2 P1 aplicados, depois 👍), mesclada 03:18, **✔ verificada na main** (732 quiz-items iguais; 5 frases novas presentes, 4 antigas ausentes)
 
+- **#1165** Toxicología · Bloque 09 (Metales pesados): revisão editorial («Desde cero» 2→1 parágrafos; **duas lacunas 8-A.2 fechadas** — as seis características químicas do metal pesado (q-b09q01) e a toxicodinámica com os cinco mecanismos da cátedra, cromo hexavalente incluído (q-b09q16), ambas só ensinadas em flashcard depois do quiz; fontes dos sete metais; sensibilização cutânea/autoimune do mercúrio crónico; fala/audição/visão também pelo vapor) — agente separado (3 P1 aplicados + 5 P2) + Codex sem achados, mesclada 04:08, **✔ verificada na main** (732 quiz-items iguais; 9 frases novas presentes, 3 antigas ausentes)
+
 ### ✅ PODE MESCLAR
 - (nada pendente)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1163 revisada pelo Codex e mesclada)
+1. (vazia — #1165 revisada pelo Codex e mesclada)
 
 ## 5. Fila de tarefas e atribuições
 
@@ -121,7 +123,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
-| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; **B06 → #1157 mesclada e verificada**; **B07 → #1160 mesclada e verificada**; **B08 → #1163 mesclada e verificada**; próximo: **B09 (Metales pesados)**. Para PR própria (flashcards 3 cópias + questões, grupo B) — B08: compresa do escorpião «fría según la cátedra; PCDT: tibia» nos flashcards «Escorpión: tratamiento»/«Error frecuente · Bloque 08» e nas explicações das questões do escorpião e de q-b08q21; flashcard «Loxosceles: conducta práctica» (a lista de conduta da cátedra diz tibia); q-b08q21 «de elección» = literatura → atribuir. Para PR própria (flashcard, 3 cópias): tirar «el material no menciona un suero antilaquético» do flashcard do laquético. Para PR própria (questão, grupo B): explicação do meloxicam «del orden de 45 horas» (literatura ~15–20 h; atribuir as 45 h ao grupo, pela cátedra); conferir se as barras `rmc-freq` e o flashcard «Error frecuente · Bloque 06» expõem estratégia de prova. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; **B06 → #1157 mesclada e verificada**; **B07 → #1160 mesclada e verificada**; **B08 → #1163 mesclada e verificada**; **B09 → #1165 mesclada e verificada**; próximo: **B10**. Para PR própria (flashcards 3 cópias + questões, grupo B) — B08: compresa do escorpião «fría según la cátedra; PCDT: tibia» nos flashcards «Escorpión: tratamiento»/«Error frecuente · Bloque 08» e nas explicações das questões do escorpião e de q-b08q21; flashcard «Loxosceles: conducta práctica» (a lista de conduta da cátedra diz tibia); q-b08q21 «de elección» = literatura → atribuir. Para PR própria (flashcard, 3 cópias): tirar «el material no menciona un suero antilaquético» do flashcard do laquético. Para PR própria (questão, grupo B): explicação do meloxicam «del orden de 45 horas» (literatura ~15–20 h; atribuir as 45 h ao grupo, pela cátedra); conferir se as barras `rmc-freq` e o flashcard «Error frecuente · Bloque 06» expõem estratégia de prova. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -180,13 +182,13 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**11/12 03:20 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 02:05. **#1163 (Toxicología B08) mesclada e ✔ verificada na main** (agente separado + Codex: 2 P1 aplicados, depois 👍). PRs abertas: só **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
+**11/12 04:10 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 02:05. **#1165 (Toxicología B09 · Metales pesados) mesclada e ✔ verificada na main** (agente separado: 3 P1 aplicados; Codex sem achados). PRs abertas: só **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
 
-**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B08 mescladas e verificadas; **B08 (#1163)** (erro corrigido: o texto dizia que a cátedra «casi no dice qué hacer» no foneutrismo — o slide tem conduta completa; soro antilatrodéctico agora ensinado; compresa do escorpião pela cátedra 1º). Próximo: **B09 (Metales pesados)**.
+**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B09 mescladas e verificadas. No B09 as duas correções de fundo foram de **cobertura 8-A.2**: `q-b09q01` (definição e seis características químicas) e `q-b09q16` (cromo hexavalente / carcinogênese) cobravam pontos que a prosa não ensinava — estavam só em flashcard **depois** do quiz. Próximo: **B10**.
 
 **Pergunta a José (§6):** SALon (Lonomia) — cátedra 5/10/20 ampolas × bula Butantan/MS sem soro/5/10.
 
-**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + **#1163**.
+**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + #1163 + **#1165**.
 
 Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
 
