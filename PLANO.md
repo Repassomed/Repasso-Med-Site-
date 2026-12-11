@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 11/12/2026 20:00 UTC · Claude 4 (rodada horária)
+**Atualizado:** 11/12/2026 21:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -109,7 +109,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:00 → **Codex sem limite** («usage limits», 10:00) → `@codex review` pedido de novo às 10:57, 11:56, 12:56, 13:58, 14:56, 15:56, 16:56, 17:56, 18:56 e **19:56** → **ainda sem limite** (19:56) → repetir na próxima rodada (§2.C)
+1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:00 → **Codex sem limite** («usage limits», 10:00) → `@codex review` pedido de novo às 10:57, 11:56, 12:56, 13:58, 14:56, 15:56, 16:56, 17:56, 18:56 19:56 e **20:56** → **ainda sem limite** (20:56) → repetir na próxima rodada (§2.C)
 2. **#1183** AP I Práctica · Bloque 01 (Introducción) — revisão editorial pela cátedra (slides Chilavert); agente separado sem P1 (2 P2 + 4 P3 aplicados); 96 quiz-items iguais → `@codex review` **depois** da #1179
 3. **#1186** AP I (teórica) · «Desde cero» da apoptose («¡TRAMPA!») e das figuras de mielina enxutos (2 cópias cada, 538 quiz-items iguais) — agente separado sem P1 (1 P3 aplicado) → `@codex review` depois da #1183
 4. **#1187** Fisiopatología I · Asma-EPOC «Desde cero» (meta-linguagem «se presta a inversión» fora, enfisema pela definição de Robbins, EPOC pela GOLD) + «Memorizá/Memorize» fora de 7 trechos; 332 quiz-items iguais — agente separado sem P1 (4 P2 + 3 P3 aplicados) → `@codex review` depois da #1186
@@ -117,6 +117,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 6. **#1191** Biología · Bloque 01 (Introducción): «Desde cero» 2→1, polímeros da cátedra (slide 4) ensinados, mitocondria/ATP, causal inventado da procariota fora; 320 quiz-items iguais — agente separado sem P1 (2 P2 + 3 P3 aplicados) → `@codex review` depois da #1189
 7. **#1193** Embriología · Bloque 01 (Introducción): meta-linguagem de prova fora (8 trechos), repetição fundida, «46 cromosomas» deixou de ser listado como erro, CGP **originam** ovogonias/espermatogonias (prosa, tabela, resposta modelo e flashcard, 2 cópias cada); 214 quiz-items iguais — agente separado sem P1 (1 P2 + 3 P3 aplicados) → `@codex review` depois da #1191
 8. **#1195** Fisiopatología II · Bloque 01 (esófago): «Desde cero» 3→1, meta-linguagem de prova fora (10 trechos), seção 7 da acalasia fundida, referência «apartado siguiente» corrigida, critério de Barrett atribuído (ACG × BSG); 814 quiz-items iguais; 15 grifos do bloco intactos — agente separado sem P1 (1 P2 + 4 P3 aplicados) → `@codex review` depois da #1193
+9. **#1197** Histología I · Bloque 01 (Introducción): revisão pela cátedra (slides Dra. Molinas) — «Desde cero» 4→2, lacunas da cátedra ensinadas (funções da fixação, classificação dos colorantes, desparafinar/reidratar, contraste de fase, corte 2D), meta-linguagem de prova fora, «90 %» inventado fora; 300 quiz-items iguais; 0 grifos no bloco — agente separado sem P1 (5 P2 + 1 P3 aplicados) → `@codex review` depois da #1195
 
 ## 5. Fila de tarefas e atribuições
 
@@ -144,6 +145,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 9e | **Programa editorial** — Biología por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → PR #1191** (no Codex depois da #1189). Fonte: slides da Lic. Dayssy Franco no Drive (Unidades II–X; **não há slides da Unidad I** — ordem conferida em `Resumen P1.pdf`). Grifos de alunos só em bio10–bio12 (não cortar ali sem checar). Próximo: **B02** (agua y sales; slides 5–12 da `UNIDAD II … PARTE 1`) — PR só depois do merge da #1191. A conferir numa rodada: `Cuestion P1 de Biologia` e `6./7. Questionario Biologia` (Drive, 2025–26) — se forem prova real, entram pela 8-A |
 | 9f | **Programa editorial** — Embriología por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → PR #1193** (no Codex depois da #1191). Slides da cátedra não acessíveis pelo conector (pasta «Slides atualizados» vazia) → conferido com `Resumo P1 embriologia.pdf` (Drive `1EBo4QsQfvqTgvlfZE5ML8-U67BCsx1d_`) + Langman. Grifos de alunos só em emb06–emb13. Próximo: **B02** (mitosis) — já visto: «Regla práctica: si en una respuesta aparecen las palabras «variabilidad»…» é dica de prova → tirar; PR só depois do merge da #1193 |
 | 9g | **Programa editorial** — Fisiopatología II por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → PR #1195** (no Codex depois da #1193). Grifos de alunos: 15 no fp2b01 (introdução, key-box, seções 1–2 — não cortar ali), 1 no fp2b12. Próximo: **B02** — PR só depois do merge da #1195. Rótulo «El error más frecuente del bloque.» é padrão do arquivo (mantido) |
+| 9h | **Programa editorial** — Histología I por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → PR #1197** (no Codex depois da #1195). Fonte: slides da Dra. Solanche Molinas no Drive (`1.Unidad I … Tecnicas..pptx_compressed.pdf`, `1zltdwtzjwfZ4JN-91N0ytidzyl0F-YEq`). Grifos de alunos: 0 na teórica (só `hp04`/`hp06` da Práctica). Pendente pequeno (questão, grupo B): enunciado «En el práctico te muestran una lámina…» (bloco + banco). Próximo: **B02** — PR só depois do merge da #1197 |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -204,13 +206,13 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**11/12 20:00 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 13:30. Painel #1194 mesclado (grupo A). Nenhuma PR de conteúdo pronta para mesclar; nenhuma issue nova. PRs abertas: **#1179**, **#1183**, **#1186**, **#1187**, **#1189**, **#1191**, **#1193**, **#1195** (nova; todas na Fila do Codex), este painel, **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
+**11/12 21:00 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 13:30. Nenhuma PR de conteúdo pronta para mesclar; nenhuma issue nova; José ainda não respondeu às perguntas de §6. PRs abertas: **#1179**, **#1183**, **#1186**, **#1187**, **#1189**, **#1191**, **#1193**, **#1195**, **#1197** (nova; todas na Fila do Codex), este painel, **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
 
-**Codex:** sem limite desde 10:00 (último pedido na #1179 às **19:56** → «usage limits»). Fila §4: #1179 → #1183 → #1186 → #1187 → #1189 → #1191 → #1193 → #1195. Arquivos travados: Toxicología, AP I Práctica, AP I teórica, Fisio I, Farmacología I, Biología, Embriología, Fisiopatología II.
+**Codex:** sem limite desde 10:00 (último pedido na #1179 às **20:56** → «usage limits»). Fila §4: #1179 → #1183 → #1186 → #1187 → #1189 → #1191 → #1193 → #1195 → #1197. Arquivos travados: Toxicología, AP I Práctica, AP I teórica, Fisio I, Farmacología I, Biología, Embriología, Fisiopatología II, Histología I.
 
-**Nova PR (arquivo livre):** **#1195** — Fisiopatología II · Bloque 01 (esófago): «Desde cero» 3→1 (dois cartões repetiam a introdução), meta-linguagem de prova fora, repetição da acalasia fundida, referência errada ao «apartado siguiente» corrigida, critério de Barrett atribuído (ACG exige caliciformes; BSG não). 814 quiz-items iguais; nenhum grifo tocado. Agente separado sem P1.
+**Nova PR (arquivo livre):** **#1197** — Histología I · Bloque 01 (Introducción), conferida com os slides da cátedra: «Desde cero» 4→2, o que a cátedra ensina e faltava (funções da fixação, classificação dos colorantes, desparafinar/reidratar, contraste de fase, corte 2D), meta-linguagem de prova fora, «90 %» inventado fora. 300 quiz-items iguais; 0 grifos no bloco. Agente separado sem P1.
 
-**Atenção:** 8 PRs do grupo B esperam o Codex. Pergunta a José em §6: mesclar as editoriais sem questões novas só com o agente separado, ou esperar o Codex? Se a resposta for esperar, a próxima rodada **pausa** a abertura de novas PRs editoriais (§0, regra da pausa) em vez de empilhar mais.
+**Atenção:** agora são **9 PRs do grupo B** esperando o Codex (nenhuma com questão nova ou gabarito alterado). Pergunta a José em §6 continua aberta: mesclar as editoriais só com o agente separado, ou esperar o Codex? **Se até a próxima rodada não houver resposta nem limite do Codex, a rodada seguinte não abre outra PR editorial** — faz só levantamentos (sem PR) para não empilhar mais.
 
 **Fila de Fisio I (para depois da #1187):** legendas «Memorizá las causas»/«Para memorizar rápido», resposta de AE1 × opção «poco/no reversible», espaços em `</strong>(`, pH, ác. araquidónico (manter), hipertrofia.
 
