@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 11/12/2026 00:05 UTC · Claude 4 (rodada horária)
+**Atualizado:** 11/12/2026 01:10 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -93,7 +93,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. (vazia — #1152 revisada pelo Codex e mesclada)
+1. **#1157** Toxicología · Bloque 06 (AINEs): revisão editorial — agente separado sem P1 (P2 aplicado); `@codex review` pedido 01:05
 
 ## 5. Fila de tarefas e atribuições
 
@@ -115,7 +115,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
-| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; próximo: **B06 (AINEs) — conferido com o slide (Clase 6, Dr. Bellón, Drive `1VDAxdJp4FL9aJlGFB5_amRcOGPax_wnB`), edição na próxima rodada**: (a) «30 segundos» diz «Es la afirmación falsa que más aparece» (estratégia de prova → reescrever); (b) parágrafo dos oxicams inventa «45 h = valor promedio del grupo» — o slide só diz «vida media de 45 horas»; literatura: varia no grupo (lornoxicam curta) → reescrever curto; (c) legenda da lámina de salicilatos «prácticamente diagnóstico» exagera (sepse/insuf. hepática também dão alcalose resp. + acidose met.); (d) glossário da NAC «no confundirla… es el mismo fármaco» confuso; (d2) «Desde cero» 2 parágrafos → 1. Para PR própria (questão): explicação do meloxicam «del orden de 45 horas» (literatura ~20 h). Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; **B06 (AINEs) → #1157 aberta** (5 achados corrigidos; agente sem P1; na fila do Codex); próximo: **B07 (Accidente ofídico)**. Para PR própria (questão, grupo B): explicação do meloxicam «del orden de 45 horas» (literatura ~15–20 h; atribuir as 45 h ao grupo, pela cátedra); conferir se as barras `rmc-freq` e o flashcard «Error frecuente · Bloque 06» expõem estratégia de prova. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -173,9 +173,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**11/12 00:05 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 23:00. PRs abertas: só **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José). Nada para mesclar.
+**11/12 01:10 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 23:00. PRs abertas: **#1157** (nova, Toxicología B06 — aguardando Codex), **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
 
-**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B05 mescladas e verificadas (#1135, #1138, #1141, #1148, #1152). **B06 (AINEs):** bloco lido e conferido com o slide da cátedra; 5 achados registrados em §5 (linha 9b). A edição foi interrompida nesta rodada (ferramenta) → **fica para a próxima rodada**, nenhum arquivo do site alterado.
+**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B05 mescladas e verificadas. **B06 → #1157**: oxicams («45 h = promedio» inventado → cifra da cátedra + nota de literatura), lámina de salicilatos (padrão misto não é exclusivo), glossário da NAC, «Desde cero» 2→1, estratégia de prova fora. 732 quiz-items iguais, 0 grifos afetados. Sem P0/P1 do Codex → mesclar e verificar na main. Próximo: B07.
 
 **Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152.
 
