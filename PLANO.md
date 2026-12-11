@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 10/12/2026 23:25 UTC · Claude 4 (rodada horária)
+**Atualizado:** 11/12/2026 00:05 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -115,7 +115,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 8 | #894 Relatório de qualidade por matéria | Claude 4 | **entregue** — `coordination/qualidade/MAPA-QUALIDADE-2026-12-07.md` (31 matérias, notas, grupos, ordem sugerida no §5 do mapa). **Aguarda José escolher a ordem das reformulações (§6)** |
 | 2c | **Áudio novo de José** «tireóide» (Drive, pasta **Chamorro** = AP II teórica, 10/12 05:49 UTC, m4a 100 MB, id `1o7IZWB7X9sL8dDrNseFR2Fny1NvkvJwI`) | Claude 4 | **anotação** pela lei de atualização contínua (mesmo tema da Clase 8 Tiroides, já com transcrição em PDF). Áudio não é transcrevível daqui (sem modelo de voz na nuvem) → ver pergunta a José em §6 |
 | 9 | **Programa editorial (José 10/12)** — Farmacología II por blocos | chat | B01 mesclado (#1134); B02+ com o chat |
-| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; próximo: **B06 (AINEs)**. Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
+| 9b | **Programa editorial** — Toxicología por blocos | Claude 4 (rodada) | **B01 → #1135 mesclada e verificada**; **B02 → #1138 mesclada e verificada**; **B03 → #1141 mesclada e verificada**; **B04 → #1148 mesclada e verificada**; **B05 → #1152 mesclada e verificada**; próximo: **B06 (AINEs) — conferido com o slide (Clase 6, Dr. Bellón, Drive `1VDAxdJp4FL9aJlGFB5_amRcOGPax_wnB`), edição na próxima rodada**: (a) «30 segundos» diz «Es la afirmación falsa que más aparece» (estratégia de prova → reescrever); (b) parágrafo dos oxicams inventa «45 h = valor promedio del grupo» — o slide só diz «vida media de 45 horas»; literatura: varia no grupo (lornoxicam curta) → reescrever curto; (c) legenda da lámina de salicilatos «prácticamente diagnóstico» exagera (sepse/insuf. hepática também dão alcalose resp. + acidose met.); (d) glossário da NAC «no confundirla… es el mismo fármaco» confuso; (d2) «Desde cero» 2 parágrafos → 1. Para PR própria (questão): explicação do meloxicam «del orden de 45 horas» (literatura ~20 h). Achado do B03 para PR própria: hemoperfusão × EXTRIP (carbamazepina/teofilina/fenobarbital → hemodiálise preferida), valproato na lista da HD. Achados para PRs próprias: pele do sedante-hipnótico; nota tóxico × veneno; sonda de Faucher «7 mm — 32 Fr» e volume 5 ml/kg × 300 ml (conferir slide) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -173,9 +173,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**10/12 23:15 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 17:30 (busca por `createdTime`/`modifiedTime` sem resultados). PRs abertas: **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José). Outra sessão (chat) mesclou **#1150** (painel) e **#1151** (AP I editorial) às 22:07–22:09.
+**11/12 00:05 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 23:00. PRs abertas: só **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José). Nada para mesclar.
 
-**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B05 → #1152, mesclada 23:20 e ✔ verificada na main**. Achado principal: a nota de margem atribuía errado o tempo da **neuropatía retardada** («a cátedra fixa 6–18 meses» × «a literatura descreve 1–3 semanas») — os slides do Dr. Bellón trazem **as duas cifras** (início 1–3 semanas no slide da neuropatía; 6–18 meses no slide do tratamento, junto da fisioterapia larga). Corrigidos a nota, a célula «Cuándo» da tabela e as 3 cópias do flashcard; «Desde cero» enxuto; repetição dos rodenticidas retirada. **0 questões alteradas** (732 quiz-items e todos os enunciados/explicações byte a byte iguais; ids idênticos; 0 grifos/traços/notas). Agente separado: 2 P1 aplicados. Próximo bloco: **B06 (AINEs)**.
+**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B05 mescladas e verificadas (#1135, #1138, #1141, #1148, #1152). **B06 (AINEs):** bloco lido e conferido com o slide da cátedra; 5 achados registrados em §5 (linha 9b). A edição foi interrompida nesta rodada (ferramenta) → **fica para a próxima rodada**, nenhum arquivo do site alterado.
 
 **Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152.
 
