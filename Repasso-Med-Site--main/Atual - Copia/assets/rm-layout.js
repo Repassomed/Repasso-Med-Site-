@@ -469,7 +469,7 @@
   /* ARTE POR MATÉRIA (capa): ilustração vetorial em recorte de papel, versionada em assets/art/<slug>/hero.svg. Para trocar por outra arte basta substituir
      o arquivo (ou apontar `src` para outro) — nenhum outro código muda. `ASSETS.hero` (setAsset) continua tendo precedência. */
   var ART_HERO = {
-    'semiologia-ii': { src: 'assets/art/semiologia-ii/hero.svg', w: 1600, h: 900, alt: 'Ilustración en papel recortado: pulmones, tráquea, corazón y fonendoscopio', pos: '60% 50%' }
+    'semiologia-ii': { src: '/assets/art/semiologia-ii/hero.svg', w: 1600, h: 900, alt: 'Ilustración en papel recortado: pulmones, tráquea, corazón y fonendoscopio', pos: '60% 50%' }
   };
 
   function renderArte(slot) {
