@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 11/12/2026 15:00 UTC · Claude 4 (rodada horária)
+**Atualizado:** 11/12/2026 16:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -109,9 +109,10 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:00 → **Codex sem limite** («usage limits», 10:00) → `@codex review` pedido de novo às 10:57, 11:56, 12:56, 13:58 e **14:56** → **ainda sem limite** (14:56) → repetir na próxima rodada (§2.C)
+1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:00 → **Codex sem limite** («usage limits», 10:00) → `@codex review` pedido de novo às 10:57, 11:56, 12:56, 13:58, 14:56 e **15:56** → **ainda sem limite** (15:56) → repetir na próxima rodada (§2.C)
 2. **#1183** AP I Práctica · Bloque 01 (Introducción) — revisão editorial pela cátedra (slides Chilavert); agente separado sem P1 (2 P2 + 4 P3 aplicados); 96 quiz-items iguais → `@codex review` **depois** da #1179
 3. **#1186** AP I (teórica) · «Desde cero» da apoptose («¡TRAMPA!») e das figuras de mielina enxutos (2 cópias cada, 538 quiz-items iguais) — agente separado sem P1 (1 P3 aplicado) → `@codex review` depois da #1183
+4. **#1187** Fisiopatología I · Asma-EPOC «Desde cero» (meta-linguagem «se presta a inversión» fora, enfisema pela definição de Robbins, EPOC pela GOLD) + «Memorizá/Memorize» fora de 7 trechos; 332 quiz-items iguais — agente separado sem P1 (4 P2 + 3 P3 aplicados) → `@codex review` depois da #1186
 
 ## 5. Fila de tarefas e atribuições
 
@@ -193,11 +194,11 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**11/12 15:00 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 13:40. PRs abertas: **#1179** (Toxicología B13), **#1183** (AP I Práctica B01), **#1186** (AP I teórica, nova), **#1185** (este painel, 14:00 + 15:00), **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José). Nenhuma issue nova.
+**11/12 16:00 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 13:30. #1185 (painel 14:00–15:00, grupo A) **mesclada** nesta rodada. PRs abertas: **#1179** (Toxicología B13), **#1183** (AP I Práctica B01), **#1186** (AP I teórica), **#1187** (Fisio I, nova), este painel, **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José). Nenhuma issue nova.
 
-**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología **B01–B12** mescladas e verificadas. **B13 → #1179**: Codex sem limite às 10:00, 10:57, 11:56, 12:56, 13:58 e **14:56** → aguarda; repetir `@codex review` na próxima rodada. Se limpo → PODE MESCLAR (chat). **#1183** (AP I Práctica B01) vai ao Codex depois da #1179. Os dois arquivos com PR aberta (Toxicología, AP I Práctica) ficam travados; os levantamentos seguintes estão prontos abaixo para virar PR logo após cada merge.
+**Codex:** sem limite desde 10:00 (último pedido na #1179 às **15:56** → «usage limits»). Fila §4: #1179 → #1183 → #1186 → #1187. Os arquivos dessas PRs ficam travados (Toxicología, AP I Práctica, AP I teórica, Fisio I); os levantamentos seguintes (Toxicología B14/B15, AP I Práctica B02) estão prontos abaixo para virar PR logo após cada merge.
 
-**Nova PR (arquivo livre, para não parar):** **#1186** — AP I **teórica** (`anatomia-patologica.html`), fila da auditoria editorial: «Desde cero» da apoptose sem «¡TRAMPA importante!/Memorizá», necrose por extenso (picnosis, cariorrexis e cariólisis + ruptura de membrana); figuras de mielina com a ressalva 1× (era 3×). Robbins mantido; grifos conferidos (nenhum). Restam da fila: L2829 (cátedra × literatura), TBC × sífilis, quimioterápicos/p53, pancreatitis, nódulo reumatoide, febre.
+**Nova PR (arquivo livre):** **#1187** — Fisiopatología I: Asma-EPOC «Desde cero» (bloco + banco, cópias idênticas) sem meta-linguagem de prova, enfisema com a definição completa (Robbins), EPOC pela GOLD (posbroncodilatador, «no revierte por completo»); «Memorizá/Memorize» fora de 7 trechos (choque, leucemias, hemofilia, vWF, anafilaxia, necrose). Restam da fila de Fisio I: legendas «Memorizá las causas»/«Para memorizar rápido», resposta de AE1 × opção «poco/no reversible», espaços em `</strong>(`, pH, ác. araquidónico (2 «Desde cero» parecidos em blocos diferentes — manter), hipertrofia.
 
 **Levantamento do AP I Práctica · B02 (Hipertrofia y Atrofia), feito 14:00** — fonte: `Compilado de slides - Anatomía Patológica I.pdf` (Drive `1rYYI7M3yCmxqdD_8IwTjy5MzpFR-d9oq`, «Adaptaciones celulares», Chilavert). 8 questões (todas complementares), 19 flashcards.
 - **Contradição com a cátedra (corrigir):** «Resumen explicado»: «Hipertrofia y atrofia cambian el TAMAÑO de la célula (no el número)» e «De qué va»: «en la atrofia la célula se achica» × cátedra (slide 18): atrofia = «reducción del tamaño de un órgano o tejido por **disminución de las dimensiones y el número** de células» (o resto do bloco e o flashcard já dizem tamanho **e** número).
