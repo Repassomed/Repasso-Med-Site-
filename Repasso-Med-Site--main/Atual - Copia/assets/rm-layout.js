@@ -466,10 +466,15 @@
      deformar) e `pos` escolhe o recorte; `srcset` entrega nitidez em retina/tablet. Estados: cargando (esqueleto neutro) →
      listo; error ⇒ o slot colapsa (sem ícone de imagem quebrada). Também dá para chamar RMLayout.setAsset('hero', spec). */
   var ASSETS = { hero: null };
+  /* ARTE POR MATÉRIA (capa): ilustração vetorial em recorte de papel, versionada em assets/art/<slug>/hero.svg. Para trocar por outra arte basta substituir
+     o arquivo (ou apontar `src` para outro) — nenhum outro código muda. `ASSETS.hero` (setAsset) continua tendo precedência. */
+  var ART_HERO = {
+    'semiologia-ii': { src: '/assets/art/semiologia-ii/hero.svg', w: 1600, h: 900, alt: 'Ilustración en papel recortado: pulmones, tráquea, corazón y fonendoscopio', pos: '60% 50%' }
+  };
 
   function renderArte(slot) {
     if (!S || !S.arte) return;
-    var fig = S.arte, spec = ASSETS[slot];
+    var fig = S.arte, spec = ASSETS[slot] || (slot === 'hero' ? ART_HERO[slugAtual] : null) || null;
     while (fig.firstChild) fig.removeChild(fig.firstChild);
     S.capa.classList.remove('has-art');
     if (!spec || !spec.src) { fig.hidden = true; fig.setAttribute('data-state', 'vacio'); return; }
