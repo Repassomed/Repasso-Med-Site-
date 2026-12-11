@@ -190,7 +190,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 **11/12 07:10 UTC (Claude 4 · rodada horária):** Drive: **nada novo** desde 02:00 (nenhum arquivo criado ou modificado hoje). **#1171 (Toxicología · `q-b10q11`) mesclada e ✔ verificada na main** — Codex sem achados, Guard 🟡 com os dois avisos de sempre (escopo não declarado e `tasks.json`). PRs abertas: só **#1008** (registro do Work — nunca mesclar) e **#724** (parada por José).
 
-**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B11 mescladas e verificadas. Corrigida ainda a referência de bloco errada na explicação de `q-b10q11` (#1171). **B12 (drogas ilícitas, parte 1) começado e não concluído:** os slides da cátedra (Clase 12, Dr. Bellón) foram lidos e conferidos contra o texto e as 23 questões do bloco — **nada de errado encontrado**; falta só o enxugamento do «Desde cero» (2 → 1 parágrafo) e a leitura fina das seções 3 e 4. **Próxima rodada: fechar o B12.**
+**Programa editorial, item 1 — EM ANDAMENTO:** Toxicología B01–B11 mescladas e verificadas. Corrigida ainda a referência de bloco errada na explicação de `q-b10q11` (#1171). **B12 (drogas ilícitas, parte 1) começado e não concluído:** os slides da cátedra (Clase 12) foram lidos e conferidos contra o texto e as 23 questões do bloco — **nada de errado encontrado**; falta só o enxugamento do «Desde cero» (2 → 1 parágrafo) e a leitura fina das seções 3 e 4. **Próxima rodada: fechar o B12.**
 
 **Pergunta a José (§6):** SALon (Lonomia) — cátedra 5/10/20 ampolas × bula Butantan/MS sem soro/5/10.
 
