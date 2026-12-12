@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 12/12/2026 03:00 UTC · Claude 4 (rodada horária)
+**Atualizado:** 12/12/2026 04:00 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -109,7 +109,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:00 → **Codex sem limite** («usage limits», 10:00) → `@codex review` pedido de novo às 10:57, 11:56, 12:56, 13:58, 14:56, 15:56, 16:56, 17:56, 18:56, 19:56, 20:56, 21:56, 22:56, 23:56, **00:56, 01:56 e 02:56 (12/12)** → **ainda sem limite** (02:56) → repetir na próxima rodada (§2.C)
+1. **#1179** Toxicología · Bloque 13 (depresores y alucinógenos) — revisão editorial; agente separado sem P1 (2 P2 aplicados); `@codex review` pedido 10:00 → **Codex sem limite** («usage limits», 10:00) → `@codex review` pedido de novo às 10:57, 11:56, 12:56, 13:58, 14:56, 15:56, 16:56, 17:56, 18:56, 19:56, 20:56, 21:56, 22:56, 23:56, **00:56, 01:56, 02:56 e 03:56 (12/12)** → **ainda sem limite** (03:56) → repetir na próxima rodada (§2.C)
 2. **#1183** AP I Práctica · Bloque 01 (Introducción) — revisão editorial pela cátedra (slides Chilavert); agente separado sem P1 (2 P2 + 4 P3 aplicados); 96 quiz-items iguais → `@codex review` **depois** da #1179
 3. **#1186** AP I (teórica) · «Desde cero» da apoptose («¡TRAMPA!») e das figuras de mielina enxutos (2 cópias cada, 538 quiz-items iguais) — agente separado sem P1 (1 P3 aplicado) → `@codex review` depois da #1183
 4. **#1187** Fisiopatología I · Asma-EPOC «Desde cero» (meta-linguagem «se presta a inversión» fora, enfisema pela definição de Robbins, EPOC pela GOLD) + «Memorizá/Memorize» fora de 7 trechos; 332 quiz-items iguais — agente separado sem P1 (4 P2 + 3 P3 aplicados) → `@codex review` depois da #1186
@@ -206,7 +206,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**12/12 03:00 UTC (Claude 4 · rodada horária):** nada mudou desde as 02:00: painel **#1205 mesclado**; **Drive sem arquivos novos** (nada criado desde 22:00 de 11/12 nem modificado desde 00:30; pasta de ilustrações do Work ainda não apareceu; Work sem resposta na #1008); nenhuma issue nova; José não respondeu às perguntas de §6. Codex: `@codex review` na #1179 às **02:56** → ainda «usage limits».
+**12/12 04:00 UTC (Claude 4 · rodada horária):** nada mudou desde as 03:00: painel **#1206 mesclado**; **Drive sem arquivos novos** (nada criado desde 22:00 de 11/12 nem modificado desde 00:30); nenhuma issue nova; nenhum comentário novo de José nem do Work; José não respondeu às perguntas de §6. Codex: `@codex review` na #1179 às **03:56** → ainda «usage limits». Sem PR editorial nova (regra das 21:00) e todos os levantamentos dos próximos blocos já feitos → **NADA A FAZER — aguardando o limite do Codex ou a resposta de José em §6 (mesclar as editoriais só com agente separado?)**.
 
 **Levantamento da Toxicología · B16 (Hipnóticos y sedantes), feito 03:00** — para a PR depois do merge da #1179 e das PRs do B14/B15 (mesmo arquivo). Fonte da cátedra: `07 FINAL - Toxicología….pdf` (Drive `1DAKsjCkgVVr9W4j7kcM-ZLwc7zzIMQZt`, seção «HIPNÓTICOS y SEDANTES»; não há pptx da Clase 16 no Drive). O bloco segue a cátedra quase literalmente. Conferido: **19 questões** (1 «de examen» + 18 complementares) = declarado; 19 ids `q-b16q…`, cada um 1× no bloco e 1× no banco; **0 grifos** em `toxicologia` (Supabase, só leitura).
 - **Coerência:** uma frase do «Desde cero» sobre o barbitúrico contradiz a frase da cátedra «la muerte suele ser por complicaciones» (que o próprio bloco repete) → alinhar à cátedra. O passo «Lavado gástrico» do barbitúrico deve lembrar a condição que a própria cátedra (B03) põe ao lavado no paciente com depressão do SNC.
