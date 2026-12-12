@@ -109,7 +109,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1183** AP I Práctica · Bloque 01 (Introducción): revisão editorial pela cátedra (slides Chilavert: funções do epitélio, exemplos, urotélio, HEV, tabela do microscópio; «Desde cero» 2→1) — agente separado sem P1 + Codex sem achados, mesclada 12/12 06:04, **✔ verificada na main** (96 quiz-items iguais; 3 trechos novos presentes, 2 antigos ausentes)
 
 ### ✅ PODE MESCLAR
-- (nada pendente)
+- **#1211** Toxicología · Bloque 14 (metanol) — agente separado (1 P1 + 5 P2 + 2 P3 aplicados) + **Codex sem achados (06:12, commit `2ba9f6e`)** + Guard 🟡 (só avisos de escopo do registro) → **PODE MESCLAR** (a rodada agendada não tem permissão de mesclar; fica para a sessão do chat). Depois do merge: verificar na main (732 quiz-items; «síntesis letal» 2×, «letalidad sintética» 0×; flashcard «Compromiso renal y pancreático» 3×; 20 ids `q-b14q…` com 2 cópias)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
@@ -120,7 +120,6 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 6. **#1193** Embriología · Bloque 01 (Introducción): meta-linguagem de prova fora (8 trechos), repetição fundida, «46 cromosomas» deixou de ser listado como erro, CGP **originam** ovogonias/espermatogonias (prosa, tabela, resposta modelo e flashcard, 2 cópias cada); 214 quiz-items iguais — agente separado sem P1 (1 P2 + 3 P3 aplicados) → `@codex review` depois da #1191
 7. **#1195** Fisiopatología II · Bloque 01 (esófago): «Desde cero» 3→1, meta-linguagem de prova fora (10 trechos), seção 7 da acalasia fundida, referência «apartado siguiente» corrigida, critério de Barrett atribuído (ACG × BSG); 814 quiz-items iguais; 15 grifos do bloco intactos — agente separado sem P1 (1 P2 + 4 P3 aplicados) → `@codex review` depois da #1193
 8. **#1197** Histología I · Bloque 01 (Introducción): revisão pela cátedra (slides Dra. Molinas) — «Desde cero» 4→2, lacunas da cátedra ensinadas (funções da fixação, classificação dos colorantes, desparafinar/reidratar, contraste de fase, corte 2D), meta-linguagem de prova fora, «90 %» inventado fora; 300 quiz-items iguais; 0 grifos no bloco — agente separado sem P1 (5 P2 + 1 P3 aplicados) → `@codex review` depois da #1195
-9. **#1211** Toxicología · Bloque 14 (metanol) — «letalidad sintética» → «síntesis letal» (`q-b14q02`, bloco + banco); órgãos diana coerentes com `q-b14q04` (compromiso renal/pancreático da cátedra; flashcard renomeado nas 3 cópias); tríada clínica × diagnóstica; divergência do objetivo do bicarbonato (>7,25 × >7,35, ambos da cátedra) declarada; ampliação de literatura rotulada (EXTRIP 2015, Goldfrank); cobertura 8-A.2 do oxalato; «Desde cero» 2→1; meta-linguagem fora; 732 quiz-items, nenhum enunciado/gabarito/id alterado — agente separado (1 P1 + 5 P2 + 2 P3, todos aplicados) → `@codex review` depois da #1197
 
 ## 5. Fila de tarefas e atribuições
 
