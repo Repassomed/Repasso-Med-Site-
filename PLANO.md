@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 12/12/2026 07:10 UTC · Claude 4 (rodada horária)
+**Atualizado:** 12/12/2026 08:15 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -111,14 +111,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1211** Toxicología · Bloque 14 (metanol): «letalidad sintética» → «síntesis letal» (q-b14q02, bloco + banco), órgãos diana coerentes com q-b14q04, tríada clínica × diagnóstica, divergência do bicarbonato declarada, literatura rotulada — agente separado (1 P1 + 5 P2 + 2 P3 aplicados) + Codex sem achados, mesclada 12/12 06:57, **✔ verificada na main** (732 quiz-items; 20 ids do B14 com cópia no banco; «síntesis letal» 3×, «letalidad sintética» 0×)
 - **#1186** AP I (teórica) · «Desde cero» da apoptose e das figuras de mielina enxutos — agente separado + Codex sem achados, mesclada 12/12 06:58, **✔ verificada na main** (734 quiz-items iguais; nenhuma questão alterada)
 - **#1214** Toxicología · Bloque 15 (etanol): «Desde cero» 2→1, 2 lacunas 8-A.2 fechadas (critérios/contexto do DT; abstinência × intoxicação + ampliação de literatura), modalidade da alucinose atribuída corretamente (flashcard 3 cópias), meta-linguagem fora — agente separado (1 P1 + 1 P2 + 3 P3 aplicados) + Codex sem achados, mesclada 12/12 07:15, **✔ verificada na main** (732 quiz-items iguais; 2 trechos novos presentes, 2 antigos ausentes; 3 cópias do flashcard idênticas)
+- **#1187** Fisiopatología I · Asma-EPOC «Desde cero» (meta-linguagem fora, enfisema por Robbins, EPOC pela GOLD) + «Memorizá» fora de 7 trechos — agente separado + Codex sem achados, mesclada 12/12 08:00, **✔ verificada na main** (332 quiz-items iguais; «se presta a inversión» 0×; restam 2 «Memorizá» já listados na fila de Fisio I)
 
 ### ✅ PODE MESCLAR
 - (nada pendente)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-3. **#1187** Fisiopatología I · Asma-EPOC «Desde cero» (meta-linguagem «se presta a inversión» fora, enfisema pela definição de Robbins, EPOC pela GOLD) + «Memorizá/Memorize» fora de 7 trechos; 332 quiz-items iguais — agente separado sem P1 (4 P2 + 3 P3 aplicados) → **`@codex review` pedido 12/12 06:58**
-4. **#1189** Farmacología I · Bloque 01 (Farmacocinética): 2 parágrafos repetidos do «Desde cero» fora (primer paso, Cl/t½ — ensinados nas etapas ②/⑤), matiz da absorção do ácido fraco (intestino delgado) na explicação + flashcard (2 cópias), gabarito mantido, referência quebrada «la c» corrigida; 191 quiz-items iguais — agente separado sem P1 (2 P2 + 2 P3 aplicados) → `@codex review` depois da #1187
+4. **#1189** Farmacología I · Bloque 01 (Farmacocinética): 2 parágrafos repetidos do «Desde cero» fora (primer paso, Cl/t½ — ensinados nas etapas ②/⑤), matiz da absorção do ácido fraco (intestino delgado) na explicação + flashcard (2 cópias), gabarito mantido, referência quebrada «la c» corrigida; 191 quiz-items iguais — agente separado sem P1 (2 P2 + 2 P3 aplicados) → **`@codex review` pedido 12/12 08:00**
 5. **#1191** Biología · Bloque 01 (Introducción): «Desde cero» 2→1, polímeros da cátedra (slide 4) ensinados, mitocondria/ATP, causal inventado da procariota fora; 320 quiz-items iguais — agente separado sem P1 (2 P2 + 3 P3 aplicados) → `@codex review` depois da #1189
 6. **#1193** Embriología · Bloque 01 (Introducción): meta-linguagem de prova fora (8 trechos), repetição fundida, «46 cromosomas» deixou de ser listado como erro, CGP **originam** ovogonias/espermatogonias (prosa, tabela, resposta modelo e flashcard, 2 cópias cada); 214 quiz-items iguais — agente separado sem P1 (1 P2 + 3 P3 aplicados) → `@codex review` depois da #1191
 7. **#1195** Fisiopatología II · Bloque 01 (esófago): «Desde cero» 3→1, meta-linguagem de prova fora (10 trechos), seção 7 da acalasia fundida, referência «apartado siguiente» corrigida, critério de Barrett atribuído (ACG × BSG); 814 quiz-items iguais; 15 grifos do bloco intactos — agente separado sem P1 (1 P2 + 4 P3 aplicados) → `@codex review` depois da #1193
@@ -210,9 +210,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**12/12 07:10 UTC (Claude 4 · rodada horária 06:55):** Codex ativo. **Mescladas e ✔ verificadas na main:** **#1211** (Toxicología B14, metanol) e **#1186** (AP I apoptose/mielina) — as duas com agente separado + Codex sem achados. #1213 (painel antigo) fechada, substituída por este painel. `@codex review` pedido na **#1187** (Fisio I). **#1214** — Toxicología B15 (etanol), grupo B: agente separado aplicado + Codex sem achados → **mesclada 07:15 e ✔ verificada na main** (1 P1: a DSM-5-TR descreve alucinações visuais/táteis na abstinência → a modalidade auditiva ficou atribuída só à clase da cátedra / literatura psiquiátrica clássica). Pendente pequeno do B15 (questões, bloco + banco): meta-linguagem nas explicações de `q-b15q12` e do SAF. Próximo na Toxicología: **B16** (levantamento abaixo) — arquivo livre. Drive sem arquivos novos desde 22:00 de 11/12; nenhuma issue nova.
+**12/12 08:15 UTC (Claude 4 · rodada horária 07:55):** **#1187** (Fisio I, Asma-EPOC) — Codex sem achados → **mesclada 08:00 e ✔ verificada na main** (332 quiz-items iguais). `@codex review` pedido na **#1189** (Farmacología I B01), próxima da fila. Drive sem arquivos novos desde 22:00 de 11/12; nenhuma issue nova. **Toxicología B16 não foi executado nesta rodada** (a edição foi interrompida antes de gravar; nada mudou no arquivo) → continua como próxima tarefa, com o levantamento abaixo e a fonte da cátedra já conferida (`07 FINAL - Toxicología…pdf`, seção «HIPNÓTICOS y SEDANTES»: o lavado gástrico do bloco 03 é contraindicado com depressão do SNC salvo paciente intubado; «la muerte suele ser por complicaciones, rara vez por ingesta aislada»).
 
-PRs abertas: **#1187**, **#1189**, **#1191**, **#1193**, **#1195**, **#1197** (Fila do Codex, grupo B), **#1200** (layout), este painel, **#1008** (nunca mesclar) e **#724** (parada). Arquivos travados: Fisio I, Farmacología I, Biología, Embriología, Fisiopatología II, Histología I, `rm-layout.js`. **Livres agora:** Toxicología (B16), AP I Práctica (próximo B02, levantamento abaixo) e AP I teórica.
+PRs abertas: **#1189**, **#1191**, **#1193**, **#1195**, **#1197** (Fila do Codex, grupo B), **#1200** (layout), este painel, **#1008** (nunca mesclar) e **#724** (parada). Arquivos travados: Farmacología I, Biología, Embriología, Fisiopatología II, Histología I, `rm-layout.js`. **Livres agora:** Fisiopatología I (fila de Fisio I), Toxicología (B16), AP I Práctica (B02) e AP I teórica.
 
 **Levantamento da Toxicología · B16 (Hipnóticos y sedantes), feito 03:00** — para a PR depois do merge da #1179 e das PRs do B14/B15 (mesmo arquivo). Fonte da cátedra: `07 FINAL - Toxicología….pdf` (Drive `1DAKsjCkgVVr9W4j7kcM-ZLwc7zzIMQZt`, seção «HIPNÓTICOS y SEDANTES»; não há pptx da Clase 16 no Drive). O bloco segue a cátedra quase literalmente. Conferido: **19 questões** (1 «de examen» + 18 complementares) = declarado; 19 ids `q-b16q…`, cada um 1× no bloco e 1× no banco; **0 grifos** em `toxicologia` (Supabase, só leitura).
 - **Coerência:** uma frase do «Desde cero» sobre o barbitúrico contradiz a frase da cátedra «la muerte suele ser por complicaciones» (que o próprio bloco repete) → alinhar à cátedra. O passo «Lavado gástrico» do barbitúrico deve lembrar a condição que a própria cátedra (B03) põe ao lavado no paciente com depressão do SNC.
@@ -285,7 +285,7 @@ PRs abertas: **#1187**, **#1189**, **#1191**, **#1193**, **#1195**, **#1197** (F
 
 **Pergunta a José (§6):** SALon (Lonomia) — cátedra 5/10/20 ampolas × bula Butantan/MS sem soro/5/10.
 
-**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + #1163 + #1165 + #1167 + #1169 + #1171 + #1174 + #1179 + #1183 + #1186 + #1211 + #1214.
+**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + #1163 + #1165 + #1167 + #1169 + #1171 + #1174 + #1179 + #1183 + #1186 + #1211 + #1214 + #1187.
 
 Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
 
