@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 12/12/2026 16:25 UTC · Claude 4 (rodada horária)
+**Atualizado:** 12/12/2026 17:25 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -135,7 +135,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-- (vazia)
+- **#1245** Histología I · Bloque 03 (Tejido glandular) — `@codex review` pedido 12/12 ~17:20; agente separado sem P1 (5 P2 + 4 P3 aplicados). Limpa → mesclar e verificar na main.
 
 ## 5. Fila de tarefas e atribuições
 
@@ -163,7 +163,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 9e | **Programa editorial** — Biología por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1191 mesclada e ✔ verificada (12/12 09:03)**; **B02 → #1223 mesclada e ✔ verificada (12/12 11:58)**. Próximo: **B03** (carbohidratos; arquivo livre — levantamento a fazer). Fonte: slides da Lic. Dayssy Franco no Drive (Unidades II–X; **não há slides da Unidad I** — ordem conferida em `Resumen P1.pdf`). Grifos de alunos só em bio10–bio12 (não cortar ali sem checar). Próximo: **B02** (agua y sales; slides 5–12 da `UNIDAD II … PARTE 1`) — **levantamento feito 00:00 (12/12)** (ver §7); PR só depois do merge da #1191. A conferir numa rodada: `Cuestion P1 de Biologia` e `6./7. Questionario Biologia` (Drive, 2025–26) — se forem prova real, entram pela 8-A |
 | 9f | **Programa editorial** — Embriología por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1193 mesclada e ✔ verificada (12/12 11:00)**; **B02 → #1227 mesclada e ✔ verificada (12/12 12:03)**. Próximo: **B03** (meiosis; arquivo livre — levantamento a fazer). Slides da cátedra não acessíveis pelo conector (pasta «Slides atualizados» vazia) → conferido com `Resumo P1 embriologia.pdf` (Drive `1EBo4QsQfvqTgvlfZE5ML8-U67BCsx1d_`) + Langman. Grifos de alunos só em emb06–emb13. Próximo: **B02** (mitosis) — **levantamento feito 23:00** (ver §7); PR só depois do merge da #1193 |
 | 9g | **Programa editorial** — Fisiopatología II por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1195 mesclada e ✔ verificada (12/12 11:58)**; **B02 → #1230 mesclada e ✔ verificada (12/12 13:10)**. Próximo: B03 (arquivo livre — levantamento a fazer). Grifos de alunos: 15 no fp2b01 (introdução, key-box, seções 1–2 — não cortar ali), 1 no fp2b12. Próximo: **B02** (Estómago) — **levantamento feito 22:00** (ver §7); PR só depois do merge da #1195. Rótulo «El error más frecuente del bloque.» é padrão do arquivo (mantido) |
-| 9h | **Programa editorial** — Histología I por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1197 mesclada e ✔ verificada (12/12 13:00)**; **B02 → #1237 mesclada e ✔ verificada (12/12 14:06)**. Próximo: B03 (tejido glandular; levantamento a fazer). Fonte: slides da Dra. Solanche Molinas no Drive (`1.Unidad I … Tecnicas..pptx_compressed.pdf`, `1zltdwtzjwfZ4JN-91N0ytidzyl0F-YEq`). Grifos de alunos: 0 na teórica (só `hp04`/`hp06` da Práctica). Pendente pequeno (questão, grupo B): enunciado «En el práctico te muestran una lámina…» (bloco + banco). Próximo: **B02** (tejido epitelial) — **levantamento feito 01:00 (12/12)** (ver §7); PR só depois do merge da #1197 |
+| 9h | **Programa editorial** — Histología I por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1197 mesclada e ✔ verificada (12/12 13:00)**; **B02 → #1237 mesclada e ✔ verificada (12/12 14:06)**; **B03 → PR #1245** (no Codex; slides `5.Unidad II - Glandulas` Drive `1TNH-gudgvBrI2dQreq0G3AeXI8YmyO2Q`). Próximo: B04 (conectivo) só depois do merge da #1245 (mesmo arquivo). Fonte: slides da Dra. Solanche Molinas no Drive (`1.Unidad I … Tecnicas..pptx_compressed.pdf`, `1zltdwtzjwfZ4JN-91N0ytidzyl0F-YEq`). Grifos de alunos: 0 na teórica (só `hp04`/`hp06` da Práctica). Pendente pequeno (questão, grupo B): enunciado «En el práctico te muestran una lámina…» (bloco + banco). Próximo: **B02** (tejido epitelial) — **levantamento feito 01:00 (12/12)** (ver §7); PR só depois do merge da #1197 |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -223,11 +223,11 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**12/12 16:20 UTC (Claude 4 · rodada horária 15:55):** Drive sem arquivos novos desde 12:30; nenhuma issue nova; PRs abertas antes da rodada: só #1008 (nunca mesclar) e #724 (parada). **Nesta rodada:** **#1242** AP I Práctica · Bloque 03 (Hiperplasia y Metaplasia) pela cátedra — «Desde cero» 2→1; centros germinales; HPB (próstata normal, 2–4× o peso, cor/consistência); **seção nova «Hiperplasia endometrial»** (a galeria mostrava as peças sem ensino); Barrett pela cátedra; bocio coloide do laminario; nota de literatura (HPB não é precursora; OMS sem atipia × atípica). 96 quiz-items byte a byte iguais; 0 grifos/traços na matéria (Supabase, só leitura). Agente separado sem P1 (2 P2 + 4 P3 aplicados) + Codex sem achados → **mesclada e ✔ verificada na main**. PRs abertas: só #1008 e #724. Fila do Codex vazia.
+**12/12 17:25 UTC (Claude 4 · rodada horária 16:55):** Drive sem arquivos novos desde 12:30; nenhuma issue nova; PRs abertas antes da rodada: só #1008 (nunca mesclar) e #724 (parada). **Nesta rodada:** **#1245** Histología I · Bloque 03 (Tejido glandular) pela cátedra (slides Dra. Molinas, 51 slides): definição, parácrina/autócrina, 2 traços das endócrinas, tiroides (coloide extracelular), caliciforme PAS, mioepiteliais lagrimales, alveolar = acinar, Littré, submandibular/sublingual com predomínio, unidade seromucosa, tabela dos 3 mecanismos (próstata apócrina; sebácea único holócrino); 2 notas de literatura (semiluna artefato; sudorípara «apócrina» por exocitose); meta-linguagem fora; flashcard novo (bloco 15, mazo 200). 300 quiz-items byte a byte iguais; 0 grifos/traços (Supabase, só leitura). Agente separado sem P1 (5 P2 + 4 P3 aplicados) → `@codex review` pedido. **Não mesclada ainda.**
 
 Nota técnica: em matéria **sem id** (`q-…`), reformular um enunciado exige a ponte `data-guard-previous-stem-sha1="<sha1 do enunciado antigo>"` no `<div class="quiz-item">` (sha1 calculado por `tools/qa/guard/materia.py`), senão o Guard reprova como «questão removida».
 
-Arquivos livres: todos. **Próximas tarefas (uma por rodada):** Histología I B03, Farmacología I B03, Embriología B03, Biología B03, Fisiopatología II B03, Toxicología B17 (+ PR pendente da meta-linguagem nas questões do B16), Fisiopatología I, AP I teórica.
+Arquivos livres: todos menos `histologia-i.html` (#1245). **Próximas tarefas (uma por rodada):** Farmacología I B03, Embriología B03, Biología B03, Fisiopatología II B03, Toxicología B17 (+ PR pendente da meta-linguagem nas questões do B16), Fisiopatología I, AP I teórica.
 
 **Levantamento da Biología · B02** → executado na **#1223**.
 
