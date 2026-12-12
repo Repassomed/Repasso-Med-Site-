@@ -19,9 +19,12 @@
 
 ## Conferências
 - 320 quiz-items antes = depois, conteúdo byte a byte igual (enunciados, opções, explicações); banco intacto.
-- `<div>` 2446 = 2446 (equilibrado); `<p>` 1381 → 1380 (fusão do «Desde cero»).
+- `<div>` 2446 = 2446 (equilibrado); `<p>` 1381 = 1381.
 - Grifos de alunos (`user_highlights`, só leitura): nenhum no `bio01` → nada afetado. Ids, âncoras e flashcards intactos.
 - Fora do escopo (registrado no PLANO): caixa «🎯 DÓNDE CONCENTRAR EL ESTUDIO» com barras de frequência (13 blocos de Biología, 12 matérias) — Biología não tem questão de prova, então as barras não têm base em prova → pergunta a José.
 
 ## Revisão por agente separado
 Sem P1. 2 P2 aplicados (o parágrafo novo diz «forman polímeros … polisacáridos» em vez de «las familias son polímeros», e recupera «cuatro tipos» de nucleótido e a glucose da cátedra; a frase de transição para o próximo bloco volta para o fim). 3 P3 aplicados (ponto em vez de dois-pontos; «(micrómetros y nanómetros)» de volta no lembrete; redação da nota da composição). Cobertura das 5 questões e 7 flashcards conferida pelo agente: tudo ensinado antes do quiz.
+
+## Achado do Codex (P1, 12/12) — âncoras dos traços da caneta
+`rm-tools-v2.js` ancora traços por `seção>índice` (`p,li,h2–h5,table,figure,blockquote`). A 1.ª versão fundia parágrafos e criava um novo → índices deslocados. **Corrigido:** o «Desde cero» e a nota da composição voltam a ter 2 `<p>` cada, e a frase dos polímeros entra **dentro** do parágrafo existente. Conferido por script: o `bio01` tem **67 elementos ancoráveis antes e depois**, cada índice com o mesmo tipo e o mesmo tema (só 3 mudam de redação: índices 3, 30, 35). Contexto: `user_ink_strokes` tem **0 traços** em Biología e a matéria não tem linha em `rm_materia_rollout` (caneta desligada) — nenhum traço real seria afetado, mas a estrutura fica compatível de qualquer forma.
