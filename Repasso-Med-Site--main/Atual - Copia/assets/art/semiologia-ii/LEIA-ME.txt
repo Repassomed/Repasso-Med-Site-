@@ -1,0 +1,16 @@
+Ilustrações de Semiología II — issue #1254
+Fonte: Repasso Med – Ilustrações / Semiología II (Drive).
+Ordem dos blocos na página principal da matéria (main, 12/12/2026):
+
+bloco-01.webp → Motivo de consulta respiratorio
+bloco-02.webp → Síndrome Infeccioso (traqueobronquitis y bronquitis)
+bloco-03.webp → Síndrome Obstructivo (Asma y EPOC)
+bloco-04.webp → Síndrome Parenquimatoso (Condensación · Neumonía)
+bloco-05.webp → Síndromes Pleurales (Derrame y Neumotórax)
+bloco-06.webp → Motivo de consulta cardíaco
+bloco-07.webp → Insuficiencia Cardíaca
+bloco-08.webp → Hipertensión Arterial (HTA)
+bloco-09.webp → Electrocardiograma (ECG)
+bloco-10.webp → Sistema Gástrico (Gastritis y Úlcera)
+
+capa.webp: 1600×900; blocos: 1200×800; laterais: 600×600.
