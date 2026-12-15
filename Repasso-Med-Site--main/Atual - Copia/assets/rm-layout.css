@@ -427,4 +427,5 @@ html.rm-l2 .rm-l2-blockart-img { display: block; width: 100%; height: auto; max-
 @media print { html.rm-l2 .rm-l2-blockart { display: none; } }
 /* com a navegação por blocos ligada: a ilustração só aparece junto do bloco aberto (vista «block»); no índice e nos modos de estudo fica oculta */
 html.rm-l2[data-rm-nav] .rm-l2-blockart { display: none !important; }
-html.rm-l2[data-rm-nav="block"] .rm-l2-blockart:has(+ section[data-rm-nav-cur]) { display: block !important; }
+html.rm-l2[data-rm-nav="block"] .rm-l2-blockart:has(+ section[data-rm-nav-cur]),
+html.rm-l2[data-rm-nav="block"] .rm-l2-blockart:has(+ .rm-nav-crumb + section[data-rm-nav-cur]) { display: block !important; }
