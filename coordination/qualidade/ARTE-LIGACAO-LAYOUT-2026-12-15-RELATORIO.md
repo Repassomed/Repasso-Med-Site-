@@ -1,6 +1,6 @@
 # Ligação das ilustrações do Work ao layout novo (15/12/2026)
 Fonte: PRs #1260/#1261/#1262 (issue #1254), arquivos em `assets/art/<slug>/` (capa.webp, bloco-NN.webp, lateral-NN.webp).
-- `rm-layout.js`: `ART` (slug → nº de blocos da série) gera `ART_HERO` (capa.webp) e insere `figure.rm-l2-blockart` **como irmã anterior de cada seção** (fora da seção: âncoras de grifo/caneta intactas). Só entra se `bl.length === blocos` (matéria mudou ⇒ não mostra). Erro de imagem remove a figura. `detach()` remove as figuras. Só roda onde o layout novo está ligado (hoje: conta preview de José).
+- `rm-layout.js`: `ART` (slug → ids das seções com arte) gera `ART_HERO` (capa.webp) e insere `figure.rm-l2-blockart` **como irmã anterior de cada seção** (fora da seção: âncoras de grifo/caneta intactas). Mapeia por id de seção (lista em `ART`; seções auxiliares sem arte). Erro de imagem remove a figura. `detach()` remove as figuras. Só roda onde o layout novo está ligado (hoje: conta preview de José).
 - Matérias: semiologia-ii (10), medicina-familiar (8), anestesiologia (9). Próximas: acrescentar uma linha em `ART` quando o Work entregar.
 - `hero.svg` (recorte vetorial meu) removido; capa = arte do Work.
 - Laterais (lateral-NN.webp) ainda não ligadas: precisam de posição definida por José (post-its/títulos).

@@ -468,10 +468,10 @@
   var ASSETS = { hero: null };
   /* ARTE POR MATÉRIA (capa): ilustração vetorial em recorte de papel, versionada em assets/art/<slug>/hero.svg. Para trocar por outra arte basta substituir
      o arquivo (ou apontar `src` para outro) — nenhum outro código muda. `ASSETS.hero` (setAsset) continua tendo precedência. */
-  var ART = {   // slug → ilustrações do Work (issue #1254), em assets/art/<slug>/ ; `blocos` = nº de blocos para o qual a série foi feita (se a matéria mudar, as ilustrações de bloco NÃO entram)
-    'semiologia-ii':   { blocos: 10, alt: 'Semiología II' },
-    'medicina-familiar': { blocos: 8, alt: 'Medicina Familiar' },
-    'anestesiologia':  { blocos: 9, alt: 'Anestesiología' }
+  var ART = {   // slug → ids das seções que têm ilustração (bloco-NN.webp = NN-ésimo id), em assets/art/<slug>/ (issue #1254). Seção auxiliar (banco, flashcards, tablas) não tem.
+    'semiologia-ii': { ids: ['s2-b01','s2-b02','s2-b03','s2-b04','s2-b05','s2-b06','s2-b07','s2-b08','s2-b09','s2-b10'] },
+    'medicina-familiar': { ids: ['aps','principios','familiograma','apgar','crisis','crecimiento','desarrollo','educacion'] },
+    'anestesiologia': { ids: ['aneportada','aneb06','aneb21','aneb12','aneb16','aneb18','aneb19','aneb20','aneb22'] }
   };
   var ART_HERO = {};
   Object.keys(ART).forEach(function (k) {
@@ -480,10 +480,11 @@
   /* Uma ilustração por bloco, como IRMÃ ANTERIOR da seção (nunca dentro dela: âncoras de grifo/caneta ficam intactas). Fail-closed: erro de imagem remove a figura. */
   function montarArtesBloco(tab, bl) {
     var cfg = ART[slugAtual], out = [];
-    if (!cfg || bl.length !== cfg.blocos) return out;
-    bl.forEach(function (b, i) {
-      var sec = b.sec; if (!sec || !sec.parentNode) return;
-      var fig = ui('figure', 'rm-l2-blockart', { 'data-bloco': b.id });
+    if (!cfg) return out;
+    cfg.ids.forEach(function (id, i) {
+      var b = null; for (var k = 0; k < bl.length; k++) if (bl[k].id === id) { b = bl[k]; break; }
+      var sec = b && b.sec; if (!sec || !sec.parentNode) return;
+      var fig = ui('figure', 'rm-l2-blockart', { 'data-bloco': id });
       var im = ui('img', 'rm-l2-blockart-img', { alt: '', width: '1200', height: '800', loading: 'lazy', decoding: 'async' });
       im.setAttribute('role', 'presentation');
       im.addEventListener('error', function () { if (fig.parentNode) fig.parentNode.removeChild(fig); });
