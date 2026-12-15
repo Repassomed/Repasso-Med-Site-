@@ -489,7 +489,13 @@
       im.setAttribute('role', 'presentation');
       im.addEventListener('error', function () { if (fig.parentNode) fig.parentNode.removeChild(fig); });
       im.src = '/assets/art/' + slugAtual + '/bloco-' + (i < 9 ? '0' : '') + (i + 1) + '.webp';
-      fig.appendChild(im); sec.parentNode.insertBefore(fig, sec); out.push(fig);
+      fig.appendChild(im);
+      var lt = ui('img', 'rm-l2-blockart-side', { alt: '', width: '600', height: '600', loading: 'lazy', decoding: 'async' });   // lateral-01..03 em rodízio: «selo» sobre o canto da ilustração
+      lt.setAttribute('role', 'presentation');
+      lt.addEventListener('error', function () { if (lt.parentNode) lt.parentNode.removeChild(lt); });
+      lt.src = '/assets/art/' + slugAtual + '/lateral-0' + (i % 3 + 1) + '.webp';
+      fig.appendChild(lt);
+      sec.parentNode.insertBefore(fig, sec); out.push(fig);
     });
     return out;
   }
