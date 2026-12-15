@@ -468,9 +468,31 @@
   var ASSETS = { hero: null };
   /* ARTE POR MATÉRIA (capa): ilustração vetorial em recorte de papel, versionada em assets/art/<slug>/hero.svg. Para trocar por outra arte basta substituir
      o arquivo (ou apontar `src` para outro) — nenhum outro código muda. `ASSETS.hero` (setAsset) continua tendo precedência. */
-  var ART_HERO = {
-    'semiologia-ii': { src: '/assets/art/semiologia-ii/hero.svg', w: 1600, h: 900, alt: 'Ilustración en papel recortado: pulmones, tráquea, corazón y fonendoscopio', pos: '60% 50%' }
+  var ART = {   // slug → ids das seções que têm ilustração (bloco-NN.webp = NN-ésimo id), em assets/art/<slug>/ (issue #1254). Seção auxiliar (banco, flashcards, tablas) não tem.
+    'semiologia-ii': { ids: ['s2-b01','s2-b02','s2-b03','s2-b04','s2-b05','s2-b06','s2-b07','s2-b08','s2-b09','s2-b10'] },
+    'medicina-familiar': { ids: ['aps','principios','familiograma','apgar','crisis','crecimiento','desarrollo','educacion'] },
+    'anestesiologia': { ids: ['aneb01','aneb06','aneb21','aneb12','aneb16','aneb18','aneb19','aneb20','aneb22'] }
   };
+  var ART_HERO = {};
+  Object.keys(ART).forEach(function (k) {
+    ART_HERO[k] = { src: '/assets/art/' + k + '/capa.webp', w: 1600, h: 900, deco: true, pos: '50% 50%' };
+  });
+  /* Uma ilustração por bloco, como IRMÃ ANTERIOR da seção (nunca dentro dela: âncoras de grifo/caneta ficam intactas). Fail-closed: erro de imagem remove a figura. */
+  function montarArtesBloco(tab, bl) {
+    var cfg = ART[slugAtual], out = [];
+    if (!cfg) return out;
+    cfg.ids.forEach(function (id, i) {
+      var b = null; for (var k = 0; k < bl.length; k++) if (bl[k].id === id) { b = bl[k]; break; }
+      var sec = b && b.sec; if (!sec || !sec.parentNode) return;
+      var fig = ui('figure', 'rm-l2-blockart', { 'data-bloco': id });
+      var im = ui('img', 'rm-l2-blockart-img', { alt: '', width: '1200', height: '800', loading: 'lazy', decoding: 'async' });
+      im.setAttribute('role', 'presentation');
+      im.addEventListener('error', function () { if (fig.parentNode) fig.parentNode.removeChild(fig); });
+      im.src = '/assets/art/' + slugAtual + '/bloco-' + (i < 9 ? '0' : '') + (i + 1) + '.webp';
+      fig.appendChild(im); sec.parentNode.insertBefore(fig, sec); out.push(fig);
+    });
+    return out;
+  }
 
   function renderArte(slot) {
     if (!S || !S.arte) return;
@@ -879,6 +901,7 @@
     else { var s1 = tab.querySelector('section'); (s1 ? s1.parentNode : tab).insertBefore(S.capa, s1 || tab.firstChild); }
     ROOT.setAttribute('data-rm-cover', '');
     renderArte('hero');
+    S.artesBloco = montarArtesBloco(tab, bl);
     S.player = ui('div', 'rm-l2-player', { id: 'rm-l2-player', role: 'region', 'aria-label': 'Audiobook', hidden: '' });   // slot futuro, 0 px
 
     var cont = document.getElementById('materias-container');
@@ -909,7 +932,7 @@
        por cima da matéria que o aluno está abrindo. O RMModes.detach() abaixo
        só zera o estado; a classe rm-l2 sai e o conteúdo reaparece sozinho. */
     desligar();
-    [S.band, S.ph, S.side, S.backdrop, S.rootEl, S.player, S.capa].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    [S.band, S.ph, S.side, S.backdrop, S.rootEl, S.player, S.capa].concat(S.artesBloco || []).forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
     ['data-rm-lmode', 'data-rm-dock', 'data-rm-dock-force', 'data-rm-drawer', 'data-rm-cover'].forEach(function (a) { ROOT.removeAttribute(a); });
     ROOT.style.removeProperty('--rm-band-bottom'); ROOT.style.removeProperty('--rm-band-top');
     ROOT.classList.remove('rm-l2');

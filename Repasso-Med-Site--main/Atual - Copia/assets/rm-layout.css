@@ -420,3 +420,12 @@ html.rm-l2 .rm2-diag {
 @media (prefers-reduced-motion: reduce) {
   .rm-l2-side, .rm-l2-backdrop, .rm-l2-tree-toggle svg, .rm-l2-block-open svg { transition: none !important; }
 }
+
+/* ilustração por bloco (irmã anterior da seção) */
+html.rm-l2 .rm-l2-blockart { margin: 28px auto 8px; max-width: 980px; padding: 0 12px; }
+html.rm-l2 .rm-l2-blockart-img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 18px; box-shadow: 0 10px 28px rgba(16,36,61,.16); background: #f3ecd9; }
+@media print { html.rm-l2 .rm-l2-blockart { display: none; } }
+/* com a navegação por blocos ligada: a ilustração só aparece junto do bloco aberto (vista «block»); no índice e nos modos de estudo fica oculta */
+html.rm-l2[data-rm-nav] .rm-l2-blockart { display: none !important; }
+html.rm-l2[data-rm-nav="block"] .rm-l2-blockart:has(+ section[data-rm-nav-cur]),
+html.rm-l2[data-rm-nav="block"] .rm-l2-blockart:has(+ .rm-nav-crumb + section[data-rm-nav-cur]) { display: block !important; }
