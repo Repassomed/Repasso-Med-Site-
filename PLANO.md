@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 12/12/2026 21:20 UTC · Claude 4 (rodada horária)
+**Atualizado:** 15/12/2026 18:40 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -138,6 +138,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1258** Biología · Bloque 03 (Carbohidratos) pela cátedra (`UNIDAD II … PARTE 1`): mutarrotación corrigida, derivados separados, GAG com dissacarídeo, explicação do hialurónico corrigida — agente separado 0 P1 (4 P2 + 8 P3 aplicados) + Codex sem achados (12/12 21:03), mesclada (15/12), **✔ verificada na main** (320 quiz-items; explicação nova 2× bloco = banco; frase antiga 0×)
 
+- **#1261** Arte editorial de Medicina Familiar (12 imagens, só arquivos novos; ainda não aparecem no site) — auditoria visual + Codex sem achados, mesclada 15/12, ✔ na main
+- **#1264** Medicina Legal · Bloques 13 e 17 pelo slide novo `10 Ginecología forense (1).pptx` (14/12): Ley 6202, profilaxia, regiões do exame, hisopados, hímen (classificação, medidas, escotadura × desgarro), exame anal, fórmulas de conclusão; 8 flashcards novos (mazo 400) — agente separado (3 P2 + 6 P3 aplicados) + Codex (2 P1 aplicados, depois sem achados), mesclada 15/12, **✔ verificada na main** (490 quiz-items com enunciados iguais; 1200 cópias = 400 × 3)
+
 ### ✅ PODE MESCLAR
 - (nada pendente)
 
@@ -172,6 +175,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 9f | **Programa editorial** — Embriología por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1193 mesclada e ✔ verificada (12/12 11:00)**; **B02 → #1227 mesclada e ✔ verificada (12/12 12:03)**; **B03 → #1248 mesclada e ✔ verificada (12/12 ~18:30)**; **B04 → #1255 mesclada e ✔ verificada (12/12 ~20:02)**. Próximo: B05 (ovogénesis; levantamento a fazer). Slides da cátedra não acessíveis pelo conector (pasta «Slides atualizados» vazia) → conferido com `Resumo P1 embriologia.pdf` (Drive `1EBo4QsQfvqTgvlfZE5ML8-U67BCsx1d_`) + Langman. Grifos de alunos só em emb06–emb13. Próximo: **B02** (mitosis) — **levantamento feito 23:00** (ver §7); PR só depois do merge da #1193 |
 | 9g | **Programa editorial** — Fisiopatología II por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1195 mesclada e ✔ verificada (12/12 11:58)**; **B02 → #1230 mesclada e ✔ verificada (12/12 13:10)**. Próximo: B03 (arquivo livre — levantamento a fazer). Grifos de alunos: 15 no fp2b01 (introdução, key-box, seções 1–2 — não cortar ali), 1 no fp2b12. Próximo: **B02** (Estómago) — **levantamento feito 22:00** (ver §7); PR só depois do merge da #1195. Rótulo «El error más frecuente del bloque.» é padrão do arquivo (mantido) |
 | 9h | **Programa editorial** — Histología I por blocos (arquivo livre) | Claude 4 (rodada) | **B01 → #1197 mesclada e ✔ verificada (12/12 13:00)**; **B02 → #1237 mesclada e ✔ verificada (12/12 14:06)**; **B03 → #1245 mesclada e ✔ verificada (12/12 17:05)** (slides `5.Unidad II - Glandulas`, Drive `1TNH-gudgvBrI2dQreq0G3AeXI8YmyO2Q`). Próximo: B04 (conectivo; levantamento a fazer). Fonte: slides da Dra. Solanche Molinas no Drive (`1.Unidad I … Tecnicas..pptx_compressed.pdf`, `1zltdwtzjwfZ4JN-91N0ytidzyl0F-YEq`). Grifos de alunos: 0 na teórica (só `hp04`/`hp06` da Práctica). Pendente pequeno (questão, grupo B): enunciado «En el práctico te muestran una lámina…» (bloco + banco). Próximo: **B02** (tejido epitelial) — **levantamento feito 01:00 (12/12)** (ver §7); PR só depois do merge da #1197 |
+| 10 | **Medicina Legal · slide `10 Ginecología forense (1).pptx`** (Drive `198RsQCqEpa41a3eq1ImebH_XHJUErnLR`, 14/12) | Claude 4 | **#1264 mesclada e ✔ verificada.** Opcional: 2–3 complementares novas (casos do slide: menina de 6 anos; taxista) |
+| 11 | **Farmacología II · material novo:** slides da cátedra de 13/12 (pasta «Slides atualizados» `1XnbCL3_OmCNvw0Zz4nuFFGQq0yRfLo-_`: 02 α/β-bloq, 07 hipotiroidismo, 08 tirotoxicosis, 09 hipoglucemiantes, 10 insulinas, 11 antiulcerosos) + 10 «Mapas coloridos» de 15/12 (pasta «Infográficos» `11cG3x7j0ilgDSKqvJ4aeDBwjtMzabNNj`; ★ = «principal / já caiu em prova») | **chat** (dono de Farmaco II) — se o chat seguir parado, a rodada pergunta a José antes de assumir | Comparar com os blocos atuais pela lei de atualização contínua; os mapas são anotação, e o ★ só orienta prioridade (não mostrar ao aluno) |
+| 12 | **Ilustrações do Work (#1254)** | Work / José | #1261 mesclada. **#1260 e #1262 AGUARDAM correção de 1 imagem cada** (ver §6). Integração no layout (`ART_HERO` + blocos) depois |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -209,6 +215,10 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 6. Pendências que dependem de José
 
+- **Ilustrações com erro anatômico:** #1260 Semiología II `bloco-07.webp` (a artéria sistêmica sai da parede do ventrículo esquerdo, não da aorta) e #1262 Anestesiología `bloco-04.webp` (o tubo passa pela frente da epiglote e a língua aparece duplicada). **Pedir ao Work que refaça as duas?** (a rodada não manda comandos ao Work: o texto da tarefa agendada ainda diz «suspenso»).
+- **Farmacología II:** a rodada pode assumir os slides e mapas novos (§5 item 11), que hoje são do chat?
+- **Medicina Legal · hisopo vaginal:** o slide diz «tiempo máximo: 4 meses»; não entrou no site (o site ensina ideal em 72 h). **Confirmar com a professora o que ela quis dizer?**
+
 - **Toxicología B08 · soro anti-Lonomia (SALon):** o slide da cátedra (Clase 8) traz **leve 5 · moderada 10 · grave 20 ampolas**; o site segue a bula do Butantan / MS do Brasil (**leve sem soro · moderado 5 · grave 10**) e diz ao aluno que a escala do slide «no debe usarse como conducta». Pela regra «cátedra 1º», o site deveria ensinar a escala da cátedra — mas é dose. **Manter a bula como conduta (com a escala da cátedra citada como nota) ou ensinar a da cátedra?**
 - **Caixa «🎯 DÓNDE CONCENTRAR EL ESTUDIO» (barras de frequência):** aparece em 12 matérias (Biología: 13 blocos). Em Biología não há nenhuma questão de prova, então as barras não têm base real; e a regra do projeto diz para não mostrar estratégia de prova ao aluno. **Retirar essas caixas (todas as matérias, PR mecânica por matéria) ou mantê-las?**
 - **#893 «Olvidé mi contraseña»:** José testa no tempo dele (aparentemente já funcionava). Não cobrar.
@@ -231,7 +241,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**12/12 21:20 UTC (Claude 4 · rodada horária 20:55):** Drive: nenhum arquivo de matéria novo desde 12:30 (só ilustrações do Work — Semiología II, Medicina Familiar, Anestesiología — na pasta nova, #1254). Issues: nenhuma nova. PRs abertas antes da rodada: só #1008 (nunca mesclar) e #724 (parada). **Nesta rodada:** **PR #1258** Biología · Bloque 03 (Carbohidratos) pela cátedra (`UNIDAD II … PARTE 1`): «Desde cero» 3→1; mutarrotación corrigida (α ⇄ β, não «lineal → cíclico»); isomeria (D/L-gliceraldehído, epímeros); derivados separados pela cátedra (alditoles × desoxiazúcares, aminoazúcares no C2, urónico/aldónico/aldárico, ésteres); dissacarídeos = 2 hexoses; O-/N-glucosídico (Ser/Thr × Asn); tabela dos GAG com o dissacarídeo de cada um; explicação do hialurónico corrigida (gel ≠ falta de sulfato; bloco = banco). 320 quiz-items, 0 enunciados alterados; 0 grifos/traços em bio03. Agente separado 0 P1 (4 P2 + 8 P3 aplicados) → Codex sem achados (21:03) → **mesclada e ✔ verificada na main** (15/12 ~18:00: 320 quiz-items; explicação nova 2×). PRs novas abertas desde então: **#1260–#1262** (arte editorial do Work, #1254) — para a próxima rodada auditar.
+**15/12 18:40 UTC (Claude 4 · rodada horária 17:55):** primeira rodada registrada desde 12/12 21:20. Mescladas e verificadas: **#1258** (Biología B03), **#1261** (arte de Medicina Familiar), **#1264** (Medicina Legal B13 + B17, slide novo). PRs abertas: #1260 e #1262 (aguardam correção de 1 imagem cada), #1008 (nunca mesclar), #724 (parada). Issues: nenhuma nova. Drive desde 12/12: Ginecología forense (feito) e material de Farmacología II (§5 item 11). Desvios do slide na #1264: «PAS» = PSA; serologia em **semanas** (manual do MSPBS), não meses; «4 meses» do hisopo vaginal fora. O PPTX passa de 50 MB: só o texto foi lido, não as imagens.
 
 Nota técnica: em matéria **sem id** (`q-…`), reformular um enunciado exige a ponte `data-guard-previous-stem-sha1="<sha1 do enunciado antigo>"` no `<div class="quiz-item">` (sha1 calculado por `tools/qa/guard/materia.py`), senão o Guard reprova como «questão removida».
 
@@ -269,7 +279,7 @@ Arquivos livres: todos. **Próximas tarefas (uma por rodada):** Fisiopatología 
 
 **Pergunta a José (§6):** SALon (Lonomia) — cátedra 5/10/20 ampolas × bula Butantan/MS sem soro/5/10.
 
-**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + #1163 + #1165 + #1167 + #1169 + #1171 + #1174 + #1179 + #1183 + #1186 + #1211 + #1214 + #1187 + #1189 + #1191 + #1218 + #1193 + #1195 + #1223 + #1227 + #1197 + #1221 + #1230 + #1237 + #1200 + #1240 + #1242 + #1245 + #1248 + #1251 + #1255.
+**Para publicar:** #1103 … #1129 (lista §3) + #1134 + #1135 + #1138 + #1141 + #1143/#1144/#1146/#1147 + #1148 + #1151 + #1152 + #1157 + #1160 + #1163 + #1165 + #1167 + #1169 + #1171 + #1174 + #1179 + #1183 + #1186 + #1211 + #1214 + #1187 + #1189 + #1191 + #1218 + #1193 + #1195 + #1223 + #1227 + #1197 + #1221 + #1230 + #1237 + #1200 + #1240 + #1242 + #1245 + #1248 + #1251 + #1255 + #1258 + #1261 + #1264.
 
 Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita / Work suspenso).
 
