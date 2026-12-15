@@ -471,7 +471,7 @@
   var ART = {   // slug → ids das seções que têm ilustração (bloco-NN.webp = NN-ésimo id), em assets/art/<slug>/ (issue #1254). Seção auxiliar (banco, flashcards, tablas) não tem.
     'semiologia-ii': { ids: ['s2-b01','s2-b02','s2-b03','s2-b04','s2-b05','s2-b06','s2-b07','s2-b08','s2-b09','s2-b10'] },
     'medicina-familiar': { ids: ['aps','principios','familiograma','apgar','crisis','crecimiento','desarrollo','educacion'] },
-    'anestesiologia': { ids: ['aneportada','aneb06','aneb21','aneb12','aneb16','aneb18','aneb19','aneb20','aneb22'] }
+    'anestesiologia': { ids: ['aneb01','aneb06','aneb21','aneb12','aneb16','aneb18','aneb19','aneb20','aneb22'] }
   };
   var ART_HERO = {};
   Object.keys(ART).forEach(function (k) {
