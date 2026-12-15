@@ -5,3 +5,5 @@ Fonte: PRs #1260/#1261/#1262 (issue #1254), arquivos em `assets/art/<slug>/` (ca
 - `hero.svg` (recorte vetorial meu) removido; capa = arte do Work.
 - Laterais (lateral-NN.webp) ainda não ligadas: precisam de posição definida por José (post-its/títulos).
 - Não testado em navegador autenticado (matéria privada): José deve ver Semiología II, Medicina Familiar e Anestesiología no preview.
+
+- 15/12: laterais ligadas como «selo» circular no canto inferior da ilustração do bloco (rodízio lateral-01..03; alterna lado). José autorizou a posição à minha escolha.
