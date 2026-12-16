@@ -1,0 +1,18 @@
+Dermatología — ilustrações estilo colagem editorial
+Issue #1254
+
+capa.webp — 1600×900 — capa da matéria
+bloco-01.webp → dermb01 → Bloque 01 · Introducción a la Dermatología
+bloco-02.webp → dermb04 → Bloque 02 · Dermatosis infecciosas: zooparasitosis
+bloco-03.webp → dermb05 → Bloque 03 · Piodermitis
+bloco-04.webp → dermb09 → Bloque 04 · Infecciones virales
+bloco-05.webp → dermb10 → Bloque 05 · Dermatitis
+bloco-06.webp → dermb06 → Bloque 06 · Micosis superficiales
+bloco-07.webp → dermb07 → Bloque 07 · Candidiasis
+bloco-08.webp → dermb08 → Bloque 08 · Acné y rosácea
+bloco-09.webp → dermb11 → Bloque 09 · Tumores de la piel
+lateral-01.webp — 600×600 — anatomia cutânea
+lateral-02.webp — 600×600 — dermatoscopia
+lateral-03.webp — 600×600 — investigação microscópica
+
+Dimensões: blocos 1200×800. As ilustrações não contêm texto desenhado.
