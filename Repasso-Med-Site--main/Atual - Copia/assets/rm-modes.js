@@ -100,7 +100,7 @@
          (`.rm-audio-card`, feito por rm-audio-boot.js) num bloco — recurso ausente = acesso ausente. Nunca lê URL nem manifesto. */
       detect: function (t) { return st.nav && !!t.querySelector('section[id] .rm-audio-card'); } },
     { id: 'videos',        label: 'Videos',                 icon: 'play',
-      detect: function (t) { return !!t.querySelector('section[id] details.video-collapsible'); } },
+      detect: function (t) { return !!t.querySelector('section[id] details.video-collapsible:not(.rm-mas-complementarias)'); } },
     { id: 'auscultacion',  label: 'Auscultación',           icon: 'wave', navLabel: 'Auscultación',
       detect: function (t) { return !!t.querySelector('section[id] audio'); } },
     { id: 'banco',         label: 'Banco de preguntas',     icon: 'bank',   fim: true,

@@ -862,7 +862,7 @@
   }
   function q1(r, sel) { return r.querySelector(sel); }
   function qa(r, sel) { return Array.prototype.slice.call(r.querySelectorAll(sel)); }
-  function limpo(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function limpo(s) { return String(s || '').replace(/[\u200d\ufe0f]/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu, '').replace(/\s+/g, ' ').trim(); }   // sem emojis nos títulos (decisão de José 15/12)
   function curto(t) { return limpo(t).replace(/^\d{1,2}\s*[·.:–-]\s+/, '').replace(/\s*\(.*\)\s*$/, ''); }   // o número do título («09 · AINEs») já aparece na insígnia: não repetir
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
 
@@ -981,13 +981,19 @@
   /* ------------------------- C-03 · título do bloco ------------------------- */
   /* vinheta (float à esquerda) + etiqueta (faixa com o número) ANTES do marcador; meta + clear DEPOIS do <h2>.
      O <h2>, o marcador e o .rm-block-head do app-core continuam no DOM (o CSS oculta os dois últimos, que a etiqueta substitui). */
+  function arteBloco(id) {
+    var A = window.RM_ART && window.RM_ART[S.slug]; if (!A) return null;
+    var i = A.ids.indexOf(id); return i < 0 ? null : '/assets/art/' + S.slug + '/bloco-' + (i < 9 ? '0' : '') + (i + 1) + '.webp';
+  }
   function tituloBloco(tema) {
     S.secs.forEach(function (s) {
       if (!s.h2) return;
       var antes = s.mk || s.h2;
-      if (s.c.vig) {
+      var arteSrc = arteBloco(s.el.id);   // arte do Work (bloco-NN.webp); sem ela ⇒ logotipo. Nunca recorte de infográfico (decisão de José 15/12)
+      if (arteSrc) {
         var v = ui('div', 'rm-sis-vig');
-        var im = el('img', '', { src: tema.vigDir + s.c.vig + '.webp', alt: '', width: '124', height: '124', loading: 'lazy', decoding: 'async' });
+        var im = el('img', '', { src: arteSrc, alt: '', width: '124', height: '124', loading: 'lazy', decoding: 'async' });
+        im.addEventListener('error', function () { if (v.parentNode) { v.parentNode.removeChild(v); } });
         v.appendChild(im);
         s.el.insertBefore(v, antes);
       } else {
@@ -1095,13 +1101,15 @@
       });
     }
     /* medalhões */
-    if (!(tema.medallones || []).length) sa(cp, 'data-rm-sin-meds', '1');       // tema sem medalhões (ainda sem ilustrações aprovadas): a capa usa a largura toda
+    var arteMed = !!(window.RM_ART && window.RM_ART[S.slug]);
+    var medList = arteMed ? (tema.medallones || []).map(function (m, k) { var o = {}; for (var p in m) o[p] = m[p]; o.arte = '/assets/art/' + S.slug + '/lateral-0' + (k % 3 + 1) + '.webp'; return o; }) : [];   // só arte do Work; sem ela ⇒ sem medalhões
+    if (!medList.length) sa(cp, 'data-rm-sin-meds', '1');       // tema sem medalhões (ainda sem ilustrações aprovadas): a capa usa a largura toda
     var me = ui('div', 'rm-sis-meds', { 'aria-hidden': 'true' });
-    (tema.medallones || []).forEach(function (m) {
+    medList.forEach(function (m) {
       var w = ui('div', 'rm-sis-med');
       w.style.cssText = '--med:' + m.tam + 'px;margin-left:' + m.ml + 'px;margin-top:' + m.mt + 'px;transform:rotate(' + m.rot + 'deg);z-index:' + m.z;
       sa(w, 'data-rm-cap', String(m.cap));
-      w.appendChild(el('img', '', { src: tema.vigDir + m.vig + '.webp', alt: '', width: '178', height: '178', decoding: 'async', fetchpriority: 'high' }));
+      w.appendChild(el('img', '', { src: m.arte, alt: '', width: '178', height: '178', decoding: 'async', fetchpriority: 'high' }));
       var t = el('span'); t.textContent = m.t; w.appendChild(t);
       me.appendChild(w);
     });

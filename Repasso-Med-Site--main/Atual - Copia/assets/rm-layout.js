@@ -126,6 +126,7 @@
     return out;
   }
 
+  function semEmoji(t) { return String(t || '').replace(/[\u200d\ufe0f]/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu, '').replace(/\s+/g, ' ').trim(); }
   function blocos(tab) {
     var out = [], itens = tab.querySelectorAll('.rm-menu .rm-menu-item');
     Array.prototype.forEach.call(itens, function (it, i) {
@@ -141,7 +142,8 @@
         if (sid) subs.push({ id: sid, txt: (s.textContent || '').replace(/\s+/g, ' ').trim() });
       });
       var secs = [sec].concat(partesDe(tab, sec));
-      out.push({ id: id, n: i + 1, label: b ? b.textContent.trim() : id, small: sm ? sm.textContent.trim() : '',
+      var rot = semEmoji(b ? b.textContent : id), mn = /^(?:bloque|bloco|tema|unidad)\s*0*(\d{1,2})\b/i.exec(rot);   // número = o do próprio título («Bloque 03»); senão a ordem entre os blocos reais (placeholders ocultos não contam)
+      out.push({ id: id, n: mn ? +mn[1] : out.length + 1, label: rot, small: sm ? sm.textContent.trim() : '',
                  subs: subs, sec: sec, secs: secs, recursos: recursosDe(secs) });
     });
     if (out.length) return out;
@@ -167,7 +169,7 @@
     { k: 'quiz', label: 'Preguntas',  sel: '.quiz-item', up: '.quiz-section, .quiz-item' },
     { k: 'fc',   label: 'Flashcards', sel: '.flashcard', up: '.fc-grid, .flashcard' },
     { k: 'aud',  label: 'Ausculta',   sel: 'audio', up: '.audio-player, audio' },
-    { k: 'vid',  label: 'Videos',     sel: 'details.video-collapsible', up: 'details.video-collapsible' }
+    { k: 'vid',  label: 'Videos',     sel: 'details.video-collapsible:not(.rm-mas-complementarias)', up: 'details.video-collapsible:not(.rm-mas-complementarias)' }
   ];
   function recursosDe(secs) {                     // secs = o bloco + as suas partes (data-rm-parte), na ordem do documento
     var r = [];
@@ -473,6 +475,7 @@
     'medicina-familiar': { ids: ['aps','principios','familiograma','apgar','crisis','crecimiento','desarrollo','educacion'] },
     'anestesiologia': { ids: ['aneb01','aneb06','aneb21','aneb12','aneb16','aneb18','aneb19','aneb20','aneb22'] }
   };
+  try { window.RM_ART = ART; } catch (x) {}   // lido por rm-materia-sistema.js (vinhetas/medalhões = arte do Work, nunca recorte de infográfico)
   var ART_HERO = {};
   Object.keys(ART).forEach(function (k) {
     ART_HERO[k] = { src: '/assets/art/' + k + '/capa.webp', w: 1600, h: 900, deco: true, pos: '50% 50%' };
@@ -616,7 +619,7 @@
     if (fc.length) out.push({ k: 'fc', icon: 'cards', t: 'Flashcards', sub: nf + (nf === 1 ? ' tarjeta' : ' tarjetas'), alvo: lancadorFc(fc[0]) });
     var au = todos('audio');
     if (au.length) out.push({ k: 'aud', icon: 'wave', t: 'Auscultación', sub: au.length + (au.length === 1 ? ' sonido' : ' sonidos'), alvo: au[0].closest('.audio-player') || au[0] });
-    var vd = todos('details.video-collapsible');
+    var vd = todos('details.video-collapsible:not(.rm-mas-complementarias)');
     if (vd.length) out.push({ k: 'vid', icon: 'play', t: 'Videos', sub: vd.length + (vd.length === 1 ? ' video' : ' videos'), alvo: vd[0] });
     return out;
   }
