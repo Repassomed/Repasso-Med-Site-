@@ -9,7 +9,7 @@
 | Esteroles | lista | tabela função × esterol, com as hormonas e os ácidos biliares como derivados do colesterol |
 | Colesterol no sangue | ausente | origem, eliminação, LDL/HDL e ateroma (slides) |
 | Fosfolípidos | só a fosfatidilcolina | quatro grupos polares (slide 15) |
-| Glicolípidos | mono / oligo | + glucosa ou galactosa; 1 a 3 ácidos siálicos |
+| Glicolípidos | mono / oligo | + glucosa ou galactosa; ácidos siálicos: 1 a 3 pela cátedra, com a ressalva de literatura (GQ1b tem 4; achado do Codex) |
 | Triglicérido | reserva | + mais do dobro da energia dos carbohidratos |
 | Terpenos | lista de nomes | + função das vitaminas A, K, E e dos carotenoides |
 | Figuras | — | avisos: carbonos do glicerol, posição do colesterol, ceras e trans / ômega rotulados |
