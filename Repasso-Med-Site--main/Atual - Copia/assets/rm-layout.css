@@ -433,3 +433,14 @@ html.rm-l2[data-rm-nav="block"] .rm-l2-blockart:has(+ .rm-nav-crumb + section[da
 /* lateral: «selo» circular sobre o canto inferior da ilustração do bloco (alterna esquerda/direita pelo rodízio de 3) */
 html.rm-l2 .rm-l2-blockart-side { position: absolute; right: 34px; bottom: -22px; width: clamp(84px, 15vw, 132px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 5px solid #fbf6e9; box-shadow: 0 8px 20px rgba(16,36,61,.24); background: #f3ecd9; }
 html.rm-l2 .rm-l2-blockart:nth-of-type(even) .rm-l2-blockart-side { right: auto; left: 34px; }
+
+/* banco geral: seletor de modo (Todas / Basadas en examen / Complementarias) */
+html.rm-l2 .rm-l2-qf-off { display: none !important; }
+html.rm-l2 .rm-l2-qf { margin: 22px 0 26px; padding: 18px 20px 16px; border: 2px solid #d8a32a; border-radius: 16px; background: linear-gradient(180deg, #fff8e4, #fffdf7); box-shadow: 0 8px 22px rgba(16,36,61,.10); position: sticky; top: 8px; z-index: 5; }
+html.rm-l2 .rm-l2-qf-t { font: 800 .72rem var(--font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: #8a6d16; margin-bottom: 10px; }
+html.rm-l2 .rm-l2-qf-row { display: flex; flex-wrap: wrap; gap: 8px; }
+html.rm-l2 .rm-l2-qf-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1.5px solid #13314f; border-radius: 999px; background: #fff; color: #13314f; font: 700 .95rem system-ui, sans-serif; cursor: pointer; }
+html.rm-l2 .rm-l2-qf-btn b { padding: 1px 8px; border-radius: 999px; background: #eef1f5; font-size: .8rem; }
+html.rm-l2 .rm-l2-qf-btn[aria-pressed="true"] { background: #13314f; color: #fff; }
+html.rm-l2 .rm-l2-qf-btn[aria-pressed="true"] b { background: #d8a32a; color: #13314f; }
+html.rm-l2 .rm-l2-qf-info { margin-top: 10px; font-size: .9rem; color: #4a5d73; }

@@ -478,6 +478,57 @@
     ART_HERO[k] = { src: '/assets/art/' + k + '/capa.webp', w: 1600, h: 900, deco: true, pos: '50% 50%' };
   });
   /* Uma ilustração por bloco, como IRMÃ ANTERIOR da seção (nunca dentro dela: âncoras de grifo/caneta ficam intactas). Fail-closed: erro de imagem remove a figura. */
+  /* BANCO GERAL em 3 modos (decisão de José 15/12): «Todas» (padrão: responde as duas), só «Basadas en examen», só «Complementarias». Só filtra por classe
+     (nunca move/remove nós do conteúdo); a barra é UI derivada ([data-rm-ui]). Só aparece se o banco tem os dois tipos. */
+  function montarFiltroBanco(tab) {
+    var out = [];
+    Array.prototype.forEach.call(tab.querySelectorAll(':scope > section[id]'), function (sec) {
+      if (!/banco/i.test(sec.id)) return;
+      var items = Array.prototype.slice.call(sec.querySelectorAll('.quiz-item'));
+      var ex = items.filter(function (q) { return !!q.querySelector('.quiz-tag.oficial'); });
+      var co = items.filter(function (q) { return !!q.querySelector('.quiz-tag.variante'); });
+      if (!ex.length || !co.length) return;
+      var subs = Array.prototype.slice.call(sec.querySelectorAll('.rmc-bank-sub'));
+      var bar = ui('div', 'rm-l2-qf', { role: 'group', 'aria-label': 'Qué preguntas practicar' });
+      var tt = ui('div', 'rm-l2-qf-t'); tt.textContent = 'Elegí qué practicar'; bar.appendChild(tt);
+      var row = ui('div', 'rm-l2-qf-row'); bar.appendChild(row);
+      var info = ui('div', 'rm-l2-qf-info'); bar.appendChild(info);
+      var modos = [
+        { k: 'all', t: 'Todas', n: items.length, d: 'Las dos: basadas en examen y complementarias' },
+        { k: 'exam', t: 'Basadas en examen', n: ex.length, d: 'Sólo las que siguen la forma en que se pregunta en las pruebas' },
+        { k: 'comp', t: 'Complementarias', n: co.length, d: 'Sólo las escritas para completar la materia' }
+      ];
+      var btns = [];
+      function aplicar(k) {
+        var vis = 0;
+        items.forEach(function (q) {
+          var e = !!q.querySelector('.quiz-tag.oficial'), c = !!q.querySelector('.quiz-tag.variante');
+          var ver = k === 'all' || (k === 'exam' && e) || (k === 'comp' && c && !e);
+          q.classList.toggle('rm-l2-qf-off', !ver); if (ver) vis++;
+        });
+        subs.forEach(function (sb) {
+          var n = sb.nextElementSibling, alguno = false;
+          while (n && !n.classList.contains('rmc-bank-sub')) { if ((n.classList.contains('quiz-item') || n.querySelector('.quiz-item')) && !n.classList.contains('rm-l2-qf-off') && (n.classList.contains('quiz-item') || n.querySelector('.quiz-item:not(.rm-l2-qf-off)'))) { alguno = true; break; } n = n.nextElementSibling; }
+          sb.classList.toggle('rm-l2-qf-off', !alguno);
+        });
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === k)); });
+        var m = modos.filter(function (x) { return x.k === k; })[0];
+        info.textContent = m.d + ' · ' + vis + (vis === 1 ? ' pregunta' : ' preguntas');
+      }
+      modos.forEach(function (m) {
+        var b = ui('button', 'rm-l2-qf-btn', { type: 'button', 'data-k': m.k, 'aria-pressed': 'false' });
+        var l = el('span'); l.textContent = m.t; var n = el('b'); n.textContent = String(m.n);
+        b.appendChild(l); b.appendChild(n);
+        b.addEventListener('click', function () { aplicar(m.k); });
+        row.appendChild(b); btns.push(b);
+      });
+      var cab = sec.querySelector(':scope > .rmc-bank-head');
+      if (cab && cab.nextSibling) sec.insertBefore(bar, cab.nextSibling); else { var h = sec.querySelector(':scope > h2'); sec.insertBefore(bar, h ? h.nextSibling : sec.firstChild); }
+      aplicar('all');
+      out.push({ bar: bar, items: items, subs: subs });
+    });
+    return out;
+  }
   function montarArtesBloco(tab, bl) {
     var cfg = ART[slugAtual], out = [];
     if (!cfg) return out;
@@ -908,6 +959,7 @@
     ROOT.setAttribute('data-rm-cover', '');
     renderArte('hero');
     S.artesBloco = montarArtesBloco(tab, bl);
+    S.filtrosBanco = montarFiltroBanco(tab);
     S.player = ui('div', 'rm-l2-player', { id: 'rm-l2-player', role: 'region', 'aria-label': 'Audiobook', hidden: '' });   // slot futuro, 0 px
 
     var cont = document.getElementById('materias-container');
@@ -938,7 +990,8 @@
        por cima da matéria que o aluno está abrindo. O RMModes.detach() abaixo
        só zera o estado; a classe rm-l2 sai e o conteúdo reaparece sozinho. */
     desligar();
-    [S.band, S.ph, S.side, S.backdrop, S.rootEl, S.player, S.capa].concat(S.artesBloco || []).forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    (S.filtrosBanco || []).forEach(function (f) { f.items.concat(f.subs).forEach(function (n) { n.classList.remove('rm-l2-qf-off'); }); });
+    [S.band, S.ph, S.side, S.backdrop, S.rootEl, S.player, S.capa].concat(S.artesBloco || []).concat((S.filtrosBanco || []).map(function (f) { return f.bar; })).forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
     ['data-rm-lmode', 'data-rm-dock', 'data-rm-dock-force', 'data-rm-drawer', 'data-rm-cover'].forEach(function (a) { ROOT.removeAttribute(a); });
     ROOT.style.removeProperty('--rm-band-bottom'); ROOT.style.removeProperty('--rm-band-top');
     ROOT.classList.remove('rm-l2');
