@@ -344,3 +344,9 @@ Layout (item 3) e ilustrações (item 4) seguem aguardando José (SQL de escrita
 19. **Regra permanente:** tudo o que **Gabriel Monteiro** subir no Drive, de qualquer matéria, é **prova real** → «Basada en preguntas de examen» pela 8-A, sem perguntar.
 20. **Enxugar complementares** (proposta do Claude 4 aprovada): em bloco com **≥ 10 questões de prova**, sai **do bloco** a complementar que repete um ponto já cobrado pela prova; **continua no banco** (reversível). Uma PR por matéria, com relatório dos ids retirados.
 21. **Merge:** rodadas agendadas não conseguem mesclar (controle de permissões). Fluxo: a rodada audita e marca «PODE MESCLAR» → a sessão do chat do Claude 4 (que acorda sozinha a cada ~1 h) mescla → José só recebe «mesclado + resumo + publicar». José não precisa mesclar.
+
+**Painel 16/12/2026 ~22:00 UTC (Claude 4):**
+- **Caixas «dónde concentrar/puntos a dominar» retiradas** em todas as matérias (#1316–#1335 mescladas; Ortopedia otb01 e Semiología II s2-b01/s2-b03 preservadas por traços ancorados).
+- **Codex sem cota de revisão.** José mandou seguir com o que não depende dele e deixar na fila o que depende.
+- **Fila do Codex (não mesclar antes do recibo na versão final):** #1336 Toxicología SALon pela cátedra (Clase 8: 5/10/20; critérios de gravidade alinhados ao pacote de fontes) e #1337 Medicina Legal hisopo vaginal (cátedra: «tiempo máximo 4 meses», com aviso de que não é janela clínica validada). Guard verde nas duas; `@codex review` já pedido. José decidiu o conteúdo (16/12 18:17 local).
+- **Work pendente:** ilustrações de Toxicología, Farmacología II, Fisiopatología I, AP I; refazer imagens de Neurología (#1279) e Ortopedia (#1291), Semio II `bloco-07`, Anestesiología `bloco-04`.
