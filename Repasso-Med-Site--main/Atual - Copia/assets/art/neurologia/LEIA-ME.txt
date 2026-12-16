@@ -1,0 +1,24 @@
+Neurología — ilustrações estilo colagem editorial
+Issue #1254
+
+capa.webp — 1600×900 — capa da matéria
+bloco-01.webp → neub01 → Bloque 01 · Semiología neurológica: estado de conciencia y lenguaje
+bloco-02.webp → neub04 → Bloque 02 · Exploración neurológica básica: pares craneales I a VIII
+bloco-03.webp → neub06 → Bloque 03 · Exploración neurológica básica: pares craneales IX a XII, sistema motor y sensitivo
+bloco-04.webp → neub09 → Bloque 04 · Síndromes neurológicos I: irritativos, deficitarios y centrales
+bloco-05.webp → neub11 → Bloque 05 · Síndromes neurológicos II: lobares, alternos y medulares
+bloco-06.webp → neub14 → Bloque 06 · Síndromes neurológicos III: piramidal, extrapiramidal, cerebeloso, periféricos, radiculares y de unión neuromuscular
+bloco-07.webp → neub17 → Bloque 07 · Sueño y vigilia
+bloco-08.webp → neub18 → Bloque 08 · Escala de coma de Glasgow, coma y muerte cerebral
+bloco-09.webp → neub20 → Bloque 09 · Exámenes complementarios
+bloco-10.webp → neub21 → Bloque 10 · Enfermedades cerebrovasculares
+bloco-11.webp → neub22 → Bloque 11 · Epilepsia
+bloco-12.webp → neub23 → Bloque 12 · Enfermedad de Parkinson
+bloco-13.webp → neub24 → Bloque 13 · Trastornos cognitivos, demencias y alteraciones del comportamiento
+bloco-14.webp → neub25 → Bloque 14 · Patologías periféricas y lesiones desmielinizantes
+bloco-15.webp → neub27 → Bloque 15 · Traumatismo encefalocraneano: abordaje y complicaciones
+lateral-01.webp — 600×600 — cérebro e exame reflexo
+lateral-02.webp — 600×600 — neurônio e mielina
+lateral-03.webp — 600×600 — avaliação clínica
+
+Dimensões: blocos 1200×800. As ilustrações não contêm texto desenhado.
