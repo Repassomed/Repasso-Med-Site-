@@ -7,3 +7,5 @@ Fonte: PRs #1260/#1261/#1262 (issue #1254), arquivos em `assets/art/<slug>/` (ca
 - Não testado em navegador autenticado (matéria privada): José deve ver Semiología II, Medicina Familiar e Anestesiología no preview.
 
 - 15/12: laterais ligadas como «selo» circular no canto inferior da ilustração do bloco (rodízio lateral-01..03; alterna lado). José autorizou a posição à minha escolha.
+
+- 16/12: Dermatología (#1278) e Oftalmología (#1282) ligadas ao layout (mapa ART, ids de seção do LEIA-ME). Neurología (#1279) e Ortopedia (#1291) seguem retidas até o Work refazer 3 imagens cada.

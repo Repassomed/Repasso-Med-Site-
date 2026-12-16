@@ -471,6 +471,8 @@
   /* ARTE POR MATÉRIA (capa): ilustração vetorial em recorte de papel, versionada em assets/art/<slug>/hero.svg. Para trocar por outra arte basta substituir
      o arquivo (ou apontar `src` para outro) — nenhum outro código muda. `ASSETS.hero` (setAsset) continua tendo precedência. */
   var ART = {   // slug → ids das seções que têm ilustração (bloco-NN.webp = NN-ésimo id), em assets/art/<slug>/ (issue #1254). Seção auxiliar (banco, flashcards, tablas) não tem.
+    'dermatologia': { ids: ['dermb01','dermb04','dermb05','dermb09','dermb10','dermb06','dermb07','dermb08','dermb11'] },
+    'oftalmologia': { ids: ['ofb01','ofb02','ofb03','ofb04','ofb05','ofb06','ofb07','ofb08','ofb09','ofb10','ofb11','ofb12','ofb13','ofb14','ofb15','ofb16'] },
     'semiologia-ii': { ids: ['s2-b01','s2-b02','s2-b03','s2-b04','s2-b05','s2-b06','s2-b07','s2-b08','s2-b09','s2-b10'] },
     'medicina-familiar': { ids: ['aps','principios','familiograma','apgar','crisis','crecimiento','desarrollo','educacion'] },
     'anestesiologia': { ids: ['aneb01','aneb06','aneb21','aneb12','aneb16','aneb18','aneb19','aneb20','aneb22'] }
