@@ -16,4 +16,5 @@
 
 **Conferência:** 214 quiz-items com enunciados e opções iguais; 1 explicação ajustada (bloco = banco); 298 flashcards (1 ajustado, 2 cópias); ids e os outros blocos iguais. Supabase (só leitura): 1 grifo no bloco («Es el»), com o contexto preservado; 0 notas, 0 traços.
 **Agente separado:** sem P1; 4 P2 aplicados; 8 de 9 P3 aplicados.
+**Codex:** 1 P1 aplicado (a enzima cortical cliva a ZP2, não a ZP3 → texto geral + nota de literatura).
 **Pendente:** explicação do Bloque 05 (bloco + banco) ainda diz só «se elimina con la menstruación»; ortografia de enunciados antigos do B06.
