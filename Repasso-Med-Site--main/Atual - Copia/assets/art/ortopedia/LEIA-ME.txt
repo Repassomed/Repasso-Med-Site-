@@ -1,0 +1,26 @@
+Ortopedia — ilustrações em estilo colagem editorial
+Issue: #1254
+
+capa.webp — 1600×900 — capa da matéria
+bloco-01.webp → otb01 → Bloque 01 · Métodos auxiliares de diagnóstico
+bloco-02.webp → otb02 → Bloque 02 · Lesiones traumáticas fundamentales
+bloco-03.webp → otb04 → Bloque 03 · Fracturas
+bloco-04.webp → otb05 → Bloque 04 · Inmovilizaciones
+bloco-05.webp → otb06 → Bloque 05 · Consolidación
+bloco-06.webp → otb07 → Bloque 06 · Complicaciones generales de las lesiones traumáticas
+bloco-07.webp → otb08 → Bloque 07 · Lesiones traumáticas en rodilla asociadas al deporte
+bloco-08.webp → otb09 → Bloque 08 · Fracturas de fémur distal y rótula
+bloco-09.webp → otb10 → Bloque 09 · Fracturas en tercera edad
+bloco-10.webp → otb11 → Bloque 10 · Fracturas en infante
+bloco-11.webp → otb12 → Bloque 11 · Traumatismo raquimedular
+bloco-12.webp → otb13 → Bloque 12 · Muñeca y mano
+bloco-13.webp → otb14 → Bloque 13 · Infecciones osteoarticulares
+bloco-14.webp → otb15 → Bloque 14 · Tuberculosis ósea
+bloco-15.webp → otb16 → Bloque 15 · Escoliosis
+bloco-16.webp → otb17 → Bloque 16 · Lumbalgia / lumbociatalgia
+lateral-01.webp — 600×600 — joelho e martelo de reflexos
+lateral-02.webp — 600×600 — perna imobilizada
+lateral-03.webp — 600×600 — coluna vertebral
+
+Dimensões: capa 1600×900; blocos 1200×800; laterais 600×600.
+Arquivos WEBP sem texto incorporado.
