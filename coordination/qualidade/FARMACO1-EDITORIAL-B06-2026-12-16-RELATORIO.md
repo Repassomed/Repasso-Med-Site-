@@ -31,7 +31,7 @@
 3. **Integração.** A tabela por órgão permite deduzir a intoxicação colinérgica e a atropínica.
 
 ## Verificações
-- 191 enunciados, opções e gabaritos iguais; ids, imagens e vídeos iguais; tags balanceadas; 14 flashcards do bloco = mazo.
+- 191 enunciados, opções e gabaritos iguais; ids, imagens e vídeos iguais; tags balanceadas; os 5 flashcards novos são iguais no bloco e no mazo geral (dos 14 do bloco, 13 têm cópia idêntica; a exceção é «Acetilcolinesterasa», que já diferia antes).
 - Supabase (só leitura): 0 grifos, 0 notas e 0 traços em `colinergicos`.
 - Render local com o CSS do site em 1000 e 390 px: sem rolagem horizontal da página; 7 imagens carregam.
 
