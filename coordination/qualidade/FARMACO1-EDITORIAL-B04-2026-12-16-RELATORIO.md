@@ -16,7 +16,7 @@
 ## Divergências cátedra × literatura (cátedra mantida, literatura rotulada)
 - Umbral do potencial de placa: gráfico da aula ≈ −20 mV × textos ≈ −50 mV.
 - Subunidade γ (aula) × ε no músculo adulto.
-- A aula chama a D-tubocurarina de «derivado sintético del curare»; ela é um alcaloide natural do curare. O site diz só «su derivado».
+- A aula chama a D-tubocurarina de «derivado sintético del curare»; ela é um alcaloide natural do curare. O site diz «el relajante que se obtiene de él».
 
 ## Fora do bloco, de propósito
 - Tipos de fibra muscular (1, 2A, 2B, 2C) e unidades fásicas/tónicas (págs. 9 e 14–16 da aula): fisiologia do músculo, sem relação com os fármacos do bloco. Se José quiser, entram numa tabela recolhida.
@@ -29,3 +29,6 @@
 ## Verificações
 - 191 `quiz-item` antes e depois, byte a byte iguais (4 do bloco). Nenhum enunciado, alternativa, gabarito ou id alterado. Tags balanceadas.
 - Supabase (só leitura): 0 grifos, 0 notas e 0 traços em `placa-motora`; `farmacologia` sem linha em `rm_materia_rollout`.
+
+## Revisão por agente separado
+Sem P1. **P2 aplicados:** canais de Na⁺ inativados na succinilcolina; hipertermia maligna completa (halogenados, Ca²⁺ sem controle); limite da neostigmina no bloqueio profundo. **P2 não aplicado:** tipos de fibra (omissão declarada acima; opcional para José). **P3 aplicados:** 12 de 14 (redação, toxina, relaxamento, ptose, hiperpotasemia, neostigmina na miastenia, notas de literatura, «flácida»). Não aplicado: enxugar a repetição «não reverte com neostigmina» (fica na margem, na tabela e na caixa final, uma vez cada).
