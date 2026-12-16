@@ -153,8 +153,8 @@
     videos: {
       icon: 'play', un: 'video', pl: 'videos', corto: 'Videos',
       desc: 'Videos del bloque.',
-      nodes: function (sec) { return qa(sec, 'details.video-collapsible'); },
-      n: function (sec) { return qa(sec, 'details.video-collapsible').length; }
+      nodes: function (sec) { return qa(sec, 'details.video-collapsible:not(.rm-mas-complementarias)'); },
+      n: function (sec) { return qa(sec, 'details.video-collapsible:not(.rm-mas-complementarias)').length; }
     }
   };
   /* cartão de recurso da capa (layout) → modo */

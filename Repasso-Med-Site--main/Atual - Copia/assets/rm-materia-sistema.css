@@ -1422,8 +1422,8 @@ html.rm-sis .rm-sis-idx .rm-sis-ulab em { font: 600 11px var(--rm-f-ui); font-st
 html.rm-sis .rm-sis-idx-grid { grid-auto-rows: 1fr; align-items: stretch; }
 html.rm-sis .rm-sis-idx-grid .rm-sis-card { align-items: flex-start; min-height: 112px; }
 html.rm-sis .rm-sis-card-t { align-self: stretch; }
-html.rm-sis .rm-sis-card-t b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-html.rm-sis .rm-sis-card-d { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font: 400 12.5px/1.35 var(--rm-f-ui); color: var(--rm-tx2); }
+html.rm-sis .rm-sis-card-t b { display: block; overflow: visible; }   /* título completo */
+html.rm-sis .rm-sis-card-d { display: block; overflow: visible; font: 400 12.5px/1.35 var(--rm-f-ui); color: var(--rm-tx2); }
 html.rm-sis .rm-sis-card-m { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 4px; }
 html.rm-sis .rm-sis-card-k { display: inline-flex; align-items: baseline; gap: 3px; padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .7); font: 500 11px var(--rm-f-ui); color: var(--rm-tx2); white-space: nowrap; }
 html.rm-sis .rm-sis-card-k b { font: 700 11px var(--rm-f-mono); color: var(--cap, var(--rm-title)); }
@@ -1671,3 +1671,28 @@ html.rm-sis[data-rm-tema="oftalmologia"] {
   --rm-pal-5: #C48A1C; --rm-pal-5-head: #A17117; --rm-pal-5-hfg: #fff; --rm-pal-5-first: #F8F1E4; --rm-pal-5-ffg: #4A340B; --rm-pal-5-zebra: #FDFAF6; --rm-pal-5-edge: #EBD7B2; --rm-pal-5-line: #F6ECDB; --rm-pal-5-strong: #7A5611; --rm-pal-5-tint: #FAF4EB; --rm-pal-5-tag: #fff;
   --rm-pal-6: #D5603F; --rm-pal-6-head: #AF4F34; --rm-pal-6-hfg: #fff; --rm-pal-6-first: #FAECE8; --rm-pal-6-ffg: #512418; --rm-pal-6-zebra: #FDF9F7; --rm-pal-6-edge: #F1C9BE; --rm-pal-6-line: #F8E6E0; --rm-pal-6-strong: #843C27; --rm-pal-6-tint: #FBF1EE; --rm-pal-6-tag: #fff;
 }
+
+/* ---------------------------------------------------------------------
+   Correções de leitura (José, 15/12): (1) bloco «LO QUE MÁS CAE» é escuro por dentro — o texto do resumo (p/li 19–20px escuro) não pode vazar para ele;
+   (2) conteúdo dentro de células de tabela (p, li, div, span) tinha o tamanho do corpo do resumo (20px) e ficava desproporcional ao resto da tabela.
+   --------------------------------------------------------------------- */
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam > p { font-size: 15.5px; line-height: 1.6; color: #D3E0F0; margin: 0 0 16px; }
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam h4 { color: #fff; font-size: 1.2rem; }
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam h4::before { color: var(--rm-gold, #FFC233); }
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam .rmc-freq,
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam .rmc-freq * { color: #F1F6FC; }
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam .rmc-freq { font-size: 16px; line-height: 1.5; }
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam .rmc-freq b,
+html.rm-sis #materias-container .rm-sis-s section.container .rmc-exam .rmc-freq strong { color: #fff; }
+html.rm-sis #materias-container .rm-sis-s section.container table td p,
+html.rm-sis #materias-container .rm-sis-s section.container table td li,
+html.rm-sis #materias-container .rm-sis-s section.container table td div,
+html.rm-sis #materias-container .rm-sis-s section.container table td span,
+html.rm-sis #materias-container .rm-sis-s section.container table th p,
+html.rm-sis #materias-container .rm-sis-s section.container table th span { font-size: inherit; line-height: inherit; margin: 0 0 6px; }
+html.rm-sis #materias-container .rm-sis-s section.container table td > :last-child,
+html.rm-sis #materias-container .rm-sis-s section.container table td li:last-child { margin-bottom: 0; }
+html.rm-sis #materias-container .rm-sis-s section.container table td ul,
+html.rm-sis #materias-container .rm-sis-s section.container table td ol { margin: 0; padding-left: 1.15em; }
+html.rm-sis #materias-container .rm-sis-s section.container table td { font-size: 16px; }
+html.rm-sis #materias-container .rm-sis-s section.container table th { font-size: 14.5px; }
