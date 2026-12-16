@@ -1,0 +1,25 @@
+Oftalmología — ilustrações estilo colagem editorial
+Issue #1254
+
+capa.webp — 1600×900 — capa da matéria
+bloco-01.webp → ofb01 → Bloque 01 · Anatomía y fisiología de los anexos oculares y del globo ocular
+bloco-02.webp → ofb02 → Bloque 02 · Examen semiológico del ojo
+bloco-03.webp → ofb03 → Bloque 03 · Pruebas especiales
+bloco-04.webp → ofb04 → Bloque 04 · Síndrome de ojo rojo
+bloco-05.webp → ofb05 → Bloque 05 · Catarata
+bloco-06.webp → ofb06 → Bloque 06 · Glaucoma
+bloco-07.webp → ofb07 → Bloque 07 · Retina: retinopatía diabética
+bloco-08.webp → ofb08 → Bloque 08 · Desprendimiento de retina
+bloco-09.webp → ofb09 → Bloque 09 · Retinosis pigmentaria
+bloco-10.webp → ofb10 → Bloque 10 · Vicios de refracción
+bloco-11.webp → ofb11 → Bloque 11 · Trauma ocular
+bloco-12.webp → ofb12 → Bloque 12 · Trauma en pediatría
+bloco-13.webp → ofb13 → Bloque 13 · Oftalmopediatría
+bloco-14.webp → ofb14 → Bloque 14 · Neuro-oftalmología
+bloco-15.webp → ofb15 → Bloque 15 · Uso de fármacos en oftalmología
+bloco-16.webp → ofb16 → Bloque 16 · Toxoplasmosis
+lateral-01.webp — 600×600 — anatomia ocular
+lateral-02.webp — 600×600 — lâmpada de fenda
+lateral-03.webp — 600×600 — retina
+
+Dimensões: blocos 1200×800. As ilustrações não contêm texto desenhado.
