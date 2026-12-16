@@ -15,4 +15,5 @@
 
 **Conferência:** 214 quiz-items com enunciados e opções byte a byte iguais (3 explicações ajustadas, bloco = banco); 298 flashcards (1 ajustado, 2 cópias); ids iguais. Supabase (só leitura): 2 grifos no bloco, com os trechos preservados (conferido por script); 0 traços de caneta.
 **Agente separado:** sem P1; 4 P2 e 6 de 7 P3 aplicados.
+**Codex:** 1 P1 aplicado (LH «del 14 al 21» da cátedra × pico de 36–48 h e queda na fase lútea, Manual MSD → nota de literatura).
 **Pendente:** ortografia de enunciados antigos («cual celula», «dia 14 … feminino», «cuerpo luteo»): exige a ponte do Guard nas duas cópias.
