@@ -33,5 +33,9 @@ Matéria 407 → 427 questões (352 → 372 de opção múltipla); 20 blocos; ma
 ## Revisão
 Agente separado: 0 P1, 4 P2 e P3; aplicados, menos a dor nociplástica (opcional).
 
+Codex (17/12 02:08), 2 P1 aplicados:
+- `b20q19`: o enunciado atribuía VPL e VPM ao espinotalâmico. Agora pergunta pelas vias do corpo e da cara; resumo, figura e flashcard distinguem TET → VPL e trigeminotalâmica → VPM (literatura; a aula cita os dois como destino do TET).
+- `b20q05`: o locus coeruleus também tem projeções descendentes analgésicas, e o bulbo rostral ventromedial, idem → os dois saem das alternativas; nota de literatura no resumo.
+
 ## Limites
 Imagens dos slides 9–10 (tipos de crise) e 33–45 não vistas. Se José subir uma versão ≤ 10 MB, reconferir.
