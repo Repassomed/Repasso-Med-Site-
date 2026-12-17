@@ -39,5 +39,7 @@ Codex (17/12 02:08), 2 P1 aplicados:
 
 Codex (17/12 02:11), 1 P1 aplicado: o resumo dizia que a inervação do plexo solar não é de dor (a aula diz «no se especializa en dolor»). Agora explica que também leva fibras de dor, poucas e de zonas amplias, e por isso a dor visceral é mal localizada.
 
+Codex (17/12 02:14), 2 P1 aplicados: os três critérios de epilepsia da ILAE 2014; e o limite de 60 minutos da aula passa a valer para cada sintoma da aura (ICHD-3) no resumo, em `b20q11` e no flashcard.
+
 ## Limites
 Imagens dos slides 9–10 (tipos de crise) e 33–45 não vistas. Se José subir uma versão ≤ 10 MB, reconferir.
