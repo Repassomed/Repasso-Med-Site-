@@ -24,7 +24,7 @@
 Causas imunitárias, não imunitárias e hereditárias; mudanças do tecido e termos de extensão; linhas da tabela nefrótico × nefrítico (exemplos, biópsia, evolução, complicações); causas listadas do tipo II e do tipo III; tabela dos cortes de albuminúria; o que eleva a albuminúria de forma transitória; hipertensão em DM1 × DM2; caso da menina de 8 anos (as respostas são deste resumo, e isso está dito).
 
 ## Enxugado
-«Desde cero» 3 → 1; definição e cuarteto explicados uma só vez; «Complemento del slide» distribuído no lugar de cada tema; frases de memorização. Prosa ~15 % menor, mesmo com os acréscimos.
+«Desde cero» 3 → 1; definição e cuarteto explicados uma só vez; «Complemento del slide» distribuído no lugar de cada tema; frases de memorização. Prosa ~13 % menor, mesmo com os acréscimos.
 
 ## Conferências
 - 854 quiz-items: enunciados, opções e gabaritos iguais; explicações mudadas em `b06q01`, `04`, `07`, `13`, `20`, `22`, `23` e nas cópias `-bk`, idênticas.
