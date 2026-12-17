@@ -1,7 +1,7 @@
 # Fisiopatología II · Bloque 10 (Injuria renal aguda) — revisão editorial
 
 **Data:** 17/12/2026 · Claude 4 (rodada horária) · grupo B
-**Arquivo:** `netlify/functions/materias-privadas/fisiopatologia-ii.html` (prosa e 4 SVG de `#fp2b07`, 5 explicações no bloco e no banco, 4 flashcards nas 3 cópias)
+**Arquivo:** `netlify/functions/materias-privadas/fisiopatologia-ii.html` (prosa e 5 SVG de `#fp2b07`, 5 explicações no bloco e no banco, 5 flashcards nas 3 cópias)
 **Fonte da cátedra:** `Clase 7 - Injuria renal aguda.pptx` (Chamorro, Drive `19PCInmdnZOUFnuJtRbPQT6Ada9HCcBjC`, 33 slides), texto inteiro e slides **vistos em imagem**. Seis slides (5, 9, 17, 19, 27 e 31) têm tabelas que só existem como imagem; foi nelas que apareceu a maior parte dos achados.
 **Literatura aberta:** Manual MSD (lesão renal aguda: critérios KDIGO, índices urinários, indicações de diálise) e PMC3817898 (eosinofiluria na nefrite intersticial). O resto da ampliação (AEIOU, dopamina, fases da NTA, cálcio na rabdomiólise, fibrose sistêmica nefrogênica) é conhecimento de livro-texto, sem abrir a fonte.
 
@@ -15,6 +15,7 @@
 | SVG das três categorias | a faixa «parénquima dañado» cobria também a posrenal | três faixas; posrenal «sano al inicio» |
 | Sedimento | «todo lo que aparece viene del parénquima», e o microscópio «separa las tres categorías» | sangue ou pus sem cilindros podem vir da via; sedimento normal não descarta lesão intrínseca nem separa prerrenal de posrenal |
 | `b07q14` | síndrome hepatorrenal e obstrução chamadas de «cuadros intrínsecos» | «sin ser una prerrenal simple» |
+| Piso da autorregulação (Codex, P1) | «presión arterial sistólica < 80» como se fosse a pressão de perfusão (prosa, SVG e flashcard) | 80 mm Hg de perfusão, que segue a pressão média; a cifra sistólica da nota do slide 11 (Harrison) fica explicada à parte |
 | Anuria | «tres de las seis son emergencias» | todas pedem causa em horas |
 
 ## Da cátedra, faltava
@@ -30,7 +31,7 @@ Tabela AKIN e RIFLE; os nove índices urinários com os cortes; fórmulas da fra
 
 ## Conferências
 - 854 quiz-items: enunciados, opções e gabaritos iguais. Explicações mudadas em `b07q01`, `04`, `05`, `14`, `18` e nas cópias `-bk`, idênticas. 20 perguntas declaradas = 20.
-- 2238 flashcards com as mesmas frentes; 4 versos alterados nas 3 cópias. 958 ids e todas as imagens iguais. Nada muda antes do bloco.
+- 2238 flashcards com as mesmas frentes; 5 versos alterados nas 3 cópias. 958 ids e todas as imagens iguais. Nada muda antes do bloco.
 - Tags balanceadas; 390 e 1000 px sem rolagem lateral da página.
 - Supabase (só leitura): 0 grifos, 0 notas e 0 traços em `fp2b07`.
 - Agente separado: 1 P1 (faixa do SVG) e 5 P2 aplicados; P3 aplicados, menos um que não procedia (o `alt` da figura 3 já diz «seis»).
