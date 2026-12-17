@@ -20,7 +20,10 @@ const MATERIAS = [{"slug": "fisiopatologia-ii", "tab": "fisio2", "titulo": "Fisi
     m0.semVig = m0.semVig.concat(['fp2b18', 'fp2b19']);
     m0.pesados = m0.pesados.concat(['fp2b18']);
   }
-  console.log('Fisiopatología II · conteúdo com ' + (tem19 ? '19' : '17') + ' blocos');
+  /* Bloco 20 (dolor y cefaleas, 17/12/2026) */
+  const tem20 = tem19 && /id="fp2b20"/.test(htmlFp2);
+  if (tem20) { const m0 = MATERIAS[0]; m0.secoes += 1; m0.secoesDom += 1; m0.nBlocos = 20; m0.esperado.fp2b20 = ['bloque', '20', '2']; m0.semVig = m0.semVig.concat(['fp2b20']); }
+  console.log('Fisiopatología II · conteúdo com ' + (tem20 ? '20' : tem19 ? '19' : '17') + ' blocos');
 }
 
 (async () => {
