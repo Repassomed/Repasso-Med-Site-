@@ -37,5 +37,7 @@ Codex (17/12 02:08), 2 P1 aplicados:
 - `b20q19`: o enunciado atribuía VPL e VPM ao espinotalâmico. Agora pergunta pelas vias do corpo e da cara; resumo, figura e flashcard distinguem TET → VPL e trigeminotalâmica → VPM (literatura; a aula cita os dois como destino do TET).
 - `b20q05`: o locus coeruleus também tem projeções descendentes analgésicas, e o bulbo rostral ventromedial, idem → os dois saem das alternativas; nota de literatura no resumo.
 
+Codex (17/12 02:11), 1 P1 aplicado: o resumo dizia que a inervação do plexo solar não é de dor (a aula diz «no se especializa en dolor»). Agora explica que também leva fibras de dor, poucas e de zonas amplias, e por isso a dor visceral é mal localizada.
+
 ## Limites
 Imagens dos slides 9–10 (tipos de crise) e 33–45 não vistas. Se José subir uma versão ≤ 10 MB, reconferir.
