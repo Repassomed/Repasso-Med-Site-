@@ -8,7 +8,7 @@
 | «El mismo agente que en la semana 10 no hace nada» × dano funcional do SNC até o fim | **Corrigido:** seção 7, com as três janelas e o exemplo dos dedos |
 | Anencefalia: «no se forma el encéfalo» | **Corrigido:** falta a abóbada craniana e o tecido cerebral, exposto, degenera; explicação ajustada (bloco + banco) |
 | Alfafetoproteína «elevada» sem ressalva | Sobe nos defeitos **abertos**; com pele por cima pode ser normal (texto + flashcard) |
-| Espinha bífida oculta e DTN | Forma oculta separada da aberta; sigla DTN definida antes das perguntas |
+| Espinha bífida oculta e DTN | Forma oculta (defeito só ósseo, com o neuroporo fechado) explicada à parte da aberta, fora da tabela (P1 do Codex); sigla DTN definida antes das perguntas |
 | Sindactilia e «primer órgano en funcionar» só no quiz/flashcards | **Lacuna 8-A.2 fechada** |
 | Extensão convergente, somitos no fechamento dos neuroporos, vesículas encefálicas, transição epitélio-mesenquimatosa, vias dorsal e ventral da crista, três regiões do intestino, membranas bucofaríngea (4.ª) e cloacal (7.ª), conduto vitelino, alantoide/cloaca, parede ventral (cátedra) | Faltavam → entraram |
 | «Los somitómeros se convierten en neurómeros» (cátedra) | Não entrou (mesma decisão do Bloque 10) |
