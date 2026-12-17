@@ -27,4 +27,6 @@
 
 **Revisão por agente separado:** sem P1; 5 P2 e os P3 aplicados (só as isoformas I/II de desmogleína, desmocolina e desmoplaquina e os sinônimos «banda de adhesión / barra terminal» ficaram fora). Renderização conferida em 1100 e 390 px, sem rolagem horizontal da página.
 
+**Codex (P1 aplicado):** o slide 24 chama as uniões por cadherinas de «indirectas», com molécula intermediária. A classificação fica, atribuída à cátedra, e o texto avisa que a literatura (Alberts) descreve ligação direta cadherina–cadherina, com o cálcio estabilizando o domínio externo.
+
 **Limites:** a figura 2 traz impresso «CLAVE DE EXAMEN»; só se corrige trocando a arte.
