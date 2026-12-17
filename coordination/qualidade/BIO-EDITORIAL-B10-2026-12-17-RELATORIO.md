@@ -29,4 +29,6 @@
 
 **Revisão por agente separado:** sem P1; 3 P2 e 8 P3 aplicados. O quarto P2 (grifos no «Desde cero») foi resolvido pela conferência acima.
 
+**Codex:** 1 P1 aplicado (gangliosídeo: «1 a 3 ácidos siálicos» é a cifra da cátedra; a literatura descreve mais, como já dizia o Bloque 07).
+
 **Limites:** as frases com grifo não foram reescritas, por isso «se fabrican en los ribosomas del RER» continua no item 2 e é esclarecida na caixa do item 4. Os erros de desenho das figuras só se corrigem trocando a arte.
