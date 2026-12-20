@@ -373,7 +373,7 @@ td strong { color: var(--accent-dark); }
 .key-box.robbins::before { content:"📘 ROBBINS"; background:var(--brand-light); color:#fff; }
 body[data-tab="fisio"] .key-box.robbins::before { content:"📘 PORTH/GUYTON"; }
 .key-box.exam { border-left-color:var(--snake); }
-.key-box.exam::before { content:"🎯 CAE EN EXAMEN"; background:var(--snake); color:#fff; }
+.key-box.exam::before { content:"🎯 CONCEPTO CLAVE"; background:var(--snake); color:#fff; }
 
 /* ===================== SEÇÃO DE QUESTÕES ===================== */
 .quiz-section { margin:2.6rem 0; padding:1.8rem; background: linear-gradient(180deg, var(--brand-tint), rgba(232,238,245,.4)); border-radius:var(--radius); border:1px solid var(--rule); }
