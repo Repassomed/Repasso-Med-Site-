@@ -31,3 +31,6 @@ Sem P1; gabaritos (`checkTF`), cópias, contagens e HTML conferidos; duplicatas 
 
 ## Pendências
 - Resto da prova (diabetes insípida, tireoide, suprarrenal, DM1/DM2 e meningite) em lotes próximos; a DI ainda não tem perguntas no site e precisa de checagem de cobertura em `fp2b10`.
+
+## Revisão do Codex (#1398)
+Achado P1 aceito: o raciocínio de `b15q15` deduzia cronicidade só de HCO₃⁻ e PCO₂ altos. Corrigido no bloco e no banco: a distinção aguda/crônica é pela **magnitude** da subida do HCO₃⁻ (~1 mEq/L por 10 mmHg na aguda; ~3,5–4 na crônica, literatura), com alerta para alcalose metabólica associada. O quadro de compensação recebeu a mesma ressalva.
