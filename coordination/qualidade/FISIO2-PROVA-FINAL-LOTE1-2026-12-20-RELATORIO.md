@@ -25,5 +25,6 @@
 
 **Totais:** 7 reformuladas (mesmo id, bloco = banco), 7 novas, 3 fora. Bloco 05 (`fp2b05`): 19 → 23 (8 de exame / 15 complementares). Bloco 06 (`fp2b06`): 24 → 27 (7 / 20). Banco: 427 → 434, 372 → 379 de múltipla escolha, 19 → 33 de exame; subtítulos 18 → 22 e 24 → 27. Questões de prova primeiro em cada bloco e no banco (#892). 854 → 868 quiz-items.
 **Ensino novo:** `fp2b05` caixa «Dos datos que completan el cuadro» (cálcio; edema na prática, rotulado literatura); `fp2b06` caixa «La caída del filtrado en el laboratorio» (azotemia). Nenhum trecho existente apagado.
+**Agente separado:** 0 P1; 1 P2 (distratores extremos na `b05q22` → trocados por plausíveis) e 6 P3 aplicados (PA no nefrótico, voseo, HTA leve a moderada na pós-estreptocócica, nota editorial tirada da caixa, cálcio ≈ 40 % ligado a proteínas, distratores alongados em `b06q01`/`b06q27`).
 **Gabaritos:** posições a c b d c d a c b a d b a c (sem padrão).
 **Próximos lotes:** Bloque 2 (IRA e DRC, 15), Bloque 3 (K e Na, 8), Bloque 4 (ácido-base, o maior).
