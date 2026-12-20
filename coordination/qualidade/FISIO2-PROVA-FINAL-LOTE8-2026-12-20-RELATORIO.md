@@ -32,11 +32,11 @@ A prova tem 5 alternativas (A–E); o site usa 4. Em cada questão saiu o distra
 | 20 | Anti-GAD como autoanticorpo clássico | Duplicata semântica de `b16q03` | Não inserido | `b16q03` |
 | 21 | Mimetismo molecular | Nova | Inserida | `b16q19` |
 | 22 | Amilina diminuída | Nova | Inserida | `b16q26` |
-| 23 | Falta de insulina → proteólise | Nova | Inserida | `b16q31` |
+| 23 | Falta de insulina → proteólise | Duplicata semântica de `b16q01` (achado P1 do Codex: `b16q01` já contrapõe anabolismo com insulina e catabolismo com proteólise) | Não inserido; o quadro novo e `b16q28` cobrem a proteólise como fonte de gliconeogênese | `b16q01` |
 | 24 | Insulite | Nova (absorve o item 13) | Inserida | `b16q20` |
 | 25 | Pâncreas exócrino: atrofia leve | Nova | Inserida | `b16q27` |
 
-**Resumo:** 25 itens → 15 novas «Basada en preguntas de examen»; 10 não inseridas (7 duplicatas, 2 fundidas, 1 com gabarito discutível).
+**Resumo:** 25 itens → 14 novas «Basada en preguntas de examen»; 11 não inseridas (8 duplicatas, 2 fundidas, 1 com gabarito discutível).
 
 ## Cobertura (8-A.2)
 
@@ -48,4 +48,4 @@ Sem P1 nem P2. P3 aplicados: redação das cifras de 70–80 % («varían según
 
 ## Contagens
 
-Bloco 16: «32 preguntas: 15 basadas … y 17 complementarias»; banco Bloque 16 → 32; stats 480 / 419 / 82 de exame; `quiz-item` 930 → 960. Letras das corretas: 4 a, 3 b, 4 c, 4 d; nenhuma correta é a mais longa.
+Bloco 16: «31 preguntas: 14 basadas … y 17 complementarias»; banco Bloque 16 → 31; stats 479 / 418 / 81 de exame; `quiz-item` 930 → 958. Letras das corretas: 3 a, 3 b, 4 c, 4 d; nenhuma correta é a mais longa.
