@@ -29,3 +29,10 @@ O resumo já ensinava tudo, exceto que a SIADH é a causa euvolêmica **mais fre
 
 ## Pendências
 - Lote 4 (ácido-base) da mesma prova.
+
+## Revisão independente (agente revisor, 20/12)
+Sem P1; gabaritos, letras, cópias `-bk` e contagens conferidas; descartes (K 36, Na 14) confirmados. Aplicados:
+- P2 `b10q24`: a alternativa correta deixou de ser a única longa e com exemplos; o distrator de hipernatremia virou «osmolalidad normal o alta» (impostora, ensinada no bloco).
+- P2 `b11q22`: explicação alinhada ao resumo (vômitos = perda extrarrenal com potássio urinário alto por alcalose e hiperaldosteronismo).
+- P3 `b10q23`: tiazidas trocadas por déficit de glicocorticoides (euvolêmica, mas menos frequente), para não repetir as alternativas de `b10q09`.
+- P3 `b11q23`: «Rabdomiólisis».
