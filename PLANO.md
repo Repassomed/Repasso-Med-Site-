@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 20/12/2026 00:40 UTC · Claude 5 (temporário, no lugar do Claude 4)
+**Atualizado:** 20/12/2026 02:40 UTC · Claude 5 (temporário, no lugar do Claude 4)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -198,6 +198,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1389** Biología · Bloque 12 (Endomembranas): **erro corrigido** (a bomba de cálcio guarda o cálcio; a contração começa quando ele sai); da cátedra (`Unidad 7 parte 1`): critério das endomembranas, 5 passos até o translocón, N × O-glicosilação, insulina, sinais GPI e L/Y, endosomas pH 6 → 5 e fagolisossomo; caixa final sem selo de prova — agente separado sem P1 (3 P2 + 3 P3 aplicados) + Codex sem achados, mesclada 20/12 00:37 por Claude 5, **✔ verificada na main** (320 quiz-items; nenhuma questão alterada; frase antiga 0×, nova 1×)
 
+- **#1391** Selo «🎯 CAE EN EXAMEN» → «CONCEPTO CLAVE» (`styles.css` + `rm-materia-sistema.css`, 1 linha cada; decisão de Gabriel 20/12) — Codex sem achados, mesclada 20/12 01:05, ✔ verificada na main
+- **#1392** Farmacología I · parcial teórico de 15/9/25 (`Farmaco 1.pdf`): 10 V/F do banco passam a «Basada en preguntas de examen» (já estavam idênticos; gabaritos = prova); primeiras de prova da matéria — Codex sem achados, mesclada 20/12 02:08, ✔ verificada na main (10 rótulos; 191 quiz-items). Pendente: cópia nos blocos (8-A.3)
+
 ### ✅ PODE MESCLAR
 - (nada pendente)
 
@@ -272,22 +275,22 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 6. Pendências que dependem de José
 
-- **Ilustrações refeitas pelo Work — 3 imagens com erro, agora na `main`** (mescladas 17/12 05:08 sem mudança; reconferidas 06:00; só o administrador as vê, no preview; corrigir antes de liberar aos alunos):
+- ⏳ **20/12: Gabriel autorizou; comando na #1008 às 01:08, Work sem resposta.** **Ilustrações refeitas pelo Work — 3 imagens com erro, agora na `main`** (mescladas 17/12 05:08 sem mudança; reconferidas 06:00; só o administrador as vê, no preview; corrigir antes de liberar aos alunos):
   - **#1279 Neurología · `bloco-02`:** os pares I e II agora estão certos, mas o rosto ainda aparece **duplicado** (dois olhos fechados e duas bocas). `capa` e `lateral-01` ✔.
   - **#1291 Ortopedia · `bloco-12`:** o escafoide está certo, mas o antebraço tem **três ossos** (na mão e na lupa); devem ser só rádio e ulna. `bloco-10` e `bloco-16` ✔.
   - **#1315 Anestesiología · `bloco-04`:** o tubo **continua passando pela frente da epiglote** (entre a língua e ela); tem de passar por trás. Semiología II `bloco-07` ✔.
   - **Pergunta a José:** peço ao Work só essas 3? (A tarefa agendada ainda proíbe a rodada de mandar comandos ao Work; o chat pode mandar.)
-- **Embriología · «Questões de Prova» do `Resumo P2 Embriologia .pdf`** (Drive `18yDAhdNb9WcjuPhvh5ZaeX8XAw0v0Mm5`, conta gabrielaulasrepaso; 10 perguntas abertas sobre fecundação, mórula, blastocisto e ciclo): são prova real? Se sim, entram como «de examen» pela 8-A (o tema já está coberto por complementares).
-- **Farmacología I · `Farmaco 1.pdf`** (Drive `1P7bvFpKLqIF8RsqZx7V3pBeRGpoCZg8B`): é a foto de um parcial teórico da Universidad Central (15/9/25, Dr. Rafael Estrada Acosta), com 10 itens de verdadeiro ou falso. O site já tem perguntas equivalentes como «complementaria»: posso conferir uma a uma e passar a «Basada en preguntas de examen»? Seriam as primeiras de prova nesta matéria.
-- **Fisiopatología II · `Cuestionario de Fisiopatología Dolor.pdf`** (Drive `14F-pTbVtID1efSwoMlzHIq3rFASad4ZG`, 16/12; 20 itens, sem gabarito nem origem): é prova real? Entrou na #1343 como «basada en material de la cátedra»; se for prova, só troca o rótulo.
-- **Fisiopatología II · `Prova Final_251211_180649.pdf`** (Drive `1JFHZwmcgtBNV3k_tjUpkH9KVD4VAKBNn`, conta rmedicinapy, 31/01/2026): perguntas de múltipla escolha sobre síndrome nefrótico, nefrítico e injuria renal aguda, com comentários em português que citam «os slides». **É prova real ou simulado?** Se for prova, entra pela 8-A; nada foi usado até agora.
-- **Selo «🎯 CAE EN EXAMEN»:** o estilo do site escreve esse selo sozinho nas caixas verdes de resumo, em várias matérias. Ele contraria a regra de não mostrar estratégia de prova. **Posso trocar por «CONCEPTO CLAVE» no site inteiro?** (muda 2 linhas em `styles.css` e `rm-materia-sistema.css`). Nos blocos novos a rodada já não usa essa caixa (a partir do #1376).
+- ✅ **20/12: prova real (Gabriel) → entra pela 8-A.** **Embriología · «Questões de Prova» do `Resumo P2 Embriologia .pdf`** (Drive `18yDAhdNb9WcjuPhvh5ZaeX8XAw0v0Mm5`, conta gabrielaulasrepaso; 10 perguntas abertas sobre fecundação, mórula, blastocisto e ciclo): são prova real? Se sim, entram como «de examen» pela 8-A (o tema já está coberto por complementares).
+- ✅ **RESOLVIDO 20/12 (#1392, prova real).** **Farmacología I · `Farmaco 1.pdf`** (Drive `1P7bvFpKLqIF8RsqZx7V3pBeRGpoCZg8B`): é a foto de um parcial teórico da Universidad Central (15/9/25, Dr. Rafael Estrada Acosta), com 10 itens de verdadeiro ou falso. O site já tem perguntas equivalentes como «complementaria»: posso conferir uma a uma e passar a «Basada en preguntas de examen»? Seriam as primeiras de prova nesta matéria.
+- ✅ **20/12: prova real (Gabriel) → entra pela 8-A.** **Fisiopatología II · `Cuestionario de Fisiopatología Dolor.pdf`** (Drive `14F-pTbVtID1efSwoMlzHIq3rFASad4ZG`, 16/12; 20 itens, sem gabarito nem origem): é prova real? Entrou na #1343 como «basada en material de la cátedra»; se for prova, só troca o rótulo.
+- ✅ **20/12: prova real (Gabriel) → entra pela 8-A.** **Fisiopatología II · `Prova Final_251211_180649.pdf`** (Drive `1JFHZwmcgtBNV3k_tjUpkH9KVD4VAKBNn`, conta rmedicinapy, 31/01/2026): perguntas de múltipla escolha sobre síndrome nefrótico, nefrítico e injuria renal aguda, com comentários em português que citam «os slides». **É prova real ou simulado?** Se for prova, entra pela 8-A; nada foi usado até agora.
+- ✅ **RESOLVIDO 20/12 (#1391).** **Selo «🎯 CAE EN EXAMEN»:** o estilo do site escreve esse selo sozinho nas caixas verdes de resumo, em várias matérias. Ele contraria a regra de não mostrar estratégia de prova. **Posso trocar por «CONCEPTO CLAVE» no site inteiro?** (muda 2 linhas em `styles.css` e `rm-materia-sistema.css`). Nos blocos novos a rodada já não usa essa caixa (a partir do #1376).
 - **Fisiopatología II · `14 - DOLOR.pdf`** tem 18 MB e daqui só se lê o texto: José pode subir uma versão de até 10 MB, para conferir as imagens (tipos de crise, via da dor)?
 - **Histología I · osificación:** você tem a aula da cátedra sobre osificação? No Drive só há a do tejido óseo, que não explica as duas vias. Se subir, confiro o Bloque 08 com ela.
 - **Histología I · tejido hematopoyético:** você tem a aula da cátedra? A pasta do Drive pula da 11 (sangue) para a 13 (músculo). Se subir, confiro o Bloque 10 com ela.
 - **Biología · transporte de membrana:** você tem a aula da cátedra («Unidad III, parte 2»)? No Drive só há a parte 1. Se subir, confiro o Bloque 11 com ela.
-- **Biología · `6. Questionario Biologia.pdf` e `7. Questionario Biologia.pdf`** (Drive `1ulO_H-ERaj7qQdwiqwRnZxr0RsKmQmn1` e `1QeBSy-mFVtkFFg8vzOzJ_IDad6ha8Ktp`; Unidades VI e VII, com respostas): são prova real ou lista de estudo? Se forem prova, entram pela 8-A; seriam as primeiras de prova nesta matéria.
-- **Farmacología II:** a rodada pode assumir os slides e mapas novos (§5 item 11), que hoje são do chat?
+- ✅ **20/12: prova real (Gabriel) → entra pela 8-A.** **Biología · `6. Questionario Biologia.pdf` e `7. Questionario Biologia.pdf`** (Drive `1ulO_H-ERaj7qQdwiqwRnZxr0RsKmQmn1` e `1QeBSy-mFVtkFFg8vzOzJ_IDad6ha8Ktp`; Unidades VI e VII, com respostas): são prova real ou lista de estudo? Se forem prova, entram pela 8-A; seriam as primeiras de prova nesta matéria.
+- ✅ **20/12: sim, Claude 5 assume.** **Farmacología II:** a rodada pode assumir os slides e mapas novos (§5 item 11), que hoje são do chat?
 
 - **#893 «Olvidé mi contraseña»:** José testa no tempo dele (aparentemente já funcionava). Não cobrar.
 - **Publicar** (§3): José publica a última mesclada e avisa o número.
@@ -309,7 +312,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**20/12 00:40 UTC (Claude 5 · temporário):** Gabriel pôs o Claude 5 no lugar do Claude 4 (sem limite) e autorizou mesclar pela política §2; publicar continua só com ele. Rodada horária = tarefa agendada desta sessão (:30 de cada hora). Nada mudou entre 17/12 21:05 e 20/12 00:30. Mesclada e verificada: **#1389** (Biología B12). **Limite do Claude 5:** sem leitura do Supabase (`user_highlights`) → não apagar trechos em blocos com grifos; só corrigir e ampliar, e registrar. Abertas: #1386 (pedido de arte ao Work, não mesclar), #1008 (nunca), #724 (parada). Próximas: Fisiopatología II B11; AP I Práctica B09; Embriología B12; Histología I B11; Farmacología I B11; Biología B13.
+**20/12 02:40 UTC (Claude 5 · temporário):** Mescladas e verificadas: #1389 (Biología B12), #1391 (selo CONCEPTO CLAVE), #1392 (Farmaco I, prova de 15/9/25). **Decisões de Gabriel em 20/12:** (1) mesclar pela §2 com Codex; (2) selo → CONCEPTO CLAVE (feito); (3) Work refaz as 3 imagens com erro — comando na #1008 às 01:08, **sem resposta** às 02:35 → Gabriel avisado para mandar manualmente; (4) **todos os materiais do §6 «são prova real?» são prova real** (Farmaco I feito; faltam Fisio II `Cuestionario Dolor` + `Prova Final_251211`, Embriología «Questões de Prova» do Resumo P2, Biología Questionarios 6 e 7); (5) Histología I osificación: Drive e, sem material, literatura (vale também para o hematopoyético); (6) Fisio II `14 - DOLOR.pdf`: dividir/comprimir até ler; (7) Farmacología II (slides e mapas novos, §5 item 11) passa ao Claude 5. **Limite do Claude 5:** sem leitura do Supabase (`user_highlights`) → não apagar trechos em blocos com grifos. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). Próximas: provas reais do item (4); Fisiopatología II B11; AP I Práctica B09; Embriología B12; Histología I B11; Farmacología I B11; Biología B13; Farmaco II material novo.
 
 **17/12 21:05 UTC (Claude 4 · rodada horária 20:55):** Mesclada e verificada na main: **#1387** (Biología B11, transporte de membrana, feita nesta rodada). Fila do Codex vazia. **Drive:** nada novo em 17/12 desde as 09:00. **#1386** (aberta 20:22 pelo chat): é só o registro do pedido de arte ao Work (Toxicología, Farmacología II, Fisiopatología I, AP I) → **deixar aberta, não mesclar** enquanto o Work a usa como conversa. **Work pendente:** essas 4 matérias e as 3 imagens com erro (§6). Outras PRs abertas: #1008 (nunca mesclar) e #724 (parada). Issues: nenhuma nova. Perguntas novas a José: 2, de Biología (§6). **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
