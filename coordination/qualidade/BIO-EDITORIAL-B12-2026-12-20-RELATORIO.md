@@ -14,6 +14,7 @@
 | Endosomas (cátedra) | primário só recicla; secundário com bomba | primário já acidifica; secundário perto do Golgi, recebe hidrolases, pH 6 ativa; 6→5 = lisossomo; fagolisossomo |
 | Resumo final | caixa `key-box exam` (selo de prova) e a mesma frase da bomba | caixa neutra; frase corrigida |
 
+**Agente separado:** 0 P1; 3 P2 aplicados (pH 6 solta as hidrolases do receptor de M6P; proinsulina via Golgi e grânulo; PRS com ARNpc frena a síntese); P3 aplicados: motivos L/Y, GPI adicionado no RE, sujeito do peroxissomo. Não aplicados: «estriada» (é a palavra do slide), explicação da questão do pH 6→5 (bloco + banco; continua correta), «XXKK» (texto antigo, distrator).
 **Questões:** 0 novas, 0 alteradas (320 quiz-items iguais). Cobertura 8-A.2 conferida para as 17 do bloco: todas ensinadas antes. «Fagosoma» (distrator) é ensinado no Bloque 11.
 **Flashcards:** sem mudança.
 **IDs:** nenhum alterado. Os 2 `<p>` do «Desde cero» foram mantidos (âncoras da caneta).
