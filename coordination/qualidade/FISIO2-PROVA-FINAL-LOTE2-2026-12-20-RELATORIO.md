@@ -45,3 +45,10 @@ Letras corretas das 11 de prova: c, c, a, b, d, c, b, a, c, d, a. O Guard aponta
 ## Pendências
 - Questão 30 (sedimento da DRC avançada): fica fora até haver material da cátedra que a defina.
 - Lotes 3 (K/Na) e 4 (ácido-base) da mesma prova.
+
+## Revisão independente (agente revisor, 20/12)
+Sem P1; ciência, gabaritos, letras das explicações, cópias `-bk` e contagens conferidas. P2 aplicados:
+- `b07q25` e `b08q25`: distratores com «siempre / aislada / sola» (pista) trocados por alternativas plausíveis.
+- `b07q24`: cada distrator ganhou um fator menor, para a questão medir o peso dos fatores, não a presença.
+- Cobertura de `b07q23` d): o quadro de IRA agora diz que os diuréticos servem para a sobrecarga mas não aceleram a recuperação.
+- P3: RIFLE L descrito como «pérdida completa de la función durante más de 4 semanas» na questão e no quadro novo (a tabela existente não foi tocada, para preservar grifos).
