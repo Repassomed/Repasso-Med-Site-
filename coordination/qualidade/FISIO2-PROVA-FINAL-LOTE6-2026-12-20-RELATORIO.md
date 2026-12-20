@@ -12,19 +12,19 @@
 | Cushing 3 | Laboratório | Nova | **Reconstruída**: gabarito da prova «hiperglucemia, hipernatremia e hipopotasemia» → «Hiperglucemia e hipopotasemia» (a hipernatremia não é típica). | `b17q20` |
 | Addison 6 | Definição: déficit de glicocorticoides e mineralocorticoides | Nova | Inserida | `b17q21` |
 | Addison 7 | Hipotensão, fraqueza, perda de peso | Duplicata semântica de `b17q05` (caso) | Não entra | — |
-| Addison 8 | Hiperpigmentação por ACTH | Relacionada mas distinta de `b17q06` | Inserida | `b17q22` |
+| Addison 8 | Hiperpigmentação por ACTH | Duplicata semântica de `b17q06` (achado P2 do Codex) | Não inserida; `b17q06` mantida como canônica (exige ainda distinguir primária de secundária) e sua explicação ganhou o mecanismo POMC/ACTH e os distratores da prova (vitiligo, sol, bilirrubina), no bloco e no banco | `b17q06` |
 | Addison 9 | Hiponatremia e hiperpotassemia | Duplicata semântica de `b17q05` (Na 126, K 5,9) e coberta como distrator explicado em `b17q20` | Não entra | — |
 
-**Resumo:** 8 → 5 novas; 3 duplicatas.
+**Resumo:** 8 → 4 novas; 4 duplicatas (uma delas reconciliada com `b17q06`, que ganhou o mecanismo na explicação).
 
 ## Cobertura
 O resumo não ensinava hiperglicemia, hipopotassemia nem eosinopenia do Cushing. Novo `analysis-card` «El Cushing en el laboratorio» (literatura), só adição.
 
 ## Contagens
-Bloco 17: «22 preguntas: 5 basadas … y 17 complementarias»; banco Bloque 17 → 22; stats 463 / 402 / 65 de exame; `quiz-item` 916 → 926. Guard local: HTML equilibrado; 463 = 463; gabaritos válidos.
+Bloco 17: «21 preguntas: 4 basadas … y 17 complementarias»; banco Bloque 17 → 21; stats 462 / 401 / 64 de exame; `quiz-item` 916 → 924. Guard local: HTML equilibrado; 462 = 462; gabaritos válidos.
 
 ## Revisão independente
-Sem P1; descartes confirmados. Aplicados: alternativas corretas de `b17q21` e `b17q22` deixaram de ser as mais longas; «(según la literatura)» na causa iatrogênica; «Hipocalcemia e hiperfosfatemia».
+Sem P1; descartes confirmados. Aplicados: alternativas corretas de `b17q21` e da antiga `b17q22` deixaram de ser as mais longas; «(según la literatura)» na causa iatrogênica; «Hipocalcemia e hiperfosfatemia».
 
 ## Pendências
 Diabetes insípida (itens 1–4, sem perguntas no site ainda), DM1/DM2 e meningite.
