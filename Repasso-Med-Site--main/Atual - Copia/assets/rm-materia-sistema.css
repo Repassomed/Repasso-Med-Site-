@@ -1095,7 +1095,7 @@ html.rm-sis #materias-container .rm-sis-s section.container .key-box::before, ht
   font: 700 10px var(--rm-f-mono); letter-spacing: .1em; text-transform: uppercase;
 }
 html.rm-sis #materias-container .rm-sis-s section.container .key-box::before { content: "✓  CONCEPTO CLAVE"; }
-html.rm-sis #materias-container .rm-sis-s section.container .key-box.exam::before { content: "✓  CAE EN EXAMEN"; }
+html.rm-sis #materias-container .rm-sis-s section.container .key-box.exam::before { content: "✓  CONCEPTO CLAVE"; }
 html.rm-sis #materias-container .rm-sis-s section.container .s2-cierre::before { content: "✓  SI SE ACUERDA DE 5 COSAS"; }
 html.rm-sis #materias-container .rm-sis-s section.container .key-box p, html.rm-sis #materias-container .rm-sis-s section.container .key-box li, html.rm-sis #materias-container .rm-sis-s section.container .s2-cierre li,
 html.rm-sis #materias-container .rm-sis-s section.container .s2-cierre p { font-size: 16.5px; line-height: 1.58; font-weight: 480; color: #1E3B33; margin: 0 0 8px; }
