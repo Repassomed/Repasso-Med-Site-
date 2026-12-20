@@ -73,7 +73,7 @@ Entrou o quadro «Diabetes tipo 2: la célula β que se cansa y lo que deja la g
 
 ## Revisão independente
 
-Conferiu item a item a decisão sobre a folha corrompida: todas corretas, sempre com a resposta entre as alternativas originais. Sem P1. P2 aplicados: `b16q58` e `b16q49` tinham distratores que se resolviam com o que `b16q44`, `b16q38` e `b16q40` já cobram (foram trocados por mecanismos plausíveis e errados: glicação que aumenta NO, inibição da aldose redutase/PKC; metformina, hepatite autoimune, congestão); `b16q51` dava a resposta pela palavra «neuropático» (agora: claudicação, dor radicular e articular como distratores). P3 aplicados: distratores de `b16q46`, `b16q55` e `b16q57` (iSGLT2, não ensinado, trocado por acarbose), «frena la cetogénesis» em `b16q50`.
+Conferiu item a item a decisão sobre a folha corrompida: todas corretas, sempre com a resposta entre as alternativas originais. Sem P1. P2 aplicados: `b16q58` e `b16q49` tinham distratores que se resolviam com o que `b16q44`, `b16q38` e `b16q40` já cobram (foram trocados por mecanismos plausíveis e errados: glicação que aumenta NO, inibição da aldose redutase/PKC; metformina, hepatite autoimune, congestão); `b16q51` dava a resposta pela palavra «neuropático» (agora: claudicação, dor radicular e articular como distratores). P3 aplicados: distratores de `b16q46`, `b16q55` e `b16q57` (iSGLT2, não ensinado, trocado por acarbose), «frena la cetogénesis» em `b16q50`. Achado P1 do Codex aplicado: `b16q48` dizia que gliptinas «dan desde afuera» a incretina; agora distingue análogos de GLP-1 (exógenos) de gliptinas (inibem a DPP-4), coerente com `b16q17`.
 
 ## Contagens
 
