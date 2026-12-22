@@ -33,3 +33,5 @@ Só acréscimos em `f2b09` (§4, §5, §7, §8, §9). Nenhum texto apagado (as d
 
 ## Revisão
 Revisor separado: 0 P1; 5 P2 e 4 P3, todos aplicados — prova de cura com IBP/P-CAB suspenso ≥ 2 semanas (igual à legenda) e mecanismo do falso negativo; déficit de B₁₂ na lista de RAM dos IBP; frase de abertura menos absoluta; misoprostol em idade fértil com teste de gravidez negativo e anticoncepção eficaz; «10–14 días» da tabela × «14 días» da versão 2026 explicitado; frequência do misoprostol; mecanismo do rebote (ECL/massa parietal); P-CAB reversível; ranitidina retirada em muitos países.
+
+Codex (22/12 22:41), 1 P1 aplicado: a triple com vonoprazán + claritromicina só com cepa sensível ou, empírica, sem outra opção de 1ª linha e sem uso prévio de macrolídeos (ACG 2024); a dual (vonoprazán + amoxicilina) fica como a opção que não depende da claritromicina.
