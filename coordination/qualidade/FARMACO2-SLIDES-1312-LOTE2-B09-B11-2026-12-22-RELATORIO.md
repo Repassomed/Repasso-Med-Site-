@@ -30,3 +30,6 @@ Só acréscimos em `f2b09` (§4, §5, §7, §8, §9). Nenhum texto apagado (as d
 ## Pendências
 - `10 Insulinas` não está na pasta de 13/12 → perguntar ao Gabriel se ainda vai subir.
 - Próximo lote: `02 α/β-bloq` (25 MB) → `f2b01`/`f2b03`; depois os 10 «Mapas coloridos».
+
+## Revisão
+Revisor separado: 0 P1; 5 P2 e 4 P3, todos aplicados — prova de cura com IBP/P-CAB suspenso ≥ 2 semanas (igual à legenda) e mecanismo do falso negativo; déficit de B₁₂ na lista de RAM dos IBP; frase de abertura menos absoluta; misoprostol em idade fértil com teste de gravidez negativo e anticoncepção eficaz; «10–14 días» da tabela × «14 días» da versão 2026 explicitado; frequência do misoprostol; mecanismo do rebote (ECL/massa parietal); P-CAB reversível; ranitidina retirada em muitos países.
