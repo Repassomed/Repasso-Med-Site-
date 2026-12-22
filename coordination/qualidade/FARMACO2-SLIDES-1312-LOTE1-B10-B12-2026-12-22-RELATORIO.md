@@ -27,3 +27,6 @@ Só **acréscimos** de ensino em `f2b10` (§6 e §7) e `f2b12` (§1). Nenhum tex
 
 ## Próximos lotes
 08 Tirotoxicosis (`f2b11`), 10 Insulinas (`f2b13`), 11 Antiulcerosos (`f2b09`), 02 α/β-bloqueadores (25 MB, `f2b01`/`f2b03`) e os 10 «Mapas coloridos».
+
+## Revisão
+Revisor separado: 0 P1; 2 P2 e 4 P3, todos aplicados — «basta uno» × glicemia aleatória com sintomas; «ese tercer patrón» → «el patrón del acúmulo de glicosaminoglicanos» (o cartão novo mudou a contagem); madarose lateral (sinal de Hertoghe); HbA1c = últimos 2–3 meses; regra de confirmação explicitada; «glucemia» nas linhas da tabela.
