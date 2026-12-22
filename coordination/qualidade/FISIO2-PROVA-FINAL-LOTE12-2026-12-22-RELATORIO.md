@@ -53,7 +53,11 @@ Ids no banco: o mesmo id com sufixo `-bk`, conteúdo idêntico.
 - `rm-materia-sistema.js`: `fp2b22: 22` em `FP2_NUM` e `22: 1` em `FP2_SEMVIG` (logotipo).
 
 ## Revisor
-(preenchido após a revisão independente)
+Agente revisor independente (22/12): **0 P1, 1 P2, 7 P3** — veredito «corrigir o P2 e aprovar». Todos aplicados:
+- **P2** `b22q24`: distrator dizia «hipotermia por falla del hipotálamo **anterior**» (o anterior dá hipertermia) → «hipotálamo **posterior**».
+- **P3** pista de comprimento (a correta era a 2.ª mais longa em 62 %): 8 questões reequilibradas; agora a correta é 1.ª (empatada) em poucas, 2.ª em ~40 %, 4.ª (mais curta) em ~38 %; nunca estritamente a mais longa.
+- **P3** `b22q02`: distrator inflado encurtado. `b22q16`: correta deixa de ecoar «citomegálicas» («Célula agrandada con inclusión intranuclear y halo claro»). `b22q11`: «Exceso de excitación por glutamato», com a diferença entre crise e excitotoxicidade na explicação. Tabela do VZV: «infecta la pared, incluido el endotelio». Comentário do JS: 15–22.
+- Duplicatas, fusões, descartes contra o B21 e pendentes 7 e 32: **o revisor concorda com todos**. Ciência das outras 28: sem problema.
 
 ## Pendências
 - Itens 7 e 32 (acima). Próximo: ACV hemorrágico/isquémico (Bloque 23), com a folha de respostas da prova.
