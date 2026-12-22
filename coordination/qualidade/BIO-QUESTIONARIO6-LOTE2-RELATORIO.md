@@ -32,3 +32,6 @@ Seção «Las cuatro familias de moléculas de adhesión» antes de «Uniones es
 
 ## Gabaritos
 c, b, a, b, d, c, d, b, c — sem padrão; opções de tamanho parecido (a certa não é a mais longa).
+
+## Revisão por agente separado
+0 P1. Aplicados: 3 P2 (sigla MAC ensinada; cateninas/plaquetas/filamina rotuladas «Ampliación de literatura»; frase de estratégia de prova tirada da explicação da filamina) e 5 P3 (selectinas freiam × VCAM/ICAM fixam; qualificador tirado da opção b das plaquetas; abertura repetida encurtada; «desmogleínas y desmocolinas»; VCAM/ICAM se unem a integrinas dos leucócitos). Bloco = banco reconferido (32 = 32, idênticos; 346 quiz-items).
