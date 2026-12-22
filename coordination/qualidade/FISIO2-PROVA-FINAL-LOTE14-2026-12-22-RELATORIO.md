@@ -66,6 +66,9 @@ Agente revisor independente (22/12): **1 P1, 3 P2, P3** — veredito «corrigir�
 - **P2** `b24q19` (ACP): distrator «Basilar superior» com explicação incompleta → trocado por «Cerebelosa superior».
 - **P2** relatório: item 50 reclassificado como pendente (sem letra na folha); `b21q13` citado; comparações com `b19q12`, `b22q24`/`b19q05` e `b20q19` registradas.
 - **P3** aplicados: «reclutar colaterales» na explicação do cardioembólico; redação do distrator de Wernicke. Os ids foram renumerados (`b24q01`–`b24q32`), seguro porque a PR não estava mesclada.
+- **Codex P1** `b24q19`: a ACM também dá hemianopsia → enunciado agora especifica hemianopsia **isolada** (sem debilidade, sensibilidade ou afasia); resumo ajustado.
+- **Codex P1** `b24q27`: a ponte também pode dar laguna sensitiva pura → pergunta pela localização **mais frequente**, distrator «Puente» trocado por «Lóbulo temporal»; resumo e explicação citam a ponte como causa rara.
+- `b24q01`: enunciado simplificado (P3 do revisor).
 - Ciência, cobertura, gabaritos (todos iguais à folha), G0 e técnica: sem problema.
 
 ## Pendências
