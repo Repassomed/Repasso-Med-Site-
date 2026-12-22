@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 20/12/2026 09:45 UTC · Claude 5 (temporário, no lugar do Claude 4)
+**Atualizado:** 22/12/2026 18:12 UTC · Claude 4 (rodada horária)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -210,11 +210,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - **#1406** Fisiopatología II · prova final, lote 8 (diabetes tipo 1, itens 1–25): 14 novas «de examen» + quadro «Diabetes tipo 1 por dentro»; 11 não inseridas (8 duplicatas, 2 fundidas, item 11 com gabarito discutível = pendente) — revisor + Codex (P1 de duplicata aplicado), mesclada 20/12 07:45, ✔ main (479 no banco, 958 quiz-items).
 - **#1408** Fisiopatología II · prova final, lote 9 (resistência à insulina, itens 26–50): 12 novas «de examen» + quadro «Resistencia a la insulina»; 13 não inseridas (duplicatas internas e de `b16q28`/`b16q04`) — revisor (2 P2 aplicados) + Codex sem achados, mesclada 20/12 08:42, ✔ main (491 no banco, 982 quiz-items).
 - **#1410** Fisiopatología II · prova final, lote 10 (DM2, itens 1–50): 14 novas «de examen» + quadro «Diabetes tipo 2» com complicações; 26 duplicatas, item 35 ambíguo. **Folha de respostas da seção DM2 corrompida** (~metade marca opção errada): gabarito pela ciência, item a item no relatório — revisor + Codex (P1 gliptinas aplicado), mesclada 20/12 09:45, ✔ main (505 no banco, 1010 quiz-items).
+- **#1413** Embriología · as 10 «Questões de Prova» do `Resumo P2` (prova real): 6 complementares reformuladas no lugar (local da fecundação, reação acrosómica, fases, mórula, massas interna/externa, blastocele) + 4 novas «de examen» (importância do bloqueio da poliespermia, três respostas do ovócito, resultados da fecundação, fases do ciclo menstrual); 17 questões do banco devolvidas ao grupo certo (estavam sob «13») — revisor separado sem P1 (2 ajustes) + Codex sem achados, mesclada 22/12 18:10, **✔ verificada na main** (111 no bloco = 111 no banco, idênticos; cada enunciado novo 2×; 111 / 30 / 81 = declarado; enunciados antigos 0×)
 
 ### ✅ PODE MESCLAR
-- (nada pendente)
+- (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
+
+**22/12:** fila vazia — #1413 revisada (sem achados) e mesclada; #1412 já revisada (sem achados), parada por decisão.
 
 **Codex com cota de novo desde 17/12 01:21 UTC.** Fila **vazia**: #1336, #1339, #1341, #1343, #1345, #1347, #1349, #1351, #1353, #1356, #1358, #1360, #1362, #1364, #1366, #1368, #1370, #1372, #1374, #1376, #1378, #1380, #1382, #1384 e #1387 revisadas e mescladas.
 
@@ -248,6 +251,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 | 10 | **Medicina Legal · slide `10 Ginecología forense (1).pptx`** (Drive `198RsQCqEpa41a3eq1ImebH_XHJUErnLR`, 14/12) | Claude 4 | **#1264 mesclada e ✔ verificada.** Opcional: 2–3 complementares novas (casos do slide: menina de 6 anos; taxista) |
 | 11 | **Farmacología II · material novo:** slides da cátedra de 13/12 (pasta «Slides atualizados» `1XnbCL3_OmCNvw0Zz4nuFFGQq0yRfLo-_`: 02 α/β-bloq, 07 hipotiroidismo, 08 tirotoxicosis, 09 hipoglucemiantes, 10 insulinas, 11 antiulcerosos) + 10 «Mapas coloridos» de 15/12 (pasta «Infográficos» `11cG3x7j0ilgDSKqvJ4aeDBwjtMzabNNj`; ★ = «principal / já caiu em prova») | **chat** (dono de Farmaco II) — se o chat seguir parado, a rodada pergunta a José antes de assumir | Comparar com os blocos atuais pela lei de atualização contínua; os mapas são anotação, e o ★ só orienta prioridade (não mostrar ao aluno) |
 | 12 | **Ilustrações do Work (#1254)** | Work / José | #1260, #1261, #1262 e #1278 (Dermatología) mescladas; **#1279, #1291 e #1315 mescladas (17/12), com 1 imagem a refazer em cada** (ver §6). **#1282 (Oftalmología) mesclada (16/12).** O Work segue com Toxicología, Farmaco II, Fisio I e AP I (pedido do chat, 16/12 05:23). Integração no layout: **#1266, #1269, #1312 e #1355 mescladas** (chat) |
+| 13 | **Provas reais confirmadas por Gabriel (20/12):** Embriología «Questões de Prova» (Resumo P2) · Biología Questionarios 6 e 7 · Fisio II `Cuestionario Dolor` (só rótulo) | Claude 4 (rodada) | Embriología → **#1413 mesclada e ✔ verificada**. Biología: próxima. Fisio II: depois da #1412 (mesmo arquivo) |
 | — | Matérias com 0 questões de prova (Biología, Farmacología I, Semiología I/II, Fisiopatología I, Histología II Práctica, Medicina Familiar…) | José | pedir provas a alunos |
 
 ### 🎯 LISTA PARA ZERAR (José, 09/12 20:44 UTC) — ordem de execução
@@ -284,6 +288,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 - Se o Work voltar, recebe só tarefas novas (nada do que já foi assumido acima).
 
 ## 6. Pendências que dependem de José
+
+- 🆕 **#1412 Fisiopatología II · Bloco 21 novo (Meningitis, 38 questões da prova final):** pode criar blocos novos de sistema nervoso em Fisio II? A cátedra não tem slide de meningite; o bloco se apoia na literatura (Harrison, Robbins, Adams e Victor). Codex sem achados e Guard verde: só falta essa decisão para mesclar.
 
 - ⏳ **20/12: Gabriel autorizou; comando na #1008 às 01:08, Work sem resposta.** **Ilustrações refeitas pelo Work — 3 imagens com erro, agora na `main`** (mescladas 17/12 05:08 sem mudança; reconferidas 06:00; só o administrador as vê, no preview; corrigir antes de liberar aos alunos):
   - **#1279 Neurología · `bloco-02`:** os pares I e II agora estão certos, mas o rosto ainda aparece **duplicado** (dois olhos fechados e duas bocas). `capa` e `lateral-01` ✔.
@@ -322,7 +328,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**20/12 03:50 UTC (Claude 5 · temporário):** Mescladas e verificadas: #1389 (Biología B12), #1391 (selo CONCEPTO CLAVE), #1392 (Farmaco I, prova de 15/9/25), #1394, #1395, #1397, #1398, #1400, #1402, #1404, #1406, #1408 e #1410 (Fisio II prova final, lotes 1–10: renal, K/Na, ácido-base, tireoide, suprarrenal, diabetes insípida, DM1, resistência à insulina e DM2). **Fisio II prova final:** falta o resto do PDF (meningite, «Bolillero Sistema Nervioso», linha ~1137 do texto); texto da prova em `/mnt/project-files/coordenacao/fontes/fisio2_provafinal.txt`. **Decisões de Gabriel em 20/12:** (1) mesclar pela §2 com Codex; (2) selo → CONCEPTO CLAVE (feito); (3) Work refaz as 3 imagens com erro — comando na #1008 às 01:08, **sem resposta** às 02:35 → Gabriel avisado para mandar manualmente; (4) **todos os materiais do §6 «são prova real?» são prova real** (Farmaco I feito; faltam Fisio II `Cuestionario Dolor` + `Prova Final_251211`, Embriología «Questões de Prova» do Resumo P2, Biología Questionarios 6 e 7); (5) Histología I osificación: Drive e, sem material, literatura (vale também para o hematopoyético); (6) Fisio II `14 - DOLOR.pdf`: dividir/comprimir até ler; (7) Farmacología II (slides e mapas novos, §5 item 11) passa ao Claude 5. **Limite do Claude 5:** sem leitura do Supabase (`user_highlights`) → não apagar trechos em blocos com grifos. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). Próximas: provas reais do item (4); Fisiopatología II B11; AP I Práctica B09; Embriología B12; Histología I B11; Farmacología I B11; Biología B13; Farmaco II material novo.
+**22/12 18:12 UTC (Claude 4 · rodada horária 17:55):** Nada mudou desde 20/12 ~10:50 (nenhuma PR mesclada, Drive sem arquivo novo desde 16/12, nenhuma issue nova). **Feito nesta rodada:** **#1413** Embriología · as 10 «Questões de Prova» do `Resumo P2` (prova real): 6 complementares reformuladas no lugar + 4 novas «de examen» nos Bloques 06–08; e **erro antigo corrigido** no banco (17 questões dos blocos 07, 08, 09 e 12 estavam sob o título «13») — banco 111 / 30 de exame / 81; revisor separado sem P1 + Codex sem achados → **mesclada 18:10, ✔ verificada na main**. **#1412** (Fisio II, Bloco 21 Meningitis, lote 11): Codex sem achados no commit final, Guard verde, mas a própria PR diz «não mesclar: aguarda decisão de Gabriel sobre criar blocos novos de sistema nervoso em Fisio II» → **parada (§6)**; enquanto ela estiver aberta, `fisiopatologia-ii.html` fica ocupado (por isso o rótulo do `Cuestionario Dolor` → «de examen» espera). Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). Próximas: Biología Questionarios 6 e 7 (prova real); Fisio II `Cuestionario Dolor` e resto da prova final (depois da #1412); AP I Práctica B09; Embriología B12; Histología I B11; Farmacología I B11; Biología B13; Farmaco II material novo.
 
 **17/12 21:05 UTC (Claude 4 · rodada horária 20:55):** Mesclada e verificada na main: **#1387** (Biología B11, transporte de membrana, feita nesta rodada). Fila do Codex vazia. **Drive:** nada novo em 17/12 desde as 09:00. **#1386** (aberta 20:22 pelo chat): é só o registro do pedido de arte ao Work (Toxicología, Farmacología II, Fisiopatología I, AP I) → **deixar aberta, não mesclar** enquanto o Work a usa como conversa. **Work pendente:** essas 4 matérias e as 3 imagens com erro (§6). Outras PRs abertas: #1008 (nunca mesclar) e #724 (parada). Issues: nenhuma nova. Perguntas novas a José: 2, de Biología (§6). **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
