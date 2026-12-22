@@ -19,7 +19,7 @@ O PDF tem 41 itens da Unidad VII. **Este lote:** os 9 itens de mitocôndria (11,
 | 11 V/F «Krebs y fosforilación oxidativa en la matriz» (F) | duplicata semântica de 27 + 32 | — |
 | 12 V/F «β-oxidación en la matriz» (V) | duplicata semântica de 27 | — |
 | 22 onde ocorrem Krebs, β-oxidación e fosforilación (aberta) | duplicata semântica de 27 + 32 | — |
-| 28 «responsables de la fosforilación oxidativa» (CTE + ATP sintasa) | duplicata semântica de 32 (o enunciado de 32 já dá a resposta) | — |
+| 28 «responsables de la fosforilación oxidativa» (CTE + ATP sintasa) | duplicata semântica de 32; a cardiolipina já é ensinada como lipídio de suporte da MMI (glossário), não como maquinaria | — |
 
 ## Ensino novo (8-A.2)
 - Tabela «¿Dónde ocurre cada proceso?»: + **Glucólisis → citosol** e **Descarboxilación oxidativa del piruvato (piruvato → acetil-CoA, piruvato deshidrogenasa) → matriz**. Antes só a figura 2 citava a oxidação do piruvato; o item 27 cobra o termo.
@@ -31,3 +31,6 @@ O PDF tem 41 itens da Unidad VII. **Este lote:** os 9 itens de mitocôndria (11,
 
 ## Rastreabilidade
 `7. Questionario Biologia.pdf` → itens 11–13, 22, 23, 27, 28, 31, 32 → decisões acima → `biologia.html` `#bio13` e banco `#bancobio` (Bloque 13).
+
+## Revisão por agente separado
+0 P1. 1 P2 aplicado («la membrana externa sólo tiene porinas» → «es la permeable (por las porinas) y no tiene ni la cadena ni la ATP sintasa», nas 2 cópias). P3 aplicado: «Lo esencial» agora inclui piruvato → acetil-CoA e glucólisis → citosol. P3 de estilo (enunciado repetitivo do item 27; rótulos «Por qué» × «Desde cero») mantidos por fidelidade à prova.
