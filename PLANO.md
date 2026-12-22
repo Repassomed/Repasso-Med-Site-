@@ -290,7 +290,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 6. Pendências que dependem de José
 
-- 🆕 **#1412 Fisiopatología II · Bloco 21 novo (Meningitis, 38 questões da prova final):** pode criar blocos novos de sistema nervoso em Fisio II? A cátedra não tem slide de meningite; o bloco se apoia na literatura (Harrison, Robbins, Adams e Victor). Codex sem achados e Guard verde: só falta essa decisão para mesclar.
+- ✅ **22/12: #1412 Fisiopatología II · Bloco 21 (Meningitis, 38 questões) MESCLADA** (José delegou a decisão ao gerente; Codex sem achados, Guard verde; ✔ `fp2b21` na `main`).
 
 - ⏳ **20/12: Gabriel autorizou; comando na #1008 às 01:08, Work sem resposta.** **Ilustrações refeitas pelo Work — 3 imagens com erro, agora na `main`** (mescladas 17/12 05:08 sem mudança; reconferidas 06:00; só o administrador as vê, no preview; corrigir antes de liberar aos alunos):
   - **#1279 Neurología · `bloco-02`:** os pares I e II agora estão certos, mas o rosto ainda aparece **duplicado** (dois olhos fechados e duas bocas). `capa` e `lateral-01` ✔.
@@ -327,6 +327,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 3. **Layout novo + caneta em TODAS as matérias, só na conta do administrador (`preview`)** — **exceto Bioestadística e Imagenología** (José as refará do zero; registrar «nada a fazer»). A caneta que funcionou em Semiología II vai junto. Ativação = linha em `rm_materia_rollout` (`layout_stage`/`pen_stage` = `preview`; escrita só pelo painel SQL, ver `get-pilot-flags.js`). **Antes de ligar cada uma, conferir as tabelas** (as últimas ativadas — Medicina Legal/Familiar — tinham erro no formato das tabelas). Ir avisando José **uma a uma** («matéria X ativa no preview, pode testar»).
 4. **Ilustrações estilo colagem (Vox)** para cada matéria no layout novo (capa da matéria, uma por bloco na página principal, laterais/ao lado de títulos, subtítulos e post-its; Semiología II ganha as dos demais blocos) → **pedir ao Work** produzi-las e salvar numa pasta nova do Drive (sem tocar nas existentes); depois integrar no layout.
 5. **Última etapa (precisa de aprovação de José):** liberar para todos os alunos, depois de José revisar cada matéria.
+
+**Decisões de José em 22/12 16:34 (local):** (1) #1412: gerente decide → mesclada. (2) **Work:** José cola o prompt de `coordination/arte/PROMPT-WORK-ARTE-RESTANTES-2026-12-22.md` (arte de Toxicología, Farmacología II, Fisiopatología I, AP I **+ 3 imagens com erro**, tudo junto, salvo no Drive). (3) **Histología I osificación e hematopoyético, Biología transporte de membrana (parte 2):** sem a aula, o gerente faz o resumo com o que há no Drive e completa com literatura (Guyton onde cabe; histologia: Ross/Gartner/Junqueira) — rotulado como literatura. (4) **Biología GAG/proteoglicanos:** gerente decide (recomendação: seguir a literatura — proteína central no RE, cadeias de GAG no Golgi — com nota de que a prova diz «retículo endoplasmático»; sem slide da cátedra a questão fica de fora do gabarito). (5) José ainda **não testou** o layout novo; testa uma a uma. (6) **Ordem do layout/caneta:** ver recomendação do gerente no chat de 22/12.
 
 ## 7. Estado atual
 
