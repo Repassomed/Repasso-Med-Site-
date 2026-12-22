@@ -339,6 +339,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 7. Estado atual
 
 **22/12 21:10 UTC (Claude 4 · rodada horária 20:55):** Drive sem arquivo novo desde 19:30; nenhuma issue nova. **Feito nesta rodada:** **#1429** Biología · Bloque 13 · Questionário 7 (prova real), lote 1 (mitocôndria) — 2 reformuladas no lugar + 2 rótulos «de examen» + ensino na tabela; revisor separado (1 P2 aplicado) + Codex sem achados → **mesclada ~21:05, ✔ verificada na main**. Antes (Claude 5): #1419, #1422, #1425 e #1427 (Fisio II: prova final e `Cuestionario Dolor` concluídos), todas ✔ na main. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). Fila do Codex vazia. **Próximas (rodada):** Biología Questionário 7 lote 2 (Bloque 12); AP I Práctica B09; Embriología B12; Histología I B11; Farmacología I B11; Biología B13 editorial; Fisiopatología II B11.
+**Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
 Nota técnica: em matéria **sem id** (`q-…`), reformular um enunciado exige a ponte `data-guard-previous-stem-sha1="<sha1 do enunciado antigo>"` no `<div class="quiz-item">` (sha1 calculado por `tools/qa/guard/materia.py`), senão o Guard reprova como «questão removida».
 
