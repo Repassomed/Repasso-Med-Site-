@@ -67,6 +67,7 @@ Agente revisor independente (22/12): **0 P1, 2 P2, P3 leves** — veredito «cor
 - P3 não aplicados (aceitos como herdados da prova): pares antônimos em q14/q15/q16, absolutos e distratores fracos que vêm do enunciado original.
 - **Codex P1** `b23q13` (+ `-bk`, resumo §2, «Lo esencial» e tarjeta): a explicação negava crescimento do hematoma depois das primeiras horas → qualificada: o período mais comum são as primeiras 3 h, mas com anticoagulantes pode crescer mais tarde, e piora tardia obriga a buscar novo sangramento.
 - **Codex P1** `b23q30`: repetia o raciocínio de `b22q24` (formação reticular → coma) → reformulada no mesmo id (e `-bk`) para cobrar a **localização** pelo quadro (coma brusco + pupilas puntiformes + cuadriplejía = protuberância), com putamen, temporal e cerebelo como distratores.
+- **Codex P1** `b23q34`: repetia `b22q21` (neuroinflamação → atrofia) → reformulada no mesmo id (e `-bk`) para um discriminador próprio do hematoma: perda neuronal semanas depois, com o hematoma já reabsorvido, pelo **ferro residual** e a inflamação; resumo §5 e tarjeta ajustados.
 - Ciência das outras 33, cobertura, duplicatas, fusões, descartes, gabarito, G0 e técnica: **sem problema**.
 
 ## Pendências
