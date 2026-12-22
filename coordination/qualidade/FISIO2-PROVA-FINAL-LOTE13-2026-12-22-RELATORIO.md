@@ -60,7 +60,12 @@ Ids no banco: o mesmo id com sufixo `-bk`, conteúdo idêntico.
 - `rm-materia-sistema.js`: `fp2b23: 23` em `FP2_NUM` e `23: 1` em `FP2_SEMVIG` (logotipo).
 
 ## Revisor
-(preenchido após a revisão independente)
+Agente revisor independente (22/12): **0 P1, 2 P2, P3 leves** — veredito «corrigir os P2 e aprovar». Aplicados:
+- **P2** `b23q20`: o distrator «Disminuye los radicales libres» era defensável (a bilirrubina em nível fisiológico é antioxidante) → trocado pelo distrator da própria prova, «Produce una vasodilatación beneficiosa»; resumo e explicação matizados (antioxidante em nível normal, tóxica na concentração do hematoma).
+- **P2** `b23q02`: explicação do distrator corrigida («la autorregulación mantiene estable el **flujo**», coerente com PPC = PAM − PIC).
+- **P3** `b23q16` e resumo §2: fluxo perihematoma baixo também por menor consumo do tejido. `b23q05`: tirada da pista clínica a conduta não ensinada (reverter anticoagulação).
+- P3 não aplicados (aceitos como herdados da prova): pares antônimos em q14/q15/q16, absolutos e distratores fracos que vêm do enunciado original.
+- Ciência das outras 33, cobertura, duplicatas, fusões, descartes, gabarito, G0 e técnica: **sem problema**.
 
 ## Pendências
 - Próximo: ACV isquémico (Bloque 24), 50 itens **com** folha de respostas.
