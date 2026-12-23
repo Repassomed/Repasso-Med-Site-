@@ -16,7 +16,7 @@
 | Perfil do tipo 1 | «antes de los 30 años, delgado» | + «es el perfil típico; puede aparecer a cualquier edad» (literatura) | literatura |
 | Apresentação do tipo 2 | «se descubre por las complicaciones» | «muchas veces … (o en un tamizaje)» | literatura |
 | Tamizaje | só «a partir de los 45 años» | nota de literatura: ADA desde 2022 → 35 anos; a cátedra usa 45 | ADA |
-| Metformina | nota genérica «no son una regla clínica general» | nota: critério da cátedra (creatinina > 1,5) × literatura atual por filtrado (< 30 contraindicada; 30–45 não iniciar) | FDA 2016 / ADA |
+| Metformina | nota genérica «no son una regla clínica general» | nota: critério da cátedra (creatinina > 1,5) × literatura atual por filtrado (< 30 contraindicada; 30–45 não iniciar); IC estável permitida, evitada na descompensada | FDA 2016 / ADA |
 | Sulfonilureias | «Cuándo no usarlo: insuficiencia renal» | + «se acumulan y causan hipoglucemia» (texto do slide 36) | cátedra |
 | Glitazonas | «Reduce» | «Reducen» | ortografia |
 | **Amanecer × Somogyi (repetição)** | explicado na seção 6 e de novo, em tabela, no fim da seção 8 | tabela movida para a seção 6 (um só lugar) + nota de literatura: mecanismo do amanecer (GH/cortisol de madrugada), Somogyi raro no monitoramento contínuo (a cátedra o deixa com «?»), glicemia das 3 h para distinguir e conduta com a NPH da noite | cátedra + literatura |
@@ -26,7 +26,7 @@ Nenhuma alterada: 1278 quiz-items do arquivo byte a byte iguais à `main`; a se�
 
 ## Revisão
 - Autoauditoria: diff, contagens, HTML.
-- Revisor separado: ver PR.
+- Revisor separado: 0 P1; 1 P2 aplicado (complicações do tipo 1: «sobre todo de los años de hiperglucemia»); P3 aplicados (3 de la madrugada; conduta da NPH nos dois casos; rótulo de literatura; metformina na insuficiência cardíaca estável). Não aplicado: encurtar «Hipoglucemia. Eliminación renal» (segue o slide).
 
 ## Pendentes pequenos (questões, grupo B, fora desta PR)
 - Explicações das complementares do bloco usam «el slide» / «el slide propone» (meta-linguagem) → trocar por «la cátedra» (bloco + banco).
