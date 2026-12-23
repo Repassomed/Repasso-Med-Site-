@@ -24,8 +24,8 @@
 Nada retirado do conteúdo cobrado: as 21 questões (todas complementares) seguem cobertas pela prosa antes do quiz.
 
 ## Contagens / integridade
-- Tudo antes do bloco: **byte a byte igual**; do `quiz-section` do B12 ao fim do arquivo: **byte a byte igual**.
-- 1278 quiz-items antes e depois; nenhuma questão, flashcard, id, SVG ou âncora alterados. Tags do trecho editado balanceadas.
+- Versão inicial: tudo antes do bloco e do `quiz-section` do B12 ao fim do arquivo **byte a byte igual** (depois do revisor mudaram só 2 flashcards ×3 e 1 explicação ×2, ver abaixo).
+- 1278 quiz-items antes e depois; nenhum enunciado, alternativa, gabarito, id, SVG ou âncora alterados. Tags do trecho editado balanceadas.
 
 ## Limites
 - Imagens dos slides não conferidas (arquivo > 10 MB). Se José subir versão ≤ 10 MB, reconferir os slides de morfologia (17–22, 29–33).
