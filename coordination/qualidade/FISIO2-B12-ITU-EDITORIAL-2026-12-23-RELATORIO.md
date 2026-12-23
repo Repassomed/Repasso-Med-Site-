@@ -29,3 +29,7 @@ Nada retirado do conteúdo cobrado: as 21 questões (todas complementares) segue
 
 ## Limites
 - Imagens dos slides não conferidas (arquivo > 10 MB). Se José subir versão ≤ 10 MB, reconferir os slides de morfologia (17–22, 29–33).
+
+## Revisor separado (agente independente)
+0 P1. **P2 aplicados:** (1) flashcards «Pielonefritis enfisematosa» e «Las cuatro complicaciones…» (3 cópias cada) e o «Razonamiento clínico» de `b09q06` (bloco + banco) alinhados com a prosa corrigida — 3 complicações da cátedra + enfisematosa da literatura; recorrência com refluxo pode cicatrizar; (2) «Desde cero»: «hace falta» → «lo que casi siempre las deja subir» (pielonefrite sem refluxo existe); (3) «cuarta» ambígua com a figura (cuja 4.ª caixa é a cicatrização) → «otra complicación aguda, que no está en los slides ni en la figura». **P3 aplicados:** diabético e abscesso perinéfrico; redundância da seção 4 (obstrução também cicatriza); «(u obstrucción)» na abertura; polimicrobiana (sonda/vagina/intestino); legenda da tabela das formas crônicas; «Lo que debería decir»; legenda da coluna 2; «la altura cambia el pronóstico» de volta ao cartão.
+Integridade depois dos ajustes: enunciados e alternativas das 1278 questões byte a byte iguais; 2412 flashcards (mesmo número); Guard 🟡 só com avisos de escopo/execução local.
