@@ -17,3 +17,5 @@
 **Flashcards:** sem mudança (428 iguais).
 **IDs/âncoras:** nenhum alterado. Supabase (só leitura, 23/12): 0 grifos no `bio13` (há 28 no bio10, 4 no bio11, 1 no bio12), 0 traços de caneta em Biología e nenhuma linha em `rm_materia_rollout` (layout e caneta desligados). Por isso tirar 2 `<p>` do «Desde cero» não desloca nada.
 **Limite:** sem aula da cátedra sobre mitocôndria. Se José subir a «Unidad VII parte 2», confiro o bloco com ela.
+
+**Agente separado:** 0 P1. 1 P2 aplicado (a herança materna não decorre da endossimbiose: frase separada, «las mitocondrias del embrión vienen del óvulo»). P3 aplicados: «Por eso hace dos trabajos» → «Y hace…»; FAD unido à enzima (não FADH₂ livre); «usa oxígeno para "quemar"» (coerente com a nota da fig. 2: o O₂ não entra no Krebs); «subunidades» nas 13 proteínas; «con la salvedad del recuadro» → «que vimos arriba». Não aplicado: flashcard «Origen» com semiautonomia (2 cópias; opcional, fica para depois).
