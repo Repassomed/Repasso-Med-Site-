@@ -30,3 +30,5 @@
 - 456 flashcards (mesmo número); 1 ajustado nas 2 cópias.
 - Seção: `<div>` 56/56, `<table>` 3/3, 3 figuras, 0 depois do início da `quiz-section`.
 - Supabase (só leitura): grifos de `farmacologia` só em `pk`/`pd`/`sna`; 0 traços → nada no bloco.
+- Revisor separado: **0 P1**; 5 P2 aplicados (eliminação da doxiciclina como nota de divergência logo abaixo da tabela da cátedra; claritromicina também renal — literatura; CYP3A4/QT sem repetir a tabela; «embarazo/<8 años» sem repetir na tabela e na legenda; flashcard «Macrólidos — adversos» sem contradizer a azitromicina, 2 cópias) + P3 aplicados (estolato na legenda da fig. 2; t½ da azitromicina na coluna certa; motivo da regra da AAP; castelhano). P3 não aplicados (opcionais): pseudotumor cerebri, t½ da claritromicina do slide (cortada no PDF), nota do enterococo, posição da figura 1, fusão de 2 flashcards quase iguais das tetraciclinas + lácteos.
+- Guard local: HTML equilibrado, gabaritos válidos, assets existem.
