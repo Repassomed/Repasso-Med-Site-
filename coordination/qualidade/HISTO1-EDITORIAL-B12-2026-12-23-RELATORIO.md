@@ -17,3 +17,5 @@
 **Não alterado:** enunciados, alternativas e gabaritos (300 enunciados e todas as `quiz-options` byte a byte iguais); 400 flashcards (3 ajustados nas 2 cópias); «Desde cero» já era 1 caixa curta; «ojo de lechuza» mantido (descrição tradicional).
 **Contagens:** 12 questões no bloco = 12 no banco; banco declarado 150 (aviso do Guard pré-existente: conta bloco + banco = 300).
 **Opcional para depois:** a nota «De esa diferencia sale casi todo el resto — entre otras cosas, por qué el SNP regenera» simplifica (a regeneração depende também das bandas de Büngner e do ambiente inibitório, já ditos na nota da figura 3).
+
+**Revisor separado (23/12):** 0 P1. Aplicados: P2-1 título da seção 3 (incluir «otras»); P2-2 espessura da mielina (sem «no la célula de Schwann»); P2-3 nota de literatura sobre a serotonina (metabotrópica; 5-HT3 = único canal), tabela da cátedra mantida; P2-4 PEPS nem sempre chega ao umbral; P3-5 «el SNC casi no»; P3-6 redação. P3-7 (5 % da cátedra) mantido.
