@@ -26,3 +26,6 @@ Nada retirado do conteúdo cobrado: as 25 questões (3 «de examen» + 22 comple
 
 ## Limites
 - O slide 28 traz uma linha solta («volemia arterial efectiva … hepatopatía, cardiopatía, nefrótico») que parece resto da aula de IRA → não incorporada.
+
+## Revisor separado (agente independente)
+0 P1. **P2 aplicado:** «cada escalón suma lo del anterior» atribuído à nota da tabela no Farreras. **P3 aplicados:** antecedente de «esa presión» no «Desde cero»; tabaquismo «es modificable: dejar de fumar quita este acelerador»; seção 7 liga «endocrinas» à frase da anemia; cabeçalho «Filtrado»; título numerado «2.2»; rótulo «literatura» só na coluna; «Y» solto no `rmc-cap`; «Parte por parte:». Não aplicado (antigo, opcional): «Ese plazo es lo único que la separa…».
