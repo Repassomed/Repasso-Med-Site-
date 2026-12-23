@@ -19,4 +19,5 @@
 ## Preservado
 - **Grifo de aluno** no `emb13` (Supabase, só leitura): cobre toda a caixa «Ejemplos resueltos» → caixa e o post-it anterior (prefixo do grifo) **intocados**. 0 traços de caneta no `emb13`.
 - Questões: 222 quiz-items; enunciados, alternativas e gabaritos byte a byte iguais (só 1 explicação mudou, nas 2 cópias). 298 flashcards (1 verso ajustado nas 2 cópias).
+- Revisor separado: 0 P1; P2-a («término» × duração média), P2-b (flashcard da viabilidade, 2 cópias), P3-a e P3-d aplicados; P3-b e P3-c (fórmula FUM; «~semana 24» do surfactante) ficam como opcionais.
 - Pendente, não feito: «~200 g/semana» no 9.º mês (literatura varia; não alterado).
