@@ -22,3 +22,7 @@ O bloco já seguia o slide de perto (seções 1–8 são a aula quase item por i
 
 **Não mexido:** questões (24 = 4 de exame + 20 complementares, bloco = banco), flashcards, SVGs, análise «Dos datos que completan el cuadro».
 **Supabase (só leitura):** 0 grifos, notas ou traços em `fp2b18`.
+
+**Revisor separado:** 0 P1. 1 P2 aplicado — «mixedema» sozinho como crise ainda aparecia na tabela da seção 9 e no flashcard «Mixedema frente a tormenta» → «Crisis de mixedema» (flashcard nas 3 cópias; chip do topo também). P3 aplicados: flashcard «Retroalimentación tiroidea» com os quatro cenários (3 cópias); «el espejo del freno»; valores «tomados de Farreras Rozman»; «mU/L = µUI/mL»; caso 3 como padrão de tirotoxicosis com tormenta (sem afirmar Graves); hipoventilação/hiponatremia na nota da crise de mixedema. SVG mantido.
+
+**Verificação:** fora do `fp2b18` o arquivo só muda nas 2 cópias de grade dos 2 flashcards ajustados; seção de questões byte a byte igual; 1278 quiz-items; Guard local 🟡 (avisos de sempre), banco 639 = 639, HTML equilibrado.
