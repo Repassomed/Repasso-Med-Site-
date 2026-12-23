@@ -12,7 +12,7 @@ Literatura-base (Katzung; Goodman & Gilman). **Não há aula da cátedra de anti
 | «Desde cero» com o mecanismo e a tabela de resistência (não era lembrete) + parágrafo que repetia o lead | Card só com o lembrete da pared (gram+ × gram−, porinas, toxicidade seletiva); mecanismo na prosa |
 | **Lacunas 8-A.2:** ampicilina IM/IV, penicilina G procaína só IM, espectro gram+ — só em flashcard/«Fármacos clave», depois do quiz | Tabela «Las cuatro familias» (vias, depósitos, espectro) antes do quiz |
 | Bactericida × bacteriostático como regra absoluta | Frase: depende de concentração/germe (macrólido em dose alta; SMX + TMP); β-lactámicos só matam bactéria em crescimento |
-| Farmacocinética | Cátedra (secreção tubular, probenecid, BHE) + literatura (vida media curta, ajuste renal salvo oxacilina/nafcilina) |
+| Farmacocinética | Cátedra (secreção tubular, probenecid, BHE) + literatura (vida media curta, ajuste renal salvo nafcilina (biliar) e oxacilina (em geral sem ajuste) — P1 do Codex aplicado) |
 | Alergia | Reação inmediata IgE, cruzada baixa por R1, exantema na mononucleose, outros adversos (diarreia, convulsões em dose alta/IR), depósitos nunca IV |
 | Figura 3 (familias) dentro da `quiz-section` | Movida para antes do quiz (fim do passo das penicilinas) |
 | Meta-linguagem «Siguen el enfoque de la materia…» | Fora |
