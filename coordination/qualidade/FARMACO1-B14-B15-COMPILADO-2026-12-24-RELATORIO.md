@@ -32,3 +32,6 @@ Os B14 e B15 tinham sido revisados (#1472, #1479) só pela literatura, porque a 
 - Tags equilibradas no delta (`div`, `table`, `tr`, `td`, `p`, `strong`, `i`, `em`).
 - Supabase (só leitura): 0 grifos, notas ou traços em `penicilinas`, `cefalosporinas`, `cuestionario1` (os grifos de `farmacologia` estão só em `pk`, `pd`, `sna`).
 - Fora do escopo (fica para PR própria): análise 8-A.1-B das V/F quase iguais de alergia cruzada (B14 × B15) e do B12.
+
+## Revisor separado (24/12)
+0 erro de atribuição à cátedra (todas as frases «según la cátedra» conferidas com o PDF). Aplicados: **1 P1** — 3.ª geração «muy poca actividad sobre grampositivos» rotulada como cátedra + nota (vale para a ceftazidima; ceftriaxona/cefotaxima seguem ativas contra estreptococos e pneumococo); **P2** — cifra atual ≈1–2 % também no B14 e no Cuestionario 1, frase da cátedra sobre o mecanismo da vancomicina mantida com a literatura ao lado, ertapenem sem *Pseudomonas*, enterococo «poco activas» (não «no cubren»), resistência de meningococo atribuída à cátedra, cefepima só «algunos» bacilos resistentes (AmpC; não BLEE/carbapenemasas); **P3** — sujeito da frase da meningite, redação da linha antiestafilocócica, *S. aureus* «productor de penicilinasa». Não aplicados (opcionais): biodisponibilidade das orais, nome atual do «hombre rojo», efeito inóculo da cefazolina.
