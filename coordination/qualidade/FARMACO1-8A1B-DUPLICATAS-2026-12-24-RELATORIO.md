@@ -16,3 +16,5 @@ Descartada durante a autoauditoria: uma versão sobre «adrenalina na anafilaxia
 **Ciência:** cimetidina inibe CYP450 (1A2, 2C9, 2D6, 3A4) e tem efeito antiandrogénico; famotidina não (Goodman & Gilman; Katzung). Exantema por aminopenicilina na mononucleosis infecciosa: maculopapular tardio, não IgE, frequente; não contraindica penicilinas futuras de forma definitiva (literatura de alergia a β-lactâmicos; AAAAI/ACAAI 2022).
 
 **Contagens:** nenhuma muda (191 quiz-items; mesmos rótulos; mesmas posições; 456 cópias de flashcard).
+
+**Revisor separado:** 0 P1 / 0 P2; 2 P3 aplicados («por eso se prefiere»; «a menudo de por vida»). Achado fora do escopo (já na main): explicação do cuestionario (l. ~3218) estende a reatividade cruzada pelo anel aos monobactâmicos — o aztreonam praticamente não tem (exceção: ceftazidima, cadeia lateral) → PR própria.
