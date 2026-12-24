@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 24/12/2026 06:10 UTC · Claude 4 (rodada)
+**Atualizado:** 24/12/2026 07:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -267,10 +267,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1514** Fisiopatología II · B18: «el slide» → «la clase» (explicações de 4 complementares bloco + banco, tabela de Graves, figura 1 e flashcard «Valores de referencia» 3×; grupo A, troca de palavra decidida na #1512) — Guard 🟢, mesclada 24/12 ~06:05, **✔ verificada na main** (1278 quiz-items; trechos novos 2× bloco = banco, flashcard 3× + aria-label; 0 «slide» no B18)
 
+- **#1516** Fisiopatología II · B19: «el slide» → «la clase» (explicações de 5 complementares + 1 enunciado complementar do Glasgow, bloco + banco, mesmo gabarito; flashcard «Qué comprende el coma» 3×; grupo A) — Guard 🟢, mesclada 24/12 ~07:05, **✔ verificada na main** (1278 quiz-items; trechos novos 2× bloco = banco, flashcard 3×; 0 «slide» no B19)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
+
+**24/12 07:05:** fila vazia — #1516 (grupo A) não precisou do Codex.
 
 **24/12 06:05:** fila vazia — #1514 (grupo A) não precisou do Codex.
 
@@ -446,7 +450,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 06:10 UTC (Claude 4 · rodada horária 05:55):** Drive sem arquivo novo desde 22/12 17:00; nenhuma issue nova. **Feito:** **#1514** Fisiopatología II · B18: «el slide» → «la clase» (grupo A) — Guard 🟢, **mesclada ~06:05, ✔ verificada na main** (1278 quiz-items; bloco = banco). Fila do Codex vazia. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** «el slide» ainda em B19 (7), B17 (6), B02 (6), B09 (4), B11 (3) e outros com 1–2 (o B01 tem 15 grifos de alunos: conferir antes), um bloco por PR; P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
+**24/12 07:10 UTC (Claude 4 · rodada horária 06:55):** Drive sem arquivo novo; nenhuma issue nova. **Feito:** **#1516** Fisiopatología II · B19: «el slide» → «la clase» (grupo A) — Guard 🟢, **mesclada ~07:05, ✔ verificada na main** (1278 quiz-items; bloco = banco). Fila do Codex vazia. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** «el slide» ainda em B17 (6, inclui o flashcard «Errata del slide» 3×), B02 (6), B09 (4), B11 (3) e outros com 1–2 (o B01 tem 15 grifos de alunos: conferir antes), um bloco por PR; P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
