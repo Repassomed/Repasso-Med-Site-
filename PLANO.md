@@ -289,12 +289,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1537** Fisiopatología I · limpeza: «memorizá» fora de 9 trechos; AE1 resposta = alternativa «poco/no reversible»; trombocitopenia «abaixo de 100.000/mL» → «por debajo de 100.000/mm³» (prosa, resposta, quadro); português residual (centrales, Reticulocitos ALTOS/BAJOS, Calcio); espaços junto a `<strong>`; «Síndrome clínico» — revisor separado 0 P1 (P2/P3 aplicados) + Codex sem achados, mesclada 24/12 ~17:15, **✔ verificada na main** (260 quiz-items iguais; «memorizá» 0×, «abaixo» 0×, «/mL)» 0×; frases novas presentes)
 
+- **#1540** Fisiopatología I · trombocitose: corte > 450.000/mm³ (1.000.000 = extrema), primária × reativa, risco de trombose e sangramento (von Willebrand adquirido); literatura (sem slide da cátedra) — revisor separado 0 P1 (4 P2 aplicados) + Codex sem achados, mesclada 24/12 ~18:05, **✔ verificada na main** (260 quiz-items iguais; texto novo 1×, antigo 0×)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-**24/12 18:10:** **#1540** (Fisio I · trombocitose) — `@codex review` pedido às ~18:05.
+**24/12 18:15:** fila vazia — #1540 revisada (sem achados) e mesclada.
 
 **24/12 17:20:** fila vazia — #1537 revisada (sem achados) e mesclada.
 
@@ -492,7 +494,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 18:10 UTC (Claude 4 · rodada horária 17:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca), #724 (parada) e a nova #1540. **Feito:** **#1540** Fisiopatología I · trombocitose (1 arquivo, só a caixa «Trastornos de las plaquetas» da seção `coagulacao`). A caixa dizia «> 1.000.000/mm³», que é o corte da **extrema**, e ficava incoerente com o normal 150.000–400.000 do próprio arquivo. Agora: > 450.000/mm³ (varia por laboratório); extrema > 1.000.000; risco de trombose sobretudo nas primárias e baixo nas reativas; sangramento por von Willebrand adquirido na extrema mieloproliferativa; causas primária × reativa. Não há slide da cátedra com o corte no Drive, por isso vale a literatura (Harrison/Hoffman/OMS). 260 quiz-items iguais, 0 grifos em `coagulacao`. Revisor separado: 0 P1, 4 P2 aplicados. **Aguarda o Codex.** **Para conferir com a cátedra:** trombocitopenia «< 100.000/mm³» (Harrison/Williams usam < 150.000; 100.000 é o limiar clínico). Não mudei. **Próximas (rodada), uma por vez:** resto da fila de Fisio I (pH, hipertrofia) e AP I teórica.
+**24/12 18:10 UTC (Claude 4 · rodada horária 17:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca), #724 (parada) e a nova #1540. **Feito:** **#1540** Fisiopatología I · trombocitose (1 arquivo, só a caixa «Trastornos de las plaquetas» da seção `coagulacao`). A caixa dizia «> 1.000.000/mm³», que é o corte da **extrema**, e ficava incoerente com o normal 150.000–400.000 do próprio arquivo. Agora: > 450.000/mm³ (varia por laboratório); extrema > 1.000.000; risco de trombose sobretudo nas primárias e baixo nas reativas; sangramento por von Willebrand adquirido na extrema mieloproliferativa; causas primária × reativa. Não há slide da cátedra com o corte no Drive, por isso vale a literatura (Harrison/Hoffman/OMS). 260 quiz-items iguais, 0 grifos em `coagulacao`. Revisor separado: 0 P1, 4 P2 aplicados. Codex sem achados → **mesclada ~18:05, ✔ verificada na main** (260 quiz-items; texto novo 1×, antigo 0×). **Para conferir com a cátedra:** trombocitopenia «< 100.000/mm³» (Harrison/Williams usam < 150.000; 100.000 é o limiar clínico). Não mudei. **Próximas (rodada), uma por vez:** resto da fila de Fisio I (pH, hipertrofia) e AP I teórica.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
