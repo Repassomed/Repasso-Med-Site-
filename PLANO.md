@@ -261,12 +261,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1507** Fisiopatología II · explicações de 3 complementares coerentes com a prosa do B13/B14: `b10q24` («las tres … ADH alta» → casi siempre + exceção da orina ≤ 100 mOsm/kg), `b10q21` (a queda como consequência da hiponatremia crônica; aquaresis ao suspender a tiazida), `b11q20` («tríada» de 2 itens → combinación; «quince años» fora; insuficiência secundária com aldosterona conservada; obnubilación por hipoglucemia + hiponatremia) — revisor separado 0 P1 (1 P2 + 3 P3 aplicados) + Codex sem achados, mesclada 24/12 ~03:10, **✔ verificada na main** (1278 quiz-items, enunciados/alternativas/gabaritos iguais; textos novos 2× bloco = banco, antigos 0×)
 
+- **#1509** Fisiopatología II · B15: gasometrias de `b15q04` (pH 7,47 → 7,52, Henderson-Hasselbalch) e `b15q05` (7,28/14/32 → 7,32/16/32, Winter) coerentes, mesmo gabarito — revisor separado 0 P1/0 P2 + Codex sem achados, mesclada 24/12 ~04:25, **✔ verificada na main** (1278 quiz-items; enunciados novos 2× bloco = banco; antigos 0×)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
-**24/12 04:10:** **#1509** (Fisio II · gasometrias de `b15q04`/`b15q05`) — `@codex review` pedido; revisor separado 0 P1/0 P2. Sem achados → mesclar e verificar na main.
+**24/12 04:25:** fila vazia — #1509 revisada (sem achados) e mesclada.
 
 **24/12 03:10:** fila vazia — #1507 revisada (sem achados) e mesclada.
 
@@ -436,7 +438,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 04:15 UTC (Claude 4 · rodada horária 03:55):** Drive sem arquivo novo desde 22/12 17:00; nenhuma issue nova. **Feito:** **#1509** Fisiopatología II · B15: gasometrias de `b15q04` (pH 7,47 → 7,52, Henderson-Hasselbalch) e `b15q05` (7,28/14/32 → 7,32/16/32, Winter sem distúrbio misto oculto), bloco = banco, mesmo gabarito — revisor separado 0 P1/0 P2, Guard local ok; **`@codex review` pedido** → sem achados, mesclar e verificar na main. Abertas: #1509, #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** «el slide» nas explicações das complementares do B16 e filtrado na explicação da metformina; P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
+**24/12 04:15 UTC (Claude 4 · rodada horária 03:55):** Drive sem arquivo novo desde 22/12 17:00; nenhuma issue nova. **Feito:** **#1509** Fisiopatología II · B15: gasometrias de `b15q04` (pH 7,47 → 7,52, Henderson-Hasselbalch) e `b15q05` (7,28/14/32 → 7,32/16/32, Winter sem distúrbio misto oculto), bloco = banco, mesmo gabarito — revisor separado 0 P1/0 P2, Guard local ok; Codex sem achados, **mesclada ~04:25, ✔ verificada na main** (1278 quiz-items; enunciados novos 2× bloco = banco, antigos 0×). Fila do Codex vazia. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** «el slide» nas explicações das complementares do B16 e filtrado na explicação da metformina; P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
