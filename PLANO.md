@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 24/12/2026 11:10 UTC · Claude 4 (rodada)
+**Atualizado:** 24/12/2026 12:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -277,10 +277,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1524** Fisiopatología II · B21–B24: notas «De dónde sale este bloque» «Los slides de la cátedra» → «Las clases de la cátedra» (4 trechos; nenhuma questão; grupo A) — Guard ✅, mesclada 24/12 ~11:05, **✔ verificada na main** (1278 quiz-items; frase nova 4×, antiga 0×)
 
+- **#1526** Fisiopatología II · B01 (`fp2b01`): «el slide de la cátedra las rotula «superiores»» → «la clase de la cátedra…» (1 trecho de prosa; nenhuma questão; 0 grifos no parágrafo; os 7 selos «Complemento · amplía los slides…» mantidos; grupo A) — Guard ✅, mesclada 24/12 ~12:05, **✔ verificada na main** (1278 quiz-items; frase nova 1×, antiga 0×)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
+
+**24/12 12:05:** fila vazia — #1526 (grupo A) não precisou do Codex.
 
 **24/12 11:05:** fila vazia — #1524 (grupo A) não precisou do Codex.
 
@@ -466,7 +470,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 11:10 UTC (Claude 4 · rodada horária 10:55):** Drive sem arquivo novo; nenhuma issue nova. **Feito:** **#1524** Fisiopatología II · B21–B24: «Los slides de la cátedra» → «Las clases de la cátedra» nas 4 notas de fonte (grupo A) — Guard ✅, **mesclada ~11:05, ✔ verificada na main** (1278 quiz-items). Fila do Codex vazia. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **«slide» em fp2b02 = os 6 selos «Complemento · amplía los slides…» → mantidos** (rótulo de fonte, como em fp2b03/fp2b04; também a bibliografia/colofão do fim). **Próximas (rodada), uma por vez:** «slide» em `fp2b01` (8) — tem 15 grifos de alunos, conferir `user_highlights` (só leitura) antes; §5 9g: selos «Complemento» em conteúdo da aula da Chamorro em B01–B03 (grupo B) e flashcard «Diagnóstico: los cuatro pasos» do B03 (grupo B); P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
+**24/12 12:10 UTC (Claude 4 · rodada horária 11:55):** Drive sem arquivo novo; nenhuma issue nova. **Feito:** **#1526** Fisiopatología II · B01: o único «el slide» de prosa → «la clase» (grupo A; os 7 selos «Complemento» ficam) — Guard ✅, **mesclada ~12:05, ✔ verificada na main** (1278 quiz-items). Com ela, **0 «el slide» de prosa em Fisiopatología II** (restam só os selos «Complemento» e a bibliografia/colofão, mantidos). Fila do Codex vazia. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** §5 9g: selos «Complemento» em conteúdo que é da aula da Chamorro em B01–B03 (grupo B; conferir com as aulas da Chamorro, pasta Drive `1MNNb0MRyp4kFdryqC7-3tl5ghkh1krTf`) e flashcard «Diagnóstico: los cuatro pasos» do B03 (grupo B); P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
