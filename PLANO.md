@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 24/12/2026 18:10 UTC · Claude 4 (rodada)
+**Atualizado:** 24/12/2026 19:15 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -291,10 +291,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1540** Fisiopatología I · trombocitose: corte > 450.000/mm³ (1.000.000 = extrema), primária × reativa, risco de trombose e sangramento (von Willebrand adquirido); literatura (sem slide da cátedra) — revisor separado 0 P1 (4 P2 aplicados) + Codex sem achados, mesclada 24/12 ~18:05, **✔ verificada na main** (260 quiz-items iguais; texto novo 1×, antigo 0×)
 
+- **#1543** Fisiopatología I · Introducción: hipertrofia e hiperplasia pela cátedra (slides 6–10 da Dra. Fretez) — **lacuna 8-A.2 fechada** (útero grávido = hipertrofia + hiperplasia; mecanismos da hipertrofia do VI); legenda da figura sem repetição — revisor separado 0 P1 (1 P2 + 2 P3 aplicados) + Codex sem achados, mesclada 24/12 ~19:20, **✔ verificada na main** (260 quiz-items iguais; texto novo 1×, antigo 0×)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
+
+**24/12 19:20:** fila vazia — #1543 revisada (sem achados) e mesclada.
 
 **24/12 18:15:** fila vazia — #1540 revisada (sem achados) e mesclada.
 
@@ -494,7 +498,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 18:10 UTC (Claude 4 · rodada horária 17:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca), #724 (parada) e a nova #1540. **Feito:** **#1540** Fisiopatología I · trombocitose (1 arquivo, só a caixa «Trastornos de las plaquetas» da seção `coagulacao`). A caixa dizia «> 1.000.000/mm³», que é o corte da **extrema**, e ficava incoerente com o normal 150.000–400.000 do próprio arquivo. Agora: > 450.000/mm³ (varia por laboratório); extrema > 1.000.000; risco de trombose sobretudo nas primárias e baixo nas reativas; sangramento por von Willebrand adquirido na extrema mieloproliferativa; causas primária × reativa. Não há slide da cátedra com o corte no Drive, por isso vale a literatura (Harrison/Hoffman/OMS). 260 quiz-items iguais, 0 grifos em `coagulacao`. Revisor separado: 0 P1, 4 P2 aplicados. Codex sem achados → **mesclada ~18:05, ✔ verificada na main** (260 quiz-items; texto novo 1×, antigo 0×). **Para conferir com a cátedra:** trombocitopenia «< 100.000/mm³» (Harrison/Williams usam < 150.000; 100.000 é o limiar clínico). Não mudei. **Próximas (rodada), uma por vez:** resto da fila de Fisio I (pH, hipertrofia) e AP I teórica.
+**24/12 19:15 UTC (Claude 4 · rodada horária 18:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca), #724 (parada) e a nova **#1543**. **Feito:** **#1543** Fisiopatología I · Introducción (adaptações). **Lacuna 8-A.2 fechada:** duas complementares do bloco (útero grávido = hipertrofia + hiperplasia; mecanismos da hipertrofia do VI) não tinham ensino antes do quiz. Fonte da cátedra achada: `Compilado de slides - Fisiopatología I.pdf` (Dra. Fretez, slides 6–10, Drive `1FxzZmzv1Cg9LiSCN71Tn6_IuG-Lv7bkK`) → caixa nova «Hipertrofia e hiperplasia, más de cerca (según la cátedra)»; legenda da figura sem a frase repetida. Só acréscimo; 332 quiz-items iguais; 30 grifos no bloco conferidos (os que resolviam seguem com contexto; 3 «Muy preguntado» já órfãos antes). Revisor separado 0 P1 (1 P2 + 2 P3 aplicados). Codex sem achados → **mesclada ~19:20, ✔ verificada na main** (260 quiz-items iguais; caixa nova 1×, frase antiga da legenda 0×). O item «pH» da fila antiga já está ensinado (tabela das 3 linhas de defesa) → nada a fazer. **Para conferir com a cátedra (de antes):** trombocitopenia «< 100.000/mm³». **Próximas (rodada), uma por vez:** tabela da necrose «Se degrada en 3 pasos» × prosa «suelen seguir» (opcional) e AP I teórica.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
