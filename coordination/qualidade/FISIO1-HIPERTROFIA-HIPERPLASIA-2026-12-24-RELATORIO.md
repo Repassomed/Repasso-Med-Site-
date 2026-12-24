@@ -19,8 +19,11 @@ Uma caixa nova `key-box` («Hipertrofia e hiperplasia, más de cerca (según la 
 
 Usada a caixa neutra `key-box`, não a `key-box robbins` (que no Fisio mostra o selo «PORTH/GUYTON», errado para conteúdo da cátedra).
 
+## Revisor separado
+0 P1. P2 aplicado: a legenda da figura logo abaixo repetia «el miocardio y el músculo esquelético sólo pueden hipertrofiarse» → legenda encurtada (a ideia fica na caixa, que vem antes). P3 aplicados: útero no item 1 «que además suma hiperplasia»; item 3 «estímulo hormonal (estrógenos)», igual à explicação da questão. P3 não aplicado: exemplos do card «Hipertrofia» repetidos na caixa (o card tem grifo de aluno → não mexer).
+
 ## Checagens
-- Nenhum texto existente alterado; 0 questões, ids, alternativas, gabaritos ou flashcards mudados.
+- Único texto existente alterado: a legenda da figura `fp_b01_02` (sem grifo); 0 questões, ids, alternativas, gabaritos ou flashcards mudados.
 - Grifos (`user_highlights`, só leitura): 30 no `introduccion-fisio`. Os 27 que resolviam antes continuam com o contexto (prefixo e/ou sufixo) intacto; o da Metaplasia perde só o sufixo e segue com o prefixo exato, candidato único → continua ancorado. Os 3 «Muy preguntado…» já estavam órfãos antes desta PR (texto trocado em PR anterior) — pré-existente.
 - Traços de caneta: 0 em `fisiopatologia`.
 - Atrofia: a definição do site já coincide com a da cátedra (slide 12) → sem mudança.
