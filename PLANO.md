@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 24/12/2026 14:20 UTC · Claude 4 (rodada)
+**Atualizado:** 24/12/2026 15:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -283,10 +283,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1530** Fisiopatología II · B01/B02: selos «Complemento» pelas aulas da Chamorro — 10 retirados onde o conteúdo é da cátedra, 3 mantidos; literatura rotulada no texto (histologia da ERGE, Boerhaave, gradientes das várices, ablación do Barrett); Zollinger-Ellison: edema da cátedra + nota de literatura; nenhuma questão — revisor separado 0 P1 (P2 + P3 aplicados) + Codex sem achados, mesclada 24/12 ~14:15, **✔ verificada na main** (1278 quiz-items byte a byte iguais; textos novos presentes, antigo 0×)
 
+- **#1533** Fisiopatología II · B02: os 2 parágrafos da clínica da úlcera (slide 27 da aula da Chamorro) saem de debaixo do selo «Complemento» para um subtítulo próprio «Cómo se manifiesta» (texto byte a byte igual; grupo A; 0 grifos/traços no `fp2b02`) — Guard ✅, mesclada 24/12 ~15:05, **✔ verificada na main** (1278 quiz-items; subtítulo 1×, antes do selo; parágrafo 1×)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
+
+**24/12 15:10:** fila vazia — #1533 (grupo A) não precisou do Codex.
 
 **24/12 14:20:** fila vazia — #1530 revisada (sem achados) e mesclada.
 
@@ -478,7 +482,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 14:10 UTC (Claude 4 · rodada horária 13:55):** Drive sem arquivo novo; nenhuma issue nova; nenhuma PR para mesclar. **Feito:** **#1530** Fisiopatología II · B01/B02 — selos «Complemento» conferidos com as aulas da Chamorro (`Clase 1`/`Clase 2`): **10 retirados** (o conteúdo era da aula), 3 mantidos; literatura rotulada no texto (histologia da ERGE, Boerhaave, gradientes 10/12 mmHg, graduação/ablación do Barrett); Zollinger-Ellison: edema da cátedra + nota de literatura (edema típico do Ménétrier; risco tumoral neuroendócrino). 1278 quiz-items byte a byte iguais; 0 grifos/traços afetados. Revisor separado 0 P1 (P2 + P3 aplicados) + Codex sem achados, **mesclada ~14:15, ✔ verificada na main** (1278 quiz-items; 8 selos restantes no arquivo = 18 − 10; frases novas 1×, antiga 0×). Resolvido de passagem: Ménétrier «40–60» e «antro 90 %» são da cátedra. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** conferir a fonte de 3 trechos que dizem «la cátedra» mas não estão nas aulas da Chamorro (B01 «La cátedra también le pone números» — ERGE 10–20 %, 60 %, <5 mmHg; B02 «cómo define la cátedra la gastritis» e «Gastritis por estrés, paso a paso») — procurar aula da Kassouf no Drive; P3: parágrafo da clínica da úlcera (slide 27) sob o selo «Por qué una sangra…»; P3: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
+**24/12 15:10 UTC (Claude 4 · rodada horária 14:55):** Drive sem arquivo novo; nenhuma issue nova; nenhuma PR para mesclar além da desta rodada. **Feito:** (1) **verificação sem mudança** — os 3 trechos do B01/B02 que dizem «la cátedra» e não estão nas aulas da Chamorro (ERGE 10–20 %, 3× hombres, 60 %, <5 mmHg / 10–30; definição e fisiopatologia da gastritis; gastritis por estrés passo a passo) **estão na aula da Kassouf** `02 - Enfermedades Gastricas.pdf` (Drive `1Z8O1K7OQtlmFHvlSIsB-AMU-v3p1kAtZ`, slides 4–5, 13–14, 17) → atribuição correta. (2) **#1533** (grupo A): clínica da úlcera (slide 27 da Chamorro) fora do selo «Complemento», sob «Cómo se manifiesta»; texto idêntico; **mesclada ~15:05, ✔ verificada na main** (1278 quiz-items). Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** P3 «marcha/caídas» na prosa do B13 (Fisio II); fila de Fisiopatología I e AP I teórica (inclui xantoma «tejido subcutáneo»).
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
