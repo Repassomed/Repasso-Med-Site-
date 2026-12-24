@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 24/12/2026 16:10 UTC · Claude 4 (rodada)
+**Atualizado:** 24/12/2026 17:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -292,6 +292,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
+**24/12 17:10:** **#1537** (Fisio I · limpeza) — revisor separado 0 P1 (P2/P3 aplicados); `@codex review` pedido às ~17:05. Aguardando.
+
 **24/12 16:10:** fila vazia — #1535 revisada (sem achados) e mesclada.
 
 **24/12 15:10:** fila vazia — #1533 (grupo A) não precisou do Codex.
@@ -486,7 +488,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 16:10 UTC (Claude 4 · rodada horária 15:55):** Drive sem arquivo novo; nenhuma issue nova. **Feito:** (1) P3 «marcha/caídas» do B13 (Fisio II) **já estava cumprido** — a prosa traz «inestabilidad de la marcha, caídas y fallas de atención» desde a #1469 → item fechado sem PR. (2) **#1535** AP I teórica · `acumulacoes`: xantomas no **conectivo subepitelial da pele (dermis) e tendões**, não no «tejido subcutáneo» (Robbins cap. 1); «Señala» → «Suelen señalar dislipidemia»; explicação do caso do xantelasma «suele indicar dislipidemia» nas 2 cópias (bloco + banco). 0 grifos no item (Supabase só leitura), nenhuma questão alterada, banco 367 = 367 — revisor separado 0 P1/0 P2 (1 P3 aplicado) + Codex sem achados → **mesclada ~16:05, ✔ verificada na main** (558 quiz-items iguais; «tejido subcutáneo» 0×; frase nova 1×; «suele indicar» 2×). Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** fila de Fisiopatología I (legendas «Memorizá», AE1 × «poco/no reversible», espaços `</strong>(`, pH, hipertrofia) e AP I teórica.
+**24/12 17:10 UTC (Claude 4 · rodada horária 16:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca), #724 (parada). **Feito:** **#1537** Fisiopatología I · limpeza (só texto, 1 arquivo): «memorizá» fora de 9 trechos (choque, anemias, mieloma, TP/TTPa, PTT, 3 explicações do banco; o rótulo de mnemônico «Para memorizar» fica); **AE1** — resposta = alternativa «poco/no reversible» (bloco d, banco a; gabarito igual); **trombocitopenia** «abaixo de 100.000/mL» → «por debajo de 100.000/mm³» (unidade errada ×1000; prosa, resposta, «Desde cero» e quadro); português residual (centrais, Reticulócitos BAIXOS, respondendo bem, Cálcio); 7 espaços junto a `<strong>`; «Síndrome clínico». 260 quiz-items iguais; enunciados/alternativas/gabaritos intocados; 0 grifos (os 33 estão em introduccion/inflamacion/hemorragia) e 0 traços nas seções tocadas — revisor separado 0 P1 (P2/P3 aplicados) → **aguardando Codex**. **Pendente (conferir com a cátedra):** trombocitose «por encima de 1.000.000/mm³» (literatura: > 450.000; 1.000.000 = extrema). **Próximas (rodada), uma por vez:** resto da fila de Fisio I (pH, hipertrofia; trombocitose) e AP I teórica.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
