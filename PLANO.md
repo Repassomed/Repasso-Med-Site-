@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 24/12/2026 04:15 UTC · Claude 4 (rodada)
+**Atualizado:** 24/12/2026 05:45 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -263,10 +263,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1509** Fisiopatología II · B15: gasometrias de `b15q04` (pH 7,47 → 7,52, Henderson-Hasselbalch) e `b15q05` (7,28/14/32 → 7,32/16/32, Winter) coerentes, mesmo gabarito — revisor separado 0 P1/0 P2 + Codex sem achados, mesclada 24/12 ~04:25, **✔ verificada na main** (1278 quiz-items; enunciados novos 2× bloco = banco; antigos 0×)
 
+- **#1512** Fisiopatología II · B16: «el slide» → «la cátedra»/«la clase» em 4 enunciados complementares (`b16q08`, `b16q10`, `b16q13`, `b16q16`; mesmo sentido e gabarito), 2 explicações e 3 flashcards; explicação de `b16q14` (metformina) com a cátedra (creatinina > 1,5 mg/dL) + literatura (filtrado < 30 contraindica, não iniciar 30–45, FDA 2016/ADA), igual à nota da prosa — revisor separado 0 P1/0 P2 (1 P3 aplicado) + Codex sem achados, mesclada 24/12 ~05:40, **✔ verificada na main** (1278 quiz-items; trechos novos 2× bloco = banco, flashcards 3×; 0 «slide» no B16)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
+
+**24/12 05:40:** fila vazia — #1512 revisada (sem achados) e mesclada.
 
 **24/12 04:25:** fila vazia — #1509 revisada (sem achados) e mesclada.
 
@@ -438,7 +442,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**24/12 04:15 UTC (Claude 4 · rodada horária 03:55):** Drive sem arquivo novo desde 22/12 17:00; nenhuma issue nova. **Feito:** **#1509** Fisiopatología II · B15: gasometrias de `b15q04` (pH 7,47 → 7,52, Henderson-Hasselbalch) e `b15q05` (7,28/14/32 → 7,32/16/32, Winter sem distúrbio misto oculto), bloco = banco, mesmo gabarito — revisor separado 0 P1/0 P2, Guard local ok; Codex sem achados, **mesclada ~04:25, ✔ verificada na main** (1278 quiz-items; enunciados novos 2× bloco = banco, antigos 0×). Fila do Codex vazia. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** «el slide» nas explicações das complementares do B16 e filtrado na explicação da metformina; P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
+**24/12 05:45 UTC (Claude 4 · rodada horária 04:55):** Drive sem arquivo novo desde 22/12 17:00; nenhuma issue nova. **Feito:** **#1512** Fisiopatología II · B16: «el slide» fora das complementares (enunciados, explicações e flashcards) e explicação da metformina com o filtrado glomerular (literatura rotulada) — revisor separado 0 P1/0 P2; Codex sem achados, **mesclada ~05:40, ✔ verificada na main** (1278 quiz-items; bloco = banco). Fila do Codex vazia. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada). **Próximas (rodada), uma por vez:** «el slide» ainda aparece 47× em outros blocos de Fisiopatología II (meta-linguagem, opcional, um bloco por PR); P3 opcional: «marcha/caídas» na prosa do B13; fila de Fisiopatología I e AP I teórica.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
