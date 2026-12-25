@@ -1,0 +1,25 @@
+# AP I teórica · 8-A.1-B da duplicata «necrosis coagulativa × apoptosis» (25/12/2026)
+
+**Tarefa:** PLANO §7, próxima (1). Grupo B. Arquivo: `Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/anatomia-patologica.html`.
+
+## Achado
+No quiz do bloco `#necrosis` (e no banco) havia duas MCQ com o mesmo ponto:
+- **A** (l. ~1657 bloco / ~5602 banco): «Qué cambios se ven en la necrosis coagulativa y<em>no</em>en la apoptosis?» — resposta: ruptura da membrana lisosomal.
+- **B** (l. ~1882 bloco / ~5729 banco): «¿Qué cambios se ven en la necrosis coagulativa y no en la apoptosis?» — mesma resposta.
+
+Classificação 8-A.1: **duplicata semântica** (mesmo conceito, mesma conclusão; só mudam os distratores). Quem acerta uma acerta a outra.
+
+## Decisão 8-A.1-B
+- **Canônica = B** (ortografia certa, explicação correta e enxuta; distratores picnosis/cariorrexis/eosinofilia = os três achados comuns às duas mortes). Fica intacta.
+- **A reformulada no lugar** (8-A.9: nada é apagado; mesma posição, mesmo rótulo, bloco + banco, ponte do Guard `data-guard-previous-stem-sha1="dff51ee3…"` nas 2 cópias). A versão antiga também tinha uma frase confusa na explicação («La condensación de la cromatina es típica de la apoptosis pero la picnosis también la presenta»).
+- **Ponto novo, distinto e já ensinado antes do quiz:** por que o citoplasma necrótico fica mais eosinofílico. Ensinado em «Morfología de la necrosis → En el citoplasma» («pérdida del ARN citoplasmático … + las proteínas desnaturalizadas captan más eosina»), no «Cómo leer» da figura de morfologia e no flashcard «¿Por qué el citoplasma se ve más rosado?». Nenhuma questão do quiz cobria esse mecanismo (8-A.2 ok: RESUMO ENSINA → QUESTÃO COBRA).
+- Literatura: Robbins & Cotran, *Patología estructural y funcional*, cap. 2 (necrose: eosinofilia aumentada por perda do RNA citoplasmático, que liga hematoxilina, e por proteínas desnaturalizadas, que ligam eosina). Distratores: glicogênio se dissolve no processamento e deixa o citoplasma claro; sais de cálcio são basófilos na H-E; célula que morre não aumenta síntese proteica.
+
+### Versão anterior (registro 8-A.9)
+Enunciado: «Qué cambios se ven en la necrosis coagulativa y<em>no</em>en la apoptosis?» · opções (bloco) a) Ruptura de la membrana lisosomal ✓ b) Fragmentación nuclear c) Retracción celular con citoplasma eosinofílico d) Condensación de la cromatina · (banco) mesmas opções, resposta c).
+
+### Versão nova (bloco = banco)
+«¿Por qué el citoplasma de una célula con necrosis coagulativa se ve más eosinofílico (más rosado) con hematoxilina-eosina?» · a) acumula glucógeno · b) sales de calcio en las mitocondrias · **c) pierde el ARN citoplasmático y sus proteínas se desnaturalizan ✓** · d) aumenta la síntesis de proteínas.
+
+## Contagens
+Quiz-items iguais em número (734); banco 367; nenhuma questão nova ou retirada. Contagens declaradas não mudam. Grifos: 0 conhecidos em `necrosis` (§5 9i). Nada de pagamentos/auth/Supabase.
