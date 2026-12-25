@@ -60,6 +60,7 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
+- **#1581** AP I · 8-A.1-B mitocôndria: MCQ duplicata do COMPLETAR reformulada no lugar → sítio extracelular da nucleação (bloco + banco) — revisor + Codex sem achados, mesclada 25/12 13:10, ✔ verificada na main (734 quiz-items, banco 367)
 - **#1103** Ortopedia · enxugar complementares otb06 (3 recolhidas, mesmo id) + correção de HTML: questões de prova novas (#1080/#1091) estavam fora da `quiz-section` e 3 do banco aninhadas — mesclada 04:08, ✔ verificada na main (0 itens fora, ids presentes)
 - **#1105** Farmacología II · FINAL FAR 82–222 + PDF parte B: 13 questões novas «de examen» (inclui FF-2), 4 notas de ensino, contagens 295 / 208 / 87 — mesclada 04:40 (chat), **✔ verificada na main** (05:00: 590 quiz-items = 295 × 2, cada enunciado 1× no bloco e 1× no banco, 208 exame / 87 complementares = declarado)
 - **#1106** painel (Farmaco lote 3) — mesclada 05:00
@@ -334,7 +335,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
-**25/12 13:10:** **#1581** (AP I, mitocôndria 8-A.1-B) — `@codex review` pedido; aguardando.
+**25/12 13:10:** fila vazia — #1581 revisada (sem achados) e mesclada.
 **25/12 12:05:** fila vazia — #1579 (grupo A) não precisou do Codex.
 **25/12 11:05:** fila vazia — #1577 (grupo A) não precisou do Codex.
 **25/12 10:10:** fila vazia — #1575 revisada (sem achados) e mesclada.
@@ -567,7 +568,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**25/12 13:15 UTC (Claude 4 · rodada horária 12:55):** Drive sem arquivo novo; nenhuma issue nova; abertas #1386 (não mesclar), #1008 (nunca), #724 (parada) e **#1581**. **Feito:** AP I teórica, 8-A.1-B da mitocôndria → **#1581** (grupo B): COMPLETAR «organela donde inicialmente se deposita el calcio» = canônica intacta; a MCQ duplicata vira, no lugar (bloco + banco, letra c, ponte do Guard), «¿dónde empieza el depósito **fuera** de las células?» → vesículas de membrana (Robbins, já ensinado). Revisor separado 0 P1 (1 P2 de rótulo mantido pelo precedente #1567); `@codex review` pedido 13:0x → **aguardando Codex**; limpa → mesclar e verificar na main. **Próximas (rodada), uma por vez:** (1) AP I teórica `neoplasias` (conferir grifos); (2) flashcard «Hemosiderosis = depósito SIN daño» × key-box; (3) AP I · pequenos: «¿» faltando e tags «MCQ» × «OPCIÓN MÚLTIPLE» (bloco + banco, ponte do Guard); «Memorizá» restante em 5 explicações; opcional: explicação da canônica do H₂O₂ citar o hipoclorito. Relatório: `coordination/qualidade/AP1-CALCIFICACION-8A1B-2026-12-25-RELATORIO.md`.
+**25/12 13:15 UTC (Claude 4 · rodada horária 12:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Feito:** AP I teórica, 8-A.1-B da mitocôndria → **#1581** (grupo B): COMPLETAR «organela donde inicialmente se deposita el calcio» = canônica intacta; a MCQ duplicata vira, no lugar (bloco + banco, letra c, ponte do Guard), «¿dónde empieza el depósito **fuera** de las células?» → vesículas de membrana (Robbins, já ensinado). Revisor separado 0 P1 (1 P2 de rótulo mantido pelo precedente #1567); Codex sem achados (👍 13:02) → **mesclada e ✔ verificada na main** (734 quiz-items, banco 367; novo enunciado 1× no bloco e 1× no banco; antigo 0×). **Próximas (rodada), uma por vez:** (1) AP I teórica `neoplasias` (conferir grifos); (2) flashcard «Hemosiderosis = depósito SIN daño» × key-box; (3) AP I · pequenos: «¿» faltando e tags «MCQ» × «OPCIÓN MÚLTIPLE» (bloco + banco, ponte do Guard); «Memorizá» restante em 5 explicações; opcional: explicação da canônica do H₂O₂ citar o hipoclorito. Relatório: `coordination/qualidade/AP1-CALCIFICACION-8A1B-2026-12-25-RELATORIO.md`.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
