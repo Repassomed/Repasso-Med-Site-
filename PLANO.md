@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 25/12/2026 12:15 UTC · Claude 4 (rodada)
+**Atualizado:** 25/12/2026 13:15 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -334,6 +334,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**25/12 13:10:** **#1581** (AP I, mitocôndria 8-A.1-B) — `@codex review` pedido; aguardando.
 **25/12 12:05:** fila vazia — #1579 (grupo A) não precisou do Codex.
 **25/12 11:05:** fila vazia — #1577 (grupo A) não precisou do Codex.
 **25/12 10:10:** fila vazia — #1575 revisada (sem achados) e mesclada.
@@ -566,7 +567,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**25/12 12:15 UTC (Claude 4 · rodada horária 11:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Feito:** AP I teórica → **#1579** (grupo A: no banco, 3 questões saem do grupo «Calcificación patológica» para o do seu tema — células espumosas → ⭐ Aterosclerosis, Councilman → 🔁 Apoptosis, cambio hialino → 🔁 Acumulaciones; títulos 7→6, 21→22, 9→7, 12→13, 14→15) → **mesclada e ✔ verificada na main**. **Próximas (rodada), uma por vez:** (1) **8-A.1-B:** MCQ «organela … calcificación intracelular» × COMPLETAR «organela donde inicialmente se deposita el calcio» (mesmo ponto, mesmo quiz) → canônica e reformulação no lugar (grupo B); (2) AP I teórica `neoplasias` (conferir grifos); (3) flashcard «Hemosiderosis = depósito SIN daño» × key-box; (4) AP I · pequenos: «¿» faltando e tags «MCQ» × «OPCIÓN MÚLTIPLE» (bloco + banco, ponte do Guard); «Memorizá» restante em 5 explicações; opcional: explicação da canônica do H₂O₂ citar o hipoclorito. Relatório: `coordination/qualidade/AP1-BANCO-GRUPOS-MOVER-2026-12-25-RELATORIO.md`.
+**25/12 13:15 UTC (Claude 4 · rodada horária 12:55):** Drive sem arquivo novo; nenhuma issue nova; abertas #1386 (não mesclar), #1008 (nunca), #724 (parada) e **#1581**. **Feito:** AP I teórica, 8-A.1-B da mitocôndria → **#1581** (grupo B): COMPLETAR «organela donde inicialmente se deposita el calcio» = canônica intacta; a MCQ duplicata vira, no lugar (bloco + banco, letra c, ponte do Guard), «¿dónde empieza el depósito **fuera** de las células?» → vesículas de membrana (Robbins, já ensinado). Revisor separado 0 P1 (1 P2 de rótulo mantido pelo precedente #1567); `@codex review` pedido 13:0x → **aguardando Codex**; limpa → mesclar e verificar na main. **Próximas (rodada), uma por vez:** (1) AP I teórica `neoplasias` (conferir grifos); (2) flashcard «Hemosiderosis = depósito SIN daño» × key-box; (3) AP I · pequenos: «¿» faltando e tags «MCQ» × «OPCIÓN MÚLTIPLE» (bloco + banco, ponte do Guard); «Memorizá» restante em 5 explicações; opcional: explicação da canônica do H₂O₂ citar o hipoclorito. Relatório: `coordination/qualidade/AP1-CALCIFICACION-8A1B-2026-12-25-RELATORIO.md`.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
