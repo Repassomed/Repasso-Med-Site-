@@ -6,9 +6,10 @@
 
 | Bloco | Antes | Depois | Cópias |
 |---|---|---|---|
-| Flashcard «Hemocromatosis vs hemosiderosis» (`acumulacoes` + mazo) | «Hemocromatosis = sobrecarga de hierro CON daño (…). Hemosiderosis = depósito SIN daño.» | «Hemosiderosis = depósito sistémico de hierro que, en general, no daña la célula ni altera la función del órgano. Hemocromatosis = sobrecarga extrema CON daño (hígado, páncreas, corazón).» | 2 |
+| Flashcard «Hemocromatosis vs hemosiderosis» (`acumulacoes` + mazo) | «Hemocromatosis = sobrecarga de hierro CON daño (…). Hemosiderosis = depósito SIN daño.» | «Hemosiderosis = depósito sistémico de hierro que, en general, no daña la célula ni altera la función del órgano. Hemocromatosis = sobrecarga extrema (sobre todo hereditaria; también secundaria a transfusiones) CON daño (hígado, páncreas, corazón).» | 2 |
 | Key-box «¿Por qué daña el hierro acumulado?» (`acumulacoes`) | «…cuanto más hierro se acumula (hemosiderosis/hemocromatosis), mayor … riesgo de daño oxidativo al tejido.» | mesma lógica da fração livre + «En la mayoría de las hemosiderosis el depósito no llega a dañar…; el daño aparece cuando la sobrecarga es extrema (hemocromatosis).» | 1 |
 
 - Nenhum enunciado, alternativa, gabarito ou id muda; nenhuma questão nova.
 - Grifos em `acumulacoes` (4, nos títulos «Cuerpos de Russell» e «GLUCÓGENO») não são tocados.
 - Destino: `anatomia-patologica.html` (3 linhas).
+- Revisor separado: 0 P1 / 0 P2; 1 P3 aplicado (hereditária × secundária no flashcard, 2 cópias).
