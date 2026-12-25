@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 25/12/2026 03:10 UTC · Claude 4 (rodada)
+**Atualizado:** 25/12/2026 04:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -310,10 +310,14 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1561** AP I (teórica) · 3 questões de reparação (2 MCQ «primera intención» + CASO dos 21 días) saem do quiz de Inflamación aguda para o de Reparación (8-A.2; só posição, texto idêntico; grupo A) — Guard ✅, mesclada 25/12 ~03:05, **✔ verificada na main** (538 quiz-items; banco 367 = 367; 0 questões de Reparación no `#inflamacao`; 11 no `#reparacion`)
 
+- **#1563** AP I (teórica) · 8-A.1-B das três versões «incisión limpia → primera intención» no quiz de Reparación: canônica = a interativa (intacta); as 2 duplicatas **reformuladas no lugar** (bloco + banco, mesma letra por cópia, ponte do Guard) — traços da 1.ª intenção (poco tejido de granulación, cicatriz fina) e caso inverso (herida grande e infectada → segunda intención); explicação do CASO dos 21 días alinhada com a tabela do resumo (epitélio 24–48 h; mes = cicatriz sin inflamación; gabarito igual) — revisor separado 0 P1/P2 (1 P3 aplicado) + Codex sem achados, mesclada 25/12 ~04:05, **✔ verificada na main** (538 quiz-items; banco 367 = 367; enunciados novos 2× bloco + banco, antigos 0×; cronologia antiga 0×)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
+
+**25/12 04:10:** fila vazia — #1563 revisada (sem achados) e mesclada.
 
 **25/12 03:10:** fila vazia — #1561 (grupo A) não precisou do Codex.
 
@@ -532,7 +536,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**25/12 03:10 UTC (Claude 4 · rodada horária 02:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Feito:** AP I teórica → **#1561** (3 questões de reparação saem do quiz de Inflamación para o de Reparación; só posição) → **mesclada e ✔ verificada na main**. **Próximas (rodada), uma por vez:** (1) AP I · 8-A.1-B das **três versões** da questão «incisión limpia → primera intención», agora lado a lado no quiz de Reparación (canônica + reformular as outras no lugar, bloco + banco, ponte do Guard; grupo B) e alinhar a cronologia da explicação do CASO dos 21 días com a tabela do resumo (epitélio 24–48 h; 1 mes = cicatriz sin inflamación); (2) AP I teórica `aterosclerosis` (conferir grifos); (3) flashcard «Hemosiderosis = depósito SIN daño» × key-box (pequeno, grupo B); opcional Fisio I: tabela da necrose «Se degrada en 3 pasos» × prosa «suelen seguir». Relatório: `coordination/qualidade/AP1-REPARACION-POSICAO-2026-12-25-RELATORIO.md`.
+**25/12 04:10 UTC (Claude 4 · rodada horária 03:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Feito:** AP I teórica → **#1563** (8-A.1-B «primera intención»: canônica + 2 reformuladas no lugar; cronologia do CASO dos 21 días) → Codex sem achados, **mesclada e ✔ verificada na main**. **Próximas (rodada), uma por vez:** (1) AP I teórica `aterosclerosis` (conferir grifos); (2) flashcard «Hemosiderosis = depósito SIN daño» × key-box (pequeno, grupo B); (3) AP I · pequenos fora de escopo achados pelo revisor: «¿» faltando em «Cuándo es más probable observarlo?» (bloco + banco, ponte do Guard) e tags «MCQ» × «OPCIÓN MÚLTIPLE»; opcional Fisio I: tabela da necrose «Se degrada en 3 pasos» × prosa «suelen seguir». Relatório: `coordination/qualidade/AP1-PRIMERA-INTENCION-8A1B-2026-12-25-RELATORIO.md`.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
