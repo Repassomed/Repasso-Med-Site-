@@ -18,8 +18,8 @@ Classificação 8-A.1: **duplicata semântica** (mesmo conceito, mesma conclusã
 ### Versão anterior (registro 8-A.9)
 Enunciado: «Qué cambios se ven en la necrosis coagulativa y<em>no</em>en la apoptosis?» · opções (bloco) a) Ruptura de la membrana lisosomal ✓ b) Fragmentación nuclear c) Retracción celular con citoplasma eosinofílico d) Condensación de la cromatina · (banco) mesmas opções, resposta c).
 
-### Versão nova (bloco = banco)
-«¿Por qué el citoplasma de una célula con necrosis coagulativa se ve más eosinofílico (más rosado) con hematoxilina-eosina?» · a) acumula glucógeno · b) sales de calcio en las mitocondrias · **c) pierde el ARN citoplasmático y sus proteínas se desnaturalizan ✓** · d) aumenta la síntesis de proteínas.
+### Versão nova (mesmo enunciado, opções e explicação no bloco e no banco)
+«¿Por qué el citoplasma de una célula con necrosis coagulativa se ve más eosinofílico (más rosado) con hematoxilina-eosina?» · resposta: pierde el ARN citoplasmático y sus proteínas se desnaturalizan · distratores: acumula glucógeno; sales de calcio en las mitocondrias; aumenta la síntesis de proteínas. Letra correta mantida em cada cópia (bloco **a**, banco **c**), como na versão anterior — exigência da ponte do Guard.
 
 ## Contagens
 Quiz-items iguais em número (734); banco 367; nenhuma questão nova ou retirada. Contagens declaradas não mudam. Grifos: 0 conhecidos em `necrosis` (§5 9i). Nada de pagamentos/auth/Supabase.
