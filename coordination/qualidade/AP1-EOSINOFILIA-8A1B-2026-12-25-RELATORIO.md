@@ -11,7 +11,7 @@ Classificação 8-A.1: **duplicata semântica** (mesmo conceito, mesma conclusã
 
 ## Decisão 8-A.1-B
 - **Canônica = B** (ortografia certa, explicação correta e enxuta; distratores picnosis/cariorrexis/eosinofilia = os três achados comuns às duas mortes). Fica intacta.
-- **A reformulada no lugar** (8-A.9: nada é apagado; mesma posição, mesmo rótulo, bloco + banco, ponte do Guard `data-guard-previous-stem-sha1="dff51ee3…"` nas 2 cópias). A versão antiga também tinha uma frase confusa na explicação («La condensación de la cromatina es típica de la apoptosis pero la picnosis también la presenta»).
+- **A reformulada no lugar** (8-A.9: nada é apagado; mesma posição, bloco + banco, ponte do Guard `data-guard-previous-stem-sha1="dff51ee3…"` nas 2 cópias). A versão antiga também tinha uma frase confusa na explicação («La condensación de la cromatina es típica de la apoptosis pero la picnosis también la presenta»).
 - **Ponto novo, distinto e já ensinado antes do quiz:** por que o citoplasma necrótico fica mais eosinofílico. Ensinado em «Morfología de la necrosis → En el citoplasma» («pérdida del ARN citoplasmático … + las proteínas desnaturalizadas captan más eosina»), no «Cómo leer» da figura de morfologia e no flashcard «¿Por qué el citoplasma se ve más rosado?». Nenhuma questão do quiz cobria esse mecanismo (8-A.2 ok: RESUMO ENSINA → QUESTÃO COBRA).
 - Literatura: Robbins & Cotran, *Patología estructural y funcional*, cap. 2 (necrose: eosinofilia aumentada por perda do RNA citoplasmático, que liga hematoxilina, e por proteínas desnaturalizadas, que ligam eosina). Distratores: glicogênio e lipídios se dissolvem no processamento e deixam o citoplasma claro; sais de cálcio são basófilos na H-E; a entrada de água (tumefação) dilui e empalidece o citoplasma.
 
@@ -26,3 +26,8 @@ Quiz-items iguais em número (734); banco 367; nenhuma questão nova ou retirada
 
 ## Revisor separado
 0 P1, 0 P2. 2 P3: (1) pista de comprimento — a correta era a mais longa → distratores reescritos com comprimento parecido e explicação ajustada (aplicado); (2) rótulo — mantido «Basada en preguntas de examen» porque os 734 itens da página usam esse rótulo (banco de parciais da cátedra = provas reais, decisão de José 08/12); não há prova específica para o mecanismo da eosinofilia, a questão ocupa o lugar da duplicata reformulada (precedente #1581/#1590).
+
+## Codex (commit 9bc25a6)
+1 P2: o conceito cobrado mudou, então o rótulo «Basada en preguntas de examen» não se transfere → **aplicado**: a questão passa a «Pregunta complementaria» (`quiz-tag variante`, padrão do site) nas 2 cópias. A página não declara contagens por origem (nada a ajustar): agora 733 «de examen» + 1 complementar.
+
+**Pendência registrada (fora desta PR):** as reformulações da #1581 (mitocôndria → sítio extracelular da nucleação) e da #1590 (fígado/armazón; líquido seroso) também mudaram o conceito e mantiveram o rótulo de exame → conferir e relabelar numa PR própria.
