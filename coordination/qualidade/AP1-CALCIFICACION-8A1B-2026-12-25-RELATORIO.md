@@ -28,3 +28,6 @@ Ganho: completa o mesmo tema de prova (nucleação) com o sítio extracelular; o
 
 ## Rastreabilidade
 questões de prova já existentes no site → decisão acima → destino: mesmos lugares (bloco `#calcificacion` + banco ⭐ Acumulaciones y Pigmentos).
+
+## Revisor separado
+0 P1. 1 P2: rótulo «Basada en preguntas de examen» numa versão derivada (sítio extracelular) — **mantido pelo precedente** já decidido e revisado pelo Codex (#1567, primera intención: «derivadas do item de prova; não se afirma redação literal»); se José preferir outro rótulo para derivadas, vale para todas numa PR mecânica. 2 P3 (A e B se descartam pela distinção distrófica × metastásica — aceitável; «Desde cero» antigo absorvido na explicação).
