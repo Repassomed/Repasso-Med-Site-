@@ -5,7 +5,7 @@ Grupo A (§2 do PLANO: correção mecânica de ortografia/rótulo; nenhum conte�
 
 ## O que mudou
 1. **Sinal de abertura «¿»**: 35 enunciados (× 2 cópias: bloco + banco = 70 quiz-items) terminavam em «?» sem «¿». O «¿» entrou no início da oração interrogativa (depois da descrição do caso quando há caso; ex.: «…a término. ¿Qué proceso celular…?»; «…en sus células?» etc.). Três ficaram com o sinal depois do complemento inicial, como pede a norma: «En la lesión de membrana, ¿qué ion…?», «Sobre los depósitos de material amiloide, ¿qué afirmación…?», «En la respuesta inflamatoria, ¿cuál de estos eventos…?».
-2. **Espaços que faltavam**: «y<em>no</em>en la apoptosis» → «y <em>no</em> en la apoptosis» (2 cópias).
+2. **Fica para a próxima PR (grupo B):** «¿Qué cambios se ven en la necrosis coagulativa y<em>no</em>en la apoptosis?» (sem espaços) só ganhou o «¿». Com os espaços, o enunciado fica **idêntico** a outra questão de prova do mesmo quiz de Necrosis («…y no en la apoptosis?», resposta «Rotura de la membrana lisosomal»; a primeira tem a mesma resposta com outros distratores) → é uma duplicata 8-A.1-B, que se resolve junto com os espaços numa PR própria.
 3. **Rótulo do tipo de questão**: 110 `quiz-tag mcq` diziam «MCQ» e 138 «OPCIÓN MÚLTIPLE» → todos «OPCIÓN MÚLTIPLE» (mesma classe CSS; o rótulo não faz parte do enunciado para o Guard).
 
 ## Contrato técnico
