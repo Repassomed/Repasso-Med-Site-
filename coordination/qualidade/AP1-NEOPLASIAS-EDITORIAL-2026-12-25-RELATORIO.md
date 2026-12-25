@@ -28,9 +28,11 @@
 
 ## Verificação
 - Script contra a `main`: 734 quiz-items; enunciados, alternativas, respostas/explicações e 297 flashcards byte a byte iguais; na seção, `<div>` 196/196, `table`, `ul`, `p` balanceados; 0 `quiz-section` aninhada.
-- Guard: ver Cartão de Merge.
+- Guard local: 🟡 só avisos de execução local/escopo; banco 367 = 367, gabaritos e HTML ok.
+- Revisor separado (agente): **0 P1**. 1 P2 aplicado (o termo «transcelómica», distrator em 2 questões do bloco, tinha saído com a tabela repetida → volta na tabela da seção 3). P3 aplicados: «la mayoría se encapsula» na prosa da invasão local e «suele encapsularse» no SVG; «Cada sistema»; centinela «sobre todo» em mama e melanoma. **Lacuna 8-A.2 pré-existente fechada:** a DEFINIR do grau do carcinoma epidermoide (queratinização / perlas córneas) agora é ensinada na seção «Gradación y estadificación».
 
 ## Pendências (fora do escopo)
 - **Questões fora do tema no quiz de Neoplasias** (só posição, grupo A, PR própria): MCQ «células de la médula ósea … lábiles» (tema de Reparación) e CASO «ampolla … patrón morfológico» (Inflamación aguda, «práctica adicional»). Conferir antes se não são duplicatas das que já estão nesses blocos (8-A.1).
 - O mesmo `quiz-section` aninhado do «repaso del bloque» existe em 7 seções de AP I teórica (introducción → inflamación aguda) → PR mecânica (grupo A).
+- COMPLETAR «tumor pulmonar … hematógena» (exame): a prosa agora diz que o carcinoma de pulmão **também** usa a via hematógena (em geral vai primeiro a gânglios hilares/mediastinais); a explicação «Desde cero» da questão diz que os sarcomas «carecen de linfáticos abundantes» (razão fraca) → ajuste da explicação, bloco + banco (grupo B).
 - Flashcard «Benigno vs maligno … encapsulado» (2 cópias) pode ganhar «suele» para casar com o matiz novo (grupo B pequeno).
