@@ -1,0 +1,25 @@
+Toxicología — ilustrações estilo colagem editorial
+Issue #1254
+
+capa.webp — 1600×900 — capa da matéria
+bloco-01.webp → toxb01 → Fundamentos y toxidromes
+bloco-02.webp → toxb02 → Descontaminación según la vía
+bloco-03.webp → toxb03 → Adsorbentes y depuración
+bloco-04.webp → toxb04 → Productos de uso doméstico
+bloco-05.webp → toxb05 → Plaguicidas
+bloco-06.webp → toxb06 → Intoxicación por AINEs
+bloco-07.webp → toxb07 → Accidente ofídico
+bloco-08.webp → toxb08 → Arañas, escorpiones y orugas
+bloco-09.webp → toxb09 → Metales pesados
+bloco-10.webp → toxb10 → Plantas tóxicas
+bloco-11.webp → toxb11 → Gases
+bloco-12.webp → toxb12 → Drogas ilícitas: estimulantes
+bloco-13.webp → toxb13 → Drogas ilícitas: depresores y alucinógenos
+bloco-14.webp → toxb14 → Metanol
+bloco-15.webp → toxb15 → Alcohol etílico
+bloco-16.webp → toxb16 → Hipnóticos y sedantes
+lateral-01.webp — 600×600 — laboratório e proteção
+lateral-02.webp — 600×600 — planta e frasco
+lateral-03.webp — 600×600 — filtração e eliminação
+
+Dimensões: blocos 1200×800. As ilustrações não contêm texto desenhado.
