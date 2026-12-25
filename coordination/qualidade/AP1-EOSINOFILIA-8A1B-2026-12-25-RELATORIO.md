@@ -31,3 +31,5 @@ Quiz-items iguais em número (734); banco 367; nenhuma questão nova ou retirada
 1 P2: o conceito cobrado mudou, então o rótulo «Basada en preguntas de examen» não se transfere → **aplicado**: a questão passa a «Pregunta complementaria» (`quiz-tag variante`, padrão do site) nas 2 cópias. A página não declara contagens por origem (nada a ajustar): agora 733 «de examen» + 1 complementar.
 
 **Pendência registrada (fora desta PR):** as reformulações da #1581 (mitocôndria → sítio extracelular da nucleação) e da #1590 (fígado/armazón; líquido seroso) também mudaram o conceito e mantiveram o rótulo de exame → conferir e relabelar numa PR própria.
+
+**Ordem (#892):** como agora é complementar, a questão foi para o **fim do seu grupo** (bloco: fim da `quiz-section` «Preguntas derivadas y de práctica»; banco: fim do grupo «🔁 Necrosis»), depois das de exame. Só posição; texto idêntico.
