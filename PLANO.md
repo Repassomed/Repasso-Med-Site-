@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 25/12/2026 10:15 UTC · Claude 4 (rodada)
+**Atualizado:** 25/12/2026 11:15 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -324,12 +324,15 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 - **#1575** AP I (teórica) · Inflamación aguda · 8-A.1-B lote 3: 6 duplicatas CITA/COMPLETAR **reformuladas no lugar** (bloco + banco, ponte do Guard; canônicas intactas) — 3 mecanismos da permeabilidade, dor multifactorial (mediadores + edema), por que o neutrófilo chega primeiro, 5 signos (Celso + Virchow; a antiga dava «tumor» por vasodilatação, contradizendo o quiz), E-selectina por IL-1/TNF, LTC₄/D₄/E₄ nos brônquios; bradicinina ativa × PGE₂ sensibiliza (prosa), apoptose 24–48 h, «Memorizá» fora — revisor separado 0 P1 (1 P2 + P3 aplicados) + Codex sem achados, mesclada 25/12 ~10:10, **✔ verificada na main** (734 quiz-items; banco 367 = 367; 6 enunciados novos 2× bloco + banco, antigos 0×)
 
+- **#1577** AP I (teórica) · a MCQ «de examen» da organela da calcificação intracelular (mitocôndria) sai do quiz de Inflamación aguda para o de Calcificación (8-A.2; só posição, texto idêntico; banco já estava no grupo certo; grupo A) — Guard ✅, mesclada 25/12 ~11:05, **✔ verificada na main** (734 quiz-items; cópia do bloco no `#calcificacion`, cópia do banco no grupo «Calcificación patológica»; banco 367 = 367)
+
 ### ✅ PODE MESCLAR
 - (nada pendente) · **#1412** Fisio II parada pela decisão do Bloco 21 (§6)
 
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**25/12 11:05:** fila vazia — #1577 (grupo A) não precisou do Codex.
 **25/12 10:10:** fila vazia — #1575 revisada (sem achados) e mesclada.
 **25/12 09:15:** fila vazia — #1573 revisada (sem achados) e mesclada.
 
@@ -560,7 +563,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**25/12 10:15 UTC (Claude 4 · rodada horária 09:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Feito:** AP I teórica → **#1575** (8-A.1-B do quiz de Inflamación aguda, lote 3: 6 duplicatas CITA reformuladas no lugar, bloco + banco) → Codex sem achados, **mesclada e ✔ verificada na main**. Com ela o quiz de Inflamación aguda fica sem duplicatas pendentes (o dor segue em 4 questões, todas com ganho avaliativo). **Próximas (rodada), uma por vez:** (1) **grupo A:** a questão da calcificação intracelular (mitocôndria) sai do quiz da inflamação para o de `#calcificacion`; (2) AP I teórica `neoplasias` (conferir grifos); (3) flashcard «Hemosiderosis = depósito SIN daño» × key-box; (4) AP I · pequenos: «¿» faltando e tags «MCQ» × «OPCIÓN MÚLTIPLE» (bloco + banco, ponte do Guard); «Memorizá» restante em 5 explicações de AP I; opcional: explicação da canônica do H₂O₂ citar o hipoclorito. Relatório: `coordination/qualidade/AP1-INFLAMACION-AGUDA-8A1B-LOTE3-2026-12-25-RELATORIO.md`.
+**25/12 11:15 UTC (Claude 4 · rodada horária 10:55):** Drive sem arquivo novo; nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Feito:** AP I teórica → **#1577** (grupo A: a MCQ da mitocôndria sai do quiz de Inflamación aguda para o de `#calcificacion`; texto idêntico) → **mesclada e ✔ verificada na main**. **Próximas (rodada), uma por vez:** (1) **grupo A:** no banco, a MCQ de aterosclerose (células espumosas / LDL oxidadas) está no grupo «⭐ Calcificación patológica (7)» → conferir e levar para «Aterosclerosis» (contagens dos dois títulos); (2) **8-A.1-B:** MCQ «organela … calcificación intracelular» × COMPLETAR «organela donde inicialmente se deposita el calcio» (mesmo ponto, agora no mesmo quiz) → canônica e reformulação no lugar (grupo B); (3) AP I teórica `neoplasias` (conferir grifos); (4) flashcard «Hemosiderosis = depósito SIN daño» × key-box; (5) AP I · pequenos: «¿» faltando e tags «MCQ» × «OPCIÓN MÚLTIPLE» (bloco + banco, ponte do Guard); «Memorizá» restante em 5 explicações; opcional: explicação da canônica do H₂O₂ citar o hipoclorito. Relatório: `coordination/qualidade/AP1-CALCIFICACION-MITOCONDRIA-MOVER-2026-12-25-RELATORIO.md`.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
