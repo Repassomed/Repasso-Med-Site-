@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 00:10 UTC · Claude 4 (rodada)
+**Atualizado:** 26/12/2026 01:05 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -347,6 +347,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**26/12 01:05:** **#1608** (AP I esteatose) — `@codex review` pedido 00:59, aguardando.
 **26/12 00:10:** fila vazia — #1606 (grupo A) não precisou do Codex.
 **25/12 23:10:** fila vazia — #1604 (grupo A) não precisou do Codex.
 **25/12 21:15:** fila vazia — #1598 revisada (1 P2 aplicado, depois sem achados) e mesclada.
@@ -586,7 +587,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**26/12 00:10 UTC (Claude 4 · rodada horária 23:55):** nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Drive:** nada novo desde a rodada anterior; a arte de **Toxicología** do Work (25/12 22:35) segue sem PR (§5 item 12). **Feito:** AP I teórica · «Memorizá» fora de 4 explicações (bloco + banco) e 2 key-boxes → **#1606** (grupo A) → **mesclada e ✔ verificada na main**. **Próximas (rodada), uma por vez:** (1) xantoma «tejido subcutáneo» → conectivo subepitelial e tendões (grupo B); (2) AP I · «Alcohol — causa #1 mundial» na explicação da esteatose × MASLD na literatura (bloco + banco, grupo B) e «De memoria:» na key-box de tinciones; (3) se a PR da arte de Toxicología não chegar: o gerente audita as 21 imagens do Drive e abre a PR (só arquivos novos).
+**26/12 01:05 UTC (Claude 4 · rodada horária 00:55):** nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca), #724 (parada) e **#1608**. **Drive:** nada novo desde a rodada anterior; a arte de **Toxicología** do Work (25/12 22:35) segue sem PR (§5 item 12). **Conferido:** o xantoma «tejido subcutáneo» já tinha sido corrigido na **#1535** (24/12) → item fechado. **Feito:** AP I teórica · «El alcohol es la causa n.º 1 de esteatosis» → uma das duas causas mais frequentes, com a esteatose metabólica (Robbins), na explicação (bloco + banco) e na prosa de `acumulacoes` → **#1608** (grupo B; revisor separado 0 P1, 1 P2 aplicado; `@codex review` pedido 00:59). **Não mexido (grifo):** «De memoria:» da key-box de tinciones e «Las que más se preguntan (escribilas…» no `introduccion` — dois grifos de alunos ancoram nesses textos (prefixo/sufixo). **Próximas (rodada), uma por vez:** (1) mesclar a #1608 quando o Codex limpar e verificar na main; (2) se a PR da arte de Toxicología não chegar: o gerente audita as 21 imagens do Drive e abre a PR (só arquivos novos); (3) AP I · nome único da esteatose metabólica no arquivo (EHGNA × «hígado graso no alcohólico» → MASLD/EHMet, P3 do revisor; grupo B).
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
