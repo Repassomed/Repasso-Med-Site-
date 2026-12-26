@@ -1,0 +1,20 @@
+Arte editorial — Medicina Legal
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> medlegb01 -> ⚖️ Peritaje médico-legal y ejercicio legal de la medicina
+bloco-02.webp -> medlegb02 -> ⚖️ Introducción a la Medicina Legal
+bloco-03.webp -> medlegdocu -> 📑 Documentología, responsabilidad profesional y salud digital
+bloco-04.webp -> medlegninez -> 👶 Patología forense de la infancia
+bloco-05.webp -> medlegb07 -> 🩹 Lesionología · contusiones, vitalidad y antigüedad
+bloco-06.webp -> medlegb08 -> 🔫 Arma blanca y arma de fuego
+bloco-07.webp -> medlegb09 -> ⚡ Agentes físicos · frío, calor, electricidad y cáusticos
+bloco-08.webp -> medlegb03 -> ⚰️ Tanatología I · diagnóstico de muerte y fenómenos cadavéricos inmediatos
+bloco-09.webp -> medlegb04 -> 🍂 Tanatología II · putrefacción, conservación y tiempo de muerte
+bloco-10.webp -> medlegb10 -> 🫁 Asfixiología · asfixias mecánicas
+bloco-11.webp -> medlegb05 -> 🔬 Autopsia médico-legal · los tres tiempos
+bloco-12.webp -> medlegb06 -> 📄 Documentos médico-legales
+bloco-13.webp -> medlegb11 -> 🛟 Atención médico-legal tras violencia sexual
+bloco-14.webp -> medlegb12 -> ⚖️ Deontología médica y bioética
+bloco-15.webp -> medlegb13 -> 🧪 Toxicología forense
+bloco-16.webp -> medlegb14 -> 🧠 Psiquiatría forense
+bloco-17.webp -> medlegb15 -> 👶 Tocoginecología médico-legal
