@@ -22,3 +22,4 @@
 
 ## Contagens
 191 quiz-items antes e depois; contagem declarada do grupo 06 «(10)» e «Complementarias (3)» inalteradas.
+- **Revisor separado:** 0 P1/P2; 1 P3 aplicado (frase do distrator B menos absoluta); 1 P3 sem mudança (teste IM antigo com neostigmina: «actúa en segundos» segue falso).
