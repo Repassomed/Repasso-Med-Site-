@@ -1,0 +1,22 @@
+Arte editorial — Embriología — Issue #1254
+
+WEBP: capa.webp 1600x900; bloco-01.webp a bloco-13.webp 1200x800; lateral-01.webp a lateral-03.webp 600x600.
+Sem texto desenhado; arte conceitual, não substitui lâminas ou esquemas embriológicos de referência.
+
+bloco-01.webp -> emb01 -> 🔬 Introducción a la Embriología
+bloco-02.webp -> emb02 -> 🧬 Mitosis
+bloco-03.webp -> emb03 -> 🎲 Meiosis
+bloco-04.webp -> emb04 -> ⚙️ Gametogénesis y espermatogénesis
+bloco-05.webp -> emb05 -> 🥚 Ovogénesis
+bloco-06.webp -> emb06 -> 🌙 Ciclo sexual femenino
+bloco-07.webp -> emb07 -> 💥 Fecundación
+bloco-08.webp -> emb08 -> 1️⃣ Primera semana
+bloco-09.webp -> emb09 -> 2️⃣ Segunda semana · la «semana del 2»
+bloco-10.webp -> emb10 -> 3️⃣ Tercera semana · gastrulación y notocorda
+bloco-11.webp -> emb11 -> 🏗️ Tercera a octava semana · organogénesis
+bloco-12.webp -> emb12 -> 9️⃣ Novena semana
+bloco-13.webp -> emb13 -> 🍼 De la novena semana al nacimiento
+
+lateral-01.webp -> ovócito e fecundação
+lateral-02.webp -> blastocisto
+lateral-03.webp -> disco embrionário
