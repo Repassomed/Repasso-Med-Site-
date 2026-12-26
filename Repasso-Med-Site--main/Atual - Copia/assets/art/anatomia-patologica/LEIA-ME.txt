@@ -1,0 +1,21 @@
+Arte editorial — Anatomía Patológica (I) — Issue #1254
+
+Arquivos WEBP: capa.webp (1600x900), bloco-01.webp a bloco-12.webp (1200x800), lateral-01.webp a lateral-03.webp (600x600).
+Sem texto desenhado. As imagens são metáforas editoriais e não substituem lâminas diagnósticas.
+
+bloco-01.webp -> introduccion -> Introducción a la Anatomía Patológica
+bloco-02.webp -> adaptacion -> Adaptación celular: cuando la célula se ajusta para sobrevivir
+bloco-03.webp -> lesion -> Lesión celular: cuando la adaptación ya no alcanza
+bloco-04.webp -> necrosis -> Necrosis: la muerte celular accidental
+bloco-05.webp -> apoptose -> Apoptosis: la muerte programada y silenciosa
+bloco-06.webp -> acumulacoes -> Acumulaciones intracelulares + Pigmentos
+bloco-07.webp -> calcificacion -> Calcificación patológica
+bloco-08.webp -> aterosclerosis -> Aterosclerosis
+bloco-09.webp -> inflamacao -> Inflamación Aguda: la respuesta inmediata
+bloco-10.webp -> inflamacion-cronica -> Inflamación crónica: la respuesta prolongada
+bloco-11.webp -> reparacion -> Reparación y cicatrización
+bloco-12.webp -> neoplasias -> Neoplasias: generalidades de los tumores
+
+lateral-01.webp -> microscópio e lâmina
+lateral-02.webp -> células e membranas
+lateral-03.webp -> artéria e defesa
