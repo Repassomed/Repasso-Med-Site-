@@ -1,0 +1,22 @@
+Arte editorial — Histología II — Issue #1254
+
+WEBP: capa.webp 1600x900; bloco-01.webp a bloco-13.webp 1200x800; lateral-01.webp a lateral-03.webp 600x600.
+Sem texto desenhado; arte conceitual, não copia lâminas reais.
+
+bloco-01.webp -> h2b01 -> ❤️ El corazón: un vaso enorme con tres túnicas
+bloco-02.webp -> h2b02 -> 🩸 Los vasos: contá las capas de músculo
+bloco-03.webp -> h2b03 -> 👃 La vía aérea superior: el epitelio delata la función
+bloco-04.webp -> h2b04 -> 🫁 Bajando el árbol: lo que falta da el nombre
+bloco-05.webp -> h2b05 -> 🛡️ Primarios y secundarios: ¿se hace acá, o llega ya hecho?
+bloco-06.webp -> h2b06 -> ⚗️ Endocrino: la posición de la célula dice la hormona
+bloco-07.webp -> h2b07 -> 👅 La boca: la forma sigue al trabajo
+bloco-08.webp -> h2b08 -> 🌀 El tubo: cuatro capas fijas y un agregado que da el nombre
+bloco-09.webp -> h2b09 -> 🫀 Hígado: dos corrientes que se cruzan en el mismo lobulillo
+bloco-10.webp -> h2b10 -> 🖐️ La piel: contá los estratos y seguí el conducto
+bloco-11.webp -> h2b11 -> 🫘 El riñón: filtra en un punto y recupera en todo el resto
+bloco-12.webp -> h2b12 -> ♂️ Genital masculino: el mismo epitelio, distinta pared
+bloco-13.webp -> h2b13 -> ♀️ Genital femenino: dos preguntas resuelven todo el aparato
+
+lateral-01.webp -> coração e parede vascular
+lateral-02.webp -> alvéolos pulmonares
+lateral-03.webp -> lóbulo hepático
