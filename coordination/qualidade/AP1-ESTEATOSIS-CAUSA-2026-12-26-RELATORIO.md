@@ -9,6 +9,8 @@
 
 **Por quê:** Robbins (cap. 2, «Steatosis»): as causas mais comuns de esteatose hepática são o abuso de álcool **e** a doença hepática gordurosa não alcoólica (associada a obesidade e diabetes) — não há «n.º 1» único; epidemiologicamente a metabólica (MASLD) é hoje a mais frequente. Coerente com Fisiopatología II B05 (#1289). Não há slide da cátedra de AP I no Drive sobre isso.
 
+**Também (P2 do revisor separado):** prosa do `acumulacoes` (l. ~2400) «Causas: alcohol (la principal), EHGNA…» → «las dos más frecuentes son el alcohol y la EHGNA (esteatosis metabólica…)»; 0 grifos nesse trecho.
+
 **Não muda:** enunciado, alternativas, gabarito (d, esteatose macrovesicular), id, posição. 540 tags `quiz-item` iguais.
 **Grifos (Supabase, só leitura):** 0 grifos neste trecho.
 
