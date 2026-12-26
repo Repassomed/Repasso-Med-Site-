@@ -472,6 +472,7 @@
      o arquivo (ou apontar `src` para outro) — nenhum outro código muda. `ASSETS.hero` (setAsset) continua tendo precedência. */
   var ART = {   // slug → ids das seções que têm ilustração (bloco-NN.webp = NN-ésimo id), em assets/art/<slug>/ (issue #1254). Seção auxiliar (banco, flashcards, tablas) não tem.
     'dermatologia': { ids: ['dermb01','dermb04','dermb05','dermb09','dermb10','dermb06','dermb07','dermb08','dermb11'] },
+    'anatomia-patologica': { ids: ['introduccion','adaptacion','lesion','necrosis','apoptose','acumulacoes','calcificacion','aterosclerosis','inflamacao','inflamacion-cronica','reparacion','neoplasias'] },
     'farmacologia-ii': { ids: ['f2b02','f2b03','f2b04','f2b05','f2b07','f2b06','f2b08','f2b09','f2b10','f2b11','f2b12','f2b13','f2b14'] },
     'fisiopatologia': { ids: ['introduccion-fisio','inflamacion','hemorragia','cicatrizacion','edema','choque','anemias','globulos-brancos','coagulacao','asma-epoc','infecciones-respiratorias','infecciones-pulmonares'] },
     'toxicologia': { ids: ['toxb01','toxb02','toxb03','toxb04','toxb05','toxb06','toxb07','toxb08','toxb09','toxb10','toxb11','toxb12','toxb13','toxb14','toxb15','toxb16'] },
