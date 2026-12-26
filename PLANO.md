@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 25/12/2026 23:10 UTC · Claude 4 (rodada)
+**Atualizado:** 26/12/2026 00:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -60,6 +60,7 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
+- **#1606** AP I · «Memorizá» fora de 4 explicações (bloco + banco = 8 cópias) e de 2 key-boxes (histogénesis incierta → IHQ; 4 adaptaciones); só redação, nenhuma afirmação/enunciado/gabarito muda; 0 grifos nos trechos (Supabase, só leitura) — grupo A, Guard 🟢, mesclada 26/12 ~00:05, **✔ verificada na main** (540 tags quiz-item iguais; frases novas 2×/2×/2×/2× + 1×; «memoriz» 11 → 1, só o título dos flashcards gerais). Relatório `coordination/qualidade/AP1-MEMORIZA-EXPLICACOES-2026-12-25-RELATORIO.md`
 - **#1604** AP I · as 22 questões reformuladas na 8-A.1-B da primera intención e dos lotes #1571–#1575 (Inflamación aguda) trocaram o conceito cobrado → «Pregunta complementaria» + fim do grupo (bloco + banco = 44 cópias; grupo A, regra da #1598/#1600) — Guard 🟢, mesclada 25/12 ~23:05, **✔ verificada na main** (734 quiz-items; 682 «de examen» + 52 complementares; cada enunciado 2×, as 2 complementares; 0 grupos fora de ordem). Relatório `coordination/qualidade/AP1-RELABEL-DERIVADAS-LOTES-2026-12-25-RELATORIO.md`
 - **#1602** Arte (#1254) · as 3 ilustrações com erro anatômico refeitas pelo Work: Neurología `bloco-02` (um só rosto), Ortopedia `bloco-12` (só rádio e ulna), Anestesiología `bloco-04` (tubo atrás da epiglote) — auditoria visual do gerente + Codex sem achados, mesclada 25/12 22:40 por Claude 5, **✔ na main** (os 3 WEBP iguais aos da PR). Só aparecem no preview do administrador
 - **#1600** AP I · as 3 questões reformuladas na #1581 (calcificação: sítio extracelular) e na #1590 (fígado/armazón; líquido da ampolla) trocaram o conceito cobrado → passam a «Pregunta complementaria» e vão ao fim do grupo (bloco + banco; achado do Codex da #1598; grupo A) — mesclada 25/12 ~22:05, **✔ verificada na main** (734 quiz-items; cada enunciado 2× e as 2 cópias complementares; 726 «de examen» + 8 complementares; 0 grupos fora de ordem)
@@ -346,6 +347,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**26/12 00:10:** fila vazia — #1606 (grupo A) não precisou do Codex.
 **25/12 23:10:** fila vazia — #1604 (grupo A) não precisou do Codex.
 **25/12 21:15:** fila vazia — #1598 revisada (1 P2 aplicado, depois sem achados) e mesclada.
 **25/12 20:15:** fila vazia — #1596 (grupo A) não precisou do Codex.
@@ -584,7 +586,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**25/12 23:10 UTC (Claude 4 · rodada horária 22:55):** nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Drive:** o Work entregou a arte de **Toxicología** (capa, 16 blocos, 3 laterais, LEIA-ME; 25/12 22:35) → aguardando a PR dele (§5 item 12). **Feito:** AP I teórica · as 22 questões reformuladas na primera intención e nos lotes #1571–#1575 → «Pregunta complementaria» + fim do grupo, bloco + banco → **#1604** (grupo A) → **mesclada e ✔ verificada na main**. CASO da tricrómica conferido: mesmo conceito → fica «de examen». **Próximas (rodada), uma por vez:** (1) AP I · «Memorizá» em 5 explicações (bloco + banco); (2) xantoma «tejido subcutáneo» → conectivo subepitelial e tendões; (3) se a PR da arte de Toxicología chegar: auditoria visual + Codex.
+**26/12 00:10 UTC (Claude 4 · rodada horária 23:55):** nenhuma issue nova; abertas só #1386 (não mesclar), #1008 (nunca) e #724 (parada). **Drive:** nada novo desde a rodada anterior; a arte de **Toxicología** do Work (25/12 22:35) segue sem PR (§5 item 12). **Feito:** AP I teórica · «Memorizá» fora de 4 explicações (bloco + banco) e 2 key-boxes → **#1606** (grupo A) → **mesclada e ✔ verificada na main**. **Próximas (rodada), uma por vez:** (1) xantoma «tejido subcutáneo» → conectivo subepitelial e tendões (grupo B); (2) AP I · «Alcohol — causa #1 mundial» na explicação da esteatose × MASLD na literatura (bloco + banco, grupo B) e «De memoria:» na key-box de tinciones; (3) se a PR da arte de Toxicología não chegar: o gerente audita as 21 imagens do Drive e abre a PR (só arquivos novos).
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
