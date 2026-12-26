@@ -1,0 +1,16 @@
+Arte editorial — Guarani
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> gnb01 -> 🗣️ El guaraní, el alfabeto y la regla que ordena todo
+bloco-02.webp -> gnb02 -> 👋 Los saludos: preguntar por el momento del día
+bloco-03.webp -> gnb03 -> 👨‍👩‍👧 El parentesco cambia según quién habla
+bloco-04.webp -> gnb04 -> ⚙️ Adelante quién, atrás cuándo
+bloco-05.webp -> gnb05 -> 🧬 Cuántas raíces tiene la palabra
+bloco-06.webp -> gnb06 -> 🫀 Ninguna parte del cuerpo se aprende sola
+bloco-07.webp -> gnb07 -> 🤕 Quién posee la parte que duele
+bloco-08.webp -> gnb08 -> 🩺 La palabra te dice dónde y qué
+bloco-09.webp -> gnb09 -> ⚙️ ¿El síntoma se conjuga o se posee?
+bloco-10.webp -> gnb10 -> 👨‍👩‍👧 La misma frase, dicha de dos maneras
+bloco-11.webp -> gnb11 -> 🩻 El examen físico se pide antes de hacerse
+bloco-12.webp -> gnb12 -> 🗣️ La consulta tiene un orden fijo
+bloco-13.webp -> gnb13 -> 🦟 El que sufre va primero, el animal va al final
