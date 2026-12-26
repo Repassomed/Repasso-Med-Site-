@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 02:10 UTC · Claude 4 (rodada)
+**Atualizado:** 26/12/2026 03:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -60,6 +60,7 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
+- **#1612** AP I · esteatose metabólica com um só nome (EHGNA, «desde 2023 se la denomina MASLD»; NASH «hoy también llamada MASH») e álcool como uma das duas causas mais frecuentes também na explicação da questão «¿Cuál … más asociada a la esteatosis hepática?» (bloco + banco; antes «causa #1 mundial») e no flashcard «Esteatosis hepática» (2 cópias; antes «causa principal el ALCOHOL»); enunciados/gabaritos iguais; 0 grifos nos trechos — revisor separado 0 P1/P2 (2 P3 aplicados) + Codex sem achados, mesclada 26/12 ~03:05, **✔ verificada na main** (437 quiz-items iguais; textos novos 2× cada, antigos 0×). Relatório `coordination/qualidade/AP1-ESTEATOSIS-NOMBRE-2026-12-26-RELATORIO.md`
 - **#1610** Arte (#1254) · **Toxicología**: 20 ilustrações do Work (capa, bloco-01…16, lateral-01…03) + LEIA-ME, só arquivos novos em `assets/art/toxicologia/` — o Work não abriu PR; auditoria visual do gerente (sem texto desenhado, sem erro anatômico; 16 ids `toxb01…16` conferidos), grupo A, Guard 🟢, mesclada 26/12 ~02:05, **✔ na main** (21 arquivos; bytes = Drive). Ainda **não aparecem** no site (falta ligar ao layout, preview do administrador). Relatório `coordination/arte/ARTE-TOXICOLOGIA-2026-12-26-RELATORIO.md`
 - **#1608** AP I · esteatose: «El alcohol es la causa n.º 1» → uma das duas causas mais frequentes, com a esteatose metabólica (Robbins), na explicação do caso «alcoholismo crónico… gran vacuola» (bloco + banco) e na prosa de `acumulacoes` («alcohol (la principal)» fora); enunciado/gabarito iguais; 0 grifos nos trechos — revisor separado 0 P1 (1 P2 aplicado) + Codex sem achados, mesclada 26/12 ~01:05, **✔ verificada na main** (540 tags quiz-item iguais; texto novo 2× + 1×, antigos 0×). Relatório `coordination/qualidade/AP1-ESTEATOSIS-CAUSA-2026-12-26-RELATORIO.md`
 - **#1606** AP I · «Memorizá» fora de 4 explicações (bloco + banco = 8 cópias) e de 2 key-boxes (histogénesis incierta → IHQ; 4 adaptaciones); só redação, nenhuma afirmação/enunciado/gabarito muda; 0 grifos nos trechos (Supabase, só leitura) — grupo A, Guard 🟢, mesclada 26/12 ~00:05, **✔ verificada na main** (540 tags quiz-item iguais; frases novas 2×/2×/2×/2× + 1×; «memoriz» 11 → 1, só o título dos flashcards gerais). Relatório `coordination/qualidade/AP1-MEMORIZA-EXPLICACOES-2026-12-25-RELATORIO.md`
@@ -349,6 +350,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**26/12 03:10:** fila vazia — #1612 revisada (sem achados) e mesclada.
 **26/12 02:10:** fila vazia — #1610 (arte, grupo A) não precisou do Codex.
 **26/12 01:05:** fila vazia — #1608 revisada (sem achados) e mesclada.
 **26/12 00:10:** fila vazia — #1606 (grupo A) não precisou do Codex.
@@ -590,7 +592,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**26/12 02:10 UTC (Claude 4 · rodada horária 01:55):** nenhuma PR aberta para auditar (só #1386 — não mesclar —, #1008 — nunca — e #724 — parada); nenhuma issue nova. **Drive:** nada novo desde a rodada anterior. **Feito:** a arte de **Toxicología** do Work seguia sem PR → o gerente baixou as 20 imagens do Drive, auditou uma a uma (sem texto desenhado, sem erro anatômico; ids `toxb01…16` conferidos) e abriu a **#1610** (só arquivos novos, grupo A) → Guard 🟢 → **mesclada e ✔ na main**. Ainda não aparece no site: ligar ao layout fica para quando José quiser (preview). **Próximas (rodada), uma por vez:** (1) AP I · nome único da esteatose metabólica no arquivo (EHGNA × «hígado graso no alcohólico» → MASLD/EHMet, P3 do revisor da #1608; grupo B); (2) opcionais pequenos da §5 (Embriología B05/B06 ortografia de enunciados com a ponte do Guard; Histología I «En el práctico te muestran una lámina…»; Fisio II B16 «el slide» nas explicações).
+**26/12 03:10 UTC (Claude 4 · rodada horária 02:55):** nenhuma PR nova para auditar (só #1386 — não mesclar —, #1008 — nunca — e #724 — parada); nenhuma issue nova. **Drive:** nada novo desde a rodada anterior. **Feito:** AP I · nome único da esteatose metabólica (P3 da #1608) → **#1612** — no caminho apareceu mais um resto do «álcool = causa n.º 1» (explicação bloco + banco e flashcard 2×), corrigido junto → revisor separado + Codex sem achados → **mesclada e ✔ verificada na main**. **Próximas (rodada), uma por vez, opcionais pequenos da §5:** (1) Embriología B05/B06 — ortografia de enunciados antigos («cual celula», «feminino», «cuerpo luteo»; bloco + banco, ponte do Guard) e explicação «se elimina con la menstruación» → «degenera hacia las 24 horas»; (2) Histología I «En el práctico te muestran una lámina…» (bloco + banco); (3) Fisio II B16 «el slide» nas explicações das complementares; (4) Arte de Toxicología: ligar ao layout (preview) quando José quiser.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
