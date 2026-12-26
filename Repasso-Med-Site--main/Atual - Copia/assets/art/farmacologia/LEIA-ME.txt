@@ -1,0 +1,26 @@
+Arte editorial — Farmacología I — Issue #1254
+
+WEBP: capa.webp 1600x900; bloco-01.webp a bloco-17.webp 1200x800; lateral-01.webp a lateral-03.webp 600x600.
+Sem texto desenhado; metáforas visuais não substituem diagramas de mecanismo farmacológico.
+
+bloco-01.webp -> pk -> 01 · Farmacocinética
+bloco-02.webp -> pd -> 02 · Farmacodinámica
+bloco-03.webp -> sna -> 03 · Sistema Nervioso Autónomo (SNA)
+bloco-04.webp -> placa-motora -> 04 · Fisiología de la Placa Motora y Bloqueadores Neuromusculares
+bloco-05.webp -> adrenergicos -> 05 · Receptores Adrenérgicos (α y β)
+bloco-06.webp -> colinergicos -> 06 · Receptores Colinérgicos (de la Acetilcolina)
+bloco-07.webp -> adren-agon-antag -> 07 · Agonistas y Antagonistas de Receptores Adrenérgicos
+bloco-08.webp -> beta-adrenergicos -> 08 · Fármacos Agonistas y Bloqueadores Beta-Adrenérgicos
+bloco-09.webp -> aines -> 09 · AINEs (Antiinflamatorios No Esteroideos)
+bloco-10.webp -> opioides -> 10 · Analgésicos Opioides
+bloco-11.webp -> corticoides -> 11 · Hormonas Corticosuprarrenales
+bloco-12.webp -> antihistaminicos -> 12 · Antihistamínicos
+bloco-13.webp -> anestesicos -> 13 · Anestésicos
+bloco-14.webp -> penicilinas -> 14 · Introducción a los Antibióticos y Penicilinas
+bloco-15.webp -> cefalosporinas -> 15 · Cefalosporinas
+bloco-16.webp -> macrolidos -> 16 · Macrólidos y Tetraciclinas
+bloco-17.webp -> aminoglucosidos -> 17 · Aminoglucósidos, Sulfonamidas y Quinolonas
+
+lateral-01.webp -> cápsulas e receptor
+lateral-02.webp -> sinapse autonômica
+lateral-03.webp -> parede bacteriana
