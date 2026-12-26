@@ -1,0 +1,36 @@
+Arte editorial — Anatomia I
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> a1b01 -> 🧭 Generalidades de la Anatomía · el lenguaje, la posición y los planos
+bloco-02.webp -> a1b02 -> 🦴 Osteología general · el esqueleto, los tipos de hueso y su estructura
+bloco-03.webp -> a1b03 -> 🔗 Artrología general · cómo se unen los huesos y cómo se mueven
+bloco-04.webp -> a1b04 -> 💪 Miología general · el músculo, sus formas, sus anexos y su función
+bloco-05.webp -> a1b05 -> 📦 Tórax · pared, cavidad torácica y división del mediastino
+bloco-06.webp -> a1b06 -> 🩻 Esqueleto del tórax · esternón, vértebras torácicas y costillas
+bloco-07.webp -> a1b07 -> 🫸 Músculos del tórax · intercostales, transverso, pectorales y serrato
+bloco-08.webp -> a1b08 -> 🌬️ Diafragma · inserciones, pilares, folíolos e hiatos
+bloco-09.webp -> a1b09 -> ❤️ Corazón I · generalidades, configuración externa y pericardio
+bloco-10.webp -> a1b10 -> 🫀 Corazón II · configuración interna, cavidades, tabiques y válvulas
+bloco-11.webp -> a1b11 -> ⚡ Corazón III · sistema de conducción, coronarias, venas y circulación
+bloco-12.webp -> a1b12 -> 🩸 Arterias del tórax · aorta, arco aórtico y sus ramas
+bloco-13.webp -> a1b13 -> 🔵 Venas del tórax · cava superior, braquiocefálicas y sistema ácigos
+bloco-14.webp -> a1b14 -> 🧵 Nervios y linfáticos del tórax · frénico, vago, intercostales y conducto torácico
+bloco-15.webp -> a1b15 -> 🍽️ Esófago y tráquea torácicos
+bloco-16.webp -> a1b16 -> 🫁 Árbol bronquial y pulmones · lóbulos, segmentos y vascularización
+bloco-17.webp -> a1b17 -> 🫧 Pleuras · hojas, recesos y cavidad pleural
+bloco-18.webp -> a1b18 -> 🦴 Osteología I · escápula y clavícula
+bloco-19.webp -> a1b19 -> 🦾 Osteología II · húmero, radio, cúbito y huesos de la mano
+bloco-20.webp -> a1b20 -> 🔗 Articulaciones del miembro superior
+bloco-21.webp -> a1b21 -> 🧱 Fascias y regiones del miembro superior
+bloco-22.webp -> a1b22 -> 💪 Músculos del brazo
+bloco-23.webp -> a1b23 -> ✊ Músculos anteriores del antebrazo · los 8 flexores en 4 planos
+bloco-24.webp -> a1b24 -> 🖐️ Músculos posteriores del antebrazo · los 12 extensores y la tabaquera
+bloco-25.webp -> a1b25 -> 🤏 Músculos de la mano · los 19 intrínsecos
+bloco-26.webp -> a1b26 -> 🩸 Arterias del miembro superior
+bloco-27.webp -> a1b27 -> 💧 Venas y linfáticos del miembro superior
+bloco-28.webp -> a1b28 -> ⚡ Plexo braquial y nervios del miembro superior
+bloco-29.webp -> a1b29 -> 🦢 El cuello · límites, regiones y osteología
+bloco-30.webp -> a1b30 -> 🎗️ Músculos y fascias del cuello
+bloco-31.webp -> a1b31 -> 🫀 Vasos y linfáticos del cuello
+bloco-32.webp -> a1b32 -> 🔌 Plexo cervical, nervio frénico y cadena simpática
+bloco-33.webp -> a1b33 -> 🗣️ Laringe y faringe
