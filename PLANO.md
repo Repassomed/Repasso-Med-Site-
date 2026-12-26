@@ -11,7 +11,8 @@ Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado
 | Papel | Quem | O que faz |
 |---|---|---|
 | Diretor | **José** | Passa pedidos, decide, **publica** (manual). Informa a última PR que publicou. |
-| Gerente + executor | **Claude 4** (temporário, enquanto o Claude 1 está sem limite) | Organiza a fila, executa (inclusive Drive), audita, **mescla** pela política §2, informa José. |
+| **Gerente (desde 26/12 19:40)** | **Claude 5** (conta nova, mais limite; ler `coordination/HANDOFF-CLAUDE5-COORDENADOR-2026-12-26.md`) | Organiza a fila e as prioridades (`coordination/ESTRATEGIA-2026-12-26-PARA-ZERAR-PENDENCIAS.md`), distribui tarefas sem sobreposição, audita, **mescla** pela política §2, registra no PLANO e informa José. |
+| **Executor (desde 26/12 19:40)** | **Claude 4** (inverteu com o Claude 5 por alguns dias; depois volta a gerente) | Executa a fila definida pelo gerente (rodada horária e chat), inclusive Drive/Supabase de leitura; **não** reordena prioridades nem mescla fora da política sem o gerente. |
 | Executor | **ChatGPT Work** (GitHub + Drive) | Tarefas delimitadas mandadas pelo gerente. Acionar comentando na **PR #1008** (canal de comandos — **nunca mesclar**), começando exatamente com:<br>`WORK EXECUTAR:` / `Issue: #n` / `Objetivo: …` / `Arquivos permitidos: …` / `Base: main` / `Pronto quando: …` / `Não fazer merge nem publicar.` |
 | Revisor independente | **Codex** | Revisa PRs pela `AGENTS.md`. **Não** executa (por menção responde «create an environment»). |
 | Reserva | runner `@claude` (`claude-trabalhador.yml`, sem Drive) | Só se precisar. |
