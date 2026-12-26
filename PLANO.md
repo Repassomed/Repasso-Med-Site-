@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 22:10 UTC · Claude 4 (rodada)
+**Atualizado:** 26/12/2026 22:45 UTC · Claude 5 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -60,6 +60,7 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
+- **#1669** Arte editorial de Medicina Legal (#1254, Work: 20 WEBP + LEIA-ME, só arquivos novos; ainda não aparecem no site) — auditoria visual + Codex sem achados, mesclada 26/12 22:40 por Claude 5, ✔ na main
 - **#1664** Arte · **Embriología** e **Histología I** ligadas ao layout (`ART` + `embriologia` emb01…emb13 e `histologia-i` histo01…histo12, ids conferidos no HTML e no LEIA-ME; VER 2026122606 em `rm-pilot.js` + `index.html`) + **8 recortes corrigidos** (moldura de grade nas 2 `lateral-03`, faixas creme nas `lateral-01/02`, faixa do painel vizinho em Histología I `bloco-09/10`; só borda, dimensões = LEIA-ME) — grupo A, Guard ✅ (avisos de rotina: `index.html` = cache-buster), mesclada 26/12 ~22:05, **✔ na main**. Só preview do administrador. Relatório `coordination/arte/ARTE-EMBRIO-HISTO1-2026-12-26-RELATORIO.md`
 - **#1662 + #1663** Arte (#1254, fila 2) · **Embriología** (capa, 13 blocos, 3 laterais + LEIA-ME) e **Histología I** (capa, 12 blocos, 3 laterais + LEIA-ME) do Work — só arquivos novos em `assets/art/embriologia/` e `assets/art/histologia-i/`; auditoria visual do gerente (sem texto desenhado, sem erro científico; dimensões conferidas), grupo A, Guard ✅, mescladas 26/12 ~21:58, **✔ na main** (18 + 17 arquivos)
 - **#1654** Embriología B05 · tabela «Espermatogénesis y ovogénesis, lado a lado» sem a classe `em-simple` (o selo «EN CRISTIANO» cobria o cabeçalho; igual ao B12/B13) — só o atributo, grupo A, Guard 🟢, mesclada 26/12 ~16:05, **✔ na main** (222 quiz-items iguais; 0 tabelas com `em-simple`)
@@ -636,6 +637,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 **26/12 12:13 (José → Claude 4):** nova estratégia registrada em `coordination/ESTRATEGIA-2026-12-26-PARA-ZERAR-PENDENCIAS.md` (**ler antes de qualquer tarefa**): passada editorial em todas as matérias com complementares/flashcards no padrão de exame e enxutos; infográficos padronizados pelo Work (José monta o padrão no Drive); audiolibros por bucket (como no beta Semio II); Bioestadística e Imagenología do zero; ordem de testes do layout; Claude 5 como executor opcional (grupo B). Última publicada por José: #1646.
 
 ## 7. Estado atual
+
+**26/12 22:45 UTC (Claude 5 · rodada horária):** 4 PRs de arte do Work (#1254). **#1669** (Medicina Legal) mesclada ✔. **#1666** (Histología II, 7 imagens), **#1667** (Farmacología I, 8) e **#1668** (Anatomía I, 10) têm **defeito de recorte** (faixa de outro painel na borda) → achados postados em cada PR para o Work recortar de novo; não mesclar antes.
 
 **26/12 22:10 UTC (Claude 4 · rodada horária 21:55):** o Work entregou a fila 2 de **Embriología (#1662)** e **Histología I (#1663)** → auditoria visual (sem texto, sem erro científico) e **mescladas**; **#1664** liga as duas ao layout (preview do admin) e corrige 8 recortes defeituosos (moldura de grade/faixas nas laterais; faixa do painel vizinho em Histología I bloco-09/10) → **mesclada, ✔ na main**. **Drive:** o Work já está subindo **Histología II** (pasta nova 22:00; PR deve chegar na próxima rodada); nenhum outro arquivo novo nas pastas das matérias. Nenhuma issue/comentário novo de José. Abertas só as permanentes (#1386, #1008 nunca, #724 parada). **Codex sem cota** desde 15:58. Planos de Bioestadística e Imagenología seguem **aguardando José**.
 
