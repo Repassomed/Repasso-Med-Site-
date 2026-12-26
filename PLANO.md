@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 19:00 UTC · Claude 4 (rodada)
+**Atualizado:** 26/12/2026 20:00 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -370,6 +370,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**26/12 20:00:** fila vazia — Codex ainda sem cota.
 **26/12 19:00:** fila vazia — Codex ainda sem cota.
 **26/12 18:10:** fila vazia — Codex ainda sem cota.
 **26/12 17:10:** fila vazia — Codex ainda sem cota.
@@ -633,7 +634,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**26/12 19:00 UTC (Claude 4 · rodada horária 18:55):** **sem mudança desde 18:10.** Nenhuma PR nova (abertas só as permanentes: #1386 fechar quando o Work terminar, #1008 nunca, #724 parada); nenhuma issue ou comentário novo; **Drive:** nenhum arquivo novo desde 16:45 (nenhuma entrega do Work na fila 2). **Codex sem cota** desde 15:58. Planos de **Bioestadística** (`coordination/qualidade/BIOESTADISTICA-PLANO-DE-BLOCOS-2026-12-26.md`) e **Imagenología** (`coordination/qualidade/IMAGENOLOGIA-PLANO-DE-BLOCOS-2026-12-26.md`) seguem **aguardando José**. **NADA A FAZER — aguardando José** (planos, critério do piloto em Toxicología, padrão de infográficos no Drive, testes do layout/arte em preview, publicar) ou nova entrega do Work.
+**26/12 20:00 UTC (Claude 4 · rodada horária 19:55):** **sem mudança desde 18:10.** Nenhuma PR nova (abertas só as permanentes: #1386 fechar quando o Work terminar, #1008 nunca, #724 parada); nenhuma issue ou comentário novo; **Drive:** nenhum arquivo novo desde 16:45 (nenhuma entrega do Work na fila 2). **Codex sem cota** desde 15:58. Planos de **Bioestadística** (`coordination/qualidade/BIOESTADISTICA-PLANO-DE-BLOCOS-2026-12-26.md`) e **Imagenología** (`coordination/qualidade/IMAGENOLOGIA-PLANO-DE-BLOCOS-2026-12-26.md`) seguem **aguardando José**. **NADA A FAZER — aguardando José** (planos, critério do piloto em Toxicología, padrão de infográficos no Drive, testes do layout/arte em preview, publicar) ou nova entrega do Work.
 
 **Próximas tarefas (uma por rodada):** (1) a cada entrega do Work na fila 2: auditoria visual → mesclar → ligar ao layout; (2) com o OK de José: Bioestadística B03, depois Imagenología B05. Enquanto José não responde, a rodada não tem tarefa própria de grupo A sem decisão → **NADA A FAZER — aguardando José** (planos de Bioestadística e Imagenología, critério do piloto em Toxicología, padrão de infográficos no Drive, testes do layout/arte em preview, publicar) ou nova entrega do Work (a rodada segue ativa só para auditar e ligar a arte da fila 2 quando chegar).
 
