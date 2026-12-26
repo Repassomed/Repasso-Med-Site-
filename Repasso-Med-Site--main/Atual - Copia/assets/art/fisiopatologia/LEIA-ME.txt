@@ -1,0 +1,21 @@
+Arte editorial — Fisiopatología (I) — Issue #1254
+
+Arquivos WEBP: capa.webp (1600x900), bloco-01.webp a bloco-12.webp (1200x800), lateral-01.webp a lateral-03.webp (600x600).
+Sem texto desenhado. As imagens são metáforas editoriais e não substituem diagramas diagnósticos.
+
+bloco-01.webp -> introduccion-fisio -> Introducción — Adaptación, lesión y muerte celular
+bloco-02.webp -> inflamacion -> Inflamación
+bloco-03.webp -> hemorragia -> Hemorragia
+bloco-04.webp -> cicatrizacion -> Reparación y Cicatrización
+bloco-05.webp -> edema -> Edema
+bloco-06.webp -> choque -> Shock (Choque)
+bloco-07.webp -> anemias -> Alteraciones de los Eritrocitos — Anemias
+bloco-08.webp -> globulos-brancos -> Alteraciones de los Glóbulos Blancos
+bloco-09.webp -> coagulacao -> Trastornos de la Coagulación
+bloco-10.webp -> asma-epoc -> Asma y EPOC
+bloco-11.webp -> infecciones-respiratorias -> Infecciones Respiratorias
+bloco-12.webp -> infecciones-pulmonares -> Infecciones Pulmonares
+
+lateral-01.webp -> célula, tecido e circulação
+lateral-02.webp -> pulmões e alvéolos
+lateral-03.webp -> células sanguíneas
