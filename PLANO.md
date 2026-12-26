@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 16:10 UTC · Claude 4 (rodada)
+**Atualizado:** 26/12/2026 17:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -370,6 +370,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**26/12 17:10:** fila vazia — Codex ainda sem cota.
 **26/12 16:10:** fila vazia — **cota do Codex esgotada** (15:58, na #1653). PRs do grupo B esperam a cota voltar; grupo A segue pela auditoria do gerente.
 **26/12 15:10:** fila vazia — #1647 revisada (sem achados) e mesclada.
 **26/12 14:10:** fila vazia — #1645 revisada (sem achados) e mesclada.
@@ -630,9 +631,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**26/12 16:10 UTC (Claude 4 · rodada horária 15:55):** PRs novas: **#1651** (workflow → Claude 5, Codex sem achados) e **#1652** (arte de Biología do Work, auditoria visual) → **mescladas**. Arte ligada ao layout → **#1653 mesclada** (Codex sem cota; grupo A). Tarefa da rodada: tabela do B05 da Embriología sem `em-simple` → **#1654 mesclada** (a do B13 já estava feita na #1455). Permanentes: #1386 (fechar quando o Work terminar), #1008 nunca, #724 parada. Nenhuma issue nova. **Drive:** só a pasta «Biologia» da arte (já na #1652). **Codex: cota esgotada às 15:58** → PRs do grupo B esperam.
+**26/12 17:10 UTC (Claude 4 · rodada horária 16:55):** nenhuma PR nova; abertas só as permanentes (#1386 fechar quando o Work terminar, #1008 nunca, #724 parada). Nenhuma issue nova. **Drive:** só a pasta «Biologia» da arte (já na #1652). **Codex sem cota** desde 15:58. Tarefa da rodada (P1 da estratégia): **plano de blocos de Bioestadística** → `coordination/qualidade/BIOESTADISTICA-PLANO-DE-BLOCOS-2026-12-26.md` (9 slides da cátedra = 9 blocos atuais = questionário final; 140 questões, 37 de prova; 0 grifos e 0 traços; proposta: manter os 9 blocos e reescrever o texto, uma PR por bloco, começando pelo B03) — **aguarda José** (3 perguntas no fim do arquivo).
 
-**Próximas tarefas (uma por rodada):** (1) a cada entrega do Work na fila 2: auditoria visual → mesclar → ligar ao layout; (2) P1 da estratégia: **plano de blocos de Bioestadística** (levantar material da cátedra no Drive + literatura; resumo de uma página para José aprovar; só arquivo em `coordination/`). Aguardando José: OK do critério do piloto em Toxicología, padrão de infográficos no Drive, testes do layout/arte em preview, publicar.
+**Próximas tarefas (uma por rodada):** (1) a cada entrega do Work na fila 2: auditoria visual → mesclar → ligar ao layout; (2) com o OK de José: Bioestadística B03; (3) levantamento de Imagenología (mesmo formato). Aguardando José: plano de Bioestadística, OK do critério do piloto em Toxicología, padrão de infográficos no Drive, testes do layout/arte em preview, publicar.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
