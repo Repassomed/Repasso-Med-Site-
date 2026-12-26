@@ -475,6 +475,7 @@
     'anatomia-patologica': { ids: ['introduccion','adaptacion','lesion','necrosis','apoptose','acumulacoes','calcificacion','aterosclerosis','inflamacao','inflamacion-cronica','reparacion','neoplasias'] },
     'farmacologia-ii': { ids: ['f2b02','f2b03','f2b04','f2b05','f2b07','f2b06','f2b08','f2b09','f2b10','f2b11','f2b12','f2b13','f2b14'] },
     'fisiopatologia': { ids: ['introduccion-fisio','inflamacion','hemorragia','cicatrizacion','edema','choque','anemias','globulos-brancos','coagulacao','asma-epoc','infecciones-respiratorias','infecciones-pulmonares'] },
+    'biologia': { ids: ['bio01','bio02','bio03','bio04','bio05','bio06','bio07','bio08','bio09','bio10','bio11','bio12','bio13','bio14','bio15','bio16'] },
     'toxicologia': { ids: ['toxb01','toxb02','toxb03','toxb04','toxb05','toxb06','toxb07','toxb08','toxb09','toxb10','toxb11','toxb12','toxb13','toxb14','toxb15','toxb16'] },
     'neurologia': { ids: ['neub01','neub04','neub06','neub09','neub11','neub14','neub17','neub18','neub20','neub21','neub22','neub23','neub24','neub25','neub27'] },
     'ortopedia': { ids: ['otb01','otb02','otb04','otb05','otb06','otb07','otb08','otb09','otb10','otb11','otb12','otb13','otb14','otb15','otb16','otb17'] },
