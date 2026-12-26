@@ -1,0 +1,21 @@
+Arte editorial — Histología I — Issue #1254
+
+WEBP: capa.webp 1600x900; bloco-01.webp a bloco-12.webp 1200x800; lateral-01.webp a lateral-03.webp 600x600.
+Sem texto desenhado; ilustrações conceituais, não reproduzem lâminas reais.
+
+bloco-01.webp -> histo01 -> 📘 Introducción a la Histología
+bloco-02.webp -> histo02 -> 🧫 Tejido epitelial
+bloco-03.webp -> histo03 -> 🔶 Tejido glandular
+bloco-04.webp -> histo04 -> 🕸️ Tejido conectivo propiamente dicho
+bloco-05.webp -> histo05 -> 🟡 Tejido adiposo
+bloco-06.webp -> histo06 -> 🦵 Tejido cartilaginoso
+bloco-07.webp -> histo07 -> 🦴 Tejido óseo
+bloco-08.webp -> histo08 -> 🔨 Osificación
+bloco-09.webp -> histo09 -> 🩸 Tejido sanguíneo
+bloco-10.webp -> histo10 -> 🌱 Tejido hematopoyético
+bloco-11.webp -> histo11 -> 💪 Tejido muscular
+bloco-12.webp -> histo12 -> 🧠 Tejido nervioso
+
+lateral-01.webp -> microscópio e lâmina
+lateral-02.webp -> epitélio e membrana basal
+lateral-03.webp -> osso e osteón
