@@ -1,0 +1,25 @@
+Arte editorial — Biología — Issue #1254
+
+WEBP: capa.webp 1600x900; bloco-01.webp a bloco-16.webp 1200x800; lateral-01.webp a lateral-03.webp 600x600.
+Sem texto desenhado; imagens editoriais não substituem diagramas de referência.
+
+bloco-01.webp -> bio01 -> 🔬 Introducción a la Biología celular
+bloco-02.webp -> bio02 -> 💧 Componentes inorgánicos: agua y sales minerales
+bloco-03.webp -> bio03 -> 🍬 Carbohidratos (hidratos de carbono)
+bloco-04.webp -> bio04 -> 🧬 Ácidos nucleicos: ADN y ARN
+bloco-05.webp -> bio05 -> 🧱 Aminoácidos
+bloco-06.webp -> bio06 -> 🧶 Proteínas
+bloco-07.webp -> bio07 -> 🫧 Lípidos
+bloco-08.webp -> bio08 -> 🕸️ Matriz extracelular y uniones celulares
+bloco-09.webp -> bio09 -> 🧵 Citosol y citoesqueleto
+bloco-10.webp -> bio10 -> 🧫 Membrana plasmática
+bloco-11.webp -> bio11 -> 🔀 Transporte de membrana
+bloco-12.webp -> bio12 -> 🏭 Sistema de endomembranas y organelos
+bloco-13.webp -> bio13 -> 🔋 Mitocondria
+bloco-14.webp -> bio14 -> 🪐 Núcleo interfásico
+bloco-15.webp -> bio15 -> 🔌 Comunicación intercelular y señalización celular
+bloco-16.webp -> bio16 -> 🧬 Ciclo celular
+
+lateral-01.webp -> microscópio e célula
+lateral-02.webp -> dupla hélice de DNA
+lateral-03.webp -> membrana e canal de transporte
