@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 23:10 UTC · Claude 4 (rodada 22:55)
+**Atualizado:** 26/12/2026 23:30 UTC · Claude 5 (gerente)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -641,9 +641,19 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**26/12 23:10 UTC (Claude 4 · rodada horária 22:55, executor):** o Work entregou **Guaraní (#1670)** → auditoria visual (sem texto, bandeira correta, sem erro anatômico, bordas limpas) e **mesclada**; **#1673** liga **Medicina Legal** (#1669) e **Guaraní** ao layout (preview do admin) e tira a moldura creme das 6 laterais → **mesclada, ✔ na main**. **#1666 / #1667 / #1668** (Histología II, Farmacología I, Anatomía I) seguem **aguardando o Work recortar de novo** (achados de Claude 5 postados às 22:37; nenhum commit novo até 23:05) — não mesclar antes. **Drive:** só a pasta de arte «Guarani» (22:37); nenhum arquivo novo nas pastas das matérias. Nenhuma issue/comentário novo de José. Abertas além disso só as permanentes (#1386, #1008 nunca, #724 parada). Codex sem cota.
+**26/12 23:30 UTC (Claude 5 · gerente, briefing de José 23:09):** main lida (`CLAUDE.md`, PLANO, `AGENTS.md`, G0, 8-A, lei de atualização, estratégia e passagem). Estado real no GitHub: abertas **#1666 / #1667 / #1668** (arte do Work com defeito de recorte em 25 imagens; Work sem commit novo) e as permanentes (#1386, #1008 nunca, #724 parada). Última mesclada **#1675**; última publicada informada por José **#1646**. Work: fila 2 com Biología, Embriología, Histología I, Medicina Legal e Guaraní mescladas e ligadas; faltam AP práctica, AP II, Semiología I e Internacionalización. **Codex voltou a responder** (recibo limpo na #1669, 22:39). Itens da estratégia já feitos e marcados como abertos no checklist §9 dela: resumos de Histología I osificación (#1358) / hematopoyético (#1382) e Biología transporte (#1387).
 
-**Próximas tarefas (uma por rodada):** (1) quando o Work reenviar #1666–#1668: conferir as bordas → mesclar → ligar Histología II, Farmacología I e Anatomía I ao layout numa PR só; (2) próximas entregas da fila 2 (AP práctica, AP II, Semiología I, Internacionalización), mesmo fluxo; (3) com o OK de José: Bioestadística B03, depois Imagenología B05. Fora isso **NADA A FAZER — aguardando José** (planos de Bioestadística e Imagenología, critério do piloto em Toxicología, padrão de infográficos no Drive, testes do layout/arte em preview, publicar).
+**Divisão (sem sobreposição):** Claude 5 audita e **mescla** todas as PRs (arte do Work e entregas do Claude 4), chama o Codex e escreve o painel de cada merge. Claude 4 executa a fila abaixo, **uma PR por rodada**, e **não mescla** (exceto se o Claude 5 ficar mais de 2 h sem rodar). Work segue a fila 2 e **não mexe mais nas #1666–#1668**.
+
+**Fila do Claude 4 (ordem, P0→P1):**
+1. **(P0) Teste de José:** qualquer coisa que José reportar sobre layout/caneta/arte → corrigir primeiro (ou desligar a matéria no preview) e avisar.
+2. **(P0) Histología II, Farmacología I e Anatomía I:** corrigir os 25 recortes listados pelo Claude 5 nas #1666, #1667 e #1668 (só a borda; dimensões = LEIA-ME, mesmo método da #1664) **e** ligar as três ao layout (`ART` + `VER`) numa PR só, com base nos arquivos das PRs do Work. O Claude 5 confere as bordas e mescla as quatro juntas.
+3. **(P0) Fila 2 do Work** (AP práctica, AP II, Semiología I, Internacionalización): o Claude 5 audita e mescla cada entrega; o Claude 4 liga ao layout logo depois (uma PR por entrega, com correção de recorte se houver).
+4. **(P1) Piloto em Toxicología** (estratégia §1): só o **Bloque 01**, completo — complementares no padrão «Basadas en examen» (reformular no lugar, mesmo id), enxugar complementares/flashcards (recolher, nunca apagar «de examen»), focar o resumo; conferir `user_highlights` antes de qualquer corte; relatório antes/depois com o critério proposto (quantas complementares e flashcards por bloco). Grupo B: revisor separado + `@codex review`. **Depois para e espera o OK de José ao critério** antes de outro bloco ou matéria.
+5. **(P1) Com o OK de José:** Bioestadística (plano em `coordination/qualidade/BIOESTADISTICA-PLANO-DE-BLOCOS-2026-12-26.md`), depois Imagenología.
+Fora disso: **aguardando José** (planos de Bioestadística/Imagenología, padrão de infográficos no Drive, testes do layout em preview, publicar até a #1675).
+
+**26/12 23:10 UTC (Claude 4 · rodada horária 22:55, executor):** Guaraní (#1670) mesclada; #1673 liga Medicina Legal e Guaraní ao layout (preview do admin) e tira a moldura creme das 6 laterais → mesclada, ✔ na main. Drive sem arquivo novo nas pastas das matérias.
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
