@@ -1,7 +1,7 @@
-name: Claude 4 trabalhador (@claude)
+name: Claude 5 trabalhador (@claude)
 
 # Aciona o Claude Code quando alguém com permissão de escrita menciona @claude
-# numa issue ou PR. Usa o token da ASSINATURA da conta do Claude 4
+# numa issue ou PR. Usa o token da ASSINATURA da conta do Claude 5 (executor; o gerente é o Claude 4)
 # (secret CLAUDE_CODE_OAUTH_TOKEN, gerado com `claude setup-token`), não API paga.
 # Sem o secret configurado, o job falha logo no início e nada acontece no site.
 
