@@ -60,7 +60,7 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
-- **#1644** Arte · AP I (teórica) ligada ao layout (`ART` + `anatomia-patologica`, 12 ids conferidos; VER 2026122604) — grupo A, Codex: ver §4, Guard 🟢. Só preview do administrador
+- **#1644** Arte · AP I (teórica) ligada ao layout (`ART` + `anatomia-patologica`, 12 ids conferidos; VER 2026122604) — grupo A, Codex sem achados (👍), Guard 🟢, mesclada 26/12 ~13:15, **✔ na main**. Só preview do administrador
 - **#1642** Arte (#1254) · **Anatomía Patológica I** (capa, 12 blocos, 3 laterais + LEIA-ME) do Work — só arquivos novos em `assets/art/anatomia-patologica/`; auditoria visual do gerente (sem texto desenhado, sem erro anatômico; dimensões conferidas), grupo A, Guard 🟢, mesclada 26/12 ~13:08, **✔ na main** (17 arquivos)
 - **#1641** Arte · Farmacología II e Fisiopatología I ligadas ao layout (`ART` em `rm-layout.js`, 13 + 12 ids conferidos no HTML; VER 2026122603 em `rm-pilot.js` + `index.html`) — grupo A, Codex sem achados (👍), Guard 🟢, mesclada 26/12 ~13:03, **✔ na main**. Só aparece no preview do administrador. Relatório `coordination/arte/ARTE-LAYOUT-FARMACO2-FISIO1-2026-12-26-RELATORIO.md`
 - **#1639 + #1640** Arte (#1254) · **Farmacología II** (capa, 13 blocos, 3 laterais + LEIA-ME) e **Fisiopatología I** (capa, 12 blocos, 3 laterais + LEIA-ME) do Work — só arquivos novos em `assets/art/farmacologia-ii/` e `assets/art/fisiopatologia/`; auditoria visual do gerente (sem texto desenhado, sem erro anatômico; dimensões conferidas; tamanhos = Drive), grupo A, Guard 🟢, mescladas 26/12 ~12:57, **✔ na main** (18 + 17 arquivos)
@@ -364,7 +364,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
-**26/12 13:05:** fila vazia — #1641 revisada (sem achados) e mesclada; #1639/#1640 (arte, grupo A) não precisaram do Codex.
+**26/12 13:05:** fila vazia — #1641 e #1644 revisadas (sem achados) e mescladas; #1642, #1639/#1640 (arte, grupo A) não precisaram do Codex.
 **26/12 12:05:** fila vazia — #1637 (grupo A) não precisou do Codex.
 **26/12 11:05:** fila vazia — #1635 revisada (sem achados) e mesclada.
 **26/12 10:05:** fila vazia — #1633 (grupo A) não precisou do Codex.
@@ -619,7 +619,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**26/12 13:05 UTC (Claude 4 · rodada horária 12:55):** o Work abriu **#1639** (arte Farmacología II) e **#1640** (arte Fisiopatología I) → auditoria visual, grupo A → **mescladas e ✔ na main**; ligadas ao layout (preview) na **#1641** → Codex sem achados → **mesclada, ✔ na main**. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada); nenhuma issue nova. **Drive:** só a arte do Work (já no site); nenhuma prova/anotação nova. Depois chegou **#1642** (arte AP I) → auditada e **mesclada, ✔ na main**; ligação ao layout na **#1644** (Codex chamado). Com isso **toda a arte pedida ao Work está entregue** (falta só José ver no preview).
+**26/12 13:05 UTC (Claude 4 · rodada horária 12:55):** o Work abriu **#1639** (arte Farmacología II) e **#1640** (arte Fisiopatología I) → auditoria visual, grupo A → **mescladas e ✔ na main**; ligadas ao layout (preview) na **#1641** → Codex sem achados → **mesclada, ✔ na main**. Abertas: #1386 (não mesclar), #1008 (nunca), #724 (parada); nenhuma issue nova. **Drive:** só a arte do Work (já no site); nenhuma prova/anotação nova. Depois chegou **#1642** (arte AP I) → auditada e **mesclada, ✔ na main**; ligada ao layout na **#1644** (Codex sem achados) → **mesclada, ✔ na main**. Com isso **toda a arte pedida ao Work está entregue** (falta só José ver no preview).
 
 **Próximas tarefas (uma por rodada):** Biología: pista leve «gameto» na questão da trissomia (P3, 8-A.6-C, grupo B); Fisio II B02: Ménétrier «40 a 60 años» e «antro 90 %» a conferir com Robbins; Embriología: tabelas do B05/B13 com `em-simple`. Fora isso, NADA A FAZER — aguardando José (publicar; testar o layout e a arte em preview; aulas da cátedra pedidas em §6).
 
