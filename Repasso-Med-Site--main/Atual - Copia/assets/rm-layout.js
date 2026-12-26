@@ -472,6 +472,8 @@
      o arquivo (ou apontar `src` para outro) — nenhum outro código muda. `ASSETS.hero` (setAsset) continua tendo precedência. */
   var ART = {   // slug → ids das seções que têm ilustração (bloco-NN.webp = NN-ésimo id), em assets/art/<slug>/ (issue #1254). Seção auxiliar (banco, flashcards, tablas) não tem.
     'dermatologia': { ids: ['dermb01','dermb04','dermb05','dermb09','dermb10','dermb06','dermb07','dermb08','dermb11'] },
+    'farmacologia-ii': { ids: ['f2b02','f2b03','f2b04','f2b05','f2b07','f2b06','f2b08','f2b09','f2b10','f2b11','f2b12','f2b13','f2b14'] },
+    'fisiopatologia': { ids: ['introduccion-fisio','inflamacion','hemorragia','cicatrizacion','edema','choque','anemias','globulos-brancos','coagulacao','asma-epoc','infecciones-respiratorias','infecciones-pulmonares'] },
     'toxicologia': { ids: ['toxb01','toxb02','toxb03','toxb04','toxb05','toxb06','toxb07','toxb08','toxb09','toxb10','toxb11','toxb12','toxb13','toxb14','toxb15','toxb16'] },
     'neurologia': { ids: ['neub01','neub04','neub06','neub09','neub11','neub14','neub17','neub18','neub20','neub21','neub22','neub23','neub24','neub25','neub27'] },
     'ortopedia': { ids: ['otb01','otb02','otb04','otb05','otb06','otb07','otb08','otb09','otb10','otb11','otb12','otb13','otb14','otb15','otb16','otb17'] },
