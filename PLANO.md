@@ -627,7 +627,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 Nota técnica: em matéria **sem id** (`q-…`), reformular um enunciado exige a ponte `data-guard-previous-stem-sha1="<sha1 do enunciado antigo>"` no `<div class="quiz-item">` (sha1 calculado por `tools/qa/guard/materia.py`), senão o Guard reprova como «questão removida».
 
-Arquivos livres: todas as matérias. Os programas editoriais por bloco estão concluídos (Toxicología, AP I teórica e Práctica, Farmaco I, Biología, Embriología, Fisio II, Histología I). **Próximas tarefas (uma por rodada):** pendentes pequenos opcionais de §5 — Biología: pista leve «gameto» na questão da trissomia (P3, 8-A.6-C); Fisio II B02: Ménétrier «40 a 60 años» e «antro 90 %» a conferir com Robbins; Embriología: tabelas do B05/B13 com `em-simple`. Fora isso, NADA A FAZER — aguardando José (publicar; testar o layout em preview; aulas da cátedra pedidas em §6).
+Arquivos livres: todas as matérias. Os programas editoriais por bloco estão concluídos (Toxicología, AP I teórica e Práctica, Farmaco I, Biología, Embriología, Fisio II, Histología I).
 
 **Levantamento da Biología · B02** → executado na **#1223**.
 
