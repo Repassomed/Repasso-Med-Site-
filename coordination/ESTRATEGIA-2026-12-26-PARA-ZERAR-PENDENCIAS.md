@@ -3,6 +3,29 @@
 Gerente: Claude 4. Fonte das decisões: José (26/12 12:13). Auditoria: Codex. Só José mescla/publica fora das regras já delegadas.
 Regra geral: **ninguém fica parado**; cada agente tem uma fila própria, sem sobreposição de arquivos; PRs pequenas, uma por bloco/matéria.
 
+## Prioridades (José aprovou a estratégia em 26/12 12:38; organizar por prioridade da demanda)
+**P0 · destrava ou protege o que José já vê (fazer primeiro, sempre)**
+1. Testes de José (layout/caneta, §6) e **correção imediata** do que ele reportar (ou desligar a matéria).
+2. Work sem ficar parado: fila de arte (§3) em andamento; Claude 5 ativado (§0 e `coordination/CLAUDE5-COMO-ACIONAR.md`).
+3. Arte entregue → conferida por imagem → ligada ao layout (`ART`, `VER`) → Codex.
+
+**P1 · define o padrão que todo o resto vai seguir (poucas decisões, grande efeito)**
+4. Piloto «complementares no padrão de exame + enxugar» em Toxicología → José aprova o critério.
+5. José monta o padrão de infográficos no Drive → prompt do Work + inventário por matéria.
+6. Plano de blocos de Bioestadística (e Imagenología) para José aprovar.
+
+**P2 · produção em escala (depois de P1; as filas A/B rodam em paralelo)**
+7. Passada editorial em todas as matérias com a regra de §1 (grupos A e B).
+8. Infográficos padronizados, uma matéria por PR (Work).
+9. Bioestadística e Imagenología do zero.
+10. Resumos pendentes (Histología I osificación/hematopoyético, Biología transporte/GAG), prova final de Fisiopatología II, títulos do índice = cátedra.
+11. Audiolibros por matéria (depende dos áudios de José).
+
+**P3 · acabamento e higiene**
+12. Layout em Semiología II; liberação em ondas; selo de novidades/progresso/revisão de erros; limpeza e consolidação do PLANO.
+
+Regra de desempate: o que **desbloqueia outro agente** vem antes; o que **José já vê** vem antes do que é novo; mudança de padrão vem **antes** da produção em escala.
+
 ## 0. Quem faz o quê (sem sobreposição)
 | Agente | Fila |
 |---|---|
@@ -31,8 +54,8 @@ Nunca apagar questões «Basadas en examen»; nunca mudar gabarito científico; 
 - Enquanto o padrão não chega, o Work segue a fila de arte de §3.
 
 ## 3. Arte editorial (capas/blocos)
-Em curso (Work): Farmacología II, Fisiopatología I, AP I. Já ligadas: Semio II, Medicina Familiar, Anestesiología, Dermatología, Oftalmología, Neurología, Ortopedia, Toxicología.
-Fila seguinte (aguardando OK de José para a ordem): Biología, Embriología, Histología I, Histología II, Farmacología I, Anatomía I, Medicina Legal, Guaraní, AP práctica, AP II, Semiología I, Internacionalización. **Bioestadística e Imagenología só depois de refeitas** (§4).
+Entregues e ligadas (26/12): Farmacología II, Fisiopatología I, AP I. Já ligadas antes: Semio II, Medicina Familiar, Anestesiología, Dermatología, Oftalmología, Neurología, Ortopedia, Toxicología.
+Fila seguinte (**ordem aprovada por José em 26/12 12:38**; prompt em `coordination/arte/PROMPT-WORK-ARTE-FILA-2-2026-12-26.md`): Biología, Embriología, Histología I, Histología II, Farmacología I, Anatomía I, Medicina Legal, Guaraní, AP práctica, AP II, Semiología I, Internacionalización. **Bioestadística e Imagenología só depois de refeitas** (§4).
 Por entrega: conferir cada imagem (anatomia), ligar ao `ART` em `rm-layout.js`, subir `VER` (rm-pilot.js + index.html), Codex.
 
 ## 4. Bioestadística e Imagenología (refazer do zero)
@@ -67,7 +90,7 @@ Em cada uma: abrir 2 blocos com tabelas, o índice, o modo «Preguntas» (Todas/
 7. Menos é mais: um único «caminho de estudo» sugerido por bloco (ler → questões → flashcards), sem poluir.
 
 ## 9. Checklist mestre (atualizar a cada rodada)
-- [ ] Work: arte Farmaco II / Fisio I / AP I
+- [x] Work: arte Farmaco II / Fisio I / AP I (#1639, #1640, #1642; ligadas)
 - [ ] Work: 12 matérias sem arte
 - [ ] José: padrão de infográficos no Drive
 - [ ] Work: infográficos padronizados (por matéria)
