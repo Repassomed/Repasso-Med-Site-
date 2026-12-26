@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 14:10 UTC · Claude 4 (rodada)
+**Atualizado:** 26/12/2026 15:10 UTC · Claude 4 (rodada)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -60,6 +60,7 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
+- **#1647** Fisiopatología II B02 · idade do Ménétrier pela literatura: «hombres de 40 a 60 años» (prosa do fp2b02 + flashcard 3×, sem fonte da cátedra) → «hombres de 30 a 60 años» (patient.info; StatPearls); «antro (90%)» do H. pylori **conferido na cátedra** (Clase 3, Dra. Chamorro, p. 13) → fica; nenhuma questão muda — revisor separado (1 P1: prosa; 1 P3 aplicados) + Codex sem achados, mesclada 26/12 ~15:05, **✔ verificada na main** (1278 quiz-items iguais; texto novo 4×, antigo 0×). Relatório `coordination/qualidade/FISIO2-B02-MENETRIER-EDAD-2026-12-26-RELATORIO.md`
 - **#1645** Biología B16 · pista do enunciado da trissomia retirada (8-A.6-C): o enunciado dizia que «uno de los gametos … recibió dos copias» (entregava a d e eliminava a a) → agora «trisomía en **todas** las células estudiadas en su cariotipo»; explicação ganha a ligação «todas las células → error ya en el gameto» e mosaicismo = «dos o más líneas celulares»; alternativas e gabarito (d) iguais; bloco + banco com ponte do Guard — revisor separado 0 P1/P2 (1 P3 aplicado) + Codex sem achados, mesclada 26/12 ~14:05, **✔ verificada na main** (350 quiz-items iguais; enunciado novo 2×, antigo 0×)
 - **#1644** Arte · AP I (teórica) ligada ao layout (`ART` + `anatomia-patologica`, 12 ids conferidos; VER 2026122604) — grupo A, Codex sem achados (👍), Guard 🟢, mesclada 26/12 ~13:15, **✔ na main**. Só preview do administrador
 - **#1642** Arte (#1254) · **Anatomía Patológica I** (capa, 12 blocos, 3 laterais + LEIA-ME) do Work — só arquivos novos em `assets/art/anatomia-patologica/`; auditoria visual do gerente (sem texto desenhado, sem erro anatômico; dimensões conferidas), grupo A, Guard 🟢, mesclada 26/12 ~13:08, **✔ na main** (17 arquivos)
@@ -365,6 +366,7 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 ## 4. Fila do Codex (Codex só sob demanda: `@codex review`, uma por vez)
 
 
+**26/12 15:10:** fila vazia — #1647 revisada (sem achados) e mesclada.
 **26/12 14:10:** fila vazia — #1645 revisada (sem achados) e mesclada.
 **26/12 13:05:** fila vazia — #1641 e #1644 revisadas (sem achados) e mescladas; #1642, #1639/#1640 (arte, grupo A) não precisaram do Codex.
 **26/12 12:05:** fila vazia — #1637 (grupo A) não precisou do Codex.
@@ -621,9 +623,9 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 
 ## 7. Estado atual
 
-**26/12 14:10 UTC (Claude 4 · rodada horária 13:55):** nenhuma PR nova além das permanentes (#1386 não mesclar, #1008 nunca, #724 parada); nenhuma issue nova. **Drive:** desde a última rodada só a arte do Work (já no site, #1639–#1644); nenhuma prova/anotação nova. **Tarefa da rodada:** Biología B16, pista do enunciado da trissomia → **#1645** (grupo B: revisor separado + Codex sem achados) → **mesclada, ✔ verificada na main**.
+**26/12 15:10 UTC (Claude 4 · rodada horária 14:55):** nenhuma PR nova além das permanentes (#1386 não mesclar, #1008 nunca, #724 parada); nenhuma issue nova. **Drive:** nenhum arquivo novo desde a última rodada. **Tarefa da rodada:** Fisio II B02, idade do Ménétrier e «antro 90 %» → **#1647** (grupo B: revisor separado + Codex sem achados) → **mesclada, ✔ verificada na main**.
 
-**Próximas tarefas (uma por rodada):** Fisio II B02: Ménétrier «40 a 60 años» e «antro 90 %» a conferir com Robbins; Embriología: tabelas do B05/B13 com `em-simple`. Fora isso, NADA A FAZER — aguardando José (publicar; testar o layout e a arte em preview; aulas da cátedra pedidas em §6).
+**Próximas tarefas (uma por rodada):** Embriología: tabelas do B05/B13 com `em-simple` (selo cobre o cabeçalho; tirar a classe como na #1440; grupo A). Fora isso, NADA A FAZER — aguardando José (publicar; testar o layout e a arte em preview; aulas da cátedra pedidas em §6).
 
 **Atenção em AP I teórica:** há grifos de alunos em `introduccion` (32), `adaptacion` (27), `acumulacoes` (4) e `lesion` (1) → conferir `user_highlights` antes de cortar.
 
@@ -635,7 +637,7 @@ Arquivos livres: todas as matérias. Os programas editoriais por bloco estão co
 
 **Levantamento da Embriología · B02** → executado na **#1227**.
 
-**Levantamento do Fisiopatología II · B02 (Estómago), feito 22:00** → executado na **#1230** (pendentes: Ménétrier «40 a 60 años» e «antro 90 %» a conferir com Robbins; «Cómo leer» longos não encurtados). Conferido: **29 questões** (4 «de examen» + 25 complementares) = declarado «29 preguntas: 4 … y 25»; cada enunciado tem cópia exata no banco (29/29); 0 grifos de alunos no bloco (§5 9g: só fp2b01 e fp2b12).
+**Levantamento do Fisiopatología II · B02 (Estómago), feito 22:00** → executado na **#1230** (~~pendentes: Ménétrier «40 a 60 años» e «antro 90 %»~~ → **#1647**; «Cómo leer» longos não encurtados). Conferido: **29 questões** (4 «de examen» + 25 complementares) = declarado «29 preguntas: 4 … y 25»; cada enunciado tem cópia exata no banco (29/29); 0 grifos de alunos no bloco (§5 9g: só fp2b01 e fp2b12).
 - **«Desde cero» 3 → 1** (barrera · gastritis×gastropatía · antro×cuerpo): os três cartões repetem a anotação e a seção 1/2/4 logo abaixo → deixar só a «barrera en cinco piezas» como lembrete.
 - **Meta-linguagem / memorização (tirar):** «vale la pena memorizarla como una cadena», «conviene memorizar como bloque», «se puede recitar de memoria», «la parte que hay que saber enumerar», «la que hay que poder escribir de corrido», «Conviene retener esa última frase tal cual, porque es fácil invertirla».
 - **Repetições a fundir:** (1) gastritis autoinmunitaria explicada duas vezes (seção 4 «cinco rasgos» + «La gastritis atrófica autoinmune, en tres pasos»); (2) localização da úlcera duodenal (pared anterior, duodeno proximal) dita no item H. pylori e de novo em «Dónde se localizan»; (3) ritmo da dor duas vezes (prosa 1–3 h/23–02 h + «cuatro tiempos frente a tres») → uma só explicação com a regra da cátedra; (4) fatores de virulência do H. pylori em **duas listas diferentes** (flagelos/ureasa/adhesinas/CagA × ureasa/HP-NAP/VacA/CagA) → uma tabela única, cátedra 1º, rotulando o que é literatura.
