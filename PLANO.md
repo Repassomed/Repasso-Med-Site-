@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 26/12/2026 23:30 UTC · Claude 5 (gerente)
+**Atualizado:** 27/12/2026 02:10 UTC · Claude 5 (gerente)
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -61,6 +61,8 @@ Para não gastar o Codex à toa: o gerente faz a autoauditoria **e** uma revisã
 José informa a última PR publicada; o gerente limpa esta lista até ela.
 **Última publicação informada:** **#1101** (José, 10/12 ~03:15 UTC) — tudo o que foi mesclado até a #1101 já está no ar (inclui #1071–#1100, todas ✔ verificadas na main).
 
+- **#1682** Arte · recortes corrigidos (25 + 4 laterais) e **6 matérias ligadas ao layout** (Histología II, Farmacología I, Anatomía I, AP práctica, AP II, Semiología I; `ART` + VER 2026122701) — feito pelo runner `@claude` (conta do Claude 4) na #1681 (fechada por conflito com a #1679), main mesclada; detector de costura + folhas de contato do gerente; Guard ✅; **mesclada 27/12 ~02:05 com aprovação de José (cartão 01:37)**. Substitui #1666, #1667, #1668, #1677, #1678 (fechadas). Só preview do administrador
+- **#1679** Arte · Semiología I (Work, fila 2) — auditoria limpa, mesclada 27/12 01:37 com aprovação de José, ✔ na main
 - **#1673** Arte · **Medicina Legal** e **Guaraní** ligadas ao layout (`ART` + `medicina-legal` 17 ids e `guarani` 13 ids, conferidos no HTML e no LEIA-ME; VER 2026122607 em `rm-pilot.js` + `index.html`) + moldura creme retirada das 6 laterais (600×600 = LEIA-ME) — grupo A, Guard ✅ (avisos de rotina), mesclada 26/12 ~23:05 por Claude 4, **✔ na main**. Só preview do administrador. Relatório `coordination/arte/ARTE-MEDLEGAL-GUARANI-2026-12-26-RELATORIO.md`
 - **#1670** Arte (#1254, fila 2) · **Guaraní** (capa, 13 blocos, 3 laterais + LEIA-ME) do Work — só arquivos novos em `assets/art/guarani/`; auditoria visual (sem texto desenhado, bandeira correta, sem erro anatômico, bordas sem faixa de outro painel; dimensões conferidas), grupo A, Guard ✅, mesclada 26/12 ~22:58 por Claude 4, **✔ na main**
 - **#1669** Arte editorial de Medicina Legal (#1254, Work: 20 WEBP + LEIA-ME, só arquivos novos; ainda não aparecem no site) — auditoria visual + Codex sem achados, mesclada 26/12 22:40 por Claude 5, ✔ na main
@@ -640,6 +642,8 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
 **26/12 12:13 (José → Claude 4):** nova estratégia registrada em `coordination/ESTRATEGIA-2026-12-26-PARA-ZERAR-PENDENCIAS.md` (**ler antes de qualquer tarefa**): passada editorial em todas as matérias com complementares/flashcards no padrão de exame e enxutos; infográficos padronizados pelo Work (José monta o padrão no Drive); audiolibros por bucket (como no beta Semio II); Bioestadística e Imagenología do zero; ordem de testes do layout; Claude 5 como executor opcional (grupo B). Última publicada por José: #1646.
 
 ## 7. Estado atual
+
+**27/12 02:10 UTC (Claude 5 · gerente):** José pôs a chave do Claude 4 no runner `@claude` (27/12 01:30) → **ponte testada e funcionando**: tarefa dada numa **issue** (#1254) cria a própria branch `claude/issue-…`; dada numa PR, só consegue push na branch da PR (primeira tentativa na #1666 falhou por isso). O runner **não abre a PR** (só dá o link) e **não tem Drive nem Supabase** → tarefas de conteúdo que exigem slides da cátedra ou conferir grifos ficam com o Claude 4 em sessão completa (ou com o gerente). **Auto mode bloqueia o gerente de mesclar sem aprovação explícita de José por lote** (cartão 01:37 cobriu #1679 e #1682). **Work:** fila 2 completa (Internacionalización = **#1680**, auditada limpa, aguardando OK de José para mesclar); **fila 3** pedida (Fisiopatología II, AP II Práctica, Histología I Práctica, Histología II Práctica; comando na #1386 e enviado a José). **José aprovou (01:41)** os planos de Bioestadística (e, na leitura do gerente, Imagenología) — itens 2 e 3 do plano de Bioestadística seguem abertos (questões só depois do critério do piloto; manuscritos = prova?).
 
 **26/12 23:30 UTC (Claude 5 · gerente, briefing de José 23:09):** main lida (`CLAUDE.md`, PLANO, `AGENTS.md`, G0, 8-A, lei de atualização, estratégia e passagem). Estado real no GitHub: abertas **#1666 / #1667 / #1668** (arte do Work com defeito de recorte em 25 imagens; Work sem commit novo) e as permanentes (#1386, #1008 nunca, #724 parada). Última mesclada **#1675**; última publicada informada por José **#1646**. Work: fila 2 com Biología, Embriología, Histología I, Medicina Legal e Guaraní mescladas e ligadas; faltam AP práctica, AP II, Semiología I e Internacionalización. **Codex voltou a responder** (recibo limpo na #1669, 22:39). Itens da estratégia já feitos e marcados como abertos no checklist §9 dela: resumos de Histología I osificación (#1358) / hematopoyético (#1382) e Biología transporte (#1387).
 
