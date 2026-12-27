@@ -25,7 +25,7 @@ Tarefa do gerente (Claude 5), issue #1684. Plano: `BIOESTADISTICA-PLANO-DE-BLOCO
 ## Decisões editoriais
 - **Cátedra manda:** 4 probabilísticos (sem «conglomerados») e 3 não probabilísticos (sem «bola de nieve»). Os dois entram só como **nota de literatura** rotulada. O bloco anterior já seguia a cátedra nesses pontos; o plano de 26/12 é que citava os extras.
 - Glossário de nível de confianza: «90 % → 1,645» trocado por **1,64** (valor da cátedra).
-- Nota de literatura sobre arredondamento: a cátedra arredonda ao inteiro mais próximo (185,29 → 185; 384,16 → 384); muitos livros arredondam para cima.
+- Nota de literatura sobre arredondamento: a cátedra fica com a parte inteira, sem arredondar (185,29 → 185; 384,16 → 384; 269,6 → 269, conforme a hoja de respuestas); muitos livros arredondam para cima.
 
 ## Preservado
 - Único `id` do trecho: `biob03`. Todas as 3 figuras/infográficos, os 3 SVG, os 5 glossários `rmc-gl`, o `rmc-margin` (estratificado/probabilístico e «p = 0,5»), a tabela de exercícios da cátedra (7 linhas), a caixa «dos trampas», o mapa mental, as tabelas de teclas e de passos do `k`.
@@ -47,7 +47,7 @@ Tarefa do gerente (Claude 5), issue #1684. Plano: `BIOESTADISTICA-PLANO-DE-BLOCO
 | 045 infinita sem N | §6 «truco visual» |
 
 ## Pendências para o gerente / José
-1. **Arredondamento 177,3:** a questão 036 usa 177 (como a cátedra arredonda); a literatura arredondaria a 178. Não alterei a questão; o texto explica a convenção.
+1. **Arredondamento 177,3:** a questão 036 usa 177 (como a cátedra descarta os decimais); a literatura arredondaria a 178. Não alterei a questão; o texto explica a convenção.
 2. **Exercício 5 do slide** (N = 350, partes somam 357): mantive a linha existente na tabela (183); a inconsistência do slide não foi explicada ao aluno.
 3. Fórmulas da cátedra foram **reconstruídas** (extração ilegível, conforme source pack); conferidas com 185 e 384. Convém ver o slide.
 4. Não foi possível abrir o site renderizado neste runner: conferência visual das tabelas novas (inclusive glossários dentro de células) fica para a prévia.
