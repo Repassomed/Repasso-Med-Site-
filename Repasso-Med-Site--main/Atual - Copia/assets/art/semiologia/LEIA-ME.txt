@@ -1,0 +1,12 @@
+Arte editorial — Semiologia
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> introduccion-semio -> Introducción a la Semiología
+bloco-02.webp -> signos-vitales -> Signos Vitales
+bloco-03.webp -> historia-clinica -> Historia Clínica
+bloco-04.webp -> ectoscopia -> Ectoscopía — Inspección General
+bloco-05.webp -> torax-resp -> Examen físico — Tórax Respiratorio
+bloco-06.webp -> torax-cv -> Examen físico — Sistema Cardiovascular
+bloco-07.webp -> abdome -> Examen físico — Abdomen
+bloco-08.webp -> manobras -> Maniobras abdominales — técnica, signo positivo y diagnóstico
+bloco-09.webp -> cabeza-cuello -> Examen Físico de Cabeza y Cuello
