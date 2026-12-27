@@ -1,0 +1,11 @@
+Arte editorial — Anatomia Patológica II
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> ap2b01 -> 🦷 Patologías de la cavidad oral y glándulas salivales
+bloco-02.webp -> ap2b02 -> 🫙 Patologías del esófago
+bloco-03.webp -> ap2b03 -> 🫃 Patologías del estómago I: gastritis y enfermedad ulcerosa péptica
+bloco-04.webp -> ap2b04 -> 🩸 Tumores gástricos
+bloco-05.webp -> ap2b05 -> 🌿 Enfermedad inflamatoria intestinal
+bloco-06.webp -> ap2b06 -> 🍇 Pólipos intestinales y adenocarcinoma colorrectal
+bloco-07.webp -> ap2b07 -> 🫀 Patologías del hígado: alcohol, cirrosis y tumores
+bloco-08.webp -> ap2b08 -> 🦋 Patologías tiroideas

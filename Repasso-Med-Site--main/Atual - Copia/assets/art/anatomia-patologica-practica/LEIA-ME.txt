@@ -1,0 +1,12 @@
+Arte editorial — Anatomia Patológica Práctica
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> b1 -> Introducción
+bloco-02.webp -> b2 -> Hipertrofia y Atrofia
+bloco-03.webp -> b3 -> Hiperplasia y Metaplasia
+bloco-04.webp -> b4 -> Necrosis y muerte celular
+bloco-05.webp -> b5 -> Lípidos y pigmentos
+bloco-06.webp -> b6 -> Aguda y crónica
+bloco-07.webp -> b7 -> Tumores benignos
+bloco-08.webp -> b8 -> Tumores malignos
+bloco-09.webp -> b9 -> Aterosclerosis y hemangioma
