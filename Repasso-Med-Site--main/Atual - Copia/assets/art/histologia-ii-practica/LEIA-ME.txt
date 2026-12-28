@@ -1,0 +1,27 @@
+Arte editorial · Histología II Práctica
+Mapeamento dos blocos (ordem real das seções do HTML):
+
+bloco-01.webp -> #h2pb01 -> ❤️ El corazón en la lámina
+bloco-02.webp -> #h2pb02 -> 🩸 Arterias, venas y capilares
+bloco-03.webp -> #h2pb03 -> 🌬️ De la nariz al bronquiolo
+bloco-04.webp -> #h2pb04 -> 🌫️ Alvéolo y barrera hematogaseosa
+bloco-05.webp -> #h2pb05 -> 🛡️ Ganglio, amígdala y tejido linfático de las mucosas
+bloco-06.webp -> #h2pb06 -> 🧬 Timo y bazo, los dos encapsulados que no son ganglio
+bloco-07.webp -> #h2pb07 -> 🧠 Hipófisis y glándula pineal
+bloco-08.webp -> #h2pb08 -> ⚗️ Tiroides, paratiroides y suprarrenal
+bloco-09.webp -> #h2pb09 -> 👅 Boca, labio y papilas linguales
+bloco-10.webp -> #h2pb10 -> 💧 Parótida, submandibular y sublingual
+bloco-11.webp -> #h2pb11 -> 🍽️ El tubo digestivo: esófago y estómago
+bloco-12.webp -> #h2pb12 -> 🌾 Del duodeno al canal anal
+bloco-13.webp -> #h2pb13 -> 🧡 Hígado, vesícula biliar y páncreas
+bloco-14.webp -> #h2pb14 -> 🖐️ Piel gruesa, piel delgada y anexos
+bloco-15.webp -> #h2pb15 -> 💦 Riñón, uréter y vejiga
+bloco-16.webp -> #h2pb16 -> ⚭ Aparato genital masculino y femenino
+
+capa.webp -> visão editorial da matéria
+lateral-01.webp -> miocárdio
+lateral-02.webp -> alvéolos e capilares
+lateral-03.webp -> vilosidades intestinais
+
+Fonte dos IDs/títulos: netlify/functions/materias-privadas/histologia-ii-practica.html.
+Arte original sem texto desenhado; representação conceitual, não lâmina diagnóstica.
