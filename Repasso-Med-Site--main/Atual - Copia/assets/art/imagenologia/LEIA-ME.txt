@@ -1,0 +1,21 @@
+Arte editorial · Imagenología
+Mapeamento dos blocos (ordem real das seções do HTML):
+
+bloco-01.webp -> #analise-imagen -> El estándar de la cátedra — lo que cae en el examen
+bloco-02.webp -> #rxtorax -> Radiografía de tórax — técnica, anatomía e índice cardiotorácico
+bloco-03.webp -> #ultrasom -> Ultrasonografía — principios
+bloco-04.webp -> #ecotorax -> Ecografía de tórax — los 6 signos del pulmón
+bloco-05.webp -> #abdomen-rx -> Imágenes del Abdomen — Radiografía
+bloco-06.webp -> #abdomen-tc -> Imágenes del Abdomen — Tomografía Computarizada
+bloco-07.webp -> #fraturas -> Identificación de Fracturas y Luxaciones
+bloco-08.webp -> #urinario -> Sistema Urinario — Imágenes
+bloco-09.webp -> #craneo -> Cráneo — Rx, TCE, craneosinostosis y ecografía de cuello/tiroides
+bloco-10.webp -> #casos-clinicos -> Casos Clínicos
+
+capa.webp -> modalidades e anatomia conceitual
+lateral-01.webp -> tórax e pulmões
+lateral-02.webp -> ultrassom conceitual
+lateral-03.webp -> abdome em corte transversal
+
+Fonte dos IDs/títulos: netlify/functions/materias-privadas/imagenologia.html.
+Arte editorial original, não imita laudo nem exame real de paciente; sem texto, números ou fórmulas desenhados.
