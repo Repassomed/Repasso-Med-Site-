@@ -1,0 +1,31 @@
+Arte editorial — Fisiopatología II
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> fp2b01 -> 🚪 Patologías del esófago
+bloco-02.webp -> fp2b02 -> 🛡️ Patologías gástricas
+bloco-03.webp -> fp2b12 -> 🧬 Enfermedades inflamatorias intestinales
+bloco-04.webp -> fp2b04 -> 🧪 Patologías pancreáticas
+bloco-05.webp -> fp2b03 -> 🩸 Patologías hepáticas
+bloco-06.webp -> fp2b13 -> 🟡 Ictericia y metabolismo de la bilirrubina
+bloco-07.webp -> fp2b14 -> 🚽 Alteraciones de las vías urinarias
+bloco-08.webp -> fp2b05 -> 💧 Síndrome nefrótico
+bloco-09.webp -> fp2b06 -> 🔥 Síndrome nefrítico y nefropatía diabética
+bloco-10.webp -> fp2b07 -> ⚡ Injuria renal aguda
+bloco-11.webp -> fp2b08 -> 📉 Enfermedad renal crónica
+bloco-12.webp -> fp2b09 -> 🦠 Infecciones de las vías urinarias
+bloco-13.webp -> fp2b10 -> 💧 Metabolismo hidrosalino y alteraciones del sodio
+bloco-14.webp -> fp2b11 -> ⚡ Alteraciones del potasio
+bloco-15.webp -> fp2b15 -> ⚗️ Equilibrio ácido-base
+bloco-16.webp -> fp2b16 -> 🍬 Diabetes mellitus
+bloco-17.webp -> fp2b17 -> 🏛️ Glándula suprarrenal: insuficiencia y síndrome de Cushing
+bloco-18.webp -> fp2b18 -> 🦋 Tiroides: el eje, el hipotiroidismo y el hipertiroidismo
+bloco-19.webp -> fp2b19 -> 🧠 Sistema nervioso autónomo y alteraciones de la conciencia
+bloco-20.webp -> fp2b20 -> 🤕 Trastornos somatosensoriales, dolor y cefaleas
+bloco-21.webp -> fp2b21 -> 🦠 Meningitis
+bloco-22.webp -> fp2b22 -> 🧠 Encefalitis
+bloco-23.webp -> fp2b23 -> 🩸 ACV hemorrágico
+bloco-24.webp -> fp2b24 -> 🧊 ACV isquémico
+
+lateral-01.webp -> Rim e néfron · anatomia renal conceitual
+lateral-02.webp -> Pulmões e equilíbrio ácido-base
+lateral-03.webp -> Pâncreas e metabolismo da glicose
