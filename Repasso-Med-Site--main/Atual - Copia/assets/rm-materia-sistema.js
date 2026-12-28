@@ -103,6 +103,16 @@
     return { tipo: 'otro', n: '·', num: -1, cap: 'g', vig: null };
   }
 
+  /* Internacionalización e Interculturalidad (Nova Era): ids `ici01…ici11` (a numeração é a do id = «Bloque NN» do conteúdo) + `iciportada` (capa/abertura com conteúdo próprio, não é um bloco) = repaso «R».
+     Sem «UNIDAD X» no conteúdo: nenhuma unidade é criada. A matéria só tem `art/…/bloco-NN` (sem `lateral-*`) e nenhuma viñeta aprovada ⇒ sem medalhões; cada bloco usa o logotipo (vig: null). Cada bloco ganha uma das 6 cores (cap). */
+  var IC_REPASO = { iciportada: 'R' };
+  function clasificarIC(id) {
+    var m = /^ici(\d{2})$/.exec(id);
+    if (m && +m[1] >= 1 && +m[1] <= 11) { var n = +m[1]; return { tipo: 'bloque', n: pad(n), num: n, cap: ((n - 1) % 6) + 1, vig: null }; }
+    if (Object.prototype.hasOwnProperty.call(IC_REPASO, id)) return { tipo: 'repaso', n: IC_REPASO[id], num: -1, cap: 'r', vig: null };
+    return { tipo: 'otro', n: '·', num: -1, cap: 'g', vig: null };
+  }
+
   /* Embriología (Nova Era): ids `emb01…emb13`; a numeração é a do id (= «BLOQUE NN»). Sem Unidades no conteúdo (o marcador é «BLOQUE NN · <tema>», Parcial 2 a partir do 08):
      cada tema de estudo compartilha uma família de cor (cap). emb14 = banco geral, emb15 = flashcards gerais (repaso). */
   var EM_CAP = { 1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 3, 7: 4, 8: 5, 9: 5, 10: 5, 11: 6, 12: 2, 13: 2 };
@@ -566,6 +576,20 @@
         fc:   'Repaso activo por bloques'
       },
       clasificar: clasificarDE
+    },
+    'internacionalizacion-interculturalidad': {
+      vigDir: null,                                       // sem viñetas ilustradas: cada bloque usa o logo oficial (rm-sis-vig--logo)
+      logo: 'assets/repasso-med-logo.png',
+      sub: 'Cultura · Derecho a la salud · Migración · Medicina guaraní · Sistema de salud del Paraguay',
+      miga: ['Guía de estudio', 'Internacionalización e Interculturalidad'],
+      unidades: {},                                       // o conteúdo não tem «UNIDAD X»: nenhuma unidade é criada
+      medallones: [],                                     // a matéria não tem `lateral-01..03` (só `bloco-NN`) e nenhuma viñeta aprovada: a capa não leva medalhões
+      recursos: {
+        fig:  'Revisión visual por bloques',
+        quiz: 'Preguntas de práctica por bloques',
+        fc:   'Repaso activo por bloques'
+      },
+      clasificar: clasificarIC
     },
     'neurologia': {
       vigDir: null,                                       // sem viñetas ilustradas: cada bloque usa o logo oficial (rm-sis-vig--logo)
