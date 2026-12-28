@@ -1,7 +1,7 @@
 Arte editorial · Histología I Práctica
 Mapeamento dos blocos (ordem real das seções do HTML):
 
-bloco-01.webp -> #hp00 -> 🧫 Epitelios de revestimiento
+bloco-01.webp -> #hp01 -> 🧫 Epitelios de revestimiento
 bloco-02.webp -> #hp02 -> 🔶 Glándulas
 bloco-03.webp -> #hp03 -> 🕸️ Conectivo laxo, denso regular y denso irregular
 bloco-04.webp -> #hp04 -> 🟡 Tejido adiposo
