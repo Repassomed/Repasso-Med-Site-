@@ -1,0 +1,14 @@
+Arte editorial — Internacionalización e Interculturalidad
+Mapeamento: arquivo -> id da seção -> título
+
+bloco-01.webp -> ici01 -> 🌍 Bloque 01 · Internacionalización, interculturalidad, cultura y competencia cultural
+bloco-02.webp -> ici02 -> 🧩 Bloque 02 · Determinantes sociales y culturales del proceso salud-enfermedad
+bloco-03.webp -> ici03 -> ⚖️ Bloque 03 · Derecho a la salud, equidad y no discriminación
+bloco-04.webp -> ici04 -> 🧳 Bloque 04 · Migración y movilidad humana
+bloco-05.webp -> ici05 -> 🛂 Bloque 05 · Salud transfronteriza en el Mercosur
+bloco-06.webp -> ici06 -> 🗣️ Bloque 06 · Comunicación médico-paciente: del silencio clínico al Teach-Back
+bloco-07.webp -> ici07 -> 🤝 Bloque 07 · Mediación sanitaria y registro del consenso (D.A.D.)
+bloco-08.webp -> ici08 -> 🌿 Bloque 08 · Medicina guaraní, pluralismo médico y guaraní médico
+bloco-09.webp -> ici09 -> 🍵 Bloque 09 · Creencias populares y prácticas tradicionales: síndromes culturales y urgencias
+bloco-10.webp -> ici10 -> 🌐 Bloque 10 · Salud pública, salud internacional y salud global
+bloco-11.webp -> ici11 -> 🏥 Bloque 11 · El sistema de salud del Paraguay: segmentación, fragmentación e inequidad
