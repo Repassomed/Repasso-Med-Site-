@@ -27,18 +27,22 @@ Tabelas no bloco: 2 → 10. Cresceu ~7 %: entraram o exemplo resolvido de 120 pa
 - «Depender de todas as observações»: não é mais apresentada como característica de quartis/decis/percentis; entra como nota de literatura rotulada.
 
 ## Preservado
-`id=` idênticos; 4 SVG, 3 figuras e 3 imagens; abdominales (Q2 = D5 = 47,88; P80 = 57,4) e tabela de exercícios da cátedra, mantidos porque as questões q-bio113, 116, 124 etc. dependem deles (8-A.2). Questões `q-bio111…125`, flashcards e `bancobio`: 0 linhas alteradas (trecho das questões até o fim do bloco, e todo o resto do arquivo, idênticos à main). Pares de tags fecham.
+`id=` idênticos; 4 SVG, 3 figuras e 3 imagens; abdominales (Q2 = D5 = 47,88; P80 = 57,4) e tabela de exercícios da cátedra, mantidos porque as questões q-bio113 e q-bio125, entre outras, dependem deles (8-A.2). Questões `q-bio111…125`, flashcards e `bancobio`: 0 linhas alteradas (trecho das questões até o fim do bloco, e todo o resto do arquivo, idênticos à main). Pares de tags fecham.
 
-## Questões conferidas como ainda cobertas (as 15)
-- 111, 112, 120: seção 3 (tabela de passos e exemplos a, b).
-- 113, 114, 115: seção 2 (equivalências) e seção 3 d); 113 também no exemplo agrupado da seção 4.
-- 116, 121, 124: seção 4 (fac anterior, escolha da fila) e seção 5; 124 (P80 = 57,4) na tabela de exercícios mantida.
-- 117 (interpretar P25): seção 2, leitura clínica.
-- 118 (posição × centralização): «Desde cero» e mapa mental.
-- 119, 122 (V/F ordenar; agrupado interpola): seções 1, 4.
-- 123 (P40, n = 33): seção 4 (n·k ÷ 100) + tabela de exercícios.
-- 125 (cortes k − 1): seção 2 (tabela).
-- A questão sobre «características» (c = abstrato): cobertura mantida pela lista das condições da seção 1.
+## Questões conferidas como ainda cobertas (as 15, na ordem do bloco)
+- 111 (Q1, Q2, Q3 de 3,5,2,7,6,4,9) e 112 (Q3 = 16,5): seção 3, exemplos a) e b).
+- 113 (Q2 = D5 = 47,88) e 125 (P80 = 57,4 interpretado): tabela de exercícios mantida, seção 4 e seção 2 (leitura do percentil).
+- 114 (25/50/75 % = P25, P50, P75): seção 2, equivalências.
+- 115 (Q1 = 55, n = 33): seção 3, regra de arredondar para cima.
+- 116 (intervalo e fac de P80): seção 4 (fac anterior) e seção 5.
+- 117 (igualdade incorreta Q3 = D3): equivalências e truco do porcentaje.
+- 118 (interpretar P25 = 12): seção 2, leitura clínica do percentil.
+- 119 (posição × centralização): «Desde cero» e mapa mental mantido.
+- 120 (V/F dados ordenados): seção 1.
+- 121 (V/F agrupado interpola): seção 4 (glossário «interpolar»).
+- 122 (P40, n = 33): seção 2 (tabela, n·k ÷ 100) e seção 4.
+- 123 (3, 9 e 99 valores): seção 2, tabela e regra k − 1 cortes.
+- 124 (características): seção 1, lista das condições desejáveis.
 
 ## Pendências para o gerente
 1. A questão das «características» ainda traz «Deben depender de todas las observaciones» como alternativa a) correta da lista da cátedra; o texto novo ensina a lista e a nota de literatura. Convém revisar a questão em PR de questões.
