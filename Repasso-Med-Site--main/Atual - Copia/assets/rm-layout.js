@@ -492,7 +492,8 @@
     'anatomia-i': { ids: ['a1b01','a1b02','a1b03','a1b04','a1b05','a1b06','a1b07','a1b08','a1b09','a1b10','a1b11','a1b12','a1b13','a1b14','a1b15','a1b16','a1b17','a1b18','a1b19','a1b20','a1b21','a1b22','a1b23','a1b24','a1b25','a1b26','a1b27','a1b28','a1b29','a1b30','a1b31','a1b32','a1b33'] },
     'anatomia-patologica-practica': { ids: ['b1','b2','b3','b4','b5','b6','b7','b8','b9'] },
     'anatomia-patologica-ii': { ids: ['ap2b01','ap2b02','ap2b03','ap2b04','ap2b05','ap2b06','ap2b07','ap2b08'] },
-    'semiologia': { ids: ['introduccion-semio','signos-vitales','historia-clinica','ectoscopia','torax-resp','torax-cv','abdome','manobras','cabeza-cuello'] }
+    'semiologia': { ids: ['introduccion-semio','signos-vitales','historia-clinica','ectoscopia','torax-resp','torax-cv','abdome','manobras','cabeza-cuello'] },
+    'internacionalizacion-interculturalidad': { ids: ['ici01','ici02','ici03','ici04','ici05','ici06','ici07','ici08','ici09','ici10','ici11'] }
   };
   try { window.RM_ART = ART; } catch (x) {}   // lido por rm-materia-sistema.js (vinhetas/medalhões = arte do Work, nunca recorte de infográfico)
   var ART_HERO = {};
