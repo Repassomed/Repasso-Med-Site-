@@ -402,8 +402,8 @@
       },
       medallones: [
         { vig: 'vb-01', t: 'CÉLULA',        cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-10', t: 'MEMBRANA',      cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-13', t: 'MITOCONDRIA',   cap: 6, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-10', t: 'ADN',      cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-13', t: 'MEMBRANA',   cap: 6, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Esquemas y figuras por bloque',
@@ -422,7 +422,7 @@
       medallones: [
         { vig: 'vb-04', t: 'GAMETOS',       cap: 2, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
         { vig: 'vb-09', t: 'SEMANA DEL 2',  cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-12', t: 'FETO',          cap: 2, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-12', t: 'BOCA',          cap: 2, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Esquemas y figuras por bloque',
@@ -441,7 +441,7 @@
       medallones: [
         { vig: 'vb-02', t: 'SALUDOS',   cap: 2, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
         { vig: 'vb-01', t: 'CONSULTA',  cap: 1, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-13', t: 'ANIMALES',  cap: 1, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-13', t: 'FAMILIA',  cap: 1, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Infografías por bloque',
@@ -453,11 +453,13 @@
     'anatomia-patologica-ii-practica': {
       vigDir: 'assets/img/anatoprat2/vig/',               // 18 vinhetas recortadas das láminas do próprio conteúdo (docs/nova-era-temas/PROVENIENCIA-IMAGENS-AP2P.md)
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Láminas · Tubo digestivo · Hígado · Tiroides',    // subtítulo da capa (blocos: lengua, esófago, estómago, hígado, intestino, páncreas, riñón, tiroides y otras láminas)
+      miga: ['Guía de estudio', 'AP II Práctica'],
       unidades: {},                                       // o conteúdo não tem «UNIDAD X» (traz PARCIAL 1/2 no marcador): nenhuma unidade é criada
       medallones: [
-        { vig: 'vb-05', t: 'GASTRITIS',   cap: 5, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-08', t: 'CIRROSIS',    cap: 2, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-11', t: 'CROHN',       cap: 5, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-05', t: 'TIROIDES',   cap: 5, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
+        { vig: 'vb-08', t: 'RIÑÓN',    cap: 2, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-11', t: 'HÍGADO',       cap: 5, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Láminas por bloque',
@@ -469,7 +471,7 @@
     'anatomia-patologica-ii': {
       vigDir: 'assets/img/anato2/vig/',                   // 8 vinhetas recortadas de infografías do próprio conteúdo (docs/nova-era-temas/PROVENIENCIA-IMAGENS-AP2.md)
       logo: 'assets/repasso-med-logo.png',
-      sub: 'Tubo digestivo · Hígado · Tiroides',          // subtítulo da capa (blocos 01–08: boca, esófago, estómago, intestino, hígado, tiroides)
+      sub: 'Tubo digestivo · Hígado · Tiroides',          // subtítulo da capa (blocos: boca, esófago, estómago, intestino, hígado, tiroides)
       miga: ['Guía de estudio', 'Anatomía Patológica II'],
       unidades: {},                                       // o conteúdo não tem «UNIDAD X» (traz PARCIAL 1/2/FINAL no marcador): nenhuma unidade é criada
       medallones: [
@@ -487,14 +489,16 @@
     'fisiopatologia': {
       vigDir: 'assets/img/fisio/vig/',                    // 12 vinhetas recortadas de infografías do próprio conteúdo (docs/nova-era-temas/PROVENIENCIA-IMAGENS-FISIO1-FARMACO1.md)
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Lesión celular · Inflamación · Sangre · Pulmón',  // subtítulo da capa (blocos: lesión celular, inflamación, hemorragia, shock, anemias, coagulación, asma/EPOC e infecciones respiratorias)
+      miga: ['Guía de estudio', 'Fisiopatología'],
       unidades: {                                         // as do conteúdo: 11 blocos «UNIDAD I» e anemias «UNIDAD II»
         I:  { nombre: 'Unidad I',  color: '#B5604F' },
         II: { nombre: 'Unidad II', color: '#4F7FA3' }
       },
       medallones: [
         { vig: 'vb-01', t: 'LESIÓN CELULAR', cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-07', t: 'ANEMIAS',        cap: 6, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-12', t: 'PULMÓN',         cap: 3, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-07', t: 'PULMÓN',        cap: 6, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-12', t: 'ANEMIAS',         cap: 3, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Revisión visual por bloques',
@@ -506,11 +510,13 @@
     'farmacologia': {
       vigDir: 'assets/img/farmaco/vig/',                  // 17 vinhetas recortadas de infografías do próprio conteúdo
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Farmacocinética · Receptores · Antibióticos',     // subtítulo da capa (blocos: farmacocinética, SNA, receptores, AINEs, opioides, anestésicos y antibióticos)
+      miga: ['Guía de estudio', 'Farmacología'],
       unidades: {},                                       // o conteúdo não tem unidades («BLOQUE NN» / «BASE»): nenhuma é criada
       medallones: [
         { vig: 'vb-01', t: 'FARMACOCINÉTICA', cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-05', t: 'RECEPTORES',      cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-13', t: 'ANESTÉSICOS',     cap: 1, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-05', t: 'SNA',      cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-13', t: 'PLACA MOTORA',     cap: 1, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Revisión visual por bloques',
@@ -578,11 +584,13 @@
     'farmacologia-ii': {
       vigDir: 'assets/img/farmaco2/vig/',                 // 12 vinhetas recortadas de infografías do próprio conteúdo (docs/nova-era-temas/PROVENIENCIA-IMAGENS-FARMACO2.md)
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Cardiovascular · Respiratorio · Endocrino',       // subtítulo da capa (blocos: SNA, antihipertensivos, antianginosos, respiratorio, digestivo, endocrino y antiarrítmicos)
+      miga: ['Guía de estudio', 'Farmacología II'],
       unidades: {},                                       // o conteúdo não tem «UNIDAD X» (só «PARCIAL 1 · 2 · FINAL» no marcador): nenhuma unidade é criada
       medallones: [
-        { vig: 'vb-01', t: 'SISTEMA NERVIOSO', cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-08', t: 'RESPIRATORIO',     cap: 2, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-11', t: 'TIROIDES',         cap: 5, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-01', t: 'FÁRMACOS', cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
+        { vig: 'vb-08', t: 'CORAZÓN Y PULMÓN',     cap: 2, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-11', t: 'ENDOCRINO',         cap: 5, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Revisión visual por bloques',
@@ -594,11 +602,13 @@
     'anatomia-i': {
       vigDir: 'assets/img/anato1/vig/',                   // 33 vinhetas 480×480 recortadas de infografías do próprio conteúdo (docs/nova-era-temas/PROVENIENCIA-IMAGENS-ANATO1-AP1.md)
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Tórax · Miembro superior · Cuello',               // subtítulo da capa (blocos: generalidades, tórax, miembro superior y cuello)
+      miga: ['Guía de estudio', 'Anatomía I'],
       unidades: {},                                       // o conteúdo não tem unidades («BLOQUE NN · PARCIAL N»): nenhuma é criada
       medallones: [
         { vig: 'vb-05', t: 'TÓRAX',           cap: 2, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
         { vig: 'vb-19', t: 'MIEMBRO SUPERIOR', cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-29', t: 'CUELLO',           cap: 6, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-29', t: 'PULMONES',           cap: 6, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Revisión visual por bloques',
@@ -610,15 +620,17 @@
     'anatomia-patologica': {
       vigDir: 'assets/img/anato/vig/',                    // 12 vinhetas 480×480 recortadas de infografías do próprio conteúdo
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Célula · Inflamación · Neoplasias',               // subtítulo da capa (blocos: lesión celular, necrosis, inflamación, reparación y neoplasias)
+      miga: ['Guía de estudio', 'Anatomía Patológica I'],
       unidades: {                                         // as do marcador real «UNIDAD I · II · IV» (nomes propostos: decisão de José)
         I:  { nombre: 'Célula y lesión',          color: '#8C3D7A' },
         II: { nombre: 'Inflamación y reparación', color: '#B5604F' },
         IV: { nombre: 'Neoplasias',               color: '#4F7FA3' }
       },
       medallones: [
-        { vig: 'vb-04', t: 'NECROSIS',     cap: 4, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-07', t: 'INFLAMACIÓN',  cap: 3, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-09', t: 'NEOPLASIAS',   cap: 3, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-04', t: 'HISTOPATOLOGÍA',     cap: 4, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
+        { vig: 'vb-07', t: 'CÉLULA',  cap: 3, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-09', t: 'INFLAMACIÓN',   cap: 3, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Revisión visual por bloques',
@@ -630,6 +642,8 @@
     'fisiopatologia-ii': {
       vigDir: 'assets/img/fisio2/vig/',                   // 9 vinhetas recortadas de infografías do próprio conteúdo (docs/nova-era-temas/PROVENIENCIA-IMAGENS-FISIO2.md)
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Digestivo · Renal · Endocrino · Neuro',           // subtítulo da capa (blocos: esófago a hígado, riñón y electrolitos, endocrino y sistema nervioso)
+      miga: ['Guía de estudio', 'Fisiopatología II'],
       unidades: {},                                       // o conteúdo não tem «UNIDAD X»: nenhuma unidade é criada
       medallones: [
         { vig: 'vb-01', t: 'ESÓFAGO', cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
@@ -650,9 +664,9 @@
       miga: ['Guía de estudio', 'AP I Práctica'],
       unidades: {},                                       // o conteúdo não tem «UNIDAD X»
       medallones: [
-        { vig: 'vb-04', t: 'NECROSIS',     cap: 3, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-06', t: 'INFLAMACIÓN',  cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-08', t: 'NEOPLASIA',    cap: 1, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-04', t: 'EPITELIO',     cap: 3, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
+        { vig: 'vb-06', t: 'ARTERIA',  cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-08', t: 'MÚSCULO',    cap: 1, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Cortes y láminas por tema',
@@ -668,9 +682,9 @@
       miga: ['Guía de estudio', 'Histología I'],
       unidades: {},                                       // o marcador é «BLOQUE NN · PARCIAL N», não «UNIDAD X»
       medallones: [
-        { vig: 'vb-02', t: 'EPITELIO',  cap: 2, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-07', t: 'HUESO',     cap: 1, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-12', t: 'NEURONA',   cap: 6, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-02', t: 'HISTOLOGÍA',  cap: 2, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
+        { vig: 'vb-07', t: 'EPITELIO',     cap: 1, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-12', t: 'HUESO',   cap: 6, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Infografías por tejido',
@@ -687,8 +701,8 @@
       miga: ['Guía de estudio', 'Histología I Práctica'],
       unidades: {},                                       // o marcador é «BLOQUE NN · PARCIAL N», não «UNIDAD X»
       medallones: [
-        { vig: 'vb-02', t: 'GLÁNDULA', cap: 2, tam: 178, ml: 0, mt: 0, rot: -3, z: 3 },
-        { vig: 'vb-06', t: 'HUESO', cap: 1, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
+        { vig: 'vb-02', t: 'HUESO', cap: 2, tam: 178, ml: 0, mt: 0, rot: -3, z: 3 },
+        { vig: 'vb-06', t: 'GLÁNDULA', cap: 1, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
         { vig: 'vb-11', t: 'NEURONA', cap: 5, tam: 128, ml: -6, mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
@@ -706,8 +720,8 @@
       unidades: {},                                       // o marcador é «BLOQUE NN · PARCIAL N», não «UNIDAD X»
       medallones: [
         { vig: 'vb-01', t: 'CORAZÓN', cap: 1, tam: 178, ml: 0, mt: 0, rot: -3, z: 3 },
-        { vig: 'vb-09', t: 'HÍGADO', cap: 3, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
-        { vig: 'vb-11', t: 'RIÑÓN', cap: 5, tam: 128, ml: -6, mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-09', t: 'PULMÓN', cap: 3, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
+        { vig: 'vb-11', t: 'HÍGADO', cap: 5, tam: 128, ml: -6, mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Infografías por sistema',
@@ -724,8 +738,8 @@
       unidades: {},                                       // o marcador é «BLOQUE NN · PARCIAL N», não «UNIDAD X»
       medallones: [
         { vig: 'vb-01', t: 'CORAZÓN', cap: 1, tam: 178, ml: 0, mt: 0, rot: -3, z: 3 },
-        { vig: 'vb-13', t: 'HÍGADO', cap: 3, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
-        { vig: 'vb-15', t: 'RIÑÓN', cap: 5, tam: 128, ml: -6, mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-13', t: 'PULMÓN', cap: 3, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
+        { vig: 'vb-15', t: 'INTESTINO', cap: 5, tam: 128, ml: -6, mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Láminas e infografías por bloque',
@@ -743,7 +757,7 @@
       unidades: {},                                       // marcador «UNIDAD 1…4» (arábicos): não lido pelo módulo; grupo único sem rótulo (CSS)
       medallones: [
         { vig: 'vb-01', t: 'TOXICOLOGÍA', cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-07', t: 'OFIDISMO',    cap: 3, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-07', t: 'DOSIS',    cap: 3, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
         { vig: 'vb-14', t: 'METANOL',     cap: 4, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
@@ -763,9 +777,9 @@
         II: { nombre: 'Vía aérea',                color: '#C0526B' }
       },
       medallones: [
-        { vig: 'vb-01', t: 'ANESTESIA',  cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-05', t: 'MONITOREO',  cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
-        { vig: 'vb-13', t: 'VÍA AÉREA',  cap: 2, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
+        { vig: 'vb-01', t: 'VÍA AÉREA',  cap: 1, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
+        { vig: 'vb-05', t: 'ANESTESIA',  cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-13', t: 'MONITOREO',  cap: 2, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
         fig:  'Infografías por bloque',
@@ -823,7 +837,7 @@
       },
       medallones: [
         { vig: 'vb-01', t: 'VÍA VISUAL', cap: 1, tam: 178, ml: 0, mt: 0, rot: -3, z: 3 },
-        { vig: 'vb-04', t: 'OJO ROJO', cap: 3, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
+        { vig: 'vb-04', t: 'EXAMEN', cap: 3, tam: 150, ml: -26, mt: 60, rot: 2, z: 2 },
         { vig: 'vb-07', t: 'RETINA', cap: 5, tam: 128, ml: -6, mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
