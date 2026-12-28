@@ -1,0 +1,35 @@
+Arte editorial · Anatomía Patológica II Práctica
+Mapeamento dos blocos (ordem real das seções no HTML):
+
+bloco-01.webp -> #ap2pb01 -> 👅 Carcinoma epidermoide de lengua
+bloco-02.webp -> #ap2pb02 -> 💧 Adenoma pleomorfo de parótida
+bloco-03.webp -> #ap2pb03 -> 🧪 Adenocarcinoma esofágico y esófago de Barrett
+bloco-04.webp -> #ap2pb04 -> 🔥 Carcinoma epidermoide de esófago
+bloco-05.webp -> #ap2pb05 -> 🦠 Gastritis crónica
+bloco-06.webp -> #ap2pb06 -> 💍 Adenocarcinoma gástrico de tipo difuso
+bloco-07.webp -> #ap2pb07 -> 🧬 Adenocarcinoma gástrico de tipo intestinal
+bloco-08.webp -> #ap2pb08 -> 🧱 Cirrosis hepática
+bloco-09.webp -> #ap2pb09 -> 🎗️ Carcinoma hepatocelular
+bloco-10.webp -> #ap2pb10 -> 🔥 Duodenitis crónica
+bloco-11.webp -> #ap2pb11 -> 🧱 Enfermedad de Crohn
+bloco-12.webp -> #ap2pb12 -> 🪱 Apendicitis aguda
+bloco-13.webp -> #ap2pb13 -> 🎯 Adenocarcinoma de colon no mucinoso
+bloco-14.webp -> #ap2pb14 -> 🫧 Adenocarcinoma de colon mucinoso
+bloco-15.webp -> #ap2pb16 -> 🧨 Adenocarcinoma de páncreas
+bloco-16.webp -> #ap2pb15 -> 🌾 Pancreatitis crónica
+bloco-17.webp -> #ap2pb17 -> 🧒 Nefroblastoma (tumor de Wilms)
+bloco-18.webp -> #ap2pb18 -> 🫘 Pielonefritis crónica
+bloco-19.webp -> #ap2pb19 -> 🦋 Tiroides · enfermedades
+bloco-20.webp -> #ap2pb20 -> 🎗️ Tiroides · cánceres
+bloco-21.webp -> #ap2pb21 -> 🌸 Sistema reproductor femenino · útero, ovario y mama
+bloco-22.webp -> #ap2pb22 -> 🧴 Piel y partes blandas
+bloco-23.webp -> #ap2pb23 -> 🧬 Sistema reproductor masculino · testículo y próstata
+bloco-24.webp -> #ap2pb24 -> 🧩 Otras láminas del semestre · corazón, pulmón, vaso, hígado, vesícula y páncreas agudo
+
+capa.webp -> visão editorial da matéria
+lateral-01.webp -> histologia conceitual da tireoide
+lateral-02.webp -> rim e néfron
+lateral-03.webp -> fígado e canais vasculares
+
+Fonte dos IDs/títulos: netlify/functions/materias-privadas/anatomia-patologica-ii-practica.html.
+Arte original, sem texto desenhado. Não substitui lâminas diagnósticas.
