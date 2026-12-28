@@ -1,0 +1,23 @@
+Arte editorial · Histología I Práctica
+Mapeamento dos blocos (ordem real das seções do HTML):
+
+bloco-01.webp -> #hp01 -> 🧫 Epitelios de revestimiento
+bloco-02.webp -> #hp02 -> 🔶 Glándulas
+bloco-03.webp -> #hp03 -> 🕸️ Conectivo laxo, denso regular y denso irregular
+bloco-04.webp -> #hp04 -> 🟡 Tejido adiposo
+bloco-05.webp -> #hp05 -> 🦵 Cartílago hialino, elástico y fibroso
+bloco-06.webp -> #hp06 -> 🦴 Hueso compacto y esponjoso
+bloco-07.webp -> #hp07 -> 🔨 Osificación y células del hueso
+bloco-08.webp -> #hp08 -> 🩸 Frotis de sangre periférica
+bloco-09.webp -> #hp09 -> 🌱 Médula ósea
+bloco-10.webp -> #hp10 -> 💪 Esquelético, cardíaco y liso
+bloco-11.webp -> #hp11 -> 🧠 Neuronas, glía y médula espinal
+bloco-12.webp -> #hp12 -> 🔬 Leer una lámina completa
+
+capa.webp -> visão editorial da matéria
+lateral-01.webp -> osteon e lamelas ósseas
+lateral-02.webp -> epitélio glandular e ácinos
+lateral-03.webp -> neurônio e glia
+
+Fonte dos IDs/títulos: netlify/functions/materias-privadas/histologia-i-practica.html.
+Arte original sem texto desenhado; representação conceitual, não lâmina diagnóstica.
