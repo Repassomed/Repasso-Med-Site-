@@ -1,0 +1,20 @@
+Arte editorial · Bioestadística
+Mapeamento dos blocos (ordem real das seções do HTML):
+
+bloco-01.webp -> #biob01 -> 🗺️ Bloque 01 · Por qué esta materia empieza con una epidemia
+bloco-02.webp -> #biob02 -> 🏷️ Bloque 02 · El vocabulario que decide todas las fórmulas
+bloco-03.webp -> #biob03 -> 🎯 Bloque 03 · A quién medir y cuántos
+bloco-04.webp -> #biob04 -> 📊 Bloque 04 · La tabla que alimenta a toda la materia
+bloco-05.webp -> #biob05 -> ⚖️ Bloque 05 · Dónde está el centro de los datos
+bloco-06.webp -> #biob06 -> 📏 Bloque 06 · Cuartiles, deciles y percentiles
+bloco-07.webp -> #biob07 -> 📐 Bloque 07 · Cuánto se apartan los datos de su centro
+bloco-08.webp -> #biob08 -> 🎲 Bloque 08 · Binomial y Poisson
+bloco-09.webp -> #biob09 -> 🔔 Bloque 09 · La campana de Gauss y el escore Z
+
+capa.webp -> epidemiologia, população e dados
+lateral-01.webp -> distribuição de observações
+lateral-02.webp -> amostragem representativa
+lateral-03.webp -> distribuição normal conceitual
+
+Fonte dos IDs/títulos: netlify/functions/materias-privadas/bioestadistica.html.
+Arte original sem texto, números ou fórmulas desenhados; visual conceitual, não gráfico quantitativo.
