@@ -34,7 +34,7 @@ Fonte: slide da cátedra `05 - Medidas de centralización.pdf` (Drive `1gNOeLtn-
 |---|---|---|
 | Média | mesmas unidades da variável; usa todos os valores; é o «centro de gravidade»; é única | afetada por valores extremos |
 | Mediana | a mais representativa para variáveis só ordinais; fácil; insensível a extremos («outliers») | não usa todos os valores |
-| Moda | cálculo e interpretação simples; **a única medida central que serve para variável qualitativa** | não usa todos os valores |
+| Moda | cálculo e interpretação simples; **a única medida central que serve para variável qualitativa nominal** (nas ordinais também vale a mediana) | não usa todos os valores |
 
 ## 5. Dados agrupados: fórmulas
 - **Média:** x̄ = Σx·f ÷ n (x = marca de classe).
@@ -72,7 +72,8 @@ Fonte: slide da cátedra `05 - Medidas de centralización.pdf` (Drive `1gNOeLtn-
 ## 7. Erros/imprecisões da própria cátedra (não ensinar como estão)
 1. «**La media armónica es la recíproca de la media aritmética**»: errado. A média harmônica é a recíproca da **média aritmética dos recíprocos**: MH = 1 ÷ [(Σ 1/xᵢ)/N] = N ÷ Σ(1/xᵢ). A fórmula do slide está certa; a frase não.
 2. Sturges: o slide escreve 6,64; o certo é 1 + 3,3 × 1,699 = **6,61**. A conclusão (7 classes) não muda.
-3. Pequenos erros de digitação: «2039/50 = 40.78» aparece como «40.78 = 40,78 años»; «de la mayor frecuencia» etc. Sem impacto.
+3. «La moda es la única medida para variables cualitativas»: impreciso. Vale só para as **nominais**; nas qualitativas **ordinais** a mediana também se aplica (o próprio slide diz que a mediana é a mais representativa para variáveis ordinais, e o Bloque 02 do site já classifica as ordinais como qualitativas).
+4. Pequenos erros de digitação: «2039/50 = 40.78» aparece como «40.78 = 40,78 años»; «de la mayor frecuencia» etc. Sem impacto.
 
 ## 8. Exercícios do slide (sem resolução)
 - **Dados soltos:**
