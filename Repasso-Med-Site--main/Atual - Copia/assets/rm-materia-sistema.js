@@ -469,10 +469,12 @@
     'anatomia-patologica-ii': {
       vigDir: 'assets/img/anato2/vig/',                   // 8 vinhetas recortadas de infografías do próprio conteúdo (docs/nova-era-temas/PROVENIENCIA-IMAGENS-AP2.md)
       logo: 'assets/repasso-med-logo.png',
+      sub: 'Tubo digestivo · Hígado · Tiroides',          // subtítulo da capa (blocos 01–08: boca, esófago, estómago, intestino, hígado, tiroides)
+      miga: ['Guía de estudio', 'Anatomía Patológica II'],
       unidades: {},                                       // o conteúdo não tem «UNIDAD X» (traz PARCIAL 1/2/FINAL no marcador): nenhuma unidade é criada
       medallones: [
         { vig: 'vb-03', t: 'ESTÓMAGO',  cap: 3, tam: 178, ml: 0,   mt: 0,   rot: -3, z: 3 },
-        { vig: 'vb-05', t: 'INTESTINO', cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
+        { vig: 'vb-05', t: 'CROHN',     cap: 5, tam: 150, ml: -26, mt: 60,  rot: 2,  z: 2 },
         { vig: 'vb-07', t: 'HÍGADO',    cap: 1, tam: 128, ml: -6,  mt: -40, rot: -2, z: 1 }
       ],
       recursos: {
