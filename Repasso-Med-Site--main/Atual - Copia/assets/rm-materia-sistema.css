@@ -984,6 +984,13 @@ html.rm-sis #materias-container .rm-sis-s section.container .s2-scroll { border-
 /* celular: tabela empilhada — a 1.ª coluna vira o título da linha; cada célula leva o nome da coluna */
 @media (max-width: 699.98px) {
   html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) { display: block; border-radius: 0 12px 12px 12px; }
+  /* a tabela já virou cartões: anula o min-width:520px (styles.css .rmc-scroll table) e a rolagem horizontal do contêiner, que cortavam o texto à direita */
+  html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  html.rm-sis #materias-container .rm-sis-s section.container .rmc-scroll { overflow-x: visible; }
+  /* tabelas sem <thead>: a linha de cabeçalho (só <th>, dentro do tbody) já vira o nome de cada célula (data-rm-label); some como o thead */
+  html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) tbody tr:first-child:not(:has(td)) { display: none; }
+  /* <th> como título de linha (ex.: «Endocardio» + células) vira o título do cartão, igual ao td:first-child */
+  html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) tbody tr:has(td) > th { display: block; min-width: 0; padding: 11px 14px; background: var(--cap-first, #EEF1F5) !important; color: var(--cap-ffg, var(--rm-navy)); font: 720 16px/1.35 var(--rm-f-body); border: 0; border-bottom: 1px solid var(--cap-line, #E2E7EE); }
   html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) thead { display: none; }
   html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) tbody, html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) tr { display: block; }
   html.rm-sis #materias-container .rm-sis-s section.container table:not(.s2-scroll *) tr { border-top: 2px solid var(--cap-edge, #C6D0DC); }
