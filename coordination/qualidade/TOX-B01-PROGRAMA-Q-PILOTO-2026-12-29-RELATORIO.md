@@ -29,11 +29,11 @@ O banco mantém as 26 questões à vista, na mesma ordem, com o mesmo texto do b
 | q-b01q09 | reformulado | definição de área → cadáver sem causa evidente, justiça pede identificar e quantificar | resposta c) forense igual |
 | q-b01q15 (V/F) | reformulado | arsénico natural → vecinos que bebem do pozo | FALSO igual |
 | q-b01q16 (V/F) | reformulado | definição de xenobiótico → médico afirma que fármaco, carcinógeno e contaminante são xenobióticos | VERDADERO igual |
-| q-b01q18 | reformulado | «Respecto de la curva…» → duas sustâncias A e B com mesma DL50 e curvas diferentes | resposta b) igual |
+| q-b01q18 | mantido | enunciado original restaurado: a versão com «misma DL50 / curva más empinada» dava pista da alternativa b (achado P1 do Codex na #1727) | resposta b) igual |
 | q-b01q19 | reformulado | DUMBELS → organofosforado com os sete sinais ordenados com DUMBELS | resposta d) igual |
 | q-b01q04, q06, q07, q10, q11, q12, q13, q17 | mantido | já em caso clínico ou raciocínio, com ponto próprio | — |
 
-Alternativas, letras corretas, explicações e ids: **sem mudança** em nenhuma das 26 (só o enunciado das 7 reformuladas). Nenhum gabarito inventado.
+Alternativas, letras corretas, explicações e ids: **sem mudança** em nenhuma das 26 (só o enunciado das 6 reformuladas). Nenhum gabarito inventado.
 
 ## Resumo (item 4)
 
