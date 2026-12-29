@@ -19,7 +19,7 @@ Modelo: as 7 questões «Basada en preguntas de examen» (q-b03q07, q20–q25). 
 | id | Decisão | Motivo |
 |---|---|---|
 | q-b03q07, q20–q25 | mantido | questões de prova |
-| q-b03q01 | **recolhido** | reversibilidade/desadsorção do complexo já cobrada por q22 (b) e ensinada na explicação da q07 |
+| q-b03q01 | mantido (visível) | reversibilidade/desadsorção é avaliação própria: a q22 só cobra que o complexo não se absorve (achado P2 do Codex na #1730) |
 | q-b03q05 | **recolhido** | contraindicações do carbón (cáusticos, hidrocarbonetos, álcoois) = ponto da q21 |
 | q-b03q02, q03, q04, q06, q08–q16, q19 | mantido | ponto próprio (pirólise/ativação, doses, dose repetida, paraquat, doses de catárticos, lavado intestinal, diluição, gastroenterodiálise, lista enterohepática, condições da depuração renal, DMOA, V/F de diurese/depuração) |
 | q-b03q17, q18 | mantido | já em caso clínico / raciocínio |
