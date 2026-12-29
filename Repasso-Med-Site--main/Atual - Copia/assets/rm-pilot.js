@@ -35,7 +35,7 @@
      (get-pilot-flags) só concede se o slug estiver nas listas RM_LAYOUT_SLUGS/RM_VISUAL_SLUGS/RM_PEN_SLUGS E o UID nas listas RM_PILOT_*_UIDS.
      Hoje o piloto e Medicina Familiar (esta só PERGUNTA: com as variáveis de matéria vazias o servidor nega e nada muda para ninguém) ⇒ nenhuma requisição, nenhum módulo extra e nenhuma mudança em qualquer outra matéria. */
   var CANDIDATAS = ['semiologia-ii', 'medicina-familiar', 'fisiopatologia', 'farmacologia', 'biologia', 'embriologia', 'anatomia-patologica-practica', 'histologia-i', 'histologia-i-practica', 'histologia-ii', 'histologia-ii-practica', 'fisiopatologia-ii', 'toxicologia', 'anestesiologia', 'ortopedia', 'oftalmologia', 'anatomia-i', 'anatomia-patologica', 'farmacologia-ii', 'anatomia-patologica-ii', 'anatomia-patologica-ii-practica', 'dermatologia', 'guarani', 'semiologia', 'medicina-legal', 'neurologia', 'internacionalizacion-interculturalidad'];   // 1.ª fechadura da PRIMEIRA IMPLANTAÇÃO CONTROLADA (Medicina Familiar): só PERGUNTA ao servidor; quem libera é o servidor (2.ª fechadura, variáveis do Netlify, hoje vazias)
-  var VER  = '2026122902';                            // cache-buster dos módulos (assets/* cacheia 7 dias: mudou um módulo ⇒ sobe a versão aqui e a tag do rm-pilot.js no index.html)
+  var VER  = '2026122903';                            // cache-buster dos módulos (assets/* cacheia 7 dias: mudou um módulo ⇒ sobe a versão aqui e a tag do rm-pilot.js no index.html)
   var BASE = 'assets/';
   var COOLDOWN_MS = 30000;                            // depois de uma falha, não insistir
 
@@ -67,10 +67,10 @@
   function pedir(slug) {
     if (st.porSlug[slug]) return Promise.resolve(st.porSlug[slug]);
     if (st.asking[slug]) return st.asking[slug];
-    if (Date.now() - st.lastFail < COOLDOWN_MS) return Promise.resolve({ layout: false });
+    if (Date.now() - st.lastFail < COOLDOWN_MS) return Promise.resolve({ layout: false, falha: true });
     var epoca = st.epoca;                              // se a conta mudar enquanto a resposta voa, ela é descartada
     st.asking[slug] = token().then(function (t) {
-      if (!t) { st.lastFail = Date.now(); return { layout: false }; }
+      if (!t) { st.lastFail = Date.now(); return { layout: false, falha: true }; }
       var u = uidDoToken(t);                           // defesa extra: o token de AGORA é de outra conta que a das respostas em cache?
       if (u && st.uidBase && u !== st.uidBase) { contaMudou(u); return { layout: false }; }
       if (u && !st.uidBase) st.uidBase = u;
@@ -93,7 +93,7 @@
       });
     }).catch(function () {
       st.lastFail = Date.now();
-      return { layout: false };
+      return { layout: false, falha: true };
     }).then(function (f) { if (epoca === st.epoca) st.asking[slug] = null; return f; });
     return st.asking[slug];
   }
@@ -156,7 +156,7 @@
       .then(function () { return js(BASE + 'rm-modes.js?v=' + VER); })
       .then(function () { return js(BASE + 'rm-layout.js?v=' + VER); })
       .then(function () { st.loaded = !!(window.RMModes && window.RMLayout); return st.loaded; })
-      .catch(function () { st.porSlug[st.slugAtual] = { layout: false }; return false; })   // falha fechada
+      .catch(function () { return false; })   // falha fechada (sem guardar como «não» do servidor: retentar() decide)
       .then(function (r) { st.loading = null; return r; });
     return st.loading;
   }
@@ -178,7 +178,9 @@
   }
   function ligarSistema(n, tab, slug) {
     return carregarSistema().then(function (ok) {
-      if (!ok || n !== emVoo || tabAtiva() !== tab || !window.RMLayout || !window.RMSistema) return;
+      if (n !== emVoo || tabAtiva() !== tab) return;
+      if (!ok) { retentar(tab); return; }
+      if (!window.RMLayout || !window.RMSistema) return;
       try { window.RMSistema.attach(tab, slug); }
       catch (e) { try { window.RMSistema.detach(); } catch (e2) {} return; }       // o layout fica; só o tema sai
       if (!window.RMNav) return;
@@ -210,6 +212,18 @@
     });
   }
 
+  /* FALHA PASSAGEIRA (sessão ainda não pronta ao abrir a matéria, rede oscilando): antes a matéria ficava SEM a página de abertura até o aluno trocar de aba depois do cooldown.
+     Agora a mesma matéria tenta de novo sozinha, no máximo 3 vezes por visita. Um «não» do servidor é definitivo e nunca é repetido. */
+  var RETENTAR_MS = [1500, 6000, 20000], rt = { tab: null, n: 0, t: 0 };
+  function retentar(tab) {
+    if (rt.tab !== tab) { clearTimeout(rt.t); rt = { tab: tab, n: 0, t: 0 }; }
+    if (rt.t || rt.n >= RETENTAR_MS.length) return;
+    rt.t = setTimeout(function () {
+      rt.t = 0; if (tabAtiva() !== tab) return;
+      st.lastFail = 0; avaliar();
+    }, RETENTAR_MS[rt.n++]);
+  }
+
   var emVoo = 0;
   function avaliar() {
     var tab = tabAtiva();
@@ -220,9 +234,10 @@
     if (st.tabLigada && st.tabLigada !== tab) desativar();   // trocou de matéria: o shell/tema/áudio da anterior sai JÁ (não fica visível nem clicável enquanto o servidor responde pela nova)
     pedir(slug).then(function (f) {
       if (n !== emVoo || tabAtiva() !== tab) return;
-      if (!f.layout) { desativar(); return; }   // matéria candidata NEGADA (off, sem acesso, falha): o shell/tema de outra matéria não pode ficar por cima dela
+      if (!f.layout) { desativar(); if (f.falha) retentar(tab); return; }   // matéria candidata NEGADA (off, sem acesso, falha): o shell/tema de outra matéria não pode ficar por cima dela
       return carregar().then(function (ok) {
-        if (!ok || n !== emVoo || tabAtiva() !== tab) return;
+        if (n !== emVoo || tabAtiva() !== tab) return;
+        if (!ok) { retentar(tab); return; }
         try { window.RMLayout.attach(tab, slug); st.tabLigada = tab; }
         catch (e) { try { window.RMLayout.detach(); } catch (e2) {} st.tabLigada = null; return; }   // qualquer erro: volta ao normal (e SEM áudio)
         if (f.visual) ligarSistema(n, tab, slug);

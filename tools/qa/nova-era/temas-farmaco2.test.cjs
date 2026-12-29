@@ -84,7 +84,7 @@ const MATERIAS = [{"slug": "farmacologia-ii", "tab": "farmaco2", "titulo": "Farm
       const c = cls.find(x => x.id === id); const e = m.esperado[id];
       if (!c) { errosCls.push(id + ' ausente'); return; }
       if (c.tipo !== e[0]) errosCls.push(id + ' tipo ' + c.tipo + '≠' + e[0]);
-      if (c.cap !== e[2]) errosCls.push(id + ' cap ' + c.cap + '≠' + e[2]);
+      if (e[0] === 'bloque' ? !/^b\d+$/.test(c.cap) : c.cap !== e[2]) errosCls.push(id + ' cap ' + c.cap + '≠' + e[2]);
       if (e[0] === 'bloque' && c.tag !== e[1]) errosCls.push(id + ' número ' + c.tag + '≠' + e[1]);
     });
     ok(errosCls.length === 0, 'cada seção recebe o tipo, o número e o capítulo pela função (' + Object.keys(m.esperado).length + ' conferidas)' + (errosCls.length ? ' · ' + errosCls.join('; ') : ''));

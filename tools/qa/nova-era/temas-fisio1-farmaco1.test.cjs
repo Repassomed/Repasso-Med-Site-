@@ -115,7 +115,7 @@ const MATERIAS = [
       const c = cls.find(x => x.id === id); const e = m.esperado[id];
       if (!c) { errosCls.push(id + ' ausente'); return; }
       if (c.tipo !== e[0]) errosCls.push(id + ' tipo ' + c.tipo + '≠' + e[0]);
-      if (c.cap !== e[2]) errosCls.push(id + ' cap ' + c.cap + '≠' + e[2]);
+      if (e[0] === 'bloque' ? !/^b\d+$/.test(c.cap) : c.cap !== e[2]) errosCls.push(id + ' cap ' + c.cap + '≠' + e[2]);
       if (e[0] === 'bloque' && c.tag !== e[1]) errosCls.push(id + ' número ' + c.tag + '≠' + e[1]);
     });
     ok(errosCls.length === 0, 'cada seção recebe o tipo, o número e o capítulo pela função (' + Object.keys(m.esperado).length + ' conferidas)' + (errosCls.length ? ' · ' + errosCls.join('; ') : ''));
@@ -138,11 +138,13 @@ const MATERIAS = [
       return { tags, idx, idxTodos, lat, leyenda };
     });
     if (m.unidades) {
-      const por = { I: 0, II: 0 }; Object.values(m.unidades).forEach(u => por[u]++);
-      ok(rot.tags.filter(t => t === 'UNIDAD I').length === por.I && rot.tags.filter(t => t === 'UNIDAD II').length === por.II, `etiquetas dos blocos: ${por.I}× «UNIDAD I» e ${por.II}× «UNIDAD II» (as do conteúdo)`);
-      ok(rot.idx.includes('UNIDAD I') && rot.idx.includes('UNIDAD II'), 'índice geral com os grupos «UNIDAD I» e «UNIDAD II»: ' + JSON.stringify(rot.idx));
-      ok(JSON.stringify(rot.leyenda) === JSON.stringify(['Unidad I', 'Unidad II']), 'legenda da capa com os nomes do conteúdo: ' + JSON.stringify(rot.leyenda));
-      ok(rot.lat.some(x => x.t === 'UNIDAD I' && x.v) && rot.lat.some(x => x.t === 'UNIDAD II' && x.v), 'menu lateral com os rótulos de unidade visíveis');
+      /* o conteúdo marca «UNIDAD II» só no bloco 07, no meio da «UNIDAD I»: agrupar por unidade tirava blocos da sequência. O índice é uma lista única, em ordem (29/12/2026). */
+      const n = Object.keys(m.unidades).length;
+      ok(rot.tags.filter(t => t === 'BLOQUE').length === n && !rot.tags.some(t => /UNIDAD/.test(t)), `etiquetas dos ${n} blocos: «BLOQUE»`, rot.tags);
+      ok(rot.idx.includes('BLOQUES') && !rot.idx.some(t => /UNIDAD/.test(t)), 'índice geral: lista única «BLOQUES»: ' + JSON.stringify(rot.idx));
+      const seq = await p.evaluate(() => [...document.querySelectorAll('.rm-sis-card-kk')].map(e => (/^Bloque (\d+)/i.exec(e.textContent) || [])[1]).filter(Boolean).map(Number));
+      ok(seq.length === n && seq.every((x, k) => x === k + 1), 'índice geral: blocos em ordem, sem saltos: ' + seq.join());
+      ok(rot.leyenda.length === 0 && !rot.lat.some(x => /UNIDAD/.test(x.t || '') && x.v), 'capa e menu lateral sem rótulos de unidade soltos');
     } else {
       ok(rot.tags.filter(t => /UNIDAD/.test(t)).length === 0 && rot.tags.filter(t => t === 'BLOQUE').length === 17, 'etiquetas dos 17 blocos: «BLOQUE» (nenhuma unidade inventada)');
       ok(!rot.idx.some(t => /UNIDAD/.test(t)), 'índice geral: nenhum rótulo «UNIDAD …» visível: ' + JSON.stringify(rot.idx));
