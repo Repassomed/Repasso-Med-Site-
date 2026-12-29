@@ -3,7 +3,7 @@ Issue: #1254 · fila 5 (ilustrações que faltam para o índice geral) + correç
 Objetivo: cada card do índice geral precisa de uma ilustração própria. Faltam 31 imagens novas e 1 correção.
 Padrão: seção «Padrão técnico» de `coordination/arte/PROMPT-WORK-ARTE-RESTANTES-2026-12-22.md` e o conjunto já mesclado da própria matéria em `Repasso-Med-Site--main/Atual - Copia/assets/art/<slug>/`: colagem de papel recortado, mesma paleta e acabamento; WEBP 1200×800; sem letras, números ou rótulos desenhados; sem marcas, personagens nem pessoas reais. O assunto principal fica no centro, porque o card recorta as bordas (faixa larga no computador, quase quadrada no celular). Cada parte deve ser visualmente diferente da imagem do seu bloco principal. Ler antes a seção de cada id em `Repasso-Med-Site--main/Atual - Copia/netlify/functions/materias-privadas/<slug>.html`.
 
-A) CORREÇÃO, na branch da PR #1689 (`work/1254-art-fisiopatologia-ii-fila3-20261228`)
+A) CORREÇÃO (JÁ FEITA e mesclada na #1689 em 29/12), na branch da PR #1689 (`work/1254-art-fisiopatologia-ii-fila3-20261228`)
 bloco-21.webp → fp2b21 → Meningitis: o exsudato com neutrófilos deve ficar DENTRO do espaço subaracnóideo (entre aracnoide e pia-máter, entre as trabéculas, acompanhando os sulcos), não acima da aracnoide. Ordem das camadas: crânio, dura, aracnoide, pia, córtex.
 
 B) NOVAS, uma PR por matéria, nesta ordem. Só ADICIONAR arquivos com esta numeração; não renomear nem alterar os existentes.
