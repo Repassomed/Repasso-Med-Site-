@@ -22,3 +22,18 @@ lateral-02.webp — 600×600 — neurônio e mielina
 lateral-03.webp — 600×600 — avaliação clínica
 
 Dimensões: blocos 1200×800. As ilustrações não contêm texto desenhado.
+
+Partes adicionais do índice geral (fila 5; ordem dos cards):
+bloco-16.webp → neub02 → 🗣️ Parte 2 · Lenguaje y afasias
+bloco-17.webp → neub03 → 🚶 Parte 3 · Facies, actitud y marcha · atención
+bloco-18.webp → neub05 → 😶 Parte 2 · Pares craneales V, VII y VIII · la cara y el oído
+bloco-19.webp → neub07 → 💪 Parte 2 · Sistema motor · fuerza, tono y reflejos
+bloco-20.webp → neub08 → 🖐️ Parte 3 · Sistema sensitivo · vías y modalidades
+bloco-21.webp → neub10 → 📉 Parte 2 · Síndromes deficitarios y centrales
+bloco-22.webp → neub12 → 🪜 Parte 2 · Síndromes alternos del tronco encefálico
+bloco-23.webp → neub13 → 🪢 Parte 3 · Síndromes medulares
+bloco-24.webp → neub15 → 🔌 Parte 2 · Síndromes periféricos y radiculares
+bloco-25.webp → neub16 → 🔗 Parte 3 · Síndromes de la unión neuromuscular
+bloco-26.webp → neub19 → 📚 Complemento por literatura · temas sin slide-fuente
+bloco-27.webp → neub26 → 🤕 Parte 2 · Cefaleas primarias
+
