@@ -160,7 +160,9 @@
     c.appendChild(fila);
     var msg = el('div', 'rm-op-m'); msg.setAttribute('role', 'status');
     c.appendChild(msg);
-    var caja = null, valor = previa ? previa.valor : 0, ocupado = false;
+    var caja = null, valor = previa ? previa.valor : 0;
+    /* nota e sugestão gravam a MESMA linha: um envio por vez, senão o mais lento pisa a última escolha */
+    var ocupado = false, ESPERA = 'Esperá un segundo, estamos guardando...';
 
     function avisar(t, mal) { msg.textContent = t; msg.classList.toggle('mal', !!mal); }
     function pintar() {
@@ -187,14 +189,15 @@
       env.addEventListener('click', function () {
         var t = ta.value.trim();
         if (t.length < 3) { avisar('Escribí un poquito más, por favor.', true); ta.focus(); return; }
-        env.disabled = true; env.textContent = 'Enviando...';
+        if (ocupado) { avisar(ESPERA); return; }
+        ocupado = true; env.disabled = true; env.textContent = 'Enviando...';
         enviar(valor, t).then(function () {
           abrirCaja(false);
           avisar('¡Gracias! Tu sugerencia llegó. Si te respondemos, lo vas a ver en «Mis mensajes».');
         }).catch(function (e) {
           env.disabled = false; env.textContent = 'Enviar sugerencia';
           avisar(mensajeError(e), true);
-        });
+        }).then(function () { ocupado = false; });
       });
       caja.appendChild(et); caja.appendChild(ta); caja.appendChild(env);
       c.appendChild(caja);
@@ -206,7 +209,7 @@
       var e = el('span', 'rm-op-e', o.e); e.setAttribute('aria-hidden', 'true');
       b.appendChild(e); b.appendChild(el('span', '', o.t));
       b.addEventListener('click', function () {
-        if (ocupado) return;
+        if (ocupado) { avisar(ESPERA); return; }
         var antes = valor;
         ocupado = true; valor = o.v; pintar(); avisar('Guardando...');
         enviar(o.v).then(function () {

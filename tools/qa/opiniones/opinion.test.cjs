@@ -27,6 +27,7 @@ const simular = (modo) => {
     if (window.__modo === 'sin-migration') return Promise.resolve({ data: null, error: { message: 'Could not find the function public.' + f + ' in the schema cache' } });
     if (window.__modo === 'falla' && f === 'opinar') return Promise.resolve({ data: null, error: { message: 'network' } });
     if (f === 'mis_opiniones') return Promise.resolve({ data: Object.values(window.__db), error: null });
+    if (f === 'opinar' && window.__modo === 'lenta') return new Promise(r => { window.__soltar = () => { window.__db[a.p_bloque + a.p_lugar] = { bloque: a.p_bloque, lugar: a.p_lugar, valor: a.p_valor }; r({ data: { ok: true }, error: null }); }; });
     if (f === 'opinar') { window.__db[a.p_bloque + a.p_lugar] = { bloque: a.p_bloque, lugar: a.p_lugar, valor: a.p_valor }; return Promise.resolve({ data: { ok: true }, error: null }); }
     return Promise.resolve({ data: null, error: null });
   };
@@ -89,6 +90,28 @@ const simular = (modo) => {
     await page.evaluate(() => { window.__modo = 'falla'; });
     await c.getByRole('button', { name: 'Regular' }).click(); await page.waitForTimeout(100);
     ok(/Muy bueno/.test(await c.locator('[aria-pressed="true"]').textContent()) && /No se pudo/.test(await c.locator('.rm-op-m').textContent()), 'falha de rede não voltou à resposta anterior');
+    /* rede lenta: nota e sugestão gravam a mesma linha, então só um envio por vez, nos dois sentidos */
+    const nOp = () => page.evaluate(() => window.__rpc.filter(x => x[0] === 'opinar').length);
+    const marcado = () => c.locator('[aria-pressed="true"]').textContent();
+    const soltar = async () => { await page.evaluate(() => window.__soltar()); await page.waitForTimeout(100); };
+    await page.evaluate(() => { window.__modo = 'ok'; });
+    await c.getByRole('button', { name: 'No me gustó' }).click(); await page.waitForTimeout(100);
+    await c.locator('textarea').fill('Con red lenta.');
+    await page.evaluate(() => { window.__modo = 'lenta'; });
+    let n0 = await nOp();
+    await c.locator('.rm-op-s').click();
+    await c.getByRole('button', { name: 'Muy bueno' }).click();
+    ok(await nOp() === n0 + 1 && /No me gustó/.test(await marcado()), 'mudou a nota com a sugestão ainda em envio');
+    await soltar();
+    ok(/llegó/.test(await c.locator('.rm-op-m').textContent()), 'sugestão lenta não confirmou');
+    await c.getByRole('button', { name: 'No me sirvió' }).click(); await soltar();
+    await c.locator('textarea').fill('Otra más.');
+    n0 = await nOp();
+    await c.getByRole('button', { name: 'Muy bueno' }).click();
+    await c.locator('.rm-op-s').click();
+    ok(await nOp() === n0 + 1, 'enviou a sugestão com a nota ainda em envio');
+    await soltar();
+    ok(/Muy bueno/.test(await marcado()) && await page.evaluate(() => Object.values(window.__db)[0].valor) === 5, 'tela e banco divergem depois da rede lenta');
     await foto('exame', page.locator('.rm-op[data-rm-op="examen"]').first());
     await ctx.close();
   }
