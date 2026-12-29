@@ -36,3 +36,22 @@ As 27 matérias ativam o tema, têm índice geral, Fraunces nos títulos, Spectr
 ## Pendente / não coberto
 - Conteúdo interno além da primeira tabela, flashcards, infografias, áudio.
 - Fontes reais (Google Fonts), contraste medido, 768 px.
+
+## Correção — tabelas cortadas no celular (achado ALTO)
+
+**Causa confirmada.** Em 390 px a tabela empilhava em cartões, mas `styles.css` (`.rmc-scroll table{min-width:520px}`) e a rolagem horizontal do contêiner continuavam valendo: texto cortado à direita e faixa branca. Medido antes: tabela com 520 px de largura numa tela de 390 px, nas 17 matérias. Na conferência apareceu um **segundo defeito** do mesmo achado: nas tabelas sem `<thead>` (embriologia, anatomia-i, farmacologia-ii, histologia-i-practica, entre outras) a linha de cabeçalho é `<th>` dentro do `tbody`, não empilhava e ficava como faixa horizontal cortada; os `<th>` usados como título de linha também ficavam fora do cartão.
+
+**Regra adicionada** (só `assets/rm-materia-sistema.css`, dentro do `@media (max-width: 699.98px)` que já empilha, escopo `html.rm-sis … table:not(.s2-scroll *)`; não afeta desktop nem matérias sem tema):
+
+1. `width:100%; min-width:0; max-width:100%; box-sizing:border-box` na tabela empilhada.
+2. `.rmc-scroll { overflow-x: visible }` (o contêiner já não precisa rolar).
+3. `tbody tr:first-child:not(:has(td)) { display:none }`: a linha de cabeçalho só com `<th>` some como o `thead`; o nome da coluna já vem em `data-rm-label`.
+4. `tbody tr:has(td) > th { display:block … }`: o `<th>` de título de linha vira o título do cartão, no mesmo estilo de `td:first-child`.
+
+**Resultado a 390 px (primeira tabela de cada matéria):** as 17 passam de 520 px para 356 px (a largura visível), sem transbordo e sem faixa branca. Semiología II e fisiopatologia (já corretas) ficam em 358 px, iguais. Capturas: `fix-tabelas-390-a.jpg` e `fix-tabelas-390-b.jpg` (cada matéria, ANTES e DEPOIS lado a lado; as 17 + semiologia-ii + fisiopatologia).
+
+**Desktop (1280 px):** neurologia, histologia-ii e semiologia-ii, antes e depois, sem diferença visível (`fix-tabelas-1280.jpg`).
+
+**Testes:** `sistema.test.cjs` 124/124 OK; `nav-sistema.test.cjs` 216 OK, 0 falhas.
+
+**Limites:** conferi a primeira tabela de cada matéria, não todas. Tabelas dentro de `.s2-scroll` (Semiología II) seguem excluídas, como antes. A regra `:has()` exige navegador moderno; em navegador sem `:has()` o cabeçalho `<th>` apareceria como antes (sem piorar). Não alterei `styles.css`, `design-system-repasso.css`, HTML, `rm-pilot.js` nem `index.html`.
