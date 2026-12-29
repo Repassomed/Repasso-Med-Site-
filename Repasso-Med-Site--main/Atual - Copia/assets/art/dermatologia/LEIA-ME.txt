@@ -16,3 +16,10 @@ lateral-02.webp — 600×600 — dermatoscopia
 lateral-03.webp — 600×600 — investigação microscópica
 
 Dimensões: blocos 1200×800. As ilustrações não contêm texto desenhado.
+
+Partes adicionais do índice geral (fila 5; ordem dos cards):
+bloco-10.webp → dermb02 → ✏️ Parte 2 · El lenguaje de las lesiones
+bloco-11.webp → dermb03 → 💊 Parte 3 · Confirmar y tratar · recursos diagnósticos y terapéutica
+bloco-12.webp → dermb12 → ☀️ Parte 2 · Cáncer de piel no melanoma · el sol lleva la cuenta
+bloco-13.webp → dermb13 → ⚫ Parte 3 · Melanoma · lo que decide es la profundidad
+
