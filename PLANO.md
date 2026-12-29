@@ -1,6 +1,6 @@
 # PLANO ATUAL DO REPASSO MED
 
-**Atualizado:** 27/12/2026 02:10 UTC · Claude 5 (gerente)
+**Atualizado:** 29/12/2026 21:10 UTC · Claude 5 (gerente) — novo §5-A com os pedidos do Gabriel em aberto
 Arquivo enxuto: só o que vale **agora**. O histórico completo (todos os blocos «Estado», seções 0–6 antigas) está em `coordination/historico/PLANO-historico-ate-2026-12-08.md` — é evidência histórica, não estado atual.
 Quem muda o estado de algo atualiza **este** arquivo: troca o bloco §7 «Estado atual» (não empilha blocos novos) e, se quiser guardar o anterior, acrescenta-o ao fim do histórico.
 
@@ -596,6 +596,28 @@ José informa a última PR publicada; o gerente limpa esta lista até ela.
   4. **#1028** FINAL FAR (Farmaco II) lotes FF-3…FF-6.
   5. PDF de 47 MB de Farmaco II (pp. 9–38): conector não baixa → se ninguém conseguir dividir, **pedir a José** que divida em partes ≤ 4 MB.
 - Se o Work voltar, recebe só tarefas novas (nada do que já foi assumido acima).
+
+## 5-A. Pedidos do Gabriel em aberto (registro 29/12/2026 · Claude 5) — não esquecer
+
+Ordem de execução e dono. Bioestadística e Imagenología **congeladas** (Gabriel 29/12 12:31) e fora de todos os itens abaixo até ordem contrária. Conteúdo médico passa **primeiro pelo Codex** (Gabriel 29/12 19:42).
+
+| # | Pedido | Situação | Dono | Próximo passo |
+|---|---|---|---|---|
+| G1 | Índice geral com abertura, navegação por bloco e cores em degradê (Semiología II em todas) | **#1719** pronta, Codex sem achado grave | thread de layout | Gabriel mescla e publica; teste com a conta dele |
+| G2 | Avaliação do aluno por bloco (5 botões no meio do resumo e das questões de exame, caixa de sugestão nas negativas) + abas Opiniones e Accesos no admin | **#1718** aberta | thread de opiniões | `@codex review`, Gabriel roda os 2 SQLs (20261229_01 e _02), mescla e publica |
+| G3 | **Barra de progresso do aluno** (por bloco no card do índice e por matéria na capa: quanto leu e quantas questões fez) | **não começada** (o código atual não inventa progresso) | thread de layout, depois da #1719 (mesmos arquivos) | 1.ª versão só no aparelho do aluno (sem escrita nova no Supabase); sincronizar entre aparelhos só com OK do Gabriel |
+| G4 | **Programa Q:** questões complementares de todas as matérias reescritas no padrão das «Basada en preguntas de examen» do banco; enxugar complementares e flashcards repetidos; editorial focado no principal do resumo | **piloto a abrir** | Claude 4 (rodada), Codex revisa | Piloto: Toxicología Bloque 01. Depois, uma PR por bloco, nesta ordem de matérias: Fisiopatología II, Ortopedia, Toxicología, Anestesiología, Oftalmología, Histología II, Biología, AP II Práctica, Medicina Legal, Guaraní, Semiología II, Farmacología II, Neurología, Dermatología, Embriología, Farmacología I; por último as sem questão de prova (Anatomía I, Histología II Práctica, Fisiopatología I, Semiología, Histología I Práctica, AP Práctica, Internacionalización, Medicina Familiar) |
+| G5 | Infográficos refeitos aos poucos com o Work | **espera o padrão do Gabriel no Drive** (ainda não há pasta) | Gabriel → Work | Quando a pasta existir: inventário por matéria do que reaproveitar, depois uma matéria por PR |
+| G6 | Ilustrações dos cards do índice (31 novas) | **#1720, #1722–#1725** abertas, conferidas pelo gerente, Codex pedido | Work → Claude 5 | Mesclar com Codex sem achado; depois a thread de layout liga nos cards |
+| G7 | Auditoria anatômica das ilustrações já mescladas (como o erro da meningite) | comando da fila 6 enviado ao Gabriel | Work | Uma PR por matéria só com as imagens corrigidas |
+
+**Regras do Programa Q (G4), por bloco:**
+1. Modelo = as questões «Basada en preguntas de examen» do banco daquela matéria (caso clínico ou situação concreta, uma única melhor resposta, distratores plausíveis, raciocínio e não decoreba).
+2. Complementar que repete ponto já cobrado por questão de prova → recolhida em «➕ Más preguntas complementarias» (mesmo id) ou fundida pela 8-A.1-B; nada é apagado.
+3. Complementar que cobre ponto próprio → reformulada no padrão de exame **no lugar, mesmo id, mesma resposta científica**; nunca inventar gabarito; bloco = banco.
+4. Flashcards: tirar só os repetidos ou de detalhe sem valor; conferir grifos/notas dos alunos no Supabase (só leitura) antes de mexer.
+5. Resumo: reforçar o que as questões de prova cobram (8-A.2-B, prioridade silenciosa), sem linguagem de prova para o aluno e sem cortar texto grifado.
+6. PR com contagens antes/depois, ids e Cartão de Merge; Codex obrigatório (grupo B).
 
 ## 6. Pendências que dependem de José
 
