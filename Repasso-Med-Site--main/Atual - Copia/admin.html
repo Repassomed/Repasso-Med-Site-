@@ -402,6 +402,34 @@
   .fin-pen .who small{display:block;color:var(--ink-soft);font-weight:400;font-size:11.5px;}
   .fin-pen .dates{font-size:11px;color:var(--ink-soft);text-align:right;line-height:1.5;}
   .fin-pen .dates b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums;}
+
+  /* ===== OPINIONES · escala divergente: rojo ← gris → azul ===== */
+  .op-bar{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--panel);}
+  .op-bar i{display:block;min-width:3px;height:100%;}
+  .op-bar.big{height:26px;margin-top:12px;}
+  .op-1{background:#c0392b;}.op-2{background:#e39a90;}.op-3{background:#c9c4b8;}.op-4{background:#7aa9dc;}.op-5{background:#2463a8;}
+  .op-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;}
+  .op-leg span{display:inline-flex;align-items:center;gap:6px;}
+  .op-leg i{width:11px;height:11px;border-radius:3px;flex:0 0 auto;}
+  .op-leg b{font-variant-numeric:tabular-nums;}
+  .op-tbl .fin-th,.op-tbl .fin-tr{grid-template-columns:minmax(150px,1fr) minmax(140px,1.2fr) 92px 92px 92px;}
+  .op-tbl .fin-tr.mat{cursor:pointer;width:100%;text-align:left;background:var(--panel);color:var(--ink);border-radius:0;font-weight:400;}
+  .op-tbl .fin-tr.mat:hover{background:var(--panel2);}
+  .op-tbl .fin-tr.blq{background:var(--panel2);padding-left:28px;}
+  .op-tbl .fin-tr.blq .nm{font-weight:400;font-size:13px;}
+  .op-sel{width:auto;max-width:100%;}
+  /* ===== ACCESOS · uso del sitio ===== */
+  .uso-tbl .fin-th,.uso-tbl .fin-tr{grid-template-columns:minmax(110px,1fr) repeat(4,minmax(110px,1fr));}
+  .uso-tbl .num small{display:block;font-size:11px;color:var(--ink-soft);font-weight:400;line-height:1.35;}
+  .uso-cta .fin-th,.uso-cta .fin-tr{grid-template-columns:1fr 110px 130px;}
+  .uso-on{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .uso-on span{padding:6px 11px;border-radius:999px;background:rgba(29,122,79,.08);border:1px solid rgba(29,122,79,.25);font-size:13px;overflow-wrap:anywhere;}
+  .uso-on small{color:var(--ink-soft);}
+  .fin-tr .num .lb{display:none;}
+  @media(max-width:700px){
+    .op-tbl .fin-tr,.uso-tbl .fin-tr,.uso-cta .fin-tr{grid-template-columns:1fr;gap:5px;}
+    .fin-tr .num .lb{display:inline;color:var(--ink-soft);font-size:12px;}
+  }
 </style>
 </head>
 <body>
@@ -448,6 +476,7 @@
     <button class="adm-tab" id="navSales" onclick="showView('sales')">Ventas</button>
     <button class="adm-tab" id="navFin" onclick="showView('fin')">Financiero</button>
     <button class="adm-tab" id="navAcc" onclick="showView('acc')">Accesos</button>
+    <button class="adm-tab" id="navOp" onclick="showView('op')">Opiniones</button>
     <button class="adm-tab" id="navAds" onclick="showView('ads')">Anuncios</button>
     <button class="adm-tab" id="navAportes" onclick="showView('aportes')">Aportes<span id="navAportesBadge" class="tabbadge hidden"></span></button>
   </div>
@@ -749,9 +778,32 @@
        =================================================================== -->
   <div id="accView" class="hidden">
 
+    <!-- USO: en línea, entradas × cuentas, tiempo por visita (admin_acc_uso) -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <label style="margin:0;">Quién está entrando</label>
+        <label style="margin:0;">En línea ahora</label>
+        <button class="btn-ghost" onclick="loadUso()">Actualizar</button>
+      </div>
+      <div id="usoOnline"><p class="muted">Cargando...</p></div>
+    </div>
+    <div class="card">
+      <label>Entradas al sitio</label>
+      <div id="usoPeriodos"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <label style="margin:0;">Entradas por cuenta</label>
+        <div class="fin-tg">
+          <button class="fin-tb active" data-u="7d"  onclick="usoSetCuentas('7d')">7 días</button>
+          <button class="fin-tb"        data-u="30d" onclick="usoSetCuentas('30d')">30 días</button>
+        </div>
+      </div>
+      <div id="usoCuentas"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <label style="margin:0;">Estado de las cuentas</label>
         <button class="btn-ghost" onclick="loadAcc()">Actualizar</button>
       </div>
       <div id="accStats" class="dash-grid"><p class="muted">Cargando...</p></div>
@@ -799,6 +851,39 @@
       <p id="accMsg" class="err" style="margin:10px 0 0;"></p>
       <div id="accList" class="ulist"></div>
       <div id="accPag" style="display:flex;gap:8px;align-items:center;margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- OPINIONES: los 5 botones del resumen y de las preguntas de examen -->
+  <div id="opView" class="hidden">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div class="fin-tg" id="opPer">
+          <button class="fin-tb" data-d="7" onclick="opSet('dias',7)">7 días</button>
+          <button class="fin-tb active" data-d="30" onclick="opSet('dias',30)">30 días</button>
+          <button class="fin-tb" data-d="" onclick="opSet('dias',null)">Todo</button>
+        </div>
+        <div class="fin-tg" id="opLugar">
+          <button class="fin-tb active" data-l="" onclick="opSet('lugar','')">Todo</button>
+          <button class="fin-tb" data-l="resumen" onclick="opSet('lugar','resumen')">Resúmenes</button>
+          <button class="fin-tb" data-l="examen" onclick="opSet('lugar','examen')">Preguntas de examen</button>
+        </div>
+        <button class="btn-ghost" onclick="loadOp()">Actualizar</button>
+      </div>
+      <p id="opMsg" class="err" style="margin:10px 0 0;"></p>
+      <div id="opGeneral"></div>
+    </div>
+    <div class="card">
+      <label>Por materia</label>
+      <p class="muted" style="margin:6px 0 0;">Primero las que tienen más opiniones negativas. Tocá una materia para ver sus bloques.</p>
+      <div id="opMaterias"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <label style="margin:0;" for="opSlug">Sugerencias escritas</label>
+        <select id="opSlug" class="op-sel" onchange="opComentarios()"><option value="">Todas las materias</option></select>
+      </div>
+      <div id="opComs" style="margin-top:12px;"></div>
     </div>
   </div>
 
@@ -1280,9 +1365,7 @@ function accRenderStats(r){
     '<div class="stat' + (cls ? ' ' + cls : '') + '"><div class="n">' + n + '</div>' +
     '<div class="l">' + l + '</div>' + (extra || '') + '</div>';
   document.getElementById('accStats').innerHTML =
-    st(finNum(r.hoy),          'Activos hoy', '', 'live') +
-    st(finNum(r.semana),       'Últimos 7 días') +
-    st(finNum(r.mes),          'Últimos 30 días') +
+    st(finNum(r.mes),          'Vistas en los últimos 30 días') +
     st(finNum(r.inactivos_30), 'Inactivos +30 días') +
     st(finNum(r.nunca),        'Nunca dieron señal') +
     st(finNum(r.total),        'Cuentas en total',
@@ -2141,7 +2224,20 @@ async function loadDashboard(){
     return;
   }
   const d = data || {};
-  const tiles = [
+  /* con admin_acc_uso: cuentas distintas y entradas dichas por separado, los mismos
+     números que la pestaña Accesos. Sin la migration, los indicadores de siempre. */
+  const u = await usoPedir();
+  const uso = u.data, p = {};
+  ((uso && uso.periodos) || []).forEach(x => { p[x.k] = x; });
+  const doble = (x, l) => ({ n: finNum(x.cuentas), l: l, x: finNum(x.entradas) + ' entradas en total' });
+  const tiles = uso ? [
+    { n: finNum(uso.online), l: 'En línea ahora', live:true },
+    doble(p.hoy, 'Cuentas que entraron hoy'),
+    doble(p['7d'], 'Cuentas en 7 días'),
+    doble(p['30d'], 'Cuentas en 30 días'),
+    { n: usoMin(p['7d'].media_min), l: 'Tiempo medio por visita (7 días)' },
+    { n: finNum(d.total_users), l: 'Cuentas registradas', x: finNum(d.active_users) + ' habilitadas' },
+  ] : [
     { n: d.online_now ?? 0,    l: 'En línea ahora', live:true },
     { n: d.total_users ?? 0,   l: 'Usuarios registrados' },
     { n: d.active_users ?? 0,  l: 'Usuarios activos' },
@@ -2153,7 +2249,7 @@ async function loadDashboard(){
   grid.innerHTML = tiles.map(t => `
     <div class="stat ${t.live ? 'live' : ''}">
       <div class="n">${t.live ? '<span class="dot"></span>' : ''}${t.n}</div>
-      <div class="l">${t.l}</div>
+      <div class="l">${t.l}</div>${t.x ? `<span class="fin-var none">${t.x}</span>` : ''}
     </div>`).join('');
 
   const list = Array.isArray(d.recent) ? d.recent : [];
@@ -2173,11 +2269,196 @@ async function loadDashboard(){
 }
 
 /* =====================================================================
+   ACCESOS · USO DEL SITIO  (migration 20261229_02)
+   Una entrada = abrir el sitio con la cuenta (access_log). La misma cuenta que
+   entra 5 veces suma 5 entradas y 1 cuenta. Visita = latidos con menos de
+   10 min entre uno y otro; de ahí sale el tiempo.
+   ===================================================================== */
+let USO = { data:null, cuentas:'7d' };
+const USO_FALTA = 'Falta correr la migration 20261229_02_admin_uso_accesos.sql en Supabase.';
+function faltaFuncion(e){ return /could not find the function|does not exist|schema cache/i.test((e && e.message) || ''); }
+
+async function usoPedir(){
+  const r = await sb.rpc('admin_acc_uso', { p_tz: accTz() });
+  if(!r.error && r.data) USO.data = r.data;
+  return r;
+}
+function usoMin(m){
+  if(m === null || m === undefined) return '—';
+  const n = Number(m);
+  if(n < 1) return '< 1 min';
+  if(n < 60) return Math.round(n) + ' min';
+  const t = Math.round(n);
+  return Math.floor(t / 60) + ' h ' + String(t % 60).padStart(2, '0') + ' min';
+}
+function usoVar(cur, ant, contra){
+  if(!ant) return '<small>sin datos anteriores para comparar</small>';
+  const d = Math.round((cur - ant) / ant * 100);
+  return '<small>' + (d > 0 ? '▲ +' + d : d < 0 ? '▼ ' + d : '=  0') + ' % vs. ' + contra + '</small>';
+}
+async function loadUso(){
+  const on = document.getElementById('usoOnline');
+  const r = await usoPedir();
+  if(r.error){
+    on.innerHTML = '<p class="err">' + (faltaFuncion(r.error) ? USO_FALTA : 'Error: ' + escapeHtml(r.error.message)) + '</p>';
+    document.getElementById('usoPeriodos').innerHTML = '';
+    document.getElementById('usoCuentas').innerHTML = '';
+    return;
+  }
+  const d = r.data;
+  on.innerHTML =
+    '<div class="dash-grid"><div class="stat live"><div class="n"><span class="dot"></span>' + finNum(d.online) + '</div>' +
+      '<div class="l">' + (Number(d.online) === 1 ? 'alumno con el sitio abierto' : 'alumnos con el sitio abierto') + '</div></div></div>' +
+    (d.online_lista.length ? '<div class="uso-on">' + d.online_lista.map(x =>
+      '<span title="' + escapeHtml(x.email || '') + '">' + escapeHtml(x.nombre || x.email || 'Alumno') +
+      (x.desde ? ' <small>desde ' + new Date(x.desde).toLocaleTimeString('es', { hour:'2-digit', minute:'2-digit' }) + '</small>' : '') +
+      '</span>').join('') + '</div>' : '') +
+    '<p class="muted" style="margin:10px 0 0;">Señal recibida en los últimos 3 minutos. Las cuentas administradoras no cuentan en esta pantalla.</p>';
+
+  const ROT = { hoy:['Hoy','ayer a esta hora'], '7d':['Últimos 7 días','los 7 anteriores'], '30d':['Últimos 30 días','los 30 anteriores'] };
+  document.getElementById('usoPeriodos').innerHTML =
+    '<div class="fin-tbl uso-tbl"><div class="fin-th"><span>Período</span><span class="num">Cuentas distintas</span>' +
+      '<span class="num">Entradas totales</span><span class="num">Entradas por cuenta</span><span class="num">Tiempo por visita</span></div>' +
+    d.periodos.map(p => '<div class="fin-tr"><div class="nm">' + ROT[p.k][0] + '</div>' +
+      '<div class="num"><span class="lb">Cuentas distintas: </span><b>' + finNum(p.cuentas) + '</b>' + usoVar(p.cuentas, p.cuentas_ant, ROT[p.k][1]) + '</div>' +
+      '<div class="num"><span class="lb">Entradas totales: </span><b>' + finNum(p.entradas) + '</b>' + usoVar(p.entradas, p.entradas_ant, ROT[p.k][1]) + '</div>' +
+      '<div class="num"><span class="lb">Entradas por cuenta: </span><b>' + (p.cuentas ? (p.entradas / p.cuentas).toLocaleString('es-AR', { maximumFractionDigits:1 }) : '—') + '</b></div>' +
+      '<div class="num"><span class="lb">Tiempo por visita: </span><b>' + usoMin(p.media_min) + '</b><small>' +
+        (p.visitas ? 'la mitad dura ' + usoMin(p.mediana_min) + ' o menos' : 'todavía sin visitas medidas') + '</small></div></div>').join('') + '</div>' +
+    '<div class="fin-warn"><b>Cuentas distintas</b>: cada alumno cuenta una vez, aunque entre muchas. <b>Entradas</b>: cada vez que se abre o se recarga el sitio. ' +
+      '<b>Tiempo</b>: ' + (d.tiempo_desde ? 'se mide desde el ' + new Date(d.tiempo_desde).toLocaleDateString('es') : 'empieza a medirse con la próxima entrada') +
+      '; una pestaña olvidada abierta sube el promedio, por eso se muestra también la duración de la mitad de las visitas.</div>';
+  usoPintarCuentas();
+}
+function usoSetCuentas(k){ USO.cuentas = k; usoPintarCuentas(); }
+function usoPintarCuentas(){
+  document.querySelectorAll('[data-u]').forEach(b => b.classList.toggle('active', b.dataset.u === USO.cuentas));
+  const l = (USO.data && USO.data['cuentas_' + USO.cuentas]) || [];
+  document.getElementById('usoCuentas').innerHTML = !l.length ? '<p class="muted">Nadie entró en este período.</p>' :
+    '<div class="fin-tbl uso-cta"><div class="fin-th"><span>Las 20 cuentas que más entraron</span><span class="num">Entradas</span><span class="num">Tiempo total</span></div>' +
+    l.map(x => '<div class="fin-tr"><div class="nm">' + escapeHtml(x.nombre || '(sin nombre)') + '<small>' + escapeHtml(x.email || '') + '</small></div>' +
+      '<div class="num"><span class="lb">Entradas: </span><b>' + finNum(x.entradas) + '</b></div>' +
+      '<div class="num"><span class="lb">Tiempo total: </span>' + usoMin(x.minutos) + '</div></div>').join('') + '</div>';
+}
+
+
+/* =====================================================================
+   OPINIONES DE LOS ALUMNOS  (migration 20261229_01)
+   Una respuesta por alumno y lugar; si cambia de idea, vale la última.
+   ===================================================================== */
+const OP_ROT = ['', 'No me sirvió', 'No me gustó', 'Regular', 'Bueno', 'Muy bueno'];
+const OP_LUGAR = { resumen:'Resumen', examen:'Preguntas de examen' };
+let OP = { dias:30, lugar:'', data:null, abiertas:{}, orden:[], gen:0 };
+
+function opSet(k, v){ OP[k] = v; if(k === 'dias') loadOp(); else opPintar(); }
+function opSuma(filas){
+  const s = { n:0, v:[0,0,0,0,0,0] };
+  filas.forEach(f => { s.v[f.valor] += Number(f.n); s.n += Number(f.n); });
+  s.neg = s.v[1] + s.v[2]; s.pos = s.v[4] + s.v[5];
+  return s;
+}
+function opPct(a, n){ return n ? Math.round(a / n * 100) + ' %' : '—'; }
+function opBarra(s, big){
+  const t = [1,2,3,4,5].map(i => OP_ROT[i] + ': ' + s.v[i] + ' (' + opPct(s.v[i], s.n) + ')');
+  return '<div class="op-bar' + (big ? ' big' : '') + '" role="img" aria-label="' + t.join(', ') + '">' +
+    [1,2,3,4,5].map(i => s.v[i] ? '<i class="op-' + i + '" style="flex:' + s.v[i] + ' 1 0" title="' + t[i-1] + '"></i>' : '').join('') + '</div>';
+}
+function opFila(nombre, s, extra){
+  return '<div class="nm">' + nombre + '</div><div>' + opBarra(s) + '</div>' +
+    '<div class="num"><span class="lb">Respuestas: </span><b>' + finNum(s.n) + '</b>' + (extra || '') + '</div>' +
+    '<div class="num"><span class="lb">Positivas: </span>' + opPct(s.pos, s.n) + '</div>' +
+    '<div class="num"><span class="lb">Negativas: </span>' + opPct(s.neg, s.n) + '</div>';
+}
+async function loadOp(){
+  const gen = ++OP.gen, msg = document.getElementById('opMsg');
+  msg.textContent = '';
+  const r = await sb.rpc('admin_opiniones_resumen', { p_dias: OP.dias });
+  if(gen !== OP.gen) return;
+  if(r.error){
+    msg.textContent = faltaFuncion(r.error) ? 'Falta correr la migration 20261229_01_opiniones_contenido.sql en Supabase.' : 'Error: ' + r.error.message;
+    ['opGeneral','opMaterias','opComs'].forEach(i => { document.getElementById(i).innerHTML = ''; });
+    return;
+  }
+  OP.data = r.data;
+  const sel = document.getElementById('opSlug'), antes = sel.value;
+  sel.innerHTML = '<option value="">Todas las materias</option>' + r.data.materias.slice()
+    .sort((a,b) => a.nombre.localeCompare(b.nombre))
+    .map(m => '<option value="' + escapeHtml(m.slug) + '">' + escapeHtml(m.nombre) + '</option>').join('');
+  sel.value = antes; if(sel.selectedIndex < 0) sel.value = '';
+  opPintar();
+  opComentarios();
+}
+function opPintar(){
+  document.querySelectorAll('#opPer [data-d]').forEach(b => b.classList.toggle('active', b.dataset.d === String(OP.dias || '')));
+  document.querySelectorAll('#opLugar [data-l]').forEach(b => b.classList.toggle('active', b.dataset.l === OP.lugar));
+  if(!OP.data) return;
+  const filas = OP.data.filas.filter(f => !OP.lugar || f.lugar === OP.lugar), s = opSuma(filas);
+  const prueba = Number(OP.data.pruebas_admin || 0);
+  const nota = prueba ? '<p class="muted" style="margin:10px 0 0;">Hay ' + prueba + ' respuesta(s) de cuentas administradoras: no entran en estos números.</p>' : '';
+  const g = document.getElementById('opGeneral'), mt = document.getElementById('opMaterias');
+  if(!s.n){
+    g.innerHTML = '<p class="muted" style="margin:14px 0 0;">Todavía no hay opiniones en este período.</p>' + nota;
+    mt.innerHTML = '<p class="muted">Sin datos.</p>';
+    return;
+  }
+  const st = (n, l, x) => '<div class="stat"><div class="n">' + n + '</div><div class="l">' + l + '</div>' + (x ? '<span class="fin-var none">' + x + '</span>' : '') + '</div>';
+  g.innerHTML = '<div class="dash-grid">' +
+      st(finNum(s.n), 'Respuestas', OP.lugar ? '' : 'de ' + finNum(OP.data.alumnos) + ' alumno(s)') +
+      st(opPct(s.pos, s.n), 'Positivas', 'Bueno + Muy bueno') +
+      st(opPct(s.neg, s.n), 'Negativas', 'No me sirvió + No me gustó') + '</div>' +
+    opBarra(s, true) +
+    '<div class="op-leg">' + [1,2,3,4,5].map(i => '<span><i class="op-' + i + '"></i>' + OP_ROT[i] + ' <b>' + s.v[i] + '</b> (' + opPct(s.v[i], s.n) + ')</span>').join('') + '</div>' + nota;
+
+  const nom = {}, por = {};
+  OP.data.materias.forEach(m => { nom[m.slug] = m; });
+  filas.forEach(f => { (por[f.slug] = por[f.slug] || []).push(f); });
+  OP.orden = Object.keys(por).map(k => ({ slug:k, f:por[k], s:opSuma(por[k]) }))
+    .sort((a,b) => b.s.neg / b.s.n - a.s.neg / a.s.n || b.s.n - a.s.n);
+  mt.innerHTML = '<div class="fin-tbl op-tbl"><div class="fin-th"><span>Materia</span><span>Distribución</span>' +
+      '<span class="num">Respuestas</span><span class="num">Positivas</span><span class="num">Negativas</span></div>' +
+    OP.orden.map((m, i) => {
+      const ab = !!OP.abiertas[m.slug];
+      let h = '<button type="button" class="fin-tr mat" aria-expanded="' + ab + '" onclick="opAbrir(' + i + ')">' +
+        opFila((ab ? '▾ ' : '▸ ') + escapeHtml((nom[m.slug] || {}).nombre || m.slug), m.s) + '</button>';
+      if(ab){
+        const b = {};
+        m.f.forEach(f => { const k = f.bloque + '|' + f.lugar; (b[k] = b[k] || []).push(f); });
+        h += Object.keys(b).sort((x, y) => x.localeCompare(y, 'es', { numeric:true })).map(k =>
+          '<div class="fin-tr blq">' + opFila(escapeHtml(b[k][0].titulo || b[k][0].bloque) + '<small>' + OP_LUGAR[b[k][0].lugar] + '</small>', opSuma(b[k])) + '</div>').join('');
+      }
+      return h;
+    }).join('') + '</div>';
+}
+function opAbrir(i){ const s = OP.orden[i].slug; OP.abiertas[s] = !OP.abiertas[s]; opPintar(); }
+
+async function opComentarios(){
+  const box = document.getElementById('opComs'), gen = OP.gen, slug = document.getElementById('opSlug').value;
+  const r = await sb.rpc('admin_opiniones_comentarios', { p_dias: OP.dias, p_slug: slug || null, p_limit: 100 });
+  if(gen !== OP.gen || slug !== document.getElementById('opSlug').value) return;
+  if(r.error){ box.innerHTML = '<p class="err">Error: ' + escapeHtml(r.error.message) + '</p>'; return; }
+  box.innerHTML = !r.data.length ? '<p class="muted">Todavía no hay sugerencias escritas en este período.</p>' :
+    r.data.map(c => '<div class="sug"><div class="top"><span class="who">' + escapeHtml(c.nombre || c.email || 'Alumno') + (c.es_admin ? ' (administrador)' : '') + '</span>' +
+      '<span class="meta">' + escapeHtml(new Date(c.fecha).toLocaleString('es')) + ' · ' + escapeHtml(c.materia) + ' · ' + escapeHtml(c.titulo || c.bloque) + ' · ' + OP_LUGAR[c.lugar] + '</span></div>' +
+      '<div class="op-leg" style="margin:0 0 6px;"><span><i class="op-' + Number(c.valor) + '"></i>' + OP_ROT[c.valor] + '</span></div>' +
+      '<div class="msg">' + escapeHtml(c.comentario) + '</div>' +
+      (c.feedback_id ? '<div class="acts"><button class="btn-primary" onclick="opResponder(\'' + escapeHtml(c.feedback_id) + '\')">Responder</button></div>' : '') + '</div>').join('');
+}
+/* la conversación vive en «Sugerencias de los alumnos»: se abre allí mismo */
+async function opResponder(id){
+  showView('users');
+  SUG_OPEN = id;
+  await loadFeedback();
+  const c = document.getElementById('sug-' + id);
+  if(c) c.scrollIntoView({ block:'center' });
+  else alert('Esta sugerencia ya no está entre las 50 más recientes de «Sugerencias de los alumnos».');
+}
+
+/* =====================================================================
    NAVEGAÇÃO ENTRE VIEWS (usuarios/panel  ↔  acceso por materia)
    ===================================================================== */
 function showView(which){
-  const views = { users:'searchView', subjects:'subjectsView', sales:'salesView', fin:'finView', acc:'accView', ads:'adsView', aportes:'aportesView' };
-  const navs  = { users:'navUsers',   subjects:'navSubjects',  sales:'navSales',  fin:'navFin',  acc:'navAcc',  ads:'navAds', aportes:'navAportes' };
+  const views = { users:'searchView', subjects:'subjectsView', sales:'salesView', fin:'finView', acc:'accView', op:'opView', ads:'adsView', aportes:'aportesView' };
+  const navs  = { users:'navUsers',   subjects:'navSubjects',  sales:'navSales',  fin:'navFin',  acc:'navAcc',  op:'navOp', ads:'navAds', aportes:'navAportes' };
   Object.keys(views).forEach(k=>{
     const v = document.getElementById(views[k]);
     if(v) v.classList.toggle('hidden', k !== which);
@@ -2188,7 +2469,8 @@ function showView(which){
   if(which === 'subjects') loadSubjectAccess();
   if(which === 'sales')    loadSales();
   if(which === 'fin')      loadFin();
-  if(which === 'acc')      loadAcc();
+  if(which === 'acc')    { loadUso(); loadAcc(); }
+  if(which === 'op')       loadOp();
   if(which === 'ads')      loadAds();
   if(which === 'aportes')  loadAportes();
 }
@@ -2429,7 +2711,7 @@ function finSeries(rows, from, to){
    com a rede ruim da faculdade e não depende de CDN nenhum. */
 function finSetMetric(m){
   FIN.metric = m;
-  document.querySelectorAll('.fin-tb').forEach(b =>
+  document.querySelectorAll('.fin-tb[data-m]').forEach(b =>
     b.classList.toggle('active', b.dataset.m === m));
   finDrawChart();
 }
