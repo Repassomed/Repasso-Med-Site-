@@ -136,6 +136,7 @@ html.rm-sis[data-rm-tema="embriologia"] {
    o índice mostra «13 bloques» e o grupo REPASO mantém o seu rótulo. */
 html.rm-sis[data-rm-tema="embriologia"] .rm-sis-idx-h + .rm-sis-idx-g > .rm-sis-ulab { display: none; }
 html.rm-sis[data-rm-tema="embriologia"] .rm-l2-tree-tools + .rm-sis-ulab--side { display: none; }
+html.rm-sis[data-rm-tema="embriologia"] .rm-nav-modeidx .rm-nav-mh + .rm-sis-idx-g > .rm-sis-ulab { display: none; }
 
 /* Guaraní (Nova Era) · terracota e vermelho de tecido com o azul da bandeira; sem unidades no conteúdo (marcador «PARCIAL 1/2»).
    Bloco escrito DEPOIS da base técnica (mesma especificidade ⇒ vence). Só variáveis --rm-* e regras de aparência; nada toca conteúdo, ids nem dados do aluno. */
@@ -1493,7 +1494,8 @@ html.rm-sis[data-rm-tema="internacionalizacion-interculturalidad"][data-rm-tema]
 }
 /* o conteúdo não tem unidades: o rótulo de grupo único «UNIDAD ·» não é mostrado (índice, lateral e telas de modo); o grupo REPASO mantém o seu */
 html.rm-sis[data-rm-tema="internacionalizacion-interculturalidad"] .rm-sis-idx-h + .rm-sis-idx-g > .rm-sis-ulab { display: none; }
-html.rm-sis[data-rm-tema="internacionalizacion-interculturalidad"] .rm-l2-tree-tools + .rm-sis-ulab--side { display: none; }
+/* aqui o grupo REPASO (portada «R») vem ANTES do grupo único de blocos no menu lateral: o rótulo «UNIDAD» é o 2.º rótulo da lateral, não o 1.º; o 1.º (REPASO) fica */
+html.rm-sis[data-rm-tema="internacionalizacion-interculturalidad"] .rm-sis-ulab--side ~ .rm-sis-ulab--side { display: none; }
 html.rm-sis[data-rm-tema="internacionalizacion-interculturalidad"] .rm-nav-modeidx .rm-nav-mh + .rm-sis-idx-g > .rm-sis-ulab { display: none; }
 
 /* ===== Neurología (Nova Era) · identidade de cor + rótulos sem repetição. Bloco DEPOIS da base técnica; só vale com html.rm-sis[data-rm-tema="neurologia"]. ===== */
