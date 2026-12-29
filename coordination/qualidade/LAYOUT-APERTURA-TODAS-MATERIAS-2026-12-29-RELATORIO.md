@@ -14,3 +14,10 @@ Bioestadística e Imagenología não foram tocadas e não carregam estes módulo
 ## Limites
 - O estado real dos interruptores na tabela `rm_materia_rollout` não foi consultado (sem acesso ao Supabase).
 - Dois blocos de Histología I práctica (`hp04`, `hp09`) não têm subtítulos no conteúdo: o painel traz o botão de começar e os recursos.
+
+## Complemento · índice ilustrado (pedido do dono, 29/12 11:34)
+- Cada card de bloco leva a ilustração do bloco (miniaturas de `assets/art`). Partes sem arte própria usam a do bloco-mãe; `f2b01`, `neub19` e `fp2b21` usam uma lateral da matéria.
+- Fisiopatología II: miniaturas geradas da arte da PR #1689, menos o bloco 21, que espera correção.
+- Anestesiología: `aneb21` (Bloque 03) e `aneb22` (Bloque 09) não apareciam no índice nem na lateral; corrigido e coberto por teste.
+- Supabase, com autorização do dono (29/12 11:42 e 11:43): `visual_stage` de `off` para `preview` em 19 matérias de `rm_materia_rollout`. Conferido depois: 26 linhas em `preview`, 0 em `all`, 1 administrador. Nenhum aluno vê a mudança. Isto confirma a causa 1.
+- Arte que falta: 31 imagens e 1 correção, em `coordination/arte/PROMPT-WORK-ARTE-FALTANTES-2026-12-29.md`.

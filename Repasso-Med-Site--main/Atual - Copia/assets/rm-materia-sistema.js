@@ -322,11 +322,11 @@
     return { tipo: 'otro', n: '·', num: -1, cap: 'g', vig: null };
   }
 
-  /* Anestesiología (Nova Era): aneb01…aneb20 = BLOQUE 01–20 (Unidad I = 01–11, Unidad II = 12–15, 16–17 e 19–20 = Unidad II, 18 = dolor posoperatorio; 16–20 sem viñeta/figura, do marcador real); bancoane = banco general, anecierre = cierre/mazo (repaso); aneportada = âncora vazia. */
+  /* Anestesiología (Nova Era): aneb01…aneb22 (21 = BLOQUE 03 fármacos e 22 = BLOQUE 09 alta: faltavam no índice até 29/12/2026) (Unidad I = 01–11, Unidad II = 12–15, 16–17 e 19–20 = Unidad II, 18 = dolor posoperatorio; 16–20 sem viñeta/figura, do marcador real); bancoane = banco general, anecierre = cierre/mazo (repaso); aneportada = âncora vazia. */
   var AN_REPASO = { bancoane: 'B', anecierre: 'F' };
   function clasificarAN(id) {
     var m = /^aneb(\d\d)$/.exec(id);
-    if (m && +m[1] >= 1 && +m[1] <= 20) { var n = +m[1]; return { tipo: 'bloque', n: pad(n), num: n, cap: n <= 11 ? ((n - 1) % 6) + 1 : ((n - 12) % 3) + 4, vig: n <= 15 ? 'vb-' + pad(n) : null }; }
+    if (m && +m[1] >= 1 && +m[1] <= 22) { var n = +m[1]; return { tipo: 'bloque', n: pad(n), num: n, cap: n <= 11 ? ((n - 1) % 6) + 1 : ((n - 12) % 3) + 4, vig: n <= 15 ? 'vb-' + pad(n) : null }; }
     if (Object.prototype.hasOwnProperty.call(AN_REPASO, id)) return { tipo: 'repaso', n: AN_REPASO[id], num: -1, cap: 'r', vig: null };
     return { tipo: 'otro', n: '·', num: -1, cap: 'g', vig: null };
   }
@@ -1101,6 +1101,25 @@
     var A = window.RM_ART && window.RM_ART[S.slug]; if (!A) return null;
     var i = A.ids.indexOf(id); return i < 0 ? null : '/assets/art/' + S.slug + '/bloco-' + (i < 9 ? '0' : '') + (i + 1) + '.webp';
   }
+  /* CARD DO ÍNDICE: miniatura da arte do bloco (assets/art/<slug>/mini, tools/art-minis.py). Parte sem arte própria usa a do seu bloco; bloco sem arte usa uma lateral da matéria.
+     Devolve a lista de tentativas: se uma imagem falhar, vai para a próxima; se todas falharem, o card fica sem ilustração. */
+  function miniaturas(s, k) {
+    var A = (window.RM_ART_MINI && window.RM_ART_MINI[S.slug]) || (window.RM_ART && window.RM_ART[S.slug]); if (!A) return [];
+    var base = '/assets/art/' + S.slug + '/mini/', nome = function (id) { var i = A.ids.indexOf(id); return i < 0 ? '' : base + 'bloco-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; };
+    var irma = S.secs.filter(function (x) { return x.c.tipo === 'bloque' && x.c.n === s.c.n && x.c.n !== '+' && nome(x.el.id); })[0];
+    return [nome(s.el.id), irma ? nome(irma.el.id) : '', base + 'lateral-0' + (k % 3 + 1) + '.webp'].filter(function (x, i, l) { return x && l.indexOf(x) === i; });
+  }
+  function arteCard(s, k) {
+    var l = miniaturas(s, k); if (!l.length) return null;
+    var w = el('span', 'rm-sis-card-art', { 'aria-hidden': 'true' }), im = el('img', '', { alt: '', width: '480', height: '320', loading: 'lazy', decoding: 'async' });
+    im.addEventListener('error', function () { l.shift(); if (l.length) im.src = l[0]; else if (w.parentNode) { w.parentNode.classList.remove('has-art'); w.parentNode.removeChild(w); } });
+    im.src = l[0]; w.appendChild(im); return w;
+  }
+  /* no card o título vai em duas linhas: nome («Corazón I») + detalhe («generalidades, configuración externa»), para ler de relance sem perder o nome completo */
+  function tituloCard(t) {
+    var c = curto(t), m = /^(.{4,}?)\s*\(([^()]{3,})\)\s*$/.exec(c) || /^(.{4,}?)\s+·\s+(.{3,})$/.exec(c);
+    return m ? [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)] : [c, ''];
+  }
   function tituloBloco(tema) {
     S.secs.forEach(function (s) {
       if (!s.h2) return;
@@ -1260,6 +1279,7 @@
       ((guia.length || repaso.length) ? ' · más punto de partida, compendio y banco' : '');
     cab.appendChild(sub); box.appendChild(cab);
 
+    var kArte = 0;
     function grupo(rot, nombre, lista, cor) {
       if (!lista.length) return;
       var g = el('div', 'rm-sis-idx-g');
@@ -1272,11 +1292,12 @@
       var grid = el('div', 'rm-sis-idx-grid');
       lista.forEach(function (s) {
         var a = el('a', 'rm-sis-card', { href: '#' + s.id, 'data-rm-go': s.id, 'data-rm-cap': String(s.c.cap) });
+        if (s.c.tipo === 'bloque') { var ar = arteCard(s, kArte++); if (ar) { a.appendChild(ar); a.classList.add('has-art'); } }
         var n = el('span', 'rm-sis-card-n'); n.textContent = s.c.n; a.appendChild(n);
         var tx = el('span', 'rm-sis-card-t');
         if (s.c.tipo === 'bloque') { var kk = el('small', 'rm-sis-card-kk'); kk.textContent = rotuloBloque(s); tx.appendChild(kk); }
-        var tt = el('b'); tt.textContent = curto(s.titulo); tx.appendChild(tt);
-        var ds = temaMarcador(s); if (ds) { var dd = el('span', 'rm-sis-card-d'); dd.textContent = ds; tx.appendChild(dd); }
+        var tc = tituloCard(s.titulo), tt = el('b'); tt.textContent = tc[0]; tx.appendChild(tt);
+        var ds = tc[1] || temaMarcador(s); if (ds) { var dd = el('span', 'rm-sis-card-d'); dd.textContent = ds; tx.appendChild(dd); }
         var itens = metaItens(s.n);
         if (itens.length) {
           var mm = el('span', 'rm-sis-card-m');

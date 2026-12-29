@@ -74,6 +74,8 @@ ficam onde estão; o que muda é **qual parte está visível** (atributos no `<h
 - **Vale igual para as 27 matérias candidatas** (`apertura-todas.test.cjs`). Unidades só separam o índice quando têm nome, são contíguas e agrupam vários blocos; senão a lista é única e em ordem.
 - **Cor por bloco, em degradê** (`colorear()`/`tonos()` em `rm-materia-sistema.js`): card, painel, subtítulos, lateral e botões usam a cor do bloco; vizinhos têm tons próximos e distintos;
   partes do mesmo bloco compartilham a cor; texto com contraste ≥ 4,5.
+- **Ilustração em cada card:** `assets/art/<slug>/mini/` (480×320, geradas por `tools/art-minis.py`; rodar de novo quando entrar arte nova). Ordem: arte do bloco, arte do bloco-mãe
+  (partes), lateral da matéria. Fisiopatología II usa só as miniaturas (`ART_MINI` em `rm-layout.js`) até a arte grande entrar.
 - **Depende do interruptor `visual`** (não só do `layout`): com `layout` ligado e `visual` desligado a matéria abre como página contínua, sem índice. Falha passageira de sessão/rede é
   repetida sozinha até 3 vezes (`retentar()` em `rm-pilot.js`); um «não» do servidor é definitivo.
 - **Uma fonte de estado:** `RMModes` (já existente) ganhou o eixo `block` (+ `nav`); `RMNav` só desenha e cuida de histórico/rolagem/foco. Back/Forward restauram estado e rolagem

@@ -498,6 +498,10 @@
     'histologia-i-practica': { ids: ['hp01','hp02','hp03','hp04','hp05','hp06','hp07','hp08','hp09','hp10','hp11','hp12'] },
     'histologia-ii-practica': { ids: ['h2pb01','h2pb02','h2pb03','h2pb04','h2pb05','h2pb06','h2pb07','h2pb08','h2pb09','h2pb10','h2pb11','h2pb12','h2pb13','h2pb14','h2pb15','h2pb16'] }
   };
+  /* Só miniaturas para os cards do índice (assets/art/<slug>/mini), enquanto a arte grande não está na main. '' = ainda sem arte aprovada (o card usa uma lateral da matéria).
+     Fisiopatología II: arte da PR #1689; o bloco 21 (meningitis) espera correção. Ao integrar a arte grande, passar para ART e apagar esta linha. */
+  var ART_MINI = { 'fisiopatologia-ii': { ids: ['fp2b01','fp2b02','fp2b12','fp2b04','fp2b03','fp2b13','fp2b14','fp2b05','fp2b06','fp2b07','fp2b08','fp2b09','fp2b10','fp2b11','fp2b15','fp2b16','fp2b17','fp2b18','fp2b19','fp2b20','','fp2b22','fp2b23','fp2b24'] } };
+  try { window.RM_ART_MINI = ART_MINI; } catch (x) {}
   try { window.RM_ART = ART; } catch (x) {}   // lido por rm-materia-sistema.js (vinhetas/medalhões = arte do Work, nunca recorte de infográfico)
   var ART_HERO = {};
   Object.keys(ART).forEach(function (k) {

@@ -1438,6 +1438,19 @@ html.rm-sis .rm-sis-card-d { display: block; overflow: visible; font: 400 12.5px
 html.rm-sis .rm-sis-card-m { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 4px; }
 html.rm-sis .rm-sis-card-k { display: inline-flex; align-items: baseline; gap: 3px; padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .7); font: 500 11px var(--rm-f-ui); color: var(--rm-tx2); white-space: nowrap; }
 html.rm-sis .rm-sis-card-k b { font: 700 11px var(--rm-f-mono); color: var(--cap, var(--rm-title)); }
+/* ilustração do bloco no card: faixa no alto (computador/tablet); miniatura à esquerda (celular), para o índice não virar uma rolagem longa */
+html.rm-sis .rm-sis-idx-grid .rm-sis-card.has-art { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px; align-items: start; }
+html.rm-sis .rm-sis-idx-grid .rm-sis-card.has-art .rm-sis-card-t { align-self: stretch; height: 100%; }
+html.rm-sis .rm-sis-card-art { grid-column: 1 / -1; margin: -12px -14px 0; height: 118px; overflow: hidden; border-radius: 11px 11px 0 0; background: var(--cap-first, var(--cap-tint)); border-bottom: 3px solid var(--cap); }
+html.rm-sis button.rm-ix-card .rm-sis-card-art { margin-right: -50px; }   /* o botão reserva 50 px à direita para a seta */
+html.rm-sis .rm-sis-card-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) {
+  html.rm-sis .rm-sis-idx-grid .rm-sis-card.has-art { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto; }
+  html.rm-sis .rm-sis-card.has-art .rm-sis-card-art { grid-area: 1 / 1; align-self: stretch; height: auto; min-height: 104px; margin: -12px 0 -12px -14px; position: relative; border-radius: 11px 0 0 11px; border-bottom: 0; border-right: 3px solid var(--cap); }
+  html.rm-sis .rm-sis-card-art img { position: absolute; inset: 0; }
+  html.rm-sis .rm-sis-card.has-art .rm-sis-card-n { grid-area: 1 / 1; position: relative; margin-left: -6px; margin-top: -4px; box-shadow: 0 0 0 2px var(--rm-white); }
+  html.rm-sis .rm-sis-card.has-art .rm-sis-card-t { grid-area: 1 / 2; }
+}
 @media (max-width: 640px) { html.rm-sis .rm-sis-idx-grid { grid-auto-rows: auto; } html.rm-sis .rm-sis-idx-grid .rm-sis-card { min-height: 0; } }
 
 /* ===== Fisiopatología I e Farmacología I (Nova Era) · identidade de cor + rótulos sem repetição. Blocos DEPOIS da base técnica; só valem com html.rm-sis[data-rm-tema="<slug>"]. ===== */

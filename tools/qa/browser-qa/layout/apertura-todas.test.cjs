@@ -37,14 +37,19 @@ async function materia(br, base, slug, w) {
     const rgb = s => { const d = document.createElement('i'); d.style.color = s; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/[\d.]+/g).map(Number); d.remove(); return m; };
     const B = window.RMSistema.secciones().filter(s => s.c.tipo === 'bloque');
     return { ov: document.documentElement.scrollWidth - innerWidth,
+      fuera: window.RMSistema.secciones().filter(s => s.c.tipo === 'otro' && /^BLOQUE\s+\d/i.test(s.marcador)).map(s => s.id),
       b: B.map(s => { const c = document.querySelector('.rm-sis-card[data-rm-go="' + s.id + '"]'), st = c && getComputedStyle(c);
         const col = st ? rgb(st.getPropertyValue('--cap-strong').trim()) : null, l = col && L(col);
         return { id: s.id, card: !!c, exp: !!c && !!(c.getAttribute('aria-expanded') || c.querySelector('[aria-expanded]') || c.closest('.rm-ix-card, .rm-ix-item')), t: c && c.querySelector('.rm-sis-card-t').innerText, col, k: col && 1.05 / (l + .05), n: s.c.n, parte: s.parte }; }) };
   });
   ok(r.ov <= 0, T + 'desborde horizontal en el índice', r.ov);
+  ok(r.fuera.length === 0, T + 'ningún bloque del contenido queda fuera del índice', r.fuera);
   ok(r.b.length > 0 && r.b.every(b => b.card), T + 'cada bloque tiene su tarjeta en el índice', r.b.filter(b => !b.card).map(b => b.id));
   ok(r.b.every(b => b.exp), T + 'cada tarjeta se puede abrir', r.b.filter(b => !b.exp).map(b => b.id));
   ok(r.b.every(b => b.t && !/^\s*(\d+\s*·|parte \d)/i.test(b.t)), T + 'títulos sin numeración repetida', r.b.map(b => b.t));
+  await p.evaluate(() => document.querySelectorAll('.rm-sis-card-art img').forEach(i => { i.loading = 'eager'; }));
+  const art = await p.waitForFunction(() => { const c = [...document.querySelectorAll('.rm-ix-card')], i = [...document.querySelectorAll('.rm-ix-card .rm-sis-card-art img')]; return c.length > 0 && i.length === c.length && i.every(x => x.complete && x.naturalWidth > 0); }, null, { timeout: 15000 }).then(() => true, () => false);
+  ok(art, T + 'cada tarjeta de bloque muestra su ilustración', await p.evaluate(() => [...document.querySelectorAll('.rm-ix-card')].filter(c => { const i = c.querySelector('.rm-sis-card-art img'); return !i || !i.naturalWidth; }).map(c => c.dataset.rmGo)));
   ok(r.b.every(b => b.k >= 4.5), T + 'contraste del color del bloque ≥ 4,5 sobre blanco', r.b.filter(b => !(b.k >= 4.5)).map(b => [b.id, b.k]));
   ok(r.b.every((b, i) => !i || (b.n === r.b[i - 1].n && b.parte ? true : String(b.col) !== String(r.b[i - 1].col))), T + 'bloques vecinos con color distinto (las partes de un mismo bloque lo comparten)', r.b.map(b => [b.n, b.parte, String(b.col)]));
   const medio = r.b[Math.min(1, r.b.length - 1)].id;

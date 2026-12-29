@@ -276,7 +276,7 @@
       if (!s.c || s.c.tipo !== 'bloque') return;                                          // guía e repaso: navegação direta, sem subtítulos inventados
       var orig = cover.querySelector('.rm-sis-card[data-rm-go="' + String(s.id).replace(/"/g, '\\"') + '"]'); if (!orig) return;
       var subs = subtitulosDe(s.el);                                                        // sem subtítulos reais: o painel traz só «Empezar» e os recursos
-      var btn = ui('button', 'rm-sis-card rm-ix-card', { type: 'button', 'aria-expanded': 'false', 'data-rm-go': s.id });
+      var btn = ui('button', 'rm-sis-card rm-ix-card', { type: 'button', 'aria-expanded': 'false', 'data-rm-go': s.id }); if (orig.classList.contains('has-art')) btn.classList.add('has-art');
       var cap = orig.getAttribute('data-rm-cap') || ''; if (cap) btn.setAttribute('data-rm-cap', cap);
       var painelId = 'rm-ix-p-' + (++SEQ);                    // aria-controls só existe enquanto o painel está no DOM (abrir/fechar)
       while (orig.firstChild) btn.appendChild(orig.firstChild);
