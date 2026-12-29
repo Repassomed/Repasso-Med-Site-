@@ -13,3 +13,19 @@ bloco-08.webp → Resumen de los fármacos de anestesiología
 bloco-09.webp → Problemas y complicaciones postoperatorias y preparación para el alta
 
 capa.webp: 1600×900; blocos: 1200×800; laterais: 600×600.
+
+Partes adicionais do índice geral (fila 5; ordem dos cards):
+bloco-10.webp → aneb02 → 🗺️ Parte 2 · Modalidades: general, regional, local y sedación
+bloco-11.webp → aneb03 → 🌍 Parte 3 · Anestesia general: objetivos, etapas y técnicas
+bloco-12.webp → aneb04 → 🎯 Parte 4 · Anestesia regional: neuroeje, plexos y bloqueos periféricos
+bloco-13.webp → aneb05 → 📟 Parte 5 · Monitorización básica: qué mide cada aparato y qué NO mide
+bloco-14.webp → aneb07 → ⚖️ Parte 2 · Clasificación ASA: qué mide, qué no mide y para qué sirve
+bloco-15.webp → aneb08 → ❤️ Parte 3 · Riesgo cardíaco perioperatorio: qué obliga a parar y qué obliga a estudiar
+bloco-16.webp → aneb09 → 🫁 Parte 4 · Riesgo pulmonar y pruebas complementarias: pedir con una pregunta clínica
+bloco-17.webp → aneb10 → 💊 Parte 5 · Medicación habitual y premedicación: continuar, ajustar o pausar
+bloco-18.webp → aneb11 → ⏳ Parte 6 · Ayuno preanestésico: por qué se ayuna y cuándo la tabla no alcanza
+bloco-19.webp → aneb13 → 🔍 Parte 2 · Evaluación de la vía aérea: LEMON, 3-3-2, Mallampati y Cormack-Lehane
+bloco-20.webp → aneb14 → 🧰 Parte 3 · Dispositivos, ventilación con mascarilla, intubación y confirmación
+bloco-21.webp → aneb15 → 🚨 Parte 4 · Vía aérea difícil: prevista, no prevista y el Plan A-B-C-D
+bloco-22.webp → aneb17 → 🧯 Parte 2 · Complicaciones de la anestesia (2): despertar, hipotermia, bloqueo residual, pulmón, ritmo y postura
+
