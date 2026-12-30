@@ -26,10 +26,10 @@ Modelo: 12 questões «Basada en preguntas de examen» (q-b07q01–09, q20–22)
 | q-b07q16 | mantido | neostigmina: conduta da cátedra em acidente elapídico; atribuição preservada |
 | q-b07q17 | mantido | definição de antiveneno e disponibilidade; q07/q20 só tratam de qual suero |
 | q-b07q18 (V/F) | mantido | retirada lenta do torniquete: detalhe a mais que a q02 (que só proíbe); um caso inverteria a polaridade |
-| q-b07q19 | mantido | via venosa contrária (também na q22) + TC às 12 e 24 h, que a q22 não cobra; contexto novo seria decorativo |
+| q-b07q19 | **recolhido** em «➕ Más preguntas complementarias» (mesmo id; cópia `-bk` inalterada) | Achado P2 do Codex: só a alternativa b traz a via no lado contrário, que a q22 já cobra; o aluno responde sem dominar o TC às 12 e 24 h. Não há ganho avaliativo real. |
 | q-b07q23 | mantido | já é caso (yarará); latência sistêmica além da q07 (que só escolhe o suero) |
 
-Nenhuma complementar foi recolhida (nenhuma exige exatamente o mesmo conhecimento de uma de prova) e nenhuma foi reformulada (cada caso seria decorativo, daria pista ou mudaria a atribuição à cátedra).
+Uma complementar foi recolhida (q-b07q19, após revisão do Codex) e nenhuma foi reformulada (cada caso seria decorativo, daria pista ou mudaria a atribuição à cátedra).
 
 Corrigido: a introdução do quiz dizia só «Veintitrés preguntas»; agora «doce basadas en preguntas de examen y once complementarias» (contagem real conferida no bloco). A introdução do banco `bancotox` (bloco 12) não pertence a este bloco; as cópias `-bk` do bloco 07 não têm introdução própria, então nada mudou lá.
 
