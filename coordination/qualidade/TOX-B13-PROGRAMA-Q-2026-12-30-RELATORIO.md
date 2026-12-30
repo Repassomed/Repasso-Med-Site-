@@ -12,8 +12,8 @@ Arquivo alterado: `toxicologia.html` (só o bloco 13). Regras: PLANO §5-A, 8-A 
 |---|---|---|
 | q20, q21 | mantidas | Basada en preguntas de examen, intactas |
 | q02 (tríada dos opiáceos) | **recolhida** (mesmo id) | A q21 só se resolve reconhecendo coma + miose + depressão respiratória; mesmo conhecimento |
-| q08 (naloxona dura 30–90 min → observação) | **recolhida** (mesmo id) | A q21 já exige naloxona com observação por recorrência; o «6 h» só está na alternativa correta (lição #1735) |
-| q18 (V/F: naloxona até despertar) | **recolhida** (mesmo id) | A q21 exige titular até ventilação adequada; é o mesmo ponto |
+| q08 (naloxona dura 30–90 min → observação) | mantida visível (ajuste após Codex) | A q21 se resolve reconhecendo o toxíndrome: só a alternativa correta traz o diagnóstico opioide, então não exige escolher entre observação e alta imediata |
+| q18 (V/F: naloxona até despertar) | mantida visível (ajuste após Codex) | Pelo mesmo motivo, a q21 não exige decidir entre ventilação adequada e despertar completo |
 | q01 | mantida | Potência/natureza da heroína: sem equivalente na prova |
 | q03 | mantida | Resposta do coma a estímulo verbal × doloroso: sem equivalente |
 | q04 | mantida | Midríase como sinal de anoxia: a q21 só cita a miose |
@@ -30,7 +30,7 @@ Arquivo alterado: `toxicologia.html` (só o bloco 13). Regras: PLANO §5-A, 8-A 
 Nenhuma, de propósito. As conceituais ganhariam caso decorativo ou com palavras da resposta correta (ex.: «cannabinoide/THC» na q13, «benzodiacepinas» na q11). q15 e q11 carregam conduta atribuída à cátedra, então a atribuição foi mantida (lição #1734).
 
 ## Introdução
-Acrescentada a frase: «Tres de las complementarias, que repasan puntos ya cubiertos, están recogidas al final del bloque, en «Más preguntas complementarias».»
+Acrescentada a frase: «Una de las complementarias, que repasa un punto ya cubierto, está recogida al final del bloque, en «Más preguntas complementarias».»
 
 ## Contagens (estado final)
 
@@ -38,8 +38,8 @@ Acrescentada a frase: «Tres de las complementarias, que repasan puntos ya cubie
 |---|---|---|
 | Questões (bloco e banco) | 21 | 21 |
 | «Basada en preguntas de examen» | 2 | 2, intactas |
-| Complementares visíveis | 19 | 16 |
-| Em «➕ Más preguntas complementarias» | 0 | 3 |
+| Complementares visíveis | 19 | 18 |
+| Em «➕ Más preguntas complementarias» | 0 | 1 (q02) |
 
 ## Conferido por script
 - 803 `id=` idênticos (lista ordenada igual), 732 quiz-item, 144 `checkTF`, 1416 flashcards: sem mudança.
@@ -51,3 +51,6 @@ Acrescentada a frase: «Tres de las complementarias, que repasan puntos ya cubie
 1. Flashcards não alterados: este runner não tem Supabase; conferir `user_highlights` do `toxb13` antes de qualquer poda.
 2. Não vi o site renderizado; olhar o recolhimento do bloco 13 na prévia.
 3. Os rótulos «Para no confundir» das explicações não foram revisados.
+
+## Ajuste após o Codex (#1741)
+q08 e q18 voltaram à posição original, visíveis: a q21 pode ser acertada só pelo reconhecimento do toxíndrome, então não avalia essas condutas. Só a q02 fica recolhida.
