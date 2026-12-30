@@ -26,7 +26,7 @@ Modelo: 6 questões «Basada en preguntas de examen» (q-b06q01–06) e 13 compl
 | q-b06q13 | mantido | já é caso; rasgo do meclofenamato |
 | q-b06q14 | **reformulado** (enunciado) | antes: «¿Cuál es el rasgo clínico distintivo de la sobredosis AGUDA de salicilatos, según la secuencia que describe la cátedra?» (meta). Depois: jovem que chega à guarda após sobredosis aguda de aspirina; «¿Qué secuencia clínica debe anticipar el médico?». O caso não usa «acúfenos», «hiperventilación», «rabdomiólisis» nem «convulsiones». Alternativas, letra (c) e explicação: iguais |
 | q-b06q15 | mantido | dose tóxica/letal: recordação numérica; um caso seria decorativo |
-| q-b06q16 | **reformulado** (enunciado) | antes: «Respecto del tratamiento de la intoxicación por dipirona, señale la conducta que indica la cátedra:» (meta). Depois: homem de 40 anos que chega 1 h após tomar quantidade excessiva de dipirona, ainda sem sintomas; «¿Cuál es la conducta indicada?». O caso não usa «lavado», «carbón», «catárticos» nem «control hematológico»; o «sin síntomas» torna tentadora a alternativa d, então exige o raciocínio. Alternativas, letra (b) e explicação: iguais |
+| q-b06q16 | **mantido** (enunciado original restaurado) | O caso clínico proposto (assintomático em 1 h, dose não informada) transformava o esquema da cátedra, com lavagem gástrica, em indicação clínica automática, contra o posicionamento AACT/EAPCCT sobre lavagem de rotina (achado P1 do Codex na revisão). Mantém-se a atribuição explícita à cátedra. |
 | q-b06q17 | mantido | o limiar de 100 mg/kg é detalhe a mais que a q01 (a q01 só exige carbón e monitoreo); contexto novo repetiria «ibuprofeno/100 mg/kg» |
 | q-b06q18 (V/F) | mantido | dose tóxica e fotossensibilidade dos oxicams; um caso obrigaria a inverter a polaridade |
 | q-b06q19 | mantido | grupo de efeitos renais; um caso com paciente desidratado entregaria «depleción de volumen» |
@@ -35,7 +35,7 @@ Nenhuma complementar foi recolhida: nenhuma exige exatamente o mesmo conheciment
 
 Também corrigido: a introdução do quiz dizia só «Diecinueve preguntas»; agora «seis basadas en preguntas de examen y trece complementarias» (contagem real conferida).
 
-Alternativas, letras, explicações, gabaritos e ids: 0 mudanças. Banco (`-bk`): q14 e q16 com os mesmos enunciados novos; sem recolhimento. Nenhum gabarito inventado.
+Alternativas, letras, explicações, gabaritos e ids: 0 mudanças. Banco (`-bk`): q14 com o mesmo enunciado novo; q16 sem mudança; sem recolhimento. Nenhum gabarito inventado.
 
 ## Resumo e flashcards
 
