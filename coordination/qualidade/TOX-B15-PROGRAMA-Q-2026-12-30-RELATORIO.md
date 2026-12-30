@@ -11,7 +11,7 @@ Arquivo alterado: `toxicologia.html` (só o bloco 15). Regras: PLANO §5-A, 8-A 
 | id | Decisão | Motivo |
 |---|---|---|
 | q01, q02 | mantidas | Basada en preguntas de examen, intactas |
-| q09 (ordem tiamina/glicose) | **recolhida** (mesmo id) | Todas as alternativas da q01 são condutas e a correta exige tiamina antes da glicose; a q09 pergunta a mesma conduta com distratores equivalentes. «Sem retrasar a glicose se há hipoglicemia» só aparece na alternativa correta (#1735) |
+| q09 (ordem tiamina/glicose) | mantida visível (decisão do gerente) | A q01 exige tiamina antes da glicose, mas a q09 cobra algo a mais: não retrasar a glicose se há hipoglicemia. O distrator c («sólo tiamina, glucosa contraindicada aunque haya hipoglucemia») pega justamente quem só sabe a regra da q01 |
 | q15 (protocolo de abstinência/DT) | **recolhida** (mesmo id) | A q01 já exige benzodiacepinas + tiamina antes da glicose; CIWA-Ar, diazepam/lorazepam e K/Mg/fosfato só estão na alternativa correta (#1735). Distratores (flumazenil, antipsicóticos) equivalentes aos da q01 |
 | q10 (manejo seguro da intoxicação aguda) | mantida | Outro quadro (intoxicação, não abstinência): a q01 não cobre lavado de rotina, líquidos só se desidratado nem observação até a sobriedade |
 | q03–q08 | mantidas | Mecanismo, cinética, alcoolemia, fases e complicações: sem equivalente na prova |
@@ -24,7 +24,7 @@ Arquivo alterado: `toxicologia.html` (só o bloco 15). Regras: PLANO §5-A, 8-A 
 Nenhuma, de propósito: as conceituais ganhariam caso decorativo ou com palavras da resposta correta (ex.: «tiamina» na q09, «CIWA-Ar» na q15). q10 e q15 carregam conduta atribuída à cátedra, e a atribuição foi mantida (#1734).
 
 ## Introdução
-Acrescentada: «Dos de las complementarias, que repasan puntos ya cubiertos, están recogidas al final del bloque, en «Más preguntas complementarias».»
+Acrescentada: «Una de las complementarias, que repasa un punto ya cubierto, está recogida al final del bloque, en «Más preguntas complementarias».»
 
 ## Contagens (estado final)
 
@@ -32,8 +32,8 @@ Acrescentada: «Dos de las complementarias, que repasan puntos ya cubiertos, est
 |---|---|---|
 | Questões (bloco e banco) | 19 | 19 |
 | «Basada en preguntas de examen» | 2 | 2, intactas |
-| Complementares visíveis | 17 | 15 |
-| Em «➕ Más preguntas complementarias» | 0 | 2 (q09, q15) |
+| Complementares visíveis | 17 | 16 |
+| Em «➕ Más preguntas complementarias» | 0 | 1 (q15) |
 
 ## Conferido por script
 - 732 quiz-item iguais; `<div>` abertos = fechados (6496); `<details>` 11 = 11 (um novo).
