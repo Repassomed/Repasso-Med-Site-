@@ -9,8 +9,8 @@ Modelo: 12 questões «Basada en preguntas de examen» (q-b07q01–09, q20–22)
 |---|---|---|
 | Questões do bloco 07 (bloco / banco) | 23 / 23 | 23 / 23 |
 | «de examen» | 12 | 12 (intactas) |
-| Complementares visíveis | 11 | 11 |
-| Em «➕ Más preguntas complementarias» | 0 | 0 |
+| Complementares visíveis | 11 | 10 |
+| Em «➕ Más preguntas complementarias» | 0 | 1 (q-b07q19) |
 
 ## Cada id
 
