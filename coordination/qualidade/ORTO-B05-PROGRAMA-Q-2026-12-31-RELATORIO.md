@@ -4,7 +4,7 @@
 
 ## Contagem por id
 - 23 quiz-items, ids únicos. **7 de prova:** q-orto454–458, 478, 479. **16 complementares:** q-orto65–80.
-- Introdução («23 preguntas… 16 complementarias y 7 basadas en preguntas de examen») confere; só acrescentei que uma complementar fica recolhida ao final.
+- Introdução («23 preguntas… 16 complementarias y 7 basadas en preguntas de examen») confere e fica como estava. O executor tinha acrescentado uma frase sobre a recolhida, e o gerente a retirou, para seguir a convenção de Ortopedia (B01 a B04 mantêm só a contagem total).
 - `ORTO-ENXUGAR-COMPLEMENTARES-RELATORIO.md` lista otb05 como não elegível (< 10 de prova). Nenhuma decisão anterior foi desfeita; o bloco não tinha `rm-mas-complementarias`.
 
 ## Decisão por complementar
@@ -40,3 +40,7 @@
 1. Flashcards não tocados. Conferir `user_highlights` de `otb05` no Supabase antes de podar (sem acesso neste runner).
 2. Não vi o site renderizado; olhar o recolhimento na prévia.
 3. **Decisão sua:** q-orto74 está no limite. Se preferir visível, mover de volta, mesmo id.
+
+## Ajuste na auditoria do gerente
+
+A frase acrescentada à introdução foi retirada, pela convenção de Ortopedia. A q-orto74 não é caso de limite: a alternativa b da q-orto479 é literalmente a resposta dela («Codo en ángulo recto y pronosupinación neutra»).
