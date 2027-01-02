@@ -42,7 +42,7 @@ Em cada bloco o `<details class="video-collapsible rm-mas-complementarias">` (su
 
 | Lote | Recolhidas |
 |---|---|
-| B01–B04 (#1801 ou equivalente) | 2 |
+| B01–B04 | 2 |
 | B05–B08 | 7 |
 | B09–B12 (branch `claude/issue-1684-20270102-0036`, em revisão) | 5 |
 | B13–B15 (este) | 4 |
