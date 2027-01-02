@@ -136,8 +136,8 @@ const jsonGo = (s) => { try { return JSON.parse(s); } catch (e) { return null; }
     await page.evaluate(() => { const c = document.querySelector('.rm-sis-card[data-rm-go="s2-b03"]'); c.click(); if (c.classList.contains('rm-ix-card')) setTimeout(() => document.querySelector('.rm-ix-start').click(), 500); }); await page.waitForTimeout(2000);
     let i = await info(page);
     ok(i.nav === 'block' && i.secs.join() === 's2-b03' && i.hash === '#s2-b03', 'clique no card abre SÓ o bloco 03 (#s2-b03)', { nav: i.nav, secs: i.secs, hash: i.hash });
-    ok(i.pager.length === 3 && /^Bloque anterior/.test(i.pager[0]) && /^Volver al índice general$/.test(i.pager[1]) && /^Bloque siguiente/.test(i.pager[2]), 'Bloque anterior · Volver al índice general · Bloque siguiente', i.pager);
-    const top = await page.evaluate(() => { const s = document.getElementById('s2-b03'), r = s.getBoundingClientRect(), h = window.RMLayout && window.RMLayout.hdrH ? window.RMLayout.hdrH() : 0; return { top: Math.round(r.top), h, sy: Math.round(scrollY) }; });
+    ok(i.pager.length === 4 && /^Bloque anterior/.test(i.pager[0]) && /^Bloque siguiente/.test(i.pager[1]) && /^Volver al inicio del bloque$/.test(i.pager[2]) && /^Volver al índice general$/.test(i.pager[3]), 'Bloque anterior · Bloque siguiente · Volver al inicio del bloque · Volver al índice general', i.pager);
+    const top = await page.evaluate(() => { const s = document.querySelector('.rm-nav-crumb'), r = s.getBoundingClientRect(), h = window.RMLayout && window.RMLayout.hdrH ? window.RMLayout.hdrH() : 0; return { top: Math.round(r.top), h, sy: Math.round(scrollY) }; });
     ok(top.top >= -2 && top.top < 260, `o bloco abre no topo da leitura (top=${top.top}px)`, top);
     ok(i.foco === null || !i.foco.oculto, 'foco não está em conteúdo oculto', i.foco);
     const idsAntes = await ids(page);
@@ -146,16 +146,16 @@ const jsonGo = (s) => { try { return JSON.parse(s); } catch (e) { return null; }
     i = await info(page); ok(i.secs.join() === 's2-b04' && i.hash === '#s2-b04', 'Próximo bloque → só o 04', i.secs);
     await page.click('.rm-nav-prev'); await page.waitForTimeout(1300);
     i = await info(page); ok(i.secs.join() === 's2-b03', 'Bloque anterior → volta ao 03', i.secs);
-    ok(i.pager.length === 3, 'Anterior/Próximo/Índice presentes de novo');
+    ok(i.pager.length === 4, 'Anterior/Próximo/Inicio/Índice presentes de novo');
     await page.click('.rm-nav-idx'); await page.waitForTimeout(1000);
     i = await info(page); ok(i.nav === 'index' && i.secs.length === 0 && i.sy < 40, 'Volver al índice general → índice, topo, sem blocos', { nav: i.nav, secs: i.secs, sy: i.sy });
     /* extremos: 1.º e último */
     await go(page, { view: 'block', block: 's2-guia' }); i = await info(page);
     const hid = await page.evaluate(() => [...document.querySelectorAll('.rm-nav-pager a')].map(a => a.hidden));
-    ok(hid[0] === true && hid[2] === false, 'no 1.º bloco não há «anterior» (sem link vazio)', hid);
+    ok(hid[0] === true && hid[1] === false, 'no 1.º bloco não há «anterior» (sem link vazio)', hid);
     await go(page, { view: 'block', block: 's2-flashcards' });
     const hid2 = await page.evaluate(() => [...document.querySelectorAll('.rm-nav-pager a')].map(a => a.hidden));
-    ok(hid2[0] === false && hid2[2] === true, 'no último não há «siguiente»', hid2);
+    ok(hid2[0] === false && hid2[1] === true, 'no último não há «siguiente»', hid2);
     /* lateral */
     await go(page, { view: 'index' }, 500);
     await page.evaluate(() => { const a = [...document.querySelectorAll('#rm-l2-side a[data-target]')].find(x => x.dataset.target === 's2-b05'); a.click(); }); await page.waitForTimeout(1500);
@@ -240,7 +240,7 @@ const jsonGo = (s) => { try { return JSON.parse(s); } catch (e) { return null; }
     /* modo+bloco: Anterior/Próximo/Volver */
     await go(page, { view: 'modeblk', mode: 'audiobooks', block: 's2-b01' });
     let i = await info(page);
-    ok(i.pager.length === 2 && /Siguiente · Audiolibros|Siguiente · Audiolibro/.test(i.pager[1]) && /Volver a Audiolibros|Volver a Audiolibro/.test(i.pager[0]), 'audiolibros 01: sem «anterior»; «Volver a …» + «Siguiente · …»', i.pager);
+    ok(i.pager.length === 2 && /Siguiente · Audiolibro/.test(i.pager[0]) && /Volver a Audiolibro/.test(i.pager[1]), 'audiolibros 01: sem «anterior»; «Volver a …» + «Siguiente · …»', i.pager);
     await page.click('.rm-nav-next'); await page.waitForTimeout(1100); i = await info(page);
     ok(i.mode === 'audiobooks' && i.secs.join() === 's2-b03', 'próximo audiolibro pula o bloco 02 (sem recurso) → bloco 03', { mode: i.mode, secs: i.secs });
     await page.click('.rm-nav-idx'); await page.waitForTimeout(900); i = await info(page);
@@ -278,7 +278,7 @@ const jsonGo = (s) => { try { return JSON.parse(s); } catch (e) { return null; }
     await go(page, { view: 'modeidx', mode: 'preguntas' }); i = await info(page);
     const bancoCards = i.cards.filter(c => /banco/i.test(c.t));
     ok(bancoCards.length <= 1, `Banco General só como revisão geral, fora da soma por bloco (${bancoCards.length} card)`, bancoCards.map(c => c.t));
-    const soma = i.cards.filter(c => /^s2-b\d\d$/.test((jsonGo(c.go) || {}).block)).reduce((a, c) => a + (+(/^\D*(\d+)\s*preguntas/i.exec(c.t.replace(/^\d+/, '')) || [0, 0])[1] || 0), 0);
+    const soma = i.cards.filter(c => /^s2-b\d\d$/.test((jsonGo(c.go) || {}).block)).reduce((a, c) => a + (+(/(\d+)\s*preguntas/i.exec(c.t) || [0, 0])[1] || 0), 0);
     ok(soma > 0 && soma < 120 + 200, `soma por bloco (${soma}) não conta o banco (${120})`);
     /* Flashcards: launcher do bloco + todos */
     await go(page, { view: 'modeidx', mode: 'flashcards' }); i = await info(page);

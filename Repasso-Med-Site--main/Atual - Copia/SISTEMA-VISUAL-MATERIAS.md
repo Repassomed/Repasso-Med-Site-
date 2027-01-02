@@ -66,11 +66,18 @@ ficam onde estão; o que muda é **qual parte está visível** (atributos no `<h
 
 | estado (`html[data-rm-nav]`) | o que aparece | URL |
 |---|---|---|
-| `index` | capa + recursos + **índice geral** em cards por unidade (título curto + descrição + contagens lidas do DOM; altura uniforme). Nenhum bloco abaixo. | sem hash |
-| `block` | **só o bloco escolhido** + «Índice general» (topo) e `Bloque anterior · Volver al índice general · Bloque siguiente` (fim) | `#s2-b03` · `#s2-b03-s2` (subtítulo) |
+| `index` | capa + recursos + **índice geral** em cards (etiqueta «Bloque NN · Parte k», **título completo**, contagens lidas do DOM). Clicar no card abre o painel do bloco: «Empezar por el inicio del bloque», recursos que existem naquele bloco (audiolibros, flashcards, preguntas, infografías, auscultación) e subtítulos. Nenhum bloco abaixo. | sem hash |
+| `block` | **só o bloco escolhido** + «Índice general» (topo) e botões grandes `Bloque anterior · Bloque siguiente · Volver al inicio del bloque · Volver al índice general` (fim) | `#s2-b03` · `#s2-b03-s2` (subtítulo) |
 | `modeidx` | índice de blocos **que têm aquele recurso**, com contagens reais (`N preguntas · 17 de examen · 11 complementarias`, `N infografías`, `N tarjetas`, `N audiolibro`, `N sonidos`) | `#modo/preguntas` |
 | `modeblk` | **só o recurso daquele tipo naquele bloco**, com `Anterior · modo`, `Volver a modo`, `Siguiente · modo` (só entre blocos que têm o recurso) | `#modo/preguntas/s2-b03` |
 
+- **Vale igual para as 27 matérias candidatas** (`apertura-todas.test.cjs`). Unidades só separam o índice quando têm nome, são contíguas e agrupam vários blocos; senão a lista é única e em ordem.
+- **Cor por bloco, em degradê** (`colorear()`/`tonos()` em `rm-materia-sistema.js`): card, painel, subtítulos, lateral e botões usam a cor do bloco; vizinhos têm tons próximos e distintos;
+  partes do mesmo bloco compartilham a cor; texto com contraste ≥ 4,5.
+- **Ilustração em cada card:** `assets/art/<slug>/mini/` (480×320, geradas por `tools/art-minis.py`; rodar de novo quando entrar arte nova). Ordem: arte do bloco, arte do bloco-mãe
+  (partes), lateral da matéria.
+- **Depende do interruptor `visual`** (não só do `layout`): com `layout` ligado e `visual` desligado a matéria abre como página contínua, sem índice. Falha passageira de sessão/rede é
+  repetida sozinha até 3 vezes (`retentar()` em `rm-pilot.js`); um «não» do servidor é definitivo.
 - **Uma fonte de estado:** `RMModes` (já existente) ganhou o eixo `block` (+ `nav`); `RMNav` só desenha e cuida de histórico/rolagem/foco. Back/Forward restauram estado e rolagem
   (`history.scrollRestoration = 'manual'` enquanto a navegação está ligada; devolvido no `detach`). Hashes com `=` (tokens de recuperação) não são tocados.
 - **Lateral:** no alto, «Índice general» (volta à abertura de qualquer lugar; teclado e link direto) e logo abaixo os modos (grade compacta de 2 colunas, alvos ≥ 44 px): **Infografías · Preguntas · Flashcards · Audiolibros · Auscultación**

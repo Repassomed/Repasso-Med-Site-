@@ -62,7 +62,10 @@
   function q1(r, sel) { return r.querySelector(sel); }
   function qa(r, sel) { return Array.prototype.slice.call(r.querySelectorAll(sel)); }
   function limpo(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
-  function curto(t) { return limpo(t).replace(/^\d{1,2}\s*[·.:–-]\s+/, '').replace(/\s*\(.*\)\s*$/, ''); }   // o número do título («09 · AINEs») já aparece na insígnia: não repetir
+  function curto(t) {                                  // título COMPLETO sem o número, que já está na insígnia («09 · AINEs», «Bloque 03 · …», «Parte 2 · …»); o parêntese fica: faz parte do nome
+    var c = limpo(t).replace(/^\d{1,2}(?:\u20e3\s*|\s*[·.:–-]\s+)/, '');
+    return c.replace(/^(?:bloque|tema)\s+\d{1,2}\s*[·.:–-]\s*/i, '').replace(/^parte\s+\d{1,2}\s*[·.:–-]\s*/i, '') || c;
+  }
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
   function esc(s) { return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/[^\w-]/g, '\\$&'); }
   function raf2(fn) { requestAnimationFrame(function () { requestAnimationFrame(fn); }); }
@@ -76,7 +79,8 @@
     wave:   'M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2',
     index:  'M4 6h16M4 12h16M4 18h10',
     prev:   'M15 6l-6 6 6 6',
-    next:   'M9 6l6 6-6 6'
+    next:   'M9 6l6 6-6 6',
+    up:     'M12 19V5M6 11l6-6 6 6'
   };
   function svg(nome) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -164,15 +168,16 @@
   function lerSecs() {
     var base = (window.RMSistema && RMSistema.secciones && RMSistema.secciones()) || [];
     return base.map(function (s) {
-      return { id: s.id, el: s.el, c: s.c, titulo: s.titulo, unidad: s.unidad || '', grupo: s.grupo || s.unidad || '', n: s.n };
+      return { id: s.id, el: s.el, c: s.c, titulo: s.titulo, unidad: s.sinUnidad ? '' : (s.unidad || ''), parte: s.parte || '', grupo: s.grupo || s.unidad || '', n: s.n };
     });
   }
   function secPorId(id) { for (var i = 0; i < N.secs.length; i++) if (N.secs[i].id === id) return N.secs[i]; return null; }
   function indiceDe(id) { for (var i = 0; i < N.secs.length; i++) if (N.secs[i].id === id) return i; return -1; }
+  function rotuloBloque(s) { return s.c.n === '+' ? 'Complemento' : 'Bloque ' + s.c.n + (s.parte ? ' · Parte ' + s.parte : ''); }
   function nomeBloco(s) {
     if (!s) return '';
     var t = curto(s.titulo);
-    if (s.c.tipo === 'bloque') return 'Bloque ' + s.c.n + ' · ' + t;
+    if (s.c.tipo === 'bloque') return rotuloBloque(s) + ' · ' + t;
     if (s.c.tipo === 'guia') return 'Punto de partida · ' + t;
     return t;
   }
@@ -284,7 +289,7 @@
       else if (e.view === 'block' && pend && (pend.alvoEl || pend.sub)) {
         var alvo = pend.alvoEl || (pend.sub && N.tab.querySelector('#' + esc(pend.sub)));
         if (alvo && alvo.isConnected && window.RMLayout) window.RMLayout.irPara(alvo);
-      } else if (e.view === 'block') { var s = secPorId(e.block); if (s && window.RMLayout) window.RMLayout.irPara(s.el); }
+      } else if (e.view === 'block') { var s = secPorId(e.block), topo = N.crumb && N.crumb.parentNode ? N.crumb : (s && s.el); if (topo && window.RMLayout) window.RMLayout.irPara(topo); }   // a migalha («Índice general») fica à vista no alto do bloco
       else if (e.view === 'modeblk') rolarPara(N.crumb || null);
       else { try { window.scrollTo(0, 0); } catch (x) {} }
       if (pend && pend.foco) focar(e);
@@ -446,7 +451,8 @@
     N.crumb.appendChild(N.filtroBar);
     N.pager = ui('nav', 'rm-nav-pager', { 'aria-label': 'Navegación entre bloques' });
     N.pPrev = ui('a', 'rm-nav-prev', { href: '#' }); N.pIdx = ui('a', 'rm-nav-idx', { href: '#' }); N.pNext = ui('a', 'rm-nav-next', { href: '#' });
-    N.pager.appendChild(N.pPrev); N.pager.appendChild(N.pIdx); N.pager.appendChild(N.pNext);
+    N.pTop = ui('a', 'rm-nav-top', { href: '#' });
+    N.pager.appendChild(N.pPrev); N.pager.appendChild(N.pNext); N.pager.appendChild(N.pTop); N.pager.appendChild(N.pIdx);
   }
   function preencherLink(a, kicker, titulo, ico, dir) {
     while (a.firstChild) a.removeChild(a.firstChild);
@@ -467,7 +473,8 @@
     var comBloco = e.view === 'block' || e.view === 'modeblk';
     var s = comBloco && secPorId(e.block);
     if (!comBloco || !s) { if (N.crumb.parentNode) N.crumb.parentNode.removeChild(N.crumb); if (N.pager.parentNode) N.pager.parentNode.removeChild(N.pager); return; }
-    s.el.parentNode.insertBefore(N.crumb, s.el);
+    var arte = s.el.previousElementSibling; while (arte && arte === N.crumb) arte = arte.previousElementSibling;
+    s.el.parentNode.insertBefore(N.crumb, arte && arte.classList.contains('rm-l2-blockart') ? arte : s.el);           // acima da ilustração do bloco: é o primeiro que se vê ao abrir
     s.el.parentNode.insertBefore(N.pager, s.el.nextSibling);
     var v = vizinhos(e), modo = e.mode && RES[e.mode];
     N.crumb.setAttribute('data-rm-cap', String(s.c.cap));
@@ -485,6 +492,9 @@
     }
     preencherLink(N.pPrev, e.view === 'modeblk' ? 'Anterior · ' + modo.corto : 'Bloque anterior', v.prev ? curto(v.prev.titulo) : '', 'prev', 'left');
     preencherLink(N.pNext, e.view === 'modeblk' ? 'Siguiente · ' + modo.corto : 'Bloque siguiente', v.next ? curto(v.next.titulo) : '', 'next', 'right');
+    N.pTop.hidden = e.view !== 'block';
+    if (!N.pTop.hidden) { if (!N.pTop.firstChild) { N.pTop.appendChild(svg('up')); var tt = el('span'); N.pTop.appendChild(tt); } N.pTop.lastChild.textContent = 'Volver al inicio del bloque'; setGo(N.pTop, { view: 'block', block: s.id }); }
+    [[N.pPrev, v.prev], [N.pNext, v.next]].forEach(function (x) { if (x[1]) x[0].setAttribute('data-rm-cap', String(x[1].c.cap)); });   // cada botão com a cor do bloco aonde leva
     if (v.prev) setGo(N.pPrev, { view: e.view, mode: e.mode, block: v.prev.id });
     if (v.next) setGo(N.pNext, { view: e.view, mode: e.mode, block: v.next.id });
     while (N.pIdx.firstChild) N.pIdx.removeChild(N.pIdx.firstChild);
@@ -508,7 +518,9 @@
   function cartao(s, sub, hrefSpec, extra) {
     var a = el('a', 'rm-sis-card', { href: hashDe(hrefSpec) || '#', 'data-rm-cap': String(s.c.cap), 'data-go': JSON.stringify({ view: hrefSpec.view, mode: hrefSpec.mode || null, block: hrefSpec.block || null }) });
     var n = el('span', 'rm-sis-card-n'); n.textContent = s.c.n; a.appendChild(n);
-    var tx = el('span', 'rm-sis-card-t'); var b = el('b'); b.textContent = curto(s.titulo); tx.appendChild(b);
+    var tx = el('span', 'rm-sis-card-t');
+    if (s.c.tipo === 'bloque') { var kk = el('small', 'rm-sis-card-kk'); kk.textContent = rotuloBloque(s); tx.appendChild(kk); }
+    var b = el('b'); b.textContent = curto(s.titulo); tx.appendChild(b);
     if (sub) { var i = el('i'); i.textContent = sub; tx.appendChild(i); }
     if (extra) { var x = el('em', 'rm-nav-card-x'); x.textContent = extra; tx.appendChild(x); }
     a.appendChild(tx);
@@ -532,7 +544,7 @@
     orden.forEach(function (u) {
       var g = el('div', 'rm-sis-idx-g'); var l = el('div', 'rm-sis-ulab'); var b = el('b');
       var nom = tema.unidades && tema.unidades[u] ? tema.unidades[u].nombre : '';
-      b.textContent = u === 'G' ? 'PUNTO DE PARTIDA' : (u === 'R' ? 'REPASO' : 'UNIDAD ' + u); l.appendChild(b);
+      b.textContent = u === 'G' ? 'PUNTO DE PARTIDA' : (u === 'R' ? 'REPASO' : (u === '·' ? 'BLOQUES' : 'UNIDAD ' + u)); l.appendChild(b);
       if (nom) { var sp = el('span'); sp.textContent = nom; l.appendChild(sp); } l.appendChild(el('i')); g.appendChild(l);
       var grid = el('div', 'rm-sis-idx-grid');
       por[u].forEach(function (s) {

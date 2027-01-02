@@ -12,7 +12,7 @@
 
    Contratos:
      · LÊ o DOM do conteúdo, nunca o altera: não move, não duplica, não cria id, não toca âncoras de tinta/notas/grifos. Toda UI criada leva data-rm-ui.
-     · Subtítulos derivados do HTML real: H3 e H4 filhos DIRETOS da seção (H3 = os mesmos que a árvore lateral do app-core indexa, mais os de «Examen físico…» que o app-core classifica como quiz por engano); ficam de fora
+     · Subtítulos derivados do HTML real: H3 e H4 filhos DIRETOS da seção, ou os das caixas de conteúdo quando quase não há diretos (H3 = os mesmos que a árvore lateral do app-core indexa, mais os de «Examen físico…» que o app-core classifica como quiz por engano); ficam de fora
        cabeçalhos de pergunta/flashcard, cabeçalhos repetidos (SUB_FORA, a mesma regra do app-core), e tudo que está dentro de contêineres
        (post-it, cartões, detalhes, quiz, tabelas…). H4 entra como filho do H3 anterior (hierarquia).
      · Só usa APIs públicas já existentes: RMSistema.secciones(), RMNav.ativo()/go()/irParaAlvo(). Não toca RMModes/RMLayout/áudio/caneta.
@@ -66,28 +66,38 @@
   }
 
   /* ----------------- subtítulos reais da seção (só leitura) -----------------
-     Entram: H3 e H4 FILHOS DIRETOS da seção (um título dentro de post-it, cartão, detalhe, quiz, tabela… é rótulo operacional, não subtítulo).
-     Ficam fora os cabeçalhos de perguntas/flashcards (OPERACIONAL) e os repetidos (SUB_FORA). O H4 pertence ao H3 anterior. */
-  function subtitulosDe(sec) {
-    var grupos = [], atual = null, viuH3 = false;
-    Array.prototype.forEach.call(sec.children, function (h) {
-      var tag = h.tagName; if (tag !== 'H3' && tag !== 'H4') return;
-      if (h.hasAttribute('data-rm-ui') || h.closest('[data-rm-ui]')) return;
-      var t = titulo(h.textContent); if (!t.txt) return;
+     Entram os H3/H4 FILHOS DIRETOS da seção. Em muitas matérias o conteúdo vive dentro de caixas (rmc-detalle, ml-detalle, ap2-detalle, pk-step, rmc-block…) e o bloco
+     quase não tem título direto: aí entram também os H3 dessas caixas (e os H4 irmãos deles). Nunca os de perguntas, flashcards, tabelas, figuras ou UI derivada.
+     Ficam fora os cabeçalhos operacionais (OPERACIONAL) e os repetidos (SUB_FORA). O H4 pertence ao H3 anterior. */
+  var FORA = '[data-rm-ui],.quiz-section,.quiz-item,.s2-quiz-card,.a1-qbox,.fc-grid,.flashcard,.rmfc-launch,[class*="bank"],table,figure,blockquote';
+  var MIN_DIRETOS = 3;
+  var PARAGUAS = /^resumen explicado/i;                                      // H3 que solo envuelve la explicación: los subtítulos reales son sus H4
+  function colher(hs, amplio) {
+    var grupos = [], atual = null, viuH3 = false, paraguas = null;
+    hs.forEach(function (h) {
+      var tag = h.tagName, t = titulo(h.textContent); if (!t.txt) return;
       var operacional = SUB_FORA.test(t.txt) || OPERACIONAL.test(t.txt) || (tag === 'H3' && / rm-h3-fc /.test(' ' + h.className + ' '));
       if (tag === 'H3') {
-        viuH3 = true;
+        viuH3 = true; paraguas = amplio && PARAGUAS.test(t.txt) ? h.parentNode : null;
         if (operacional || t.txt.length > MAX_H3) { atual = null; return; }      // H3 operacional ou longo demais não vira item (e seus H4 não são promovidos a H3)
         atual = { el: h, id: h.id || '', txt: t.txt, icon: t.icon, num: t.num, kids: [] };
         grupos.push(atual);
       } else {
         if (operacional || t.txt.length > MAX_H4) return;
         var f = { el: h, id: h.id || '', txt: t.txt, icon: t.icon };
-        if (atual) atual.kids.push(f);
-        else if (!viuH3) grupos.push({ el: h, id: h.id || '', txt: t.txt, icon: t.icon, num: '', kids: [], h4: true });    // H4 do preâmbulo (antes de qualquer H3): item próprio
+        if (atual) { if (atual.el.parentNode === h.parentNode) atual.kids.push(f); }
+        else if (!viuH3 || (paraguas && paraguas === h.parentNode)) grupos.push({ el: h, id: h.id || '', txt: t.txt, icon: t.icon, num: '', kids: [], h4: true });    // H4 do preâmbulo (antes de qualquer H3): item próprio
       }
     });
     return grupos;
+  }
+  function subtitulosDe(sec) {
+    var todos = Array.prototype.filter.call(sec.querySelectorAll('h3,h4'), function (h) { return !h.closest(FORA); });
+    var diretos = colher(todos.filter(function (h) { return h.parentNode === sec; }));
+    if (diretos.length >= MIN_DIRETOS) return diretos;
+    var h3 = todos.filter(function (h) { return h.tagName === 'H3'; });
+    var amplos = colher(todos.filter(function (h) { return h.tagName === 'H3' || h.parentNode === sec || h3.some(function (x) { return x.parentNode === h.parentNode; }); }), true);
+    return amplos.length > diretos.length ? amplos : diretos;
   }
 
   /* --------------------------------- painel --------------------------------- */
@@ -102,14 +112,16 @@
     var seta = el('span', 'rm-ix-start-go', { 'aria-hidden': 'true' }); seta.textContent = '→'; go.appendChild(seta);
     go.addEventListener('click', function () { if (window.RMNav && window.RMNav.ativo && window.RMNav.ativo()) window.RMNav.go({ view: 'block', block: c.sec.id }); });
     cab.appendChild(go);
-    var cnt = el('span', 'rm-ix-count'); cnt.textContent = T.n(c.subs.length); cab.appendChild(cnt);
+    var cnt = el('span', 'rm-ix-count'); cnt.textContent = T.n(c.subs.length); if (c.subs.length) cab.appendChild(cnt);
     dentro.appendChild(cab);
+    dentro.appendChild(el('div', 'rm-ix-recs'));                                         // recursos do bloco: preenchido a cada abertura (o audiolibro chega depois)
+    if (!c.subs.length) return P;
     var lab = el('p', 'rm-ix-lab'); lab.textContent = T.ir; dentro.appendChild(lab);
-    var ol = el('ol', 'rm-ix-list');
+    var ol = el('ol', 'rm-ix-list'), todosNum = c.subs.every(function (g) { return g.num || g.icon; });      // numeração própria só se completa: misturada repetia «1 · 1 · 2»
     c.subs.forEach(function (g, i) {
       var li = el('li', g.kids.length ? 'rm-ix-grp has-kids' : 'rm-ix-grp');
       var b = el('button', 'rm-ix-sub', { type: 'button' });
-      var mk = el('span', 'rm-ix-mk', { 'aria-hidden': 'true' }); mk.textContent = g.icon || g.num || String(i + 1); if (g.icon) mk.className += ' is-ico'; b.appendChild(mk);
+      var mk = el('span', 'rm-ix-mk', { 'aria-hidden': 'true' }); mk.textContent = g.icon || (todosNum && g.num) || String(i + 1); if (g.icon) mk.className += ' is-ico'; b.appendChild(mk);
       var tt = el('span', 'rm-ix-tt'); tt.textContent = g.txt; b.appendChild(tt);
       b.addEventListener('click', function () { irPara(g.el); });
       li.appendChild(b);
@@ -137,6 +149,21 @@
     });
     dentro.appendChild(ol);
     return P;
+  }
+
+  /* o que ESTE bloco tem (audiolibro, flashcards, preguntas…), com a contagem real; o botão abre só aquele recurso deste bloco */
+  var RECS = ['audiobooks', 'flashcards', 'preguntas', 'infografias', 'auscultacion'];
+  function preencherRecursos(c) {
+    var fila = c.painel.querySelector('.rm-ix-recs'), R = window.RMNav && window.RMNav._RES; if (!fila || !R) return;
+    while (fila.firstChild) fila.removeChild(fila.firstChild);
+    RECS.forEach(function (k) {
+      var n = R[k] ? R[k].n(c.sec.el) : 0; if (!n) return;
+      var b = el('button', 'rm-ix-rec', { type: 'button', 'data-k': k });
+      b.appendChild(document.createTextNode(R[k].corto + ' ')); var q = el('b'); q.textContent = String(n); b.appendChild(q);
+      b.addEventListener('click', function () { window.RMNav.go({ view: 'modeblk', mode: k, block: c.sec.id }); });
+      fila.appendChild(b);
+    });
+    fila.hidden = !fila.firstChild;
   }
 
   /* a grade do tema usa grid-auto-rows:1fr (cards de mesma altura); um painel alto na grade esticaria TODAS as linhas. Enquanto há painel, as linhas passam a
@@ -187,6 +214,7 @@
 
   function abrir(c, teclado) {
     if (!c.painel) c.painel = montarPainel(c);
+    preencherRecursos(c);
     N.aberto = c;
     c.btn.setAttribute('aria-expanded', 'true'); c.btn.setAttribute('data-rm-open', '');
     colocar(c);
@@ -247,8 +275,8 @@
     window.RMSistema.secciones().forEach(function (s) {
       if (!s.c || s.c.tipo !== 'bloque') return;                                          // guía e repaso: navegação direta, sem subtítulos inventados
       var orig = cover.querySelector('.rm-sis-card[data-rm-go="' + String(s.id).replace(/"/g, '\\"') + '"]'); if (!orig) return;
-      var subs = subtitulosDe(s.el); if (!subs.length) return;                             // bloco sem subtítulos reais: card segue abrindo direto
-      var btn = ui('button', 'rm-sis-card rm-ix-card', { type: 'button', 'aria-expanded': 'false', 'data-rm-go': s.id });
+      var subs = subtitulosDe(s.el);                                                        // sem subtítulos reais: o painel traz só «Empezar» e os recursos
+      var btn = ui('button', 'rm-sis-card rm-ix-card', { type: 'button', 'aria-expanded': 'false', 'data-rm-go': s.id }); if (orig.classList.contains('has-art')) btn.classList.add('has-art');
       var cap = orig.getAttribute('data-rm-cap') || ''; if (cap) btn.setAttribute('data-rm-cap', cap);
       var painelId = 'rm-ix-p-' + (++SEQ);                    // aria-controls só existe enquanto o painel está no DOM (abrir/fechar)
       while (orig.firstChild) btn.appendChild(orig.firstChild);

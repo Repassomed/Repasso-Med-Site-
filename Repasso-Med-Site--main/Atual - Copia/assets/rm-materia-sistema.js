@@ -322,11 +322,11 @@
     return { tipo: 'otro', n: '·', num: -1, cap: 'g', vig: null };
   }
 
-  /* Anestesiología (Nova Era): aneb01…aneb20 = BLOQUE 01–20 (Unidad I = 01–11, Unidad II = 12–15, 16–17 e 19–20 = Unidad II, 18 = dolor posoperatorio; 16–20 sem viñeta/figura, do marcador real); bancoane = banco general, anecierre = cierre/mazo (repaso); aneportada = âncora vazia. */
+  /* Anestesiología (Nova Era): aneb01…aneb22 (21 = BLOQUE 03 fármacos e 22 = BLOQUE 09 alta: faltavam no índice até 29/12/2026) (Unidad I = 01–11, Unidad II = 12–15, 16–17 e 19–20 = Unidad II, 18 = dolor posoperatorio; 16–20 sem viñeta/figura, do marcador real); bancoane = banco general, anecierre = cierre/mazo (repaso); aneportada = âncora vazia. */
   var AN_REPASO = { bancoane: 'B', anecierre: 'F' };
   function clasificarAN(id) {
     var m = /^aneb(\d\d)$/.exec(id);
-    if (m && +m[1] >= 1 && +m[1] <= 20) { var n = +m[1]; return { tipo: 'bloque', n: pad(n), num: n, cap: n <= 11 ? ((n - 1) % 6) + 1 : ((n - 12) % 3) + 4, vig: n <= 15 ? 'vb-' + pad(n) : null }; }
+    if (m && +m[1] >= 1 && +m[1] <= 22) { var n = +m[1]; return { tipo: 'bloque', n: pad(n), num: n, cap: n <= 11 ? ((n - 1) % 6) + 1 : ((n - 12) % 3) + 4, vig: n <= 15 ? 'vb-' + pad(n) : null }; }
     if (Object.prototype.hasOwnProperty.call(AN_REPASO, id)) return { tipo: 'repaso', n: AN_REPASO[id], num: -1, cap: 'r', vig: null };
     return { tipo: 'otro', n: '·', num: -1, cap: 'g', vig: null };
   }
@@ -903,7 +903,10 @@
   function q1(r, sel) { return r.querySelector(sel); }
   function qa(r, sel) { return Array.prototype.slice.call(r.querySelectorAll(sel)); }
   function limpo(s) { return String(s || '').replace(/[\u200d\ufe0f]/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu, '').replace(/\s+/g, ' ').trim(); }   // sem emojis nos títulos (decisão de José 15/12)
-  function curto(t) { return limpo(t).replace(/^\d{1,2}\s*[·.:–-]\s+/, '').replace(/\s*\(.*\)\s*$/, ''); }   // o número do título («09 · AINEs») já aparece na insígnia: não repetir
+  function curto(t) {                                  // título COMPLETO sem o número, que já está na insígnia («09 · AINEs», «Bloque 03 · …», «Parte 2 · …»); o parêntese fica: faz parte do nome
+    var c = limpo(t).replace(/^\d{1,2}(?:\u20e3\s*|\s*[·.:–-]\s+)/, '');
+    return c.replace(/^(?:bloque|tema)\s+\d{1,2}\s*[·.:–-]\s*/i, '').replace(/^parte\s+\d{1,2}\s*[·.:–-]\s*/i, '') || c;
+  }
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
 
   function fonte() {
@@ -980,8 +983,72 @@
              tb: qa(sec, 'table').length, au: qa(sec, 'audio').length }
       });
     });
+    numerar(out); agrupar(out, tema); colorear(out);
     return out;
   }
+
+  /* NÚMERO = o do conteúdo («BLOQUE 03», «BLOQUE 01 · PARTE 2»). Nas matérias com aula dividida em partes a contagem de seções dava à insígnia um número diferente do título.
+     Só atua onde os dois divergem; bloco sem número próprio nessas matérias («COMPLEMENTO») leva «+». */
+  function numerar(secs) {
+    var bl = secs.filter(function (s) { return s.c.tipo === 'bloque'; }), lido = [], difere = false;
+    bl.forEach(function (s, i) {
+      var m = /^BLOQUE\s+0*(\d{1,2})\b(?:\s*·\s*PARTE\s+(\d{1,2}))?/i.exec(s.marcador); lido[i] = m;
+      if (m && pad(+m[1]) !== s.c.n) difere = true;
+    });
+    if (!difere) return;
+    bl.forEach(function (s, i) { var m = lido[i]; s.c.n = m ? pad(+m[1]) : '+'; s.parte = (m && m[2]) || ''; });
+  }
+  /* UNIDADES: só separam o índice quando têm nome próprio, são contínuas na ordem do conteúdo e reúnem blocos. Senão os blocos ficam numa lista única, em ordem
+     (antes, unidade repetida ou ausente no marcador tirava blocos da sequência). `sinUnidad` = lista única. */
+  function agrupar(secs, tema) {
+    var bl = secs.filter(function (s) { return s.c.tipo === 'bloque'; }), vistas = [], ult = null, ok = true;
+    bl.forEach(function (s) {
+      var u = s.grupo, d = tema.unidades[u];
+      if (!u || !d || /^unidad\b/i.test(d.nombre)) ok = false;
+      if (u !== ult) { if (vistas.indexOf(u) >= 0) ok = false; vistas.push(u); ult = u; }
+    });
+    if (ok && vistas.length > 1 && bl.length / vistas.length >= 1.5) return;
+    bl.forEach(function (s) { s.grupo = '·'; s.sinUnidad = true; });
+  }
+
+  /* COR: uma por bloco, em degradê pela matéria (azul → verde → ocre → coral → violeta). Blocos vizinhos têm tons próximos mas distintos; as partes do mesmo bloco e
+     todos os seus subtítulos compartilham a cor; entre unidades o salto é maior. Tons de texto calculados para contraste ≥ 4,5 (apertura-todas.test.cjs). */
+  function hex(L, C, h) {
+    var r = h * Math.PI / 180, out;
+    for (var c = C; ; c -= .004) {                       // OKLCH → sRGB, reduzindo o croma até caber
+      var a = Math.max(c, 0) * Math.cos(r), b = Math.max(c, 0) * Math.sin(r);
+      var l = Math.pow(L + .3963377774 * a + .2158037573 * b, 3), m = Math.pow(L - .1055613458 * a - .0638541728 * b, 3), n = Math.pow(L - .0894841775 * a - 1.291485548 * b, 3);
+      out = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * n, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * n, -.0041960863 * l - .7034186147 * m + 1.707614701 * n];
+      if (c <= 0 || out.every(function (x) { return x >= -.0005 && x <= 1.0005; })) break;
+    }
+    return '#' + out.map(function (x) {
+      x = Math.min(1, Math.max(0, x)); x = x <= .0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - .055;
+      return ('0' + Math.round(x * 255).toString(16)).slice(-2);
+    }).join('');
+  }
+  function tonos(h) {
+    return { '': hex(.52, .125, h), '-head': hex(.43, .095, h), '-hfg': '#fff', '-first': hex(.945, .025, h), '-ffg': hex(.33, .07, h), '-zebra': hex(.98, .009, h),
+             '-edge': hex(.85, .055, h), '-line': hex(.92, .028, h), '-strong': hex(.4, .09, h), '-tint': hex(.96, .02, h), '-tag': '#fff' };
+  }
+  function colorear(secs) {
+    var bl = secs.filter(function (s) { return s.c.tipo === 'bloque'; }), saltos = 0, n = 0, antes = null;
+    bl.forEach(function (s) {                             // k = posição do BLOCO (partes contam uma vez); j = quantas unidades já passaram
+      if (!antes || !s.parte || s.c.n !== antes.c.n) n++;
+      if (antes && antes.grupo !== s.grupo) saltos++;
+      s.k = n; s.j = saltos; antes = s;
+    });
+    var paso = Math.max(22, Math.min(34, (310 - saltos * 14) / Math.max(1, n - 1)));
+    S.grad = {};
+    bl.forEach(function (s) { s.c.cap = 'b' + s.k; S.grad[s.c.cap] = tonos((((250 - (s.k - 1) * paso - s.j * 14) % 360) + 360) % 360); });
+  }
+  function hojaDegrade() {                               // as variáveis --cap-* de cada bloco (mesmo contrato do mapa [data-rm-cap] do CSS)
+    var e = ui('style', '');
+    e.textContent = Object.keys(S.grad).map(function (k) {
+      return 'html.rm-sis [data-rm-cap="' + k + '"]{' + Object.keys(S.grad[k]).map(function (t) { return '--cap' + t + ':' + S.grad[k][t]; }).join(';') + '}';
+    }).join('\n');
+    document.head.appendChild(e);
+  }
+  function corUnidad(u) { for (var i = 0; i < S.secs.length; i++) if (S.secs[i].c.tipo === 'bloque' && S.secs[i].grupo === u) return S.grad[S.secs[i].c.cap]['']; return ''; }
 
   function metaTexto(n) {
     var a = [];
@@ -1002,11 +1069,20 @@
     if (n.au)  a.push([n.au, n.au === 1 ? 'sonido' : 'sonidos']);
     return a;
   }
-  /* descrição breve REAL do bloco: o complemento entre parênteses do título («Síndrome Infeccioso (traqueobronquitis y bronquitis)») */
-  function descCorta(t) { var m = /\(([^)]+)\)\s*$/.exec(limpo(t)); return m ? limpo(m[1]) : ''; }
+  /* «Bloque 03 · Parte 2»: a mesma etiqueta no índice, na faixa e nos botões */
+  function rotuloBloque(s) { return s.c.n === '+' ? 'Complemento' : 'Bloque ' + s.c.n + (s.parte ? ' · Parte ' + s.parte : ''); }
+  /* tema REAL do marcador («… · SALUDOS Y PRIMER CONTACTO») quando o título do bloco não o diz com nenhuma palavra em comum */
+  function temaMarcador(s) {
+    if (s.c.tipo !== 'bloque') return '';
+    var p = s.marcador.split('·').map(limpo), t = p.length > 1 ? p[p.length - 1] : '';
+    if (!t || /^(BLOQUE|UNIDAD(ES)?|PARCIAL|TEMA|CLASE|PARTE|FINAL|COMPLEMENTO)\b/i.test(t) || t.length < 6) return '';
+    var raiz = function (x) { return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter(function (w) { return w.length > 3; }).map(function (w) { return w.slice(0, 5); }); };
+    var tt = raiz(s.titulo); if (raiz(t).some(function (w) { return tt.indexOf(w) >= 0; })) return '';
+    return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+  }
   /* rótulo da etiqueta do bloco (C-03): «UNIDAD I» nos blocos; o resto do marcador real nos demais */
   function rotuloTag(s) {
-    if (s.c.tipo === 'bloque') return s.unidad ? 'UNIDAD ' + s.unidad : 'BLOQUE';
+    if (s.c.tipo === 'bloque') return (s.unidad && !s.sinUnidad ? 'UNIDAD ' + s.unidad : 'BLOQUE') + (s.parte ? ' · PARTE ' + s.parte : '');
     var m = s.marcador.split('·'); return limpo(m[m.length - 1] || s.marcador).toUpperCase();
   }
 
@@ -1024,6 +1100,25 @@
   function arteBloco(id) {
     var A = window.RM_ART && window.RM_ART[S.slug]; if (!A) return null;
     var i = A.ids.indexOf(id); return i < 0 ? null : '/assets/art/' + S.slug + '/bloco-' + (i < 9 ? '0' : '') + (i + 1) + '.webp';
+  }
+  /* CARD DO ÍNDICE: miniatura da arte do bloco (assets/art/<slug>/mini, tools/art-minis.py). Parte sem arte própria usa a do seu bloco; bloco sem arte usa uma lateral da matéria.
+     Devolve a lista de tentativas: se uma imagem falhar, vai para a próxima; se todas falharem, o card fica sem ilustração. */
+  function miniaturas(s, k) {
+    var A = window.RM_ART && window.RM_ART[S.slug]; if (!A) return [];
+    var base = '/assets/art/' + S.slug + '/mini/', nome = function (id) { var i = A.ids.indexOf(id); return i < 0 ? '' : base + 'bloco-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; };
+    var irma = S.secs.filter(function (x) { return x.c.tipo === 'bloque' && x.c.n === s.c.n && x.c.n !== '+' && nome(x.el.id); })[0];
+    return [nome(s.el.id), irma ? nome(irma.el.id) : '', base + 'lateral-0' + (k % 3 + 1) + '.webp'].filter(function (x, i, l) { return x && l.indexOf(x) === i; });
+  }
+  function arteCard(s, k) {
+    var l = miniaturas(s, k); if (!l.length) return null;
+    var w = el('span', 'rm-sis-card-art', { 'aria-hidden': 'true' }), im = el('img', '', { alt: '', width: '480', height: '320', loading: 'lazy', decoding: 'async' });
+    im.addEventListener('error', function () { l.shift(); if (l.length) im.src = l[0]; else if (w.parentNode) { w.parentNode.classList.remove('has-art'); w.parentNode.removeChild(w); } });
+    im.src = l[0]; w.appendChild(im); return w;
+  }
+  /* no card o título vai em duas linhas: nome («Corazón I») + detalhe («generalidades, configuración externa»), para ler de relance sem perder o nome completo */
+  function tituloCard(t) {
+    var c = curto(t), m = /^(.{4,}?)\s*\(([^()]{3,})\)\s*$/.exec(c) || /^(.{4,}?)\s+·\s+(.{3,})$/.exec(c);
+    return m ? [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)] : [c, ''];
   }
   function tituloBloco(tema) {
     S.secs.forEach(function (s) {
@@ -1161,10 +1256,12 @@
   function unidadesUsadas() {
     var vistas = {}, out = [];
     S.secs.forEach(function (s) {
-      if (s.unidad && S.tema.unidades[s.unidad] && !vistas[s.unidad]) { vistas[s.unidad] = 1; out.push(S.tema.unidades[s.unidad]); }
+      var d = S.tema.unidades[s.grupo]; if (d && !vistas[s.grupo]) { vistas[s.grupo] = 1; out.push({ nombre: d.nombre, color: corUnidad(s.grupo) }); }
     });
     return out;
   }
+
+  function cuentaBloques(l) { var v = {}; l.forEach(function (s) { v[s.c.cap] = 1; }); return Object.keys(v).length; }   // as partes de um bloco contam uma vez
 
   /* «Índice de la materia»: grade de cartões (número + título + meta real), por unidade */
   function indice(tema) {
@@ -1178,25 +1275,29 @@
     var cab = el('div', 'rm-sis-idx-h');
     var t = el('b'); t.textContent = 'Índice de la materia'; cab.appendChild(t);
     var sub = el('span');
-    sub.textContent = plural(bloques.length, 'bloque', 'bloques') + (ordem.length > 1 ? ' · ' + plural(ordem.length, 'unidad', 'unidades') : '') +
+    sub.textContent = plural(cuentaBloques(bloques), 'bloque', 'bloques') + (ordem.length > 1 ? ' · ' + plural(ordem.length, 'unidad', 'unidades') : '') +
       ((guia.length || repaso.length) ? ' · más punto de partida, compendio y banco' : '');
     cab.appendChild(sub); box.appendChild(cab);
 
+    var kArte = 0;
     function grupo(rot, nombre, lista, cor) {
       if (!lista.length) return;
       var g = el('div', 'rm-sis-idx-g');
       var l = el('div', 'rm-sis-ulab'); var b = el('b'); b.textContent = rot; l.appendChild(b);
       if (nombre) { var s = el('span'); s.textContent = nombre; l.appendChild(s); }
       l.appendChild(el('i'));
-      var qn = el('em'); qn.textContent = plural(lista.length, 'bloque', 'bloques'); l.appendChild(qn);
+      var qn = el('em'); qn.textContent = lista[0].c.tipo === 'bloque' ? plural(cuentaBloques(lista), 'bloque', 'bloques') : plural(lista.length, 'sección', 'secciones'); l.appendChild(qn);
       if (cor) l.style.setProperty('--ulab', cor);
       g.appendChild(l);
       var grid = el('div', 'rm-sis-idx-grid');
       lista.forEach(function (s) {
         var a = el('a', 'rm-sis-card', { href: '#' + s.id, 'data-rm-go': s.id, 'data-rm-cap': String(s.c.cap) });
+        if (s.c.tipo === 'bloque') { var ar = arteCard(s, kArte++); if (ar) { a.appendChild(ar); a.classList.add('has-art'); } }
         var n = el('span', 'rm-sis-card-n'); n.textContent = s.c.n; a.appendChild(n);
-        var tx = el('span', 'rm-sis-card-t'); var tt = el('b'); tt.textContent = curto(s.titulo); tx.appendChild(tt);
-        var ds = descCorta(s.titulo); if (ds) { var dd = el('span', 'rm-sis-card-d'); dd.textContent = ds; tx.appendChild(dd); }
+        var tx = el('span', 'rm-sis-card-t');
+        if (s.c.tipo === 'bloque') { var kk = el('small', 'rm-sis-card-kk'); kk.textContent = rotuloBloque(s); tx.appendChild(kk); }
+        var tc = tituloCard(s.titulo), tt = el('b'); tt.textContent = tc[0]; tx.appendChild(tt);
+        var ds = tc[1] || temaMarcador(s); if (ds) { var dd = el('span', 'rm-sis-card-d'); dd.textContent = ds; tx.appendChild(dd); }
         var itens = metaItens(s.n);
         if (itens.length) {
           var mm = el('span', 'rm-sis-card-m');
@@ -1208,7 +1309,7 @@
       g.appendChild(grid); box.appendChild(g);
     }
     grupo('PUNTO DE PARTIDA', '', guia);
-    ordem.forEach(function (u) { var d = tema.unidades[u]; grupo('UNIDAD ' + u, d ? d.nombre : '', unidades[u], d ? d.color : ''); });
+    ordem.forEach(function (u) { var d = tema.unidades[u]; grupo(u === '·' ? 'BLOQUES' : 'UNIDAD ' + u, d ? d.nombre : '', unidades[u], corUnidad(u)); });
     grupo('REPASO', 'Compendio y banco', repaso);
     cp.appendChild(box);
   }
@@ -1404,7 +1505,7 @@
     else {
       var cur = q1(S.lateral || document, '.rm-l2-block-link[aria-current="location"]');
       var id = cur && cur.getAttribute('data-target'), sec = id && S.secs.filter(function (x) { return x.id === id; })[0];
-      s = sec ? ((sec.c.tipo === 'bloque' ? 'Bloque ' + sec.c.n + ' · ' : '') + curto(sec.titulo)) : 'Inicio · índice de la materia';
+      s = sec ? ((sec.c.tipo === 'bloque' ? rotuloBloque(sec) + ' · ' : '') + curto(sec.titulo)) : 'Inicio · índice de la materia';
     }
     S.pos.textContent = s;
   }
@@ -1441,13 +1542,13 @@
       var row = q1(tree, '.rm-l2-block[data-block="' + s.id + '"]'); if (!row) return;
       sa(row, 'data-rm-cap', String(s.c.cap));
       var i = q1(row, '.rm-l2-block-link i'); if (i) st(i, s.c.n);
-      var lb = q1(row, '.rm-l2-block-link span'); if (lb) { var lt = lb.textContent.replace(/^\d{1,2}\s*[·.:–-]\s+/, ''); if (lt && lt !== lb.textContent) st(lb, lt); }   // o número do título já está na insígnia
+      var lb = q1(row, '.rm-l2-block-link span'); if (lb) { var lt = curto(lb.textContent); if (lt) st(lb, lt); }   // o número do título já está na insígnia
       var g = s.c.tipo === 'bloque' ? 'U' + (s.grupo || s.unidad) : (s.c.tipo === 'repaso' ? 'R' : 'G');
       if (g !== grupoAtual && s.c.tipo !== 'guia') {
         var lab = ui('div', 'rm-sis-ulab rm-sis-ulab--side');
         var bb = el('b'); var ss = el('span');
         if (g === 'R') { bb.textContent = 'REPASO'; ss.textContent = 'Compendio y banco'; }
-        else { var gu = s.grupo || s.unidad; var u = S.tema.unidades[gu]; bb.textContent = 'UNIDAD ' + gu; ss.textContent = u ? u.nombre : ''; }
+        else { var gu = s.grupo || s.unidad; var u = S.tema.unidades[gu]; bb.textContent = gu === '·' ? 'BLOQUES' : 'UNIDAD ' + gu; ss.textContent = u ? u.nombre : ''; }
         lab.appendChild(bb); lab.appendChild(ss); lab.appendChild(el('i'));
         tree.insertBefore(lab, row);
       }
@@ -1512,6 +1613,7 @@
     ROOT.classList.add('rm-sis');
     ROOT.setAttribute('data-rm-tema', S.slug);
     tab.classList.add('rm-sis-s'); sa(tab, 'data-rm-tema', S.slug);
+    hojaDegrade();
     marcarCapitulos(tema);
     tituloBloco(tema);
     tablas(tema);
